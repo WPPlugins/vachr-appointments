@@ -236,31 +236,138 @@ class Vachr_Appointment_Settings {
 		return $fields;
 	}
 
-	public static function sanitize_appearance($value) {
-		$value = is_array($value) ? $value : [];
-		$defaults = self::appearance_defaults();
-		$color = static function ($candidate, $fallback) {
-			$candidate = sanitize_hex_color((string) $candidate);
-			return $candidate ?: $fallback;
-		};
+	/** Color settings of the booking form: option key => CSS variable. */
+	public static function appearance_color_vars() {
 		return [
-			'primary' => $color($value['primary'] ?? '', $defaults['primary']),
-			'primary_text' => $color($value['primary_text'] ?? '', $defaults['primary_text']),
-			'surface' => $color($value['surface'] ?? '', $defaults['surface']),
-			'border' => $color($value['border'] ?? '', $defaults['border']),
-			'radius' => max(0, min(24, absint($value['radius'] ?? $defaults['radius']))),
-			'width' => max(320, min(1200, absint($value['width'] ?? $defaults['width']))),
+			'primary' => '--vap-primary', 'primary_text' => '--vap-primary-text', 'surface' => '--vap-surface', 'border' => '--vap-border',
+			'day' => '--vap-day', 'available' => '--vap-ok-bg', 'available_border' => '--vap-ok-border',
+			'unavailable' => '--vap-no-bg', 'unavailable_border' => '--vap-no-border', 'unavailable_text' => '--vap-no-text',
+		];
+	}
+
+	/** Colors that may be left empty so that the form inherits them from the theme. */
+	public static function appearance_inheritable() {
+		return ['text' => '--vap-text', 'background' => '--vap-bg'];
+	}
+
+	public static function appearance_designs() {
+		return [
+			'classic' => ['label' => __('Classic', 'vachr-appointments'), 'bw' => '1px', 'shadow' => 'none', 'pad' => '0'],
+			'soft' => ['label' => __('Soft card', 'vachr-appointments'), 'bw' => '1px', 'shadow' => '0 6px 24px rgba(0,0,0,.12)', 'pad' => '20px'],
+			'bold' => ['label' => __('Bold outlines', 'vachr-appointments'), 'bw' => '2px', 'shadow' => 'none', 'pad' => '0'],
+		];
+	}
+
+	/** Ready-made looks. Selecting one in the settings fills in all the fields below it. */
+	public static function appearance_presets() {
+		$light = ['text' => '', 'background' => '', 'day' => '#f3f3f3', 'available' => '#e6f4ea', 'available_border' => '#86c79a', 'unavailable' => '#f7e8e6', 'unavailable_border' => '#d4a09b', 'unavailable_text' => '#742e28', 'surface' => '#ffffff', 'primary_text' => '#ffffff'];
+		$dark = ['text' => '#e5e7eb', 'background' => '#111827', 'surface' => '#1f2937', 'border' => '#374151', 'day' => '#1f2937', 'unavailable' => '#3b1d1d', 'unavailable_border' => '#7f3b3b', 'unavailable_text' => '#fca5a5'];
+		return [
+			'green' => ['label' => __('Green (default)', 'vachr-appointments'), 'radius' => 6, 'design' => 'classic', 'primary' => '#1d6f42', 'border' => '#c3c4c7'] + $light,
+			'ocean' => ['label' => __('Ocean', 'vachr-appointments'), 'radius' => 8, 'design' => 'classic', 'primary' => '#0b69c7', 'border' => '#c5d3e3', 'day' => '#eef3f9', 'available' => '#e3f0fc', 'available_border' => '#8fbbe6'] + $light,
+			'violet' => ['label' => __('Violet', 'vachr-appointments'), 'radius' => 12, 'design' => 'soft', 'primary' => '#6d3fc0', 'border' => '#d9d0ec', 'day' => '#f4f1fa', 'available' => '#ece6f9', 'available_border' => '#b7a2e3'] + $light,
+			'sunset' => ['label' => __('Sunset', 'vachr-appointments'), 'radius' => 10, 'design' => 'classic', 'primary' => '#d9480f', 'border' => '#ead7cb', 'day' => '#faf3ee', 'available' => '#fdebdc', 'available_border' => '#f0b38a'] + $light,
+			'rose' => ['label' => __('Rose', 'vachr-appointments'), 'radius' => 16, 'design' => 'soft', 'primary' => '#c2255c', 'border' => '#efd3dd', 'day' => '#fbf1f4', 'available' => '#fde6ee', 'available_border' => '#f1a5be'] + $light,
+			'graphite' => ['label' => __('Graphite', 'vachr-appointments'), 'radius' => 2, 'design' => 'bold', 'primary' => '#2b2f36', 'border' => '#8c8f94', 'day' => '#f1f1f1', 'available' => '#ffffff', 'available_border' => '#2b2f36'] + $light,
+			'midnight' => ['label' => __('Midnight (dark)', 'vachr-appointments'), 'radius' => 8, 'design' => 'soft', 'primary' => '#38bdf8', 'primary_text' => '#0b1220', 'available' => '#12372f', 'available_border' => '#2f8f6f'] + $dark,
+			'forest' => ['label' => __('Forest (dark)', 'vachr-appointments'), 'radius' => 6, 'design' => 'classic', 'primary' => '#4ade80', 'primary_text' => '#06210f', 'text' => '#e4efe7', 'background' => '#14231a', 'surface' => '#1c3024', 'border' => '#2f4a38', 'day' => '#1c3024', 'available' => '#24523a', 'available_border' => '#3f8f62', 'unavailable' => '#3b1d1d', 'unavailable_border' => '#7f3b3b', 'unavailable_text' => '#fca5a5'],
 		];
 	}
 
 	public static function appearance_defaults() {
-		return ['primary' => '#1d6f42', 'primary_text' => '#ffffff', 'surface' => '#ffffff', 'border' => '#c3c4c7', 'radius' => 6, 'width' => 680];
+		$preset = self::appearance_presets()['green'];
+		unset($preset['label']);
+		return $preset + ['preset' => 'green', 'width' => 680, 'font_size' => 0];
+	}
+
+	public static function sanitize_appearance($value) {
+		$value = is_array($value) ? $value : [];
+		$defaults = self::appearance_defaults();
+		$clean = [];
+		foreach (array_keys(self::appearance_color_vars()) as $key) $clean[$key] = sanitize_hex_color((string) ($value[$key] ?? '')) ?: $defaults[$key];
+		foreach (array_keys(self::appearance_inheritable()) as $key) {
+			$clean[$key] = !empty($value[$key . '_inherit']) ? '' : (string) (sanitize_hex_color((string) ($value[$key] ?? '')) ?: '');
+		}
+		$preset = sanitize_key((string) ($value['preset'] ?? ''));
+		$clean['preset'] = isset(self::appearance_presets()[$preset]) ? $preset : 'custom';
+		$design = sanitize_key((string) ($value['design'] ?? ''));
+		$clean['design'] = isset(self::appearance_designs()[$design]) ? $design : $defaults['design'];
+		$clean['radius'] = max(0, min(24, absint($value['radius'] ?? $defaults['radius'])));
+		$clean['width'] = max(320, min(1200, absint($value['width'] ?? $defaults['width'])));
+		$font_size = absint($value['font_size'] ?? 0);
+		$clean['font_size'] = $font_size ? max(12, min(22, $font_size)) : 0;
+		return $clean;
 	}
 
 	public static function appearance_style() {
 		$appearance = wp_parse_args((array) get_option('vachr_appointment_appearance', []), self::appearance_defaults());
 		$appearance = self::sanitize_appearance($appearance);
-		return sprintf('--vap-primary:%s;--vap-primary-text:%s;--vap-surface:%s;--vap-border:%s;--vap-radius:%dpx;--vap-width:%dpx', $appearance['primary'], $appearance['primary_text'], $appearance['surface'], $appearance['border'], $appearance['radius'], $appearance['width']);
+		$design = self::appearance_designs()[$appearance['design']];
+		$vars = [];
+		foreach (self::appearance_color_vars() as $key => $var) $vars[$var] = $appearance[$key];
+		foreach (self::appearance_inheritable() as $key => $var) if ($appearance[$key] !== '') $vars[$var] = $appearance[$key];
+		if ($appearance['font_size']) $vars['--vap-font-size'] = $appearance['font_size'] . 'px';
+		$vars['--vap-radius'] = $appearance['radius'] . 'px';
+		$vars['--vap-width'] = $appearance['width'] . 'px';
+		$vars['--vap-bw'] = $design['bw'];
+		$vars['--vap-shadow'] = $design['shadow'];
+		$vars['--vap-pad'] = $design['pad'] !== '0' ? $design['pad'] : ($appearance['background'] !== '' ? '20px' : '0');
+		$style = [];
+		foreach ($vars as $var => $css_value) $style[] = $var . ':' . $css_value;
+		return implode(';', $style);
+	}
+
+	/** Static markup of the live preview: the real class names of the public form, filled with sample data. */
+	private static function render_appearance_preview() {
+		global $wp_locale;
+		$start = (int) get_option('start_of_week', 1);
+		$first = (int) gmdate('w', gmmktime(0, 0, 0, (int) gmdate('n'), 1, (int) gmdate('Y')));
+		$offset = ($first - $start + 7) % 7;
+		$days_in_month = (int) gmdate('t');
+		?>
+		<div class="vachr-appointment vap-appearance-sample" data-vap-appearance-sample>
+			<div class="vachr-appointment-app">
+				<div class="vachr-appointment-step"><h4><?php esc_html_e('Service', 'vachr-appointments'); ?></h4>
+					<div class="vachr-appointment-choices">
+						<button type="button" class="vachr-appointment-choice is-selected" tabindex="-1"><strong><?php esc_html_e('Consultation', 'vachr-appointments'); ?></strong><small>30 min · 40 EUR</small></button>
+						<button type="button" class="vachr-appointment-choice" tabindex="-1"><strong><?php esc_html_e('Follow-up visit', 'vachr-appointments'); ?></strong><small>15 min · 20 EUR</small></button>
+					</div>
+				</div>
+				<div class="vachr-appointment-step"><h4><?php esc_html_e('Date', 'vachr-appointments'); ?></h4>
+					<div class="vachr-appointment-cal-head"><button type="button" class="vachr-appointment-nav" tabindex="-1">&lsaquo;</button><strong><?php echo esc_html(wp_date('F Y')); ?></strong><button type="button" class="vachr-appointment-nav" tabindex="-1">&rsaquo;</button></div>
+					<div class="vachr-appointment-grid">
+						<?php for ($i = 0; $i < 7; $i++) echo '<div class="vachr-appointment-dow">' . esc_html($wp_locale->get_weekday_abbrev($wp_locale->get_weekday(($start + $i) % 7))) . '</div>'; ?>
+						<?php for ($i = 0; $i < $offset; $i++) echo '<span></span>'; ?>
+						<?php for ($d = 1; $d <= min($days_in_month, 35 - $offset); $d++) :
+							$weekday = ($first + $d - 1) % 7;
+							$class = ''; $disabled = '';
+							if ($weekday === 0 || $weekday === 6) $disabled = ' disabled';
+							elseif ($d === 11) $class = ' is-selected';
+							elseif ($d % 7 === 3) $class = ' is-full';
+							else $class = ' is-available';
+							?><button type="button" class="vachr-appointment-day<?php echo esc_attr($class); ?>"<?php echo $disabled; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static attribute. ?> tabindex="-1"><?php echo (int) $d; ?></button><?php
+						endfor; ?>
+					</div>
+				</div>
+				<div class="vachr-appointment-step"><h4><?php esc_html_e('Time', 'vachr-appointments'); ?></h4>
+					<div class="vachr-appointment-times">
+						<button type="button" class="vachr-appointment-time" tabindex="-1"><span>09:00</span><small>40 EUR</small></button>
+						<button type="button" class="vachr-appointment-time is-selected" tabindex="-1"><span>09:30</span><small>40 EUR</small></button>
+						<button type="button" class="vachr-appointment-time is-unavailable" tabindex="-1"><span>10:00</span><small class="vachr-appointment-time-status"><?php esc_html_e('Occupied', 'vachr-appointments'); ?></small></button>
+						<button type="button" class="vachr-appointment-time" tabindex="-1"><span>10:30</span><small>40 EUR</small></button>
+					</div>
+				</div>
+				<div class="vachr-appointment-step"><h4><?php esc_html_e('Your details', 'vachr-appointments'); ?></h4>
+					<div class="vachr-appointment-form">
+						<label class="vachr-appointment-field"><span><?php esc_html_e('Name', 'vachr-appointments'); ?></span><input type="text" value="Jana Nováková" tabindex="-1" readonly></label>
+						<label class="vachr-appointment-field"><span><?php esc_html_e('Email', 'vachr-appointments'); ?></span><input type="text" value="jana@example.com" tabindex="-1" readonly></label>
+						<div class="vachr-appointment-summary"><div><span><?php esc_html_e('Consultation', 'vachr-appointments'); ?></span><span>40 EUR</span></div><div class="is-total"><span><?php esc_html_e('Total', 'vachr-appointments'); ?></span><span>40 EUR</span></div></div>
+						<button type="button" class="vachr-appointment-submit" tabindex="-1"><?php esc_html_e('Book appointment', 'vachr-appointments'); ?></button>
+					</div>
+				</div>
+			</div>
+		</div>
+		<?php
 	}
 
 	/** One bank account row of the Payments tab; also rendered with the index __INDEX__ as the template for new rows. */
@@ -421,14 +528,56 @@ class Vachr_Appointment_Settings {
 				<?php endif; ?>
 				<?php if ($active_tab === 'appearance') : ?>
 				<h2><?php esc_html_e('Booking form appearance', 'vachr-appointments'); ?></h2>
-				<p><?php esc_html_e('These settings change colors, corners and width of the public appointment form.', 'vachr-appointments'); ?></p>
-				<table class="form-table" role="presentation"><tbody>
-					<?php foreach (['primary' => __('Accent color', 'vachr-appointments'), 'primary_text' => __('Text on accent color', 'vachr-appointments'), 'surface' => __('Form surface', 'vachr-appointments'), 'border' => __('Borders', 'vachr-appointments')] as $key => $label) : ?>
-					<tr><th scope="row"><label for="vachr-appointment-style-<?php echo esc_attr($key); ?>"><?php echo esc_html($label); ?></label></th><td><input type="color" id="vachr-appointment-style-<?php echo esc_attr($key); ?>" name="vachr_appointment_appearance[<?php echo esc_attr($key); ?>]" value="<?php echo esc_attr($appearance[$key]); ?>"></td></tr>
-					<?php endforeach; ?>
-					<tr><th scope="row"><label for="vachr-appointment-style-radius"><?php esc_html_e('Corner radius (px)', 'vachr-appointments'); ?></label></th><td><input type="number" min="0" max="24" id="vachr-appointment-style-radius" name="vachr_appointment_appearance[radius]" value="<?php echo (int) $appearance['radius']; ?>"></td></tr>
-					<tr><th scope="row"><label for="vachr-appointment-style-width"><?php esc_html_e('Form width (px)', 'vachr-appointments'); ?></label></th><td><input type="number" min="320" max="1200" id="vachr-appointment-style-width" name="vachr_appointment_appearance[width]" value="<?php echo (int) $appearance['width']; ?>"></td></tr>
-				</tbody></table>
+				<p><?php esc_html_e('Pick a ready-made look or set the colors yourself. The preview updates immediately; nothing is published until you save.', 'vachr-appointments'); ?></p>
+				<?php
+				$color_labels = [
+					'primary' => __('Accent color', 'vachr-appointments'), 'primary_text' => __('Text on accent color', 'vachr-appointments'),
+					'surface' => __('Form surface', 'vachr-appointments'), 'border' => __('Borders', 'vachr-appointments'),
+					'day' => __('Calendar day', 'vachr-appointments'), 'available' => __('Available time', 'vachr-appointments'), 'available_border' => __('Available time border', 'vachr-appointments'),
+					'unavailable' => __('Occupied time', 'vachr-appointments'), 'unavailable_border' => __('Occupied time border', 'vachr-appointments'), 'unavailable_text' => __('Occupied time text', 'vachr-appointments'),
+				];
+				$inherit_labels = ['text' => __('Text color', 'vachr-appointments'), 'background' => __('Form background', 'vachr-appointments')];
+				$inherit_defaults = ['text' => '#1d2327', 'background' => '#ffffff'];
+				$presets = self::appearance_presets();
+				$designs = self::appearance_designs();
+				?>
+				<div class="vap-appearance" data-vap-appearance>
+					<div class="vap-appearance__fields">
+						<table class="form-table" role="presentation"><tbody>
+							<tr><th scope="row"><?php esc_html_e('Theme', 'vachr-appointments'); ?></th><td>
+								<input type="hidden" name="vachr_appointment_appearance[preset]" value="<?php echo esc_attr($appearance['preset'] ?? 'green'); ?>" data-vap-preset-input>
+								<div class="vap-appearance__presets">
+									<?php foreach ($presets as $preset_key => $preset) : ?>
+										<button type="button" class="vap-appearance__preset<?php echo ($appearance['preset'] ?? '') === $preset_key ? ' is-active' : ''; ?>" data-vap-preset="<?php echo esc_attr($preset_key); ?>"><span class="vap-appearance__swatch" style="background:<?php echo esc_attr($preset['background'] !== '' ? $preset['background'] : $preset['surface']); ?>"><i style="background:<?php echo esc_attr($preset['primary']); ?>"></i><i style="background:<?php echo esc_attr($preset['available']); ?>"></i></span><?php echo esc_html($preset['label']); ?></button>
+									<?php endforeach; ?>
+								</div>
+							</td></tr>
+							<tr><th scope="row"><label for="vachr-appointment-style-design"><?php esc_html_e('Design', 'vachr-appointments'); ?></label></th><td><select id="vachr-appointment-style-design" name="vachr_appointment_appearance[design]" data-vap-field="design"><?php foreach ($designs as $design_key => $design) : ?><option value="<?php echo esc_attr($design_key); ?>" <?php selected($appearance['design'], $design_key); ?>><?php echo esc_html($design['label']); ?></option><?php endforeach; ?></select></td></tr>
+							<?php foreach ($color_labels as $key => $label) : ?>
+							<tr><th scope="row"><label for="vachr-appointment-style-<?php echo esc_attr($key); ?>"><?php echo esc_html($label); ?></label></th><td><input type="color" id="vachr-appointment-style-<?php echo esc_attr($key); ?>" name="vachr_appointment_appearance[<?php echo esc_attr($key); ?>]" value="<?php echo esc_attr($appearance[$key]); ?>" data-vap-field="<?php echo esc_attr($key); ?>"></td></tr>
+							<?php endforeach; ?>
+							<?php foreach ($inherit_labels as $key => $label) : $inherits = $appearance[$key] === ''; ?>
+							<tr><th scope="row"><label for="vachr-appointment-style-<?php echo esc_attr($key); ?>"><?php echo esc_html($label); ?></label></th><td>
+								<input type="color" id="vachr-appointment-style-<?php echo esc_attr($key); ?>" name="vachr_appointment_appearance[<?php echo esc_attr($key); ?>]" value="<?php echo esc_attr($inherits ? $inherit_defaults[$key] : $appearance[$key]); ?>" data-vap-field="<?php echo esc_attr($key); ?>" <?php disabled($inherits); ?>>
+								<label class="vap-appearance__inherit"><input type="checkbox" name="vachr_appointment_appearance[<?php echo esc_attr($key); ?>_inherit]" value="1" data-vap-inherit="<?php echo esc_attr($key); ?>" <?php checked($inherits); ?>> <?php esc_html_e('Use theme color', 'vachr-appointments'); ?></label>
+							</td></tr>
+							<?php endforeach; ?>
+							<tr><th scope="row"><label for="vachr-appointment-style-radius"><?php esc_html_e('Corner radius (px)', 'vachr-appointments'); ?></label></th><td><input type="number" min="0" max="24" id="vachr-appointment-style-radius" name="vachr_appointment_appearance[radius]" value="<?php echo (int) $appearance['radius']; ?>" data-vap-field="radius"></td></tr>
+							<tr><th scope="row"><label for="vachr-appointment-style-width"><?php esc_html_e('Form width (px)', 'vachr-appointments'); ?></label></th><td><input type="number" min="320" max="1200" id="vachr-appointment-style-width" name="vachr_appointment_appearance[width]" value="<?php echo (int) $appearance['width']; ?>" data-vap-field="width"></td></tr>
+							<tr><th scope="row"><label for="vachr-appointment-style-font-size"><?php esc_html_e('Font size (px)', 'vachr-appointments'); ?></label></th><td><input type="number" min="0" max="22" id="vachr-appointment-style-font-size" name="vachr_appointment_appearance[font_size]" value="<?php echo (int) $appearance['font_size']; ?>" data-vap-field="font_size"><p class="description"><?php esc_html_e('0 uses the theme font size; otherwise 12 to 22.', 'vachr-appointments'); ?></p></td></tr>
+						</tbody></table>
+					</div>
+					<aside class="vap-appearance__preview">
+						<div class="vap-appearance__preview-bar">
+							<strong><?php esc_html_e('Live preview', 'vachr-appointments'); ?></strong>
+							<span class="vap-appearance__sizes" role="group" aria-label="<?php esc_attr_e('Preview width', 'vachr-appointments'); ?>">
+								<button type="button" class="button is-active" data-vap-preview-width="desktop"><?php esc_html_e('Desktop', 'vachr-appointments'); ?></button>
+								<button type="button" class="button" data-vap-preview-width="mobile"><?php esc_html_e('Mobile', 'vachr-appointments'); ?></button>
+							</span>
+						</div>
+						<div class="vap-appearance__stage"><?php self::render_appearance_preview(); ?></div>
+					</aside>
+				</div>
 				<?php endif; ?>
 				<?php submit_button(); ?>
 			</form>

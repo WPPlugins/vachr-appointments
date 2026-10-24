@@ -101,6 +101,15 @@ class Vachr_Appointment_Admin {
 			} elseif ($is_settings && in_array(sanitize_key(wp_unslash($_GET['tab'] ?? 'general')), ['payments', 'email-payments'], true)) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only selection of the active settings tab.
 				$js = VACHR_APPOINTMENTS_PLUGIN_DIR . 'assets/appointments-payments-admin.js';
 				wp_enqueue_script('vachr-appointments-payments-admin', VACHR_APPOINTMENTS_PLUGIN_URL . 'assets/appointments-payments-admin.js', [], VACHR_APPOINTMENTS_VERSION . '.' . (string) @filemtime($js), true);
+			} elseif ($is_settings && sanitize_key(wp_unslash($_GET['tab'] ?? 'general')) === 'appearance') { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only selection of the active settings tab.
+				$js = VACHR_APPOINTMENTS_PLUGIN_DIR . 'assets/appointments-appearance-admin.js';
+				wp_enqueue_script('vachr-appointments-appearance-admin', VACHR_APPOINTMENTS_PLUGIN_URL . 'assets/appointments-appearance-admin.js', [], VACHR_APPOINTMENTS_VERSION . '.' . (string) @filemtime($js), true);
+				wp_localize_script('vachr-appointments-appearance-admin', 'VAPAppearance', [
+					'presets' => Vachr_Appointment_Settings::appearance_presets(),
+					'designs' => Vachr_Appointment_Settings::appearance_designs(),
+					'colorVars' => Vachr_Appointment_Settings::appearance_color_vars(),
+					'inheritVars' => Vachr_Appointment_Settings::appearance_inheritable(),
+				]);
 			} elseif ($is_settings && sanitize_key(wp_unslash($_GET['tab'] ?? 'general')) === 'general') { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only selection of the active settings tab.
 				$js = VACHR_APPOINTMENTS_PLUGIN_DIR . 'assets/appointments-custom-fields-admin.js';
 				wp_enqueue_script('vachr-appointments-custom-fields-admin', VACHR_APPOINTMENTS_PLUGIN_URL . 'assets/appointments-custom-fields-admin.js', [], VACHR_APPOINTMENTS_VERSION . '.' . (string) @filemtime($js), true);

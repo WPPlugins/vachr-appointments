@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: Vachr Appointments
- * Description: Online appointment booking for salons, doctors and service professionals.
- * Version: 1.0.14
+ * Plugin Name: Vachr Appointments - Online Booking System
+ * Description: Online appointment booking system for doctors, salons and service professionals. Staff calendars, payments, reservations and waiting list.
+ * Version: 1.0.15
  * Author: chuckumi
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -13,7 +13,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('VACHR_APPOINTMENTS_VERSION', '1.0.14');
+define('VACHR_APPOINTMENTS_VERSION', '1.0.15');
 define('VACHR_APPOINTMENTS_PLUGIN_FILE', __FILE__);
 define('VACHR_APPOINTMENTS_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('VACHR_APPOINTMENTS_PLUGIN_URL', plugin_dir_url(__FILE__));

@@ -1,20 +1,20 @@
-=== Vachr Appointments ===
+=== Vachr Appointments - Online Booking System ===
 Contributors: chuckumi
-Tags: appointments, booking, calendar, reservations, payments
+Tags: appointment booking, booking system, appointments, reservations, calendar
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.14
+Stable tag: 1.0.15
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Online appointment booking for service professionals. Manage staff calendars, services, payments and a waiting list in WordPress.
+Online appointment booking system for doctors, salons and service professionals. Staff calendars, payments, reservations and waiting list.
 
 == Description ==
 
 Turn your WordPress site into a 24/7 booking desk for doctors, private practices, hairdressers, barbers, massage therapists, beauty and wellness providers, and other appointment-based businesses. Clients choose a service, provider and available time online, while you manage schedules, reservations and customer records in one place.
 
-Watch the [Vachr Appointments video on YouTube](https://youtu.be/cpkkTJ2zPtQ).
+https://www.youtube.com/watch?v=cpkkTJ2zPtQ
 
 Whether you work on your own or run a small team, Vachr Appointments helps cut down on booking calls and message exchanges. Set each provider's availability, let clients book from your site, accept online or offline payments, and use the waiting list to offer newly freed appointments to interested customers.
 
@@ -114,6 +114,10 @@ Stripe, Mollie, bank transfer, cash and automatic matching of bank notification 
 
 == Changelog ==
 
+= 1.0.15 =
+* Appearance settings: choose from eight ready-made themes (including two dark ones) and three designs, and fine-tune colors for the form, calendar days and available or occupied times, text, background, corner radius, width and font size.
+* Live preview of the booking form (calendar, times, fields, summary) with a desktop and mobile view, updated as you change the settings.
+
 = 1.0.14 =
 * Reservations that need the provider's approval (overtime or provider confirmation enabled) now send the customer an email right away, saying the reservation awaits confirmation or decline, with a link to the reservation page. The customer is emailed again once the provider decides.
 * New customer reservation page: the confirmation email links to a private page with the appointment, status, price, payment (bank transfer with QR code, online payment or cash, changeable while unpaid) and the proforma invoice or receipt.
@@ -162,6 +166,9 @@ Stripe, Mollie, bank transfer, cash and automatic matching of bank notification 
 * Optional overtime surcharge per currency and per started 30-minute block.
 
 == Upgrade Notice ==
+
+= 1.0.15 =
+Booking form appearance: ready-made themes, more color options and a live preview in the settings.
 
 = 1.0.14 =
 Custom fields per service, bank accounts per currency, translated transfer instructions, QR codes for CZ, SK, CH and SEPA accounts, bank-specific email parser profiles and a fix for settings being cleared when saving another tab.

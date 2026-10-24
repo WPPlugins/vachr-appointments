@@ -1,4 +1,5 @@
-.vachr-appointment { max-width: var(--vap-width, 680px); }
+.vachr-appointment { box-sizing: border-box; max-width: var(--vap-width, 680px); padding: var(--vap-pad, 0); border-radius: var(--vap-radius, 6px); background: var(--vap-bg, transparent); box-shadow: var(--vap-shadow, none); color: var(--vap-text, inherit); font-size: var(--vap-font-size, inherit); }
+:where(.vachr-appointment) :where(button, input, select, textarea) { color: var(--vap-text, inherit); }
 .vachr-appointment.vap-layout-compact { margin-right: auto; margin-left: auto; }
 .vachr-appointment.vap-layout-wide { width: 100%; }
 .vachr-appointment-avatar { position: relative; display: inline-grid; flex: 0 0 40px; width: 40px; height: 40px; overflow: hidden; place-items: center; border-radius: 50%; background: #e7f3ff; color: #0a4b78; font-size: 13px; font-weight: 700; }
@@ -41,26 +42,26 @@
 .vachr-appointment-step { margin: 0 0 24px; }
 .vachr-appointment-step h4 { margin: 0 0 10px; }
 .vachr-appointment-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
-.vachr-appointment-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; border: 1px solid var(--vap-border, #c3c4c7); background: var(--vap-surface, #fff); border-radius: var(--vap-radius, 6px); cursor: pointer; font: inherit; color: inherit; text-align: left; }
+.vachr-appointment-choice { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; border: var(--vap-bw, 1px) solid var(--vap-border, #c3c4c7); background: var(--vap-surface, #fff); border-radius: var(--vap-radius, 6px); cursor: pointer; font: inherit; color: inherit; text-align: left; }
 .vachr-appointment-choice:hover { border-color: var(--vap-primary, #1d6f42); }
 .vachr-appointment-choice.is-selected { background: var(--vap-primary, #1d6f42); border-color: var(--vap-primary, #1d6f42); color: var(--vap-primary-text, #fff); }
 .vachr-appointment-choice small { opacity: .8; }
 .vachr-appointment-person { display: flex; align-items: center; gap: 8px; }
 .vachr-appointment-person img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
 .vachr-appointment-cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; text-transform: capitalize; }
-.vachr-appointment-nav { border: 1px solid var(--vap-border, #c3c4c7); background: var(--vap-surface, #fff); border-radius: var(--vap-radius, 6px); width: 36px; height: 36px; cursor: pointer; font-size: 20px; line-height: 1; }
+.vachr-appointment-nav { border: var(--vap-bw, 1px) solid var(--vap-border, #c3c4c7); background: var(--vap-surface, #fff); border-radius: var(--vap-radius, 6px); width: 36px; height: 36px; cursor: pointer; font-size: 20px; line-height: 1; }
 .vachr-appointment-nav:disabled { opacity: .4; cursor: default; }
 .vachr-appointment-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
 .vachr-appointment-dow { text-align: center; font-size: 12px; opacity: .7; padding: 4px 0; }
-.vachr-appointment-day { border: 1px solid transparent; background: #f3f3f3; border-radius: 4px; padding: 10px 0; cursor: pointer; font: inherit; color: inherit; }
+.vachr-appointment-day { border: 1px solid transparent; background: var(--vap-day, #f3f3f3); border-radius: 4px; padding: 10px 0; cursor: pointer; font: inherit; color: inherit; }
 .vachr-appointment-day:disabled { background: transparent; opacity: .35; cursor: default; }
-.vachr-appointment-day.is-available { background: #e6f4ea; border-color: #86c79a; }
-.vachr-appointment-day.is-full { background: #fbe9e7; border-color: #e8b4ae; }
+.vachr-appointment-day.is-available { background: var(--vap-ok-bg, #e6f4ea); border-color: var(--vap-ok-border, #86c79a); }
+.vachr-appointment-day.is-full { background: var(--vap-no-bg, #f7e8e6); border-color: var(--vap-no-border, #d4a09b); }
 .vachr-appointment-day.is-selected { background: var(--vap-primary, #1d6f42); color: var(--vap-primary-text, #fff); border-color: var(--vap-primary, #1d6f42); }
 .vachr-appointment-times { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
-.vachr-appointment-time { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; border: 1px solid #86c79a; background: #e6f4ea; border-radius: 6px; cursor: pointer; font: inherit; color: inherit; font-weight: 600; }
+.vachr-appointment-time { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; border: var(--vap-bw, 1px) solid var(--vap-ok-border, #86c79a); background: var(--vap-ok-bg, #e6f4ea); border-radius: var(--vap-radius, 6px); cursor: pointer; font: inherit; color: inherit; font-weight: 600; }
 .vachr-appointment-time small { font-weight: 400; font-size: 12px; opacity: .85; }
-.vachr-appointment-time.is-unavailable { border-color: #d4a09b; background: #f7e8e6; color: #742e28; cursor: not-allowed; }
+.vachr-appointment-time.is-unavailable { border-color: var(--vap-no-border, #d4a09b); background: var(--vap-no-bg, #f7e8e6); color: var(--vap-no-text, #742e28); cursor: not-allowed; }
 .vachr-appointment-time.is-unavailable .vachr-appointment-time-status { font-weight: 600; opacity: 1; }
 .vachr-appointment-time-status { display: inline-flex; align-items: center; justify-content: center; gap: 3px; max-width: 100%; text-align: center; font-size: 10px !important; line-height: 1.2; }
 .vachr-appointment-wait-icon, .vachr-appointment-overtime-icon { flex: 0 0 12px; width: 12px; height: 12px; }
@@ -75,11 +76,11 @@
 .vachr-appointment-time.is-selected .vachr-appointment-overtime-price { color: inherit; }
 .vachr-appointment-form { display: grid; gap: 10px; position: relative; }
 .vachr-appointment-field { display: flex; flex-direction: column; gap: 4px; }
-.vachr-appointment-field input, .vachr-appointment-field textarea, .vachr-appointment-field select { padding: 8px; border: 1px solid var(--vap-border, #c3c4c7); border-radius: var(--vap-radius, 6px); background: var(--vap-surface, #fff); font: inherit; width: 100%; box-sizing: border-box; }
+.vachr-appointment-field input, .vachr-appointment-field textarea, .vachr-appointment-field select { padding: 8px; border: var(--vap-bw, 1px) solid var(--vap-border, #c3c4c7); border-radius: var(--vap-radius, 6px); background: var(--vap-surface, #fff); font: inherit; width: 100%; box-sizing: border-box; }
 .vachr-appointment-custom-field__checkbox { display: inline-flex; align-items: center; gap: 8px; }
 .vachr-appointment-custom-field__checkbox input { width: auto; }
 .vachr-appointment-custom-field > small { color: #646970; }
-.vachr-appointment-summary { border: 1px solid var(--vap-border, #dcdcde); border-radius: var(--vap-radius, 6px); padding: 10px 12px; background: var(--vap-surface, #f9f9f9); }
+.vachr-appointment-summary { border: var(--vap-bw, 1px) solid var(--vap-border, #dcdcde); border-radius: var(--vap-radius, 6px); padding: 10px 12px; background: var(--vap-surface, #f9f9f9); }
 .vachr-appointment-summary div { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; }
 .vachr-appointment-summary .is-total { margin-top: 6px; padding-top: 8px; border-top: 1px solid #c3c4c7; font-weight: 700; }
 .vachr-appointment-summary .is-overtime { margin-top: 6px; padding: 8px; border-radius: 5px; background: #fff4dc; color: #67420b; font-size: 13px; }
@@ -88,12 +89,12 @@
 .vachr-appointment-submit { padding: 12px 20px; border: 0; border-radius: var(--vap-radius, 6px); background: var(--vap-primary, #1d6f42); color: var(--vap-primary-text, #fff); font: inherit; cursor: pointer; justify-self: start; }
 .vachr-appointment-submit:disabled { opacity: .6; cursor: default; }
 .vachr-appointment-consent { display: flex; gap: 6px; align-items: flex-start; }
-.vachr-appointment-pay { border: 1px solid var(--vap-border, #c3c4c7); border-radius: var(--vap-radius, 6px); padding: 8px 12px; }
+.vachr-appointment-pay { border: var(--vap-bw, 1px) solid var(--vap-border, #c3c4c7); border-radius: var(--vap-radius, 6px); padding: 8px 12px; }
 .vachr-appointment-pay-option { display: block; margin: 4px 0; }
 .vachr-appointment-bank { margin-bottom: 8px; }
 
 /* Staff booking widget */
-.vachr-appointment-staff-manual { border: 1px solid var(--vap-border, #c3c4c7); border-radius: var(--vap-radius, 6px); padding: 8px 12px; margin: 0; }
+.vachr-appointment-staff-manual { border: var(--vap-bw, 1px) solid var(--vap-border, #c3c4c7); border-radius: var(--vap-radius, 6px); padding: 8px 12px; margin: 0; }
 .vachr-appointment-staff-manual.is-disabled { opacity: .5; }
 
 /* Admin wizard */
@@ -327,7 +328,7 @@
 }
 
 /* Waiting list */
-.vachr-appointment-wait { padding: 12px; border: 1px dashed var(--vap-border, #c3c4c7); border-radius: var(--vap-radius, 6px); }
+.vachr-appointment-wait { padding: 12px; border: var(--vap-bw, 1px) dashed var(--vap-border, #c3c4c7); border-radius: var(--vap-radius, 6px); }
 .vachr-appointment-wait-toggle { display: flex; gap: 6px; align-items: flex-start; margin: 8px 0; cursor: pointer; }
 .vachr-appointment-wait-hint { font-size: 14px; opacity: .85; }
 .vachr-appointment-wait-list { margin: 6px 0 12px 18px; padding: 0; }
@@ -373,7 +374,7 @@
 .vachr-appointment-phone__row > .ts-wrapper, .vachr-appointment-phone__row > select { flex: 0 0 190px; min-width: 0; }
 .vachr-appointment-phone__custom { flex: 0 0 110px; }
 .vachr-appointment-phone__number { flex: 1 1 auto; min-width: 0; }
-.vachr-appointment .ts-wrapper .ts-control { padding: 8px; min-height: 38px; border: 1px solid var(--vap-border, #c3c4c7); border-radius: var(--vap-radius, 6px); background: var(--vap-surface, #fff); font: inherit; box-sizing: border-box; box-shadow: none; }
+.vachr-appointment .ts-wrapper .ts-control { padding: 8px; min-height: 38px; border: var(--vap-bw, 1px) solid var(--vap-border, #c3c4c7); border-radius: var(--vap-radius, 6px); background: var(--vap-surface, #fff); font: inherit; box-sizing: border-box; box-shadow: none; }
 .vachr-appointment .ts-wrapper .ts-control .item { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vachr-appointment .ts-dropdown { border-radius: var(--vap-radius, 6px); font: inherit; z-index: 100000; }
 .vachr-appointment-phone .ts-dropdown { min-width: 300px; }
@@ -403,3 +404,23 @@
 .vap-row-menu__list a { display: block; padding: 6px 12px; text-decoration: none; }
 .vap-row-menu__list a:hover { background: #f0f0f1; }
 .vap-row-menu > summary .dashicons { transform: rotate(90deg); }
+
+/* Appearance settings: fields on the left, live preview of the public form on the right */
+.vap-appearance { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 1.1fr); align-items: start; gap: 24px; max-width: 1400px; }
+.vachr-appointment-settings-page > form:not(.vap-settings-editor) .vap-appearance .form-table { max-width: none; }
+.vap-appearance__presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+.vap-appearance__preset { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 2px solid #dcdcde; border-radius: 6px; background: #fff; font: inherit; text-align: left; cursor: pointer; }
+.vap-appearance__preset:hover { border-color: #8c8f94; }
+.vap-appearance__preset.is-active { border-color: #2271b1; box-shadow: 0 0 0 1px #2271b1; }
+.vap-appearance__swatch { display: inline-flex; flex: 0 0 auto; gap: 3px; padding: 4px; border: 1px solid #dcdcde; border-radius: 4px; }
+.vap-appearance__swatch i { display: block; width: 12px; height: 18px; border-radius: 2px; }
+.vap-appearance__inherit { margin-left: 12px; }
+.vap-appearance__preview { position: sticky; top: 42px; border: 1px solid #dcdcde; border-radius: 6px; background: #f6f7f7; }
+.vap-appearance__preview-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 1px solid #dcdcde; background: #fff; border-radius: 6px 6px 0 0; }
+.vap-appearance__sizes .button { margin-left: 4px; }
+.vap-appearance__sizes .button.is-active { border-color: #2271b1; background: #f0f6fc; color: #0a4b78; }
+.vap-appearance__stage { max-height: calc(100vh - 160px); overflow: auto; padding: 16px; }
+.vap-appearance__stage.is-mobile .vachr-appointment { max-width: 360px; margin: 0 auto; }
+.vap-appearance__stage .vachr-appointment { pointer-events: none; margin: 0 auto; }
+.vap-appearance__stage .vachr-appointment-step:last-child { margin-bottom: 0; }
+@media (max-width: 1100px) { .vap-appearance { grid-template-columns: minmax(0, 1fr); } .vap-appearance__preview { position: static; } }
