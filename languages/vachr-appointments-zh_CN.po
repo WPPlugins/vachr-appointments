@@ -1,0 +1,2604 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Vachr Appointments 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-10 00:00+0200\n"
+"PO-Revision-Date: 2026-10-10 00:00+0200\n"
+"Language-Team: zh_CN\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Vachr Appointments catalog migration\n"
+
+msgid "1. Choose a service"
+msgstr "1. 选择服务"
+
+msgid "2. Choose who will serve you"
+msgstr "2. 选择谁将为您服务"
+
+msgid "3. Choose a day"
+msgstr "3. 选择一天"
+
+msgid "4. Choose a time"
+msgstr "4. 选择时间"
+
+msgid "5. Your details"
+msgstr "5.您的详细信息"
+
+msgid "Active"
+msgstr "活跃"
+
+msgid "Add a new service instead"
+msgstr "添加新服务"
+
+msgid "Add at least one working time, otherwise nobody can book."
+msgstr "至少添加一个工作时间，否则没人可以预订。"
+
+msgid "Add provider"
+msgstr "添加提供商"
+
+msgid "Add service"
+msgstr "添加服务"
+
+msgid "Add start time"
+msgstr "添加开始时间"
+
+msgid "Add working time"
+msgstr "添加工作时间"
+
+msgid "All providers"
+msgstr "所有提供商"
+
+msgid "All services"
+msgstr "所有服务"
+
+msgid "Amount"
+msgstr "金额"
+
+msgid "Any payment"
+msgstr "任意付款"
+
+msgid "Any status"
+msgstr "任何状态"
+
+msgid "Anyone available"
+msgstr "任何有空的人"
+
+msgid "Appointment reservations"
+msgstr "预约"
+
+msgid "Appointments"
+msgstr "预约"
+
+msgid "Appointments settings"
+msgstr "预约设置"
+
+msgid "Back to all providers"
+msgstr "返回所有提供商"
+
+msgid "Bank account / IBAN"
+msgstr "银行账户/IBAN"
+
+msgid "Bank transfer"
+msgstr "银行转账"
+
+msgid "Bank transfer (QR)"
+msgstr "银行转账 (QR)"
+
+msgid "Bank transfer (with QR code)"
+msgstr "银行转账（含二维码）"
+
+msgid "Bank transfer instructions"
+msgstr "银行转账指令"
+
+msgid "Base currency"
+msgstr "基础货币"
+
+msgid "Basic information"
+msgstr "基本信息"
+
+msgid "Book at most this many days ahead (0 = no limit)"
+msgstr "最多提前这么多天预订（0 = 无限制）"
+
+msgid "Calendar"
+msgstr "日历"
+
+msgid "Calendar rules"
+msgstr "日历规则"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Cash on the spot"
+msgstr "现场现金支付"
+
+msgid "Choose how customers can pay for this provider's services."
+msgstr "选择客户如何支付该提供商的服务费用。"
+
+msgid ""
+"Choose how customers pick a time and set the pause between reservations."
+msgstr "选择客户如何选择时间并设置预订之间的暂停。"
+
+msgid ""
+"Choose which services this provider performs, how long they take and when "
+"during the day."
+msgstr "选择该提供商提供哪些服务、需要多长时间以及一天中的时间。"
+
+msgid "City"
+msgstr "城市"
+
+msgid "Cleanup"
+msgstr "清理"
+
+msgid "Cleanup after (min)"
+msgstr "清理后（分钟）"
+
+msgid "Cleanup after (minutes)"
+msgstr "清理后（分钟）"
+
+msgid "Comma-separated ISO codes, for example EUR,CZK."
+msgstr "以逗号分隔的 ISO 代码，例如 EUR、CZK。"
+
+msgid "Comma-separated two-letter codes used for provider and service text."
+msgstr "用于提供商和服务文本的逗号分隔的两个字母代码。"
+
+msgid "Company ID"
+msgstr "公司 ID"
+
+msgid "Company ID label"
+msgstr "公司 ID 标签"
+
+msgid "Confirm"
+msgstr "确认"
+
+msgid "Content languages"
+msgstr "内容语言"
+
+msgid "Country"
+msgstr "国家"
+
+msgid "Create a new service"
+msgstr "创建新服务"
+
+msgid "Currencies"
+msgstr "货币"
+
+msgid "Customer"
+msgstr "客户"
+
+msgid "Date"
+msgstr "日期"
+
+msgid "Days"
+msgstr "天数"
+
+msgid "Days off and time off"
+msgstr "休息日和休息时间"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "Delete this provider?"
+msgstr "删除该提供商？"
+
+msgid "Delete this service?"
+msgstr "删除这个服务吗？"
+
+msgid "Description"
+msgstr "描述"
+
+msgid "Done."
+msgstr "完成。"
+
+msgid "Duration"
+msgstr "持续时间"
+
+msgid "Duration (min)"
+msgstr "持续时间（分钟）"
+
+msgid "Duration (minutes)"
+msgstr "持续时间（分钟）"
+
+msgid "Edit provider"
+msgstr "编辑提供商"
+
+msgid "Edit service"
+msgstr "编辑服务"
+
+msgid ""
+"Either way, the length of the chosen service decides how long the time is "
+"blocked, and one provider can never be booked twice at the same time."
+msgstr "无论哪种方式，所选服务的长度决定了阻塞时间的长短，并且一个提供商永远不能同时被预订两次。"
+
+msgid "Email"
+msgstr "电子邮件"
+
+msgid "Email for new reservations (optional)"
+msgstr "新预订的电子邮件（可选）"
+
+msgid "Enter a name before adding the item."
+msgstr "添加项目之前输入名称。"
+
+msgid "Enter the provider name."
+msgstr "输入提供商名称。"
+
+msgid ""
+"Every working time needs a start, an end after it (when shown) and at least "
+"one weekday."
+msgstr "每个工作时间都需要一个开始、结束后（如显示）以及至少一个工作日。"
+
+msgid "Filter"
+msgstr "筛选"
+
+msgid "First name"
+msgstr "名"
+
+msgid "Fixed start times"
+msgstr "固定开始时间"
+
+msgid "Fixed start times – only the times I list"
+msgstr "固定开始时间——仅限我列出的时间"
+
+msgid "Free choice – any time inside the working hours"
+msgstr "自由选择——工作时间内任意时间"
+
+msgid "Free choice, every %d min"
+msgstr "自由选择，每%d分钟"
+
+msgid "From"
+msgstr "从"
+
+msgid "General"
+msgstr "通用"
+
+msgid "How do customers choose a time?"
+msgstr "顾客如何选择时间？"
+
+msgid ""
+"I agree with the processing of my personal data for the purpose of this "
+"reservation."
+msgstr "我同意出于预订目的而处理我的个人数据。"
+
+msgid "Inactive"
+msgstr "未启用"
+
+msgid "It has reservations, so it was deactivated instead of deleted."
+msgstr "它有保留，因此被停用而不是删除。"
+
+msgid "Item"
+msgstr "项目"
+
+msgid ""
+"Kept free after every reservation, on top of the cleanup time of the "
+"service."
+msgstr "每次预订后，除了服务的清理时间外，免费。"
+
+msgid "Last name"
+msgstr "姓"
+
+msgid ""
+"Leave a currency empty to not offer the service in it; enter 0 for a free "
+"service."
+msgstr "将货币留空以不提供其中的服务；输入 0 以获得免费服务。"
+
+msgid ""
+"List the times at which a reservation can start. Longer services simply "
+"block the following start times."
+msgstr "列出可以开始预订的时间。较长的服务只会阻碍接下来的开始时间。"
+
+msgid "Loading…"
+msgstr "加载中…"
+
+msgid "Manage services"
+msgstr "管理服务"
+
+msgid "Mark paid"
+msgstr "标记为已付款"
+
+msgid "Minimum notice (hours)"
+msgstr "最短提前时间（小时）"
+
+msgid "Minimum pause between reservations (minutes)"
+msgstr "预订之间的最短暂停时间（分钟）"
+
+msgid "Mollie API key"
+msgstr "莫莉 API 密钥"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "Name or email"
+msgstr "姓名或电子邮件"
+
+msgid "Name the provider, add a short description and translations."
+msgstr "命名提供商，添加简短描述和翻译。"
+
+msgid "New appointment: %s"
+msgstr "新任命：%s"
+
+msgid "Next month"
+msgstr "下个月"
+
+msgid "Next step"
+msgstr "下一步"
+
+msgid ""
+"No bookable services found. Add a provider with at least one service and "
+"working hours."
+msgstr "找不到可预订的服务。添加至少提供一项服务和工作时间的提供商。"
+
+msgid "No free times on this day."
+msgstr "这一天没有空闲时间。"
+
+msgid ""
+"No providers yet. A provider is a person with their own calendar, for "
+"example a hairdresser or a masseur."
+msgstr "还没有提供者。提供者是具有自己的日历的人，例如美发师或按摩师。"
+
+msgid "No reservations found."
+msgstr "未找到预订。"
+
+msgid "No services defined yet. Create the first one below."
+msgstr "尚未定义服务。创建下面的第一个。"
+
+msgid "No services yet."
+msgstr "还没有服务。"
+
+msgid "Note"
+msgstr "备注"
+
+msgid ""
+"Offered start times are this far apart, e.g. 15 gives 9:00, 9:15, 9:30…"
+msgstr "提供的开始时间相距如此之远，例如15 给出 9:00、9:15、9:30…"
+
+msgid ""
+"One per line: a date (YYYY-MM-DD), a range (YYYY-MM-DD..YYYY-MM-DD) or part "
+"of a day (YYYY-MM-DD HH:MM-HH:MM). Nothing can be booked then."
+msgstr ""
+"每行一个：日期 (YYYY-MM-DD)、范围 (YYYY-MM-DD..YYYY-MM-DD) 或一天的一部分 (YYYY-MM-DD HH:MM-"
+"HH:MM)。那就什么都订不了了。"
+
+msgid "Online (card via Stripe/Mollie)"
+msgstr "在线（通过 Stripe/Mollie 刷卡）"
+
+msgid ""
+"Online and bank transfer are offered only when configured under Bookings -> "
+"Settings -> Payments. Free services need no payment."
+msgstr "仅当在“预订”->“设置”->“付款”下进行配置时，才提供在线和银行转账。免费服务无需付费。"
+
+msgid "Only from"
+msgstr "仅来自"
+
+msgid "Optional attributes: service=\"2\" language=\"cs\" currency=\"CZK\"."
+msgstr "可选属性：服务=“2”语言=“cs”货币=“捷克克朗”。"
+
+msgid "Optional name and description per language"
+msgstr "每种语言的可选名称和描述"
+
+msgid "Overbooked appointment: reservation #%d"
+msgstr "超额预约：预约#%d"
+
+msgid "Overbooked – refund or reschedule"
+msgstr "超额 – 退款或改期"
+
+msgid "Paid"
+msgstr "已支付"
+
+msgid "Pay online by card"
+msgstr "使用银行卡在线支付"
+
+msgid "Payment"
+msgstr "支付"
+
+msgid "Payment in cash on the spot."
+msgstr "现场现金付款。"
+
+msgid "Payment method"
+msgstr "付款方式"
+
+msgid "Payment received. Thank you!"
+msgstr "已收到付款。谢谢！"
+
+msgid "Payment reference"
+msgstr "付款参考号"
+
+msgid "Payment reference: %s"
+msgstr "付款参考号：%s"
+
+msgid "Payments"
+msgstr "付款"
+
+msgid "Permission denied."
+msgstr "权限不足。"
+
+msgid "Phone"
+msgstr "电话"
+
+msgid "Photo URL (optional)"
+msgstr "照片网址（可选）"
+
+msgid "Please accept the consent."
+msgstr "请接受同意。"
+
+msgid "Please choose a payment method."
+msgstr "请选择付款方式。"
+
+msgid "Please complete the provider setup"
+msgstr "请完成提供商设置"
+
+msgid "Please fill in your name and a valid email."
+msgstr "请填写您的姓名和有效的电子邮件地址。"
+
+msgid "Please pay by bank transfer:"
+msgstr "请通过银行转账付款："
+
+msgid "Postal code"
+msgstr "邮政编码"
+
+msgid "Postal code and city"
+msgstr "邮政编码和城市"
+
+msgid "Previous month"
+msgstr "上个月"
+
+msgid "Previous step"
+msgstr "上一步"
+
+msgid "Price"
+msgstr "价格"
+
+msgid "Price %s"
+msgstr "价格 %s"
+
+msgid "Print"
+msgstr "打印"
+
+msgid "Proforma invoice"
+msgstr "形式发票"
+
+msgid "Provider"
+msgstr "提供商"
+
+msgid "Provider setup"
+msgstr "提供商设置"
+
+msgid "Providers"
+msgstr "供应商"
+
+msgid "Receipt"
+msgstr "收据"
+
+msgid "Receipt and payment details: %s"
+msgstr "收据及付款详情：%s"
+
+msgid "Receipt details"
+msgstr "收据详情"
+
+msgid "Receipt number prefix"
+msgstr "收据号码前缀"
+
+msgid "Redirecting to the payment gateway…"
+msgstr "正在跳转到支付网关…"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Reservation #%1$d – %2$s"
+msgstr "预订编号 %1$d – %2$s"
+
+msgid ""
+"Reservation %d was paid after its hold expired and the time is now taken by "
+"another reservation. Please contact the customer."
+msgstr "预订 %d 在保留到期后已付款，该时间现在已被另一预订占用。请联系客户。"
+
+msgid "Reservation confirmed: %s"
+msgstr "预订已确认：%s"
+
+msgid "Reservation not found."
+msgstr "未找到预订。"
+
+msgid "Reservation number: %d"
+msgstr "预订编号：%d"
+
+msgid "Reservations"
+msgstr "预订"
+
+msgid "Reserve"
+msgstr "预订"
+
+msgid "Reset"
+msgstr "重置"
+
+msgid "Save provider"
+msgstr "保存提供商"
+
+msgid "Save service"
+msgstr "节省服务"
+
+msgid "Security check: %1$d %2$s %3$d = ?"
+msgstr "安全验证：%1$d %2$s %3$d = ?"
+
+msgid "Service"
+msgstr "服务"
+
+msgid "Service: %s"
+msgstr "服务：%s"
+
+msgid "Services"
+msgstr "服务"
+
+msgid "Set the weekly working hours or fixed start times, and days off."
+msgstr "设置每周工作时间或固定开始时间以及休息日。"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Settings saved."
+msgstr "设置已保存。"
+
+msgid "Setup progress"
+msgstr "设置进度"
+
+msgid "Shortcode"
+msgstr "短代码"
+
+msgid "Shortcode:"
+msgstr "短代码："
+
+msgid "Starts at"
+msgstr "开始于"
+
+msgid "Status"
+msgstr "状态"
+
+msgid "Street"
+msgstr "街道"
+
+msgid "Stripe secret key"
+msgstr "条纹秘钥"
+
+msgid "Stripe webhook signing secret"
+msgstr "Stripe Webhook 签名秘密"
+
+msgid "Supplier"
+msgstr "供应商"
+
+msgid "Supplier name"
+msgstr "供应商名称"
+
+msgid "Tax note"
+msgstr "税单"
+
+msgid "Thank you for your reservation."
+msgstr "感谢您的预订。"
+
+msgid ""
+"Thank you! Your payment is being processed and your reservation will be "
+"confirmed by email shortly."
+msgstr "谢谢！您的付款正在处理中，预订将很快通过电子邮件确认。"
+
+msgid ""
+"Thank you! Your reservation is confirmed. A confirmation was sent to your "
+"email."
+msgstr "谢谢！您的预订已确认，确认邮件已发送。"
+
+msgid ""
+"The payment gateway could not be reached. Please try again or choose another"
+" payment method."
+msgstr "无法连接支付网关。请重试或选择其他付款方式。"
+
+msgid ""
+"The payment was cancelled. Your time is held for a short while; you can "
+"choose a time and try again."
+msgstr "付款已取消。您的时间会被短暂保留；您可以选择一个时间并重试。"
+
+msgid ""
+"The provider gets a message about every new reservation, in addition to the "
+"site owner."
+msgstr "除了网站所有者之外，提供商还会收到有关每个新预订的消息。"
+
+msgid "The reservation could not be saved. Please try again."
+msgstr "无法保存预订，请重试。"
+
+msgid "The security answer is wrong."
+msgstr "安全验证答案错误。"
+
+msgid ""
+"The service is added to the shared list and assigned to this provider when "
+"you save. Details such as translations are on the Services page."
+msgstr "当您保存时，该服务将添加到共享列表并分配给该提供商。翻译等详细信息位于“服务”页面上。"
+
+msgid "The step between times must be at least 1 minute."
+msgstr "时间间隔必须至少为 1 分钟。"
+
+msgid ""
+"The whole service must happen inside this window, e.g. 8:00–14:00 for hair "
+"colouring. Each provider can override it."
+msgstr "整个服务必须发生在这个窗口内，例如8:00–14:00 染发。每个提供者都可以覆盖它。"
+
+msgid "This time was just taken. Please choose another."
+msgstr "这次是刚拍的。请选择另一个。"
+
+msgid ""
+"Tick the services this provider performs. Empty fields use the service "
+"defaults; fill them in to override them for this provider. The time window "
+"limits when during the day the service can be done, e.g. hair colouring only"
+" in the morning."
+msgstr "勾选该提供商提供的服务。空字段使用服务默认值；填写它们以覆盖该提供者的它们。时间窗口限制了白天可以完成服务的时间，例如只在早上染发。"
+
+msgid ""
+"Tick the weekdays and set when the provider works. Add several rows for a "
+"lunch break, e.g. 9:00–12:00 and 13:00–17:00. A service must fit completely "
+"into one working time."
+msgstr ""
+"勾选工作日并设置提供商工作时间。添加几行作为午休时间，例如9:00–12:00 和 13:00–17:00。一项服务必须完全适合一个工作时间。"
+
+msgid "Time"
+msgstr "时间"
+
+msgid "Time step (minutes)"
+msgstr "时间步长（分钟）"
+
+msgid "Time window"
+msgstr "时间窗口"
+
+msgid "Time window of the day (optional)"
+msgstr "当天的时间窗口（可选）"
+
+msgid "Total"
+msgstr "总计"
+
+msgid "Total: %s"
+msgstr "总计：%s"
+
+msgid "Translations"
+msgstr "翻译"
+
+msgid "Unpaid"
+msgstr "未付款"
+
+msgid "Until"
+msgstr "直到"
+
+msgid "Untitled provider"
+msgstr "无标题提供者"
+
+msgid "Untitled service"
+msgstr "无标题服务"
+
+msgid ""
+"Use [vachr_appointment_form] without attributes to offer all providers and "
+"services in one form."
+msgstr "使用不带属性的 [vachr_appointment_form] 以一种形式提供所有提供者和服务。"
+
+msgid ""
+"Use the add button to add the service you entered, or clear the unfinished "
+"field."
+msgstr "使用添加按钮添加您输入的服务，或清除未完成的字段。"
+
+msgid "VAT ID"
+msgstr "增值税 ID"
+
+msgid "VAT ID label"
+msgstr "增值税 ID 标签"
+
+msgid "When: %s"
+msgstr "时间：%s"
+
+msgid "With: %s"
+msgstr "与：%s"
+
+msgid "Working hours"
+msgstr "工作时间"
+
+msgid "e.g. Hair colouring"
+msgstr "例如染发"
+
+msgid "e.g. Jana Nováková – hairdresser"
+msgstr "例如Jana Nováková – 美发师"
+
+msgid "fully booked"
+msgstr "已满"
+
+msgid "min"
+msgstr "分钟"
+
+msgid "pause %d min"
+msgstr "暂停 %d 分钟"
+
+#: includes/appointments/page-wizard.php:113
+msgid "A clean page focused on choosing a service and appointment time."
+msgstr "干净的页面专注于选择服务和预约时间。"
+
+#: includes/appointments/settings.php:234
+msgid "Accent color"
+msgstr "强调色"
+
+#: includes/appointments/email-payment-import.php:202
+msgid "Activity"
+msgstr "活动"
+
+#: includes/appointments/page-wizard.php:114
+msgid "Add a short editable introduction above the booking form."
+msgstr "在预订表格上方添加简短的可编辑介绍。"
+
+#: includes/appointments/page-wizard.php:87
+msgid ""
+"Add an active provider and assign at least one active service before "
+"creating a booking page."
+msgstr "在创建预订页面之前添加活跃的提供商并分配至少一项活跃的服务。"
+
+#: includes/appointments/email-payment-import.php:213
+msgid ""
+"Add an allowed bank sender address or domain before importing payments."
+msgstr "在导入付款之前添加允许的银行发件人地址或域。"
+
+#: assets/appointments-block.js:31
+msgid ""
+"Add an appointment booking form and optionally limit it to a provider or "
+"service."
+msgstr "添加预约表格并可选择将其限制为提供商或服务。"
+
+#: includes/appointments/admin.php:480
+msgid "Add overtime date"
+msgstr "添加加班日期"
+
+#: includes/appointments/email-payment-import.php:176
+msgid ""
+"Add the exact sender address used by the bank. Automatic imports require at "
+"least one allowed sender."
+msgstr "添加银行使用的确切发件人地址。自动导入需要至少一个允许的发件人。"
+
+#: includes/appointments/admin.php:475
+msgid "Additional calendar times"
+msgstr "额外的日历时间"
+
+#: includes/appointments/admin.php:474
+msgid "Allow overtime appointments"
+msgstr "允许加班预约"
+
+#: includes/appointments/email-payment-import.php:176
+msgid "Allowed bank senders"
+msgstr "允许的银行发件人"
+
+#: includes/appointments/email-payment-import.php:187
+msgid "Amount pattern"
+msgstr "金额模式"
+
+#: includes/appointments/email-payment-import.php:217
+msgid "Another email import is already running."
+msgstr "另一个电子邮件导入已在运行。"
+
+#: includes/appointments/settings.php:147
+msgid "Appearance"
+msgstr "外貌"
+
+#: includes/appointments/email-payment-import.php:203
+msgid "Appointment"
+msgstr "预约"
+
+#: includes/appointments/booking.php:534
+msgid "Appointment approval requested"
+msgstr "请求预约批准"
+
+#: includes/appointments/email-payment-import.php:267
+msgid "Appointment is already paid."
+msgstr "预约费已经支付。"
+
+#: includes/appointments/booking.php:594
+msgid "Appointment payment link could not be created"
+msgstr "无法创建预约付款链接"
+
+#: includes/appointments/booking.php:587
+msgid "Appointment request declined"
+msgstr "预约请求被拒绝"
+
+#: includes/appointments/booking.php:609
+msgid "Appointment request processed"
+msgstr "预约请求已处理"
+
+#: includes/appointments/booking.php:569
+msgid "Approve appointment"
+msgstr "批准预约"
+
+#: includes/appointments/booking.php:568
+msgid "Approve appointment request"
+msgstr "批准预约请求"
+
+#: includes/appointments/booking.php:532
+msgid "Approve this request:"
+msgstr "批准此请求："
+
+#: assets/appointments-block.js:51
+msgid "Automatic"
+msgstr "自动"
+
+#: includes/appointments/email-payment-import.php:163
+msgid "Automatic import"
+msgstr "自动导入"
+
+#: includes/appointments/admin.php:613
+msgid "Awaiting provider approval"
+msgstr "等待提供商批准"
+
+#: includes/appointments/email-payment-import.php:161
+msgid "Bank payment email import"
+msgstr "银行付款邮件导入"
+
+#: includes/appointments/page-wizard.php:31
+msgid "Book %s"
+msgstr "预订%s"
+
+#: includes/appointments/page-wizard.php:29
+#: includes/appointments/page-wizard.php:99
+#: includes/appointments/page-wizard.php:147
+msgid "Book an appointment"
+msgstr "预约"
+
+#: includes/appointments/page-wizard.php:30
+msgid "Book with %s"
+msgstr "通过 %s 预订"
+
+#: includes/appointments/frontend.php:35
+msgid "Booked"
+msgstr "已预订"
+
+#: includes/appointments/settings.php:231
+msgid "Booking form appearance"
+msgstr "预订表格外观"
+
+#: includes/appointments/page-wizard.php:113
+msgid "Booking form only"
+msgstr "仅预订表格"
+
+#: assets/appointments-block.js:91
+msgid "Booking form settings"
+msgstr "预订表格设置"
+
+#: includes/appointments/page-wizard.php:93
+msgid "Booking options"
+msgstr "预订选项"
+
+#: includes/appointments/settings.php:234
+msgid "Borders"
+msgstr "边框"
+
+#: includes/appointments/admin.php:613
+msgid "Cancelled"
+msgstr "已取消"
+
+#: includes/appointments/email-payment-import.php:187
+msgid "Capture the received amount as (?<amount>...)."
+msgstr "将收到的金额捕获为 (?<amount>...)。"
+
+#: includes/appointments/email-payment-import.php:186
+msgid "Capture the reservation number as (?<reference>...)."
+msgstr "捕获预订编号为 (?<reference>...)。"
+
+#: includes/appointments/email-payment-import.php:188
+msgid "Capture the three-letter currency as (?<currency>...)."
+msgstr "捕获三个字母的货币为 (?<currency>...)。"
+
+#: includes/appointments/email-payment-import.php:161
+msgid ""
+"Checks unread bank notifications over IMAP and marks a matching bank-"
+"transfer appointment as paid only when its reference, amount and currency "
+"match. Message bodies are not stored."
+msgstr "通过 IMAP 检查未读的银行通知，并仅在参考、金额和货币匹配时将匹配的银行转账预约标记为已付款。消息正文不被存储。"
+
+#: includes/appointments/admin.php:475
+msgid ""
+"Choose a date and the extra hours available for appointments. The service "
+"must finish by the end time; every request in these hours needs your "
+"approval."
+msgstr "选择日期和可用于预约的额外时间。服务必须在结束时间之前完成；这些时间内的每个请求都需要您的批准。"
+
+#: includes/appointments/frontend.php:33
+msgid "Choose a provider for this time"
+msgstr "这次选择一个提供商"
+
+#: includes/appointments/page-wizard.php:81
+msgid ""
+"Choose a service and a time that suits you. We will confirm your appointment"
+" by email."
+msgstr "选择适合您的服务和时间。我们将通过电子邮件确认您的预约。"
+
+#: includes/appointments/email-payment-import.php:179
+msgid ""
+"Choose built-in reference formats or add patterns for your bank "
+"notification."
+msgstr "选择内置参考格式或为银行通知添加模式。"
+
+#: includes/appointments/page-wizard.php:111
+msgid "Choose the page content"
+msgstr "选择页面内容"
+
+#: includes/appointments/page-wizard.php:98
+msgid "Choose what visitors can book"
+msgstr "选择访客可以预订的内容"
+
+#: assets/appointments-block.js:21
+msgid "Compact"
+msgstr "紧凑"
+
+#: includes/appointments/admin.php:613
+msgid "Confirmed"
+msgstr "已确认"
+
+#: includes/appointments/email-payment-import.php:191
+msgid "Control how many unread messages are processed in one run."
+msgstr "控制一次运行中处理的未读消息数。"
+
+#: includes/appointments/settings.php:211
+msgid "Controls printable receipts and proforma invoices."
+msgstr "控制可打印的收据和形式发票。"
+
+#: includes/appointments/settings.php:237
+msgid "Corner radius (px)"
+msgstr "圆角半径（像素）"
+
+#: includes/appointments/page-wizard.php:85
+msgid ""
+"Create an editable WordPress page with the Vachr Appointments booking form. "
+"You can continue editing its content in Gutenberg."
+msgstr "使用 Vachr 预约预订表格创建可编辑的 WordPress 页面。您可以继续在古腾堡中编辑其内容。"
+
+#: includes/appointments/page-wizard.php:119
+msgid "Create and edit page"
+msgstr "创建和编辑页面"
+
+#: includes/appointments/page-wizard.php:84
+msgid "Create appointment page"
+msgstr "创建预约页面"
+
+#: includes/appointments/admin.php:39 includes/appointments/admin.php:307
+msgid "Create booking page"
+msgstr "创建预订页面"
+
+#: assets/appointments-block.js:72 includes/appointments/page-wizard.php:107
+msgid "Currency"
+msgstr "货币"
+
+#: includes/appointments/email-payment-import.php:188
+msgid "Currency pattern"
+msgstr "货币格局"
+
+#: includes/appointments/booking.php:529
+msgid "Customer note:"
+msgstr "客户须知："
+
+#: includes/appointments/admin.php:474
+msgid ""
+"Customers can request times in the additional periods below. Every overtime "
+"request must be approved by you."
+msgstr "客户可以在下面的附加时段内请求时间。每个加班请求都必须得到您的批准。"
+
+#: assets/appointments-block.js:81
+msgid "Customers can select a provider directly from a time slot."
+msgstr "客户可以直接从时段选择提供商。"
+
+#: includes/appointments/email-payment-import.php:181
+msgid "Czech variable symbol (VS)"
+msgstr "捷克可变符号 (VS)"
+
+#: includes/appointments/booking.php:569
+msgid "Decline appointment"
+msgstr "拒绝预约"
+
+#: includes/appointments/booking.php:568
+msgid "Decline appointment request"
+msgstr "拒绝预约请求"
+
+#: includes/appointments/booking.php:533
+msgid "Decline this request:"
+msgstr "拒绝此请求："
+
+#: includes/appointments/settings.php:211
+msgid "Document language"
+msgstr "文档语言"
+
+#: includes/appointments/settings.php:148
+msgid "Email Payments"
+msgstr "电子邮件付款"
+
+#: includes/appointments/email-payment-import.php:179
+msgid "Email parser"
+msgstr "电子邮件解析器"
+
+#: includes/appointments/email-payment-import.php:50
+msgid "Email payment import is disabled."
+msgstr "邮件付款导入已禁用。"
+
+#: includes/appointments/email-payment-import.php:163
+msgid "Enabled"
+msgstr "已启用"
+
+#: includes/appointments/email-payment-import.php:212
+msgid "Enter the IMAP server, username and password before importing."
+msgstr "导入前输入 IMAP 服务器、用户名和密码。"
+
+#: includes/appointments/email-payment-import.php:164
+msgid ""
+"Enter the connection details for the mailbox receiving your bank "
+"notifications."
+msgstr "输入接收银行通知的邮箱的连接详细信息。"
+
+#: includes/appointments/email-payment-import.php:29
+msgid "Every 15 minutes"
+msgstr "每 15 分钟"
+
+#: includes/appointments/email-payment-import.php:171
+msgid "Folder"
+msgstr "文件夹"
+
+#: includes/appointments/settings.php:234
+msgid "Form surface"
+msgstr "成型面"
+
+#: includes/appointments/settings.php:238
+msgid "Form width (px)"
+msgstr "表单宽度（像素）"
+
+#: includes/appointments/email-payment-import.php:181
+msgid "Generic reference labels"
+msgstr "通用参考标签"
+
+#: includes/appointments/email-payment-import.php:164
+msgid "IMAP connection"
+msgstr "IMAP 连接"
+
+#: includes/appointments/page-wizard.php:117
+msgid "If left unchecked, the page will be created as a draft."
+msgstr "如果未选中，页面将被创建为草稿。"
+
+#: includes/appointments/email-payment-import.php:191
+msgid "Import behavior"
+msgstr "导入行为"
+
+#: includes/appointments/email-payment-import.php:230
+msgid ""
+"Import complete: %1$d checked, %2$d paid, %3$d unmatched, %4$d ignored."
+msgstr "导入完成：%1$d已检查，%2$d已付款，%3$d不匹配，%4$d被忽略。"
+
+#: includes/appointments/email-payment-import.php:197
+msgid "Import unread mail now"
+msgstr "立即导入未读邮件"
+
+#: includes/appointments/email-payment-import.php:181
+msgid "International bank labels"
+msgstr "国际银行标签"
+
+#: includes/appointments/page-wizard.php:114
+msgid "Introduction and booking form"
+msgstr "介绍及预订表格"
+
+#: includes/appointments/page-wizard.php:116
+msgid "Introduction text"
+msgstr "介绍文字"
+
+#: includes/appointments/settings.php:209
+msgid "Invoice and receipt number prefix"
+msgstr "发票和收据号码前缀"
+
+#: includes/appointments/settings.php:146
+#: includes/appointments/settings.php:207
+msgid "Invoicing"
+msgstr "开具发票"
+
+#: assets/appointments-block.js:71 includes/appointments/page-wizard.php:106
+msgid "Language"
+msgstr "语言"
+
+#: includes/appointments/page-wizard.php:94
+msgid "Language and currency"
+msgstr "语言和货币"
+
+#: includes/appointments/email-payment-import.php:199
+msgid "Last import"
+msgstr "上次导入"
+
+#: assets/appointments-block.js:73
+msgid "Layout preset"
+msgstr "布局预设"
+
+#: includes/appointments/page-wizard.php:102
+msgid ""
+"Leave either option at its default to let visitors choose from all active "
+"providers or services."
+msgstr "将任一选项保留为默认值，以便访问者可以从所有活动的提供商或服务中进行选择。"
+
+#: assets/appointments-block.js:75
+msgid "Let customers choose who will serve them"
+msgstr "让客户选择为他们服务的人"
+
+#: includes/appointments/email-payment-import.php:233
+msgid "Mailbox connection failed: %s"
+msgstr "邮箱连接失败：%s"
+
+#: includes/appointments/email-payment-import.php:192
+msgid "Mark evaluated messages as read."
+msgstr "将评估的消息标记为已读。"
+
+#: includes/appointments/email-payment-import.php:193
+msgid "Maximum messages per run"
+msgstr "每次运行的最大消息数"
+
+#: includes/appointments/email-payment-import.php:263
+msgid "No active bank-transfer appointment matches this number."
+msgstr "没有与此号码匹配的有效银行转账预约。"
+
+#: includes/appointments/email-payment-import.php:205
+msgid "No email messages have been evaluated yet."
+msgstr "尚未评估任何电子邮件。"
+
+#: includes/appointments/email-payment-import.php:89
+msgid ""
+"No payment reference was found. Adjust the templates or regular expressions."
+msgstr "未找到付款参考。调整模板或正则表达式。"
+
+#: includes/appointments/email-payment-import.php:168
+msgid "None"
+msgstr "无"
+
+#: includes/appointments/frontend.php:34
+msgid "Not available"
+msgstr "不可用"
+
+#: includes/appointments/email-payment-import.php:199
+msgid "Not run yet."
+msgstr "尚未运行。"
+
+#: includes/appointments/settings.php:210
+msgid "Number format"
+msgstr "数字格式"
+
+#: includes/appointments/admin.php:649
+msgid "Overtime request"
+msgstr "加班请求"
+
+#: includes/appointments/page-wizard.php:95
+msgid "Page content"
+msgstr "页面内容"
+
+#: includes/appointments/page-wizard.php:92
+msgid "Page creation progress"
+msgstr "页面创建进度"
+
+#: includes/appointments/page-wizard.php:99
+msgid "Page title"
+msgstr "页面标题"
+
+#: includes/appointments/email-payment-import.php:88
+msgid "Parser found reference %1$s, amount %2$s, currency %3$s."
+msgstr "解析器找到引用 %1$s、金额 %2$s、货币 %3$s。"
+
+#: includes/appointments/email-payment-import.php:173
+msgid "Password / app password"
+msgstr "密码 / 应用专用密码"
+
+#: includes/appointments/email-payment-import.php:195
+msgid "Paste a sample bank email to check which values the parser finds."
+msgstr "粘贴示例银行电子邮件以检查解析器找到哪些值。"
+
+#: includes/appointments/email-payment-import.php:271
+msgid ""
+"Payment amount or currency is missing or does not exactly match the "
+"appointment."
+msgstr "付款金额或货币缺失或与预约不完全匹配。"
+
+#: includes/appointments/booking.php:593
+msgid "Payment link unavailable"
+msgstr "付款链接不可用"
+
+#: includes/appointments/email-payment-import.php:279
+msgid "Payment matched and appointment marked paid."
+msgstr "付款匹配且预约标记为已付款。"
+
+#: includes/appointments/admin.php:613
+msgid "Pending payment"
+msgstr "待付款"
+
+#: includes/appointments/settings.php:210
+msgid "Placeholders: {prefix}, {id}, {yyyy}, {yy}, {mm}, {dd}."
+msgstr "占位符：{prefix}、{id}、{yyyy}、{yy}、{mm}、{dd}。"
+
+#: includes/appointments/booking.php:578
+msgid "Please try again in a moment."
+msgstr "请稍后重试。"
+
+#: includes/appointments/email-payment-import.php:167
+msgid "Port"
+msgstr "港口"
+
+#: includes/appointments/email-payment-import.php:203
+msgid "Processed"
+msgstr "已处理"
+
+#: includes/appointments/settings.php:185
+msgid "Provider approval"
+msgstr "提供商批准"
+
+#: includes/appointments/page-wizard.php:117
+msgid "Publish the page immediately"
+msgstr "立即发布页面"
+
+#: includes/appointments/email-payment-import.php:202
+msgid "Recent import results"
+msgstr "最近的导入结果"
+
+#: includes/appointments/email-payment-import.php:203
+msgid "Reference"
+msgstr "参考号"
+
+#: includes/appointments/email-payment-import.php:256
+msgid "Reference is not a valid appointment number."
+msgstr "参考号不是有效的预约号码。"
+
+#: includes/appointments/email-payment-import.php:186
+msgid "Reference pattern"
+msgstr "参考图案"
+
+#: includes/appointments/admin.php:463
+msgid "Require my approval for every reservation"
+msgstr "每次预订都需要我的批准"
+
+#: includes/appointments/settings.php:186
+msgid "Require provider approval for all new reservations by default"
+msgstr "默认情况下，所有新预订都需要提供商批准"
+
+#: includes/appointments/booking.php:571
+msgid "Reservation #%d for %s on %s at %s."
+msgstr "预订#%d，在 %s 上 %s，地址为 %s。"
+
+#: includes/appointments/booking.php:594
+msgid ""
+"Reservation #%d was approved, but its checkout link could not be created."
+msgstr "预订 #%d 已获批准，但无法创建其结帐链接。"
+
+#: includes/appointments/email-payment-import.php:203
+msgid "Result"
+msgstr "结果"
+
+#: includes/appointments/email-payment-import.php:196
+msgid "Sample message"
+msgstr "示例消息"
+
+#: includes/appointments/email-payment-import.php:197
+msgid "Save settings"
+msgstr "保存设置"
+
+#: includes/appointments/email-payment-import.php:168
+msgid "Security"
+msgstr "安全性"
+
+#: includes/appointments/page-wizard.php:135
+msgid "Select a valid active provider."
+msgstr "选择有效的活跃提供商。"
+
+#: includes/appointments/page-wizard.php:136
+msgid "Select an active service available from the chosen provider."
+msgstr "选择所选提供商提供的可用服务。"
+
+#: includes/appointments/email-payment-import.php:203
+msgid "Sender"
+msgstr "发件人"
+
+#: includes/appointments/email-payment-import.php:177
+msgid "Sender emails or domains, one per line"
+msgstr "发件人电子邮件或域，每行一个"
+
+#: includes/appointments/email-payment-import.php:251
+msgid "Sender is not on the allowed list."
+msgstr "发件人不在允许列表中。"
+
+#: includes/appointments/email-payment-import.php:166
+msgid "Server"
+msgstr "服务器"
+
+#: includes/appointments/page-wizard.php:105
+msgid "Set the form language and currency"
+msgstr "设置表单语言和货币"
+
+#: includes/appointments/settings.php:155
+msgid "Settings sections"
+msgstr "设置部分"
+
+#: assets/appointments-block.js:80
+msgid "Show provider mini profiles on available times"
+msgstr "在可用时间显示提供商迷你档案"
+
+#: assets/appointments-block.js:20
+msgid "Standard width"
+msgstr "标准宽度"
+
+#: includes/appointments/page-wizard.php:112
+msgid "Starting layout"
+msgstr "起始布局"
+
+#: includes/appointments/email-payment-import.php:173
+msgid "Stored; fill only to replace"
+msgstr "已存储；仅填充以替换"
+
+#: includes/appointments/email-payment-import.php:203
+msgid "Subject"
+msgstr "主题"
+
+#: includes/appointments/email-payment-import.php:195
+#: includes/appointments/email-payment-import.php:197
+msgid "Test parser"
+msgstr "测试解析器"
+
+#: includes/appointments/settings.php:234
+msgid "Text on accent color"
+msgstr "强调色上的文字"
+
+#: includes/appointments/email-payment-import.php:202
+msgid ""
+"The audit records parsed fields and outcomes; raw email content is not "
+"retained."
+msgstr "审计记录解析字段和结果；不保留原始电子邮件内容。"
+
+#: assets/appointments-block.js:98
+msgid "The booking form will appear here on the published page."
+msgstr "预订表格将出现在已发布的页面上。"
+
+#: includes/appointments/admin.php:463
+msgid ""
+"The customer will receive a confirmation only after you approve the request "
+"by email."
+msgstr "仅当您通过电子邮件批准请求后，客户才会收到确认信息。"
+
+#: includes/appointments/page-wizard.php:117
+msgid "The page will be created as a draft."
+msgstr "该页面将被创建为草稿。"
+
+#: includes/appointments/booking.php:547 includes/appointments/booking.php:598
+msgid ""
+"The provider approved reservation #%1$d for %2$s on %3$s at %4$s. Complete "
+"payment here: %5$s"
+msgstr "提供商批准了 %3$s 上 %2$s 的预订#%1$d，地址为 %4$s。在此完成付款：%5$s"
+
+#: includes/appointments/frontend.php:72
+msgid ""
+"The provider cannot receive approval requests right now. Please contact us "
+"to arrange this appointment."
+msgstr "提供商目前无法收到批准请求。请联系我们安排这次预约。"
+
+#: includes/appointments/booking.php:587
+msgid ""
+"The provider could not accept reservation #%1$d for %2$s on %3$s at %4$s. "
+"Please choose another time."
+msgstr "提供商无法接受 %4$s 上 %3$s 上 %2$s 的预订 #%1$d。请选择其他时间。"
+
+#: includes/appointments/frontend.php:73
+msgid ""
+"The provider could not be notified. Please try again later or contact us."
+msgstr "无法通知提供商。请稍后重试或联系我们。"
+
+#: includes/appointments/booking.php:595
+msgid ""
+"The request was approved, but the payment link could not be created. The "
+"site administrator has been notified."
+msgstr "请求已获批准，但无法创建付款链接。已通知站点管理员。"
+
+#: includes/appointments/booking.php:604
+msgid "The request was approved. The customer has been sent a confirmation."
+msgstr "该请求获得批准。已向客户发送确认信息。"
+
+#: includes/appointments/booking.php:599
+msgid "The request was approved. The customer has been sent a payment link."
+msgstr "该请求获得批准。已向客户发送付款链接。"
+
+#: includes/appointments/booking.php:588
+msgid "The request was declined. The customer has been notified."
+msgstr "该请求被拒绝。客户已收到通知。"
+
+#: includes/appointments/settings.php:232
+msgid ""
+"These settings change colors, corners and width of the public appointment "
+"form."
+msgstr "这些设置会更改公共预约表格的颜色、角和宽度。"
+
+#: includes/appointments/page-wizard.php:108
+msgid ""
+"These values are stored on the booking form block and can be changed later "
+"in the page editor."
+msgstr "这些值存储在预订表单块中，稍后可以在页面编辑器中更改。"
+
+#: includes/appointments/booking.php:565 includes/appointments/booking.php:583
+msgid "This approval link is invalid or has already been used."
+msgstr "该批准链接无效或已被使用。"
+
+#: includes/appointments/settings.php:187
+msgid ""
+"This can also be enabled separately for each provider. Overtime requests "
+"always require provider approval."
+msgstr "也可以为每个提供商单独启用此功能。加班请求始终需要提供商批准。"
+
+#: includes/appointments/booking.php:530
+msgid "This is an overtime request and needs your approval."
+msgstr "这是加班请求，需要您的批准。"
+
+#: includes/appointments/settings.php:211
+msgid "Use reservation language"
+msgstr "使用预订语言"
+
+#: assets/appointments-block.js:48
+msgid "Use site language"
+msgstr "使用网站语言"
+
+#: includes/appointments/email-payment-import.php:172
+msgid "Username"
+msgstr "用户名"
+
+#: assets/appointments-block.js:30 assets/appointments-block.js:96
+msgid "Vachr Appointments"
+msgstr "瓦赫约会"
+
+#: assets/appointments-block.js:22
+msgid "Wide"
+msgstr "宽"
+
+#: includes/appointments/email-payment-import.php:163
+msgid ""
+"WordPress checks the mailbox every 15 minutes when this option is enabled."
+msgstr "启用此选项后，WordPress 每 15 分钟检查一次邮箱。"
+
+#: includes/appointments/page-wizard.php:127
+msgid "You are not allowed to create pages."
+msgstr "您无权创建页面。"
+
+#: includes/appointments/booking.php:593
+msgid ""
+"Your appointment request #%d was approved, but the payment service could not"
+" create a payment link. Please contact us."
+msgstr "您的预约请求 #%d 已获得批准，但付款服务无法创建付款链接。请联系我们。"
+
+#: includes/appointments/booking.php:547 includes/appointments/booking.php:598
+msgid "Your appointment was approved — payment required"
+msgstr "您的预约已获批准 - 需要付款"
+
+#: includes/appointments/frontend.php:32
+msgid "Your provider"
+msgstr "您的提供商"
+
+#: includes/appointments/frontend.php:64
+msgid ""
+"Your reservation request was sent to the provider. You will receive an email"
+" after it is reviewed."
+msgstr "您的预订请求已发送至提供商。审核后您将收到一封电子邮件。"
+
+#: includes/appointments/email-payment-import.php:88
+msgid "not found"
+msgstr "未找到"
+
+#: includes/appointments/admin.php:621
+msgid "Apply to dates"
+msgstr "适用于日期"
+
+#: includes/appointments/admin.php:604
+msgid "Bulk change"
+msgstr "批量更改"
+
+#: includes/appointments/admin.php:618
+msgid "Bulk change overtime"
+msgstr "批量变更加班"
+
+#: includes/appointments/admin.php:64 includes/appointments/admin.php:817
+msgid "Choose a date in the calendar."
+msgstr "在日历中选择一个日期。"
+
+#: includes/appointments/admin.php:621
+msgid "Choose a valid date range."
+msgstr "选择有效的日期范围。"
+
+#: includes/appointments/admin.php:64
+msgid "Choose an available time."
+msgstr "选择一个可用的时间。"
+
+#: includes/appointments/admin.php:604
+msgid "Clear all"
+msgstr "全部清除"
+
+#: includes/appointments/admin.php:604
+msgid "Clear overtime for every date?"
+msgstr "清除每个日期的加班费吗？"
+
+#: includes/appointments/admin.php:819
+msgid "Close"
+msgstr "关闭"
+
+#: includes/appointments/admin.php:811
+msgid "Edit"
+msgstr "编辑"
+
+#: includes/appointments/admin.php:816
+msgid "Edit reservation"
+msgstr "编辑预订"
+
+#: includes/appointments/admin.php:603
+msgid ""
+"For each date, enter extra hours before or after the provider’s usual "
+"working time. Leave both fields empty for dates without overtime. These "
+"dates follow the booking advance limit above."
+msgstr "对于每个日期，输入提供者通常工作时间之前或之后的额外小时数。对于没有加班的日期，将两个字段留空。这些日期遵循上述提前预订限制。"
+
+#: includes/appointments/admin.php:619
+msgid "From date"
+msgstr "开始日期"
+
+#: includes/appointments/admin.php:613
+msgid "Hours after %s"
+msgstr "%s 之后的小时数"
+
+#: includes/appointments/admin.php:620
+msgid "Hours after usual working time"
+msgstr "正常工作时间后的几个小时"
+
+#: includes/appointments/admin.php:611
+msgid "Hours before %s"
+msgstr "%s 之前的小时"
+
+#: includes/appointments/admin.php:620
+msgid "Hours before usual working time"
+msgstr "正常工作时间前几个小时"
+
+#: includes/appointments/admin.php:810 includes/appointments/admin.php:818
+msgid "Internal note"
+msgstr "内部注释"
+
+#: includes/appointments/admin.php:63
+msgid "Loading available times…"
+msgstr "正在加载可用时间..."
+
+#: includes/appointments/admin.php:63
+msgid "No available times on this day."
+msgstr "这一天没有可用时间。"
+
+#: includes/appointments/admin.php:605
+msgid "No usual working hours on this date"
+msgstr "该日期无正常工作时间"
+
+#: includes/appointments/admin.php:597
+msgid ""
+"Optional. The amount is added for each started 30-minute block of an "
+"overtime appointment. Leave a currency empty or set it to 0 for no "
+"surcharge."
+msgstr "可选。加班预约中每个开始的 30 分钟时段都会添加该金额。将货币留空或将其设置为 0，无需支付附加费。"
+
+#: includes/appointments/frontend.php:38
+msgid "Overtime"
+msgstr "加班"
+
+#: includes/appointments/admin.php:605
+msgid "Overtime by date"
+msgstr "按日期加班"
+
+#: includes/appointments/admin.php:791 includes/appointments/booking.php:708
+#: includes/appointments/frontend.php:40
+msgid "Overtime surcharge"
+msgstr "超时附加费"
+
+#: includes/appointments/admin.php:597
+msgid "Overtime surcharge per started 30 minutes of service"
+msgstr "每开始 30 分钟服务加收超时附加费"
+
+#: includes/appointments/booking.php:498
+msgid "Overtime surcharge: %s"
+msgstr "超时附加费：%s"
+
+#: includes/appointments/frontend.php:37
+msgid "Overtime times are available on this day"
+msgstr "这一天可以加班"
+
+#: includes/appointments/admin.php:819
+msgid "Save changes"
+msgstr "保存更改"
+
+#: includes/appointments/admin.php:94
+msgid ""
+"The changes could not be saved. Check the contact details and choose an "
+"available time."
+msgstr "无法保存更改。检查联系方式并选择可用时间。"
+
+#: includes/appointments/frontend.php:39
+msgid ""
+"This is an overtime appointment. The provider must approve your request "
+"before it is confirmed."
+msgstr "这是一个加班预约。提供商必须在确认您的请求之前批准您的请求。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:42
+msgid "This overtime appointment has a surcharge of %s and needs provider approval before confirmation."
+msgstr "此加班时段需额外支付%s，并须经服务提供者批准后才能确认。"
+
+#: includes/appointments/admin.php:64
+msgid "This time is unavailable."
+msgstr "这次无法使​​用。"
+
+#: includes/appointments/admin.php:619
+msgid "To date"
+msgstr "迄今为止"
+
+#: includes/appointments/admin.php:596
+msgid ""
+"Turn this on for this provider, then add one or more extra time periods "
+"below. Every overtime request must be approved by you."
+msgstr "为此提供商启用此功能，然后在下面添加一个或多个额外时间段。每个加班请求都必须得到您的批准。"
+
+#: includes/appointments/admin.php:844
+msgid "Custom fields"
+msgstr "自定义字段"
+
+#: includes/appointments/admin.php:65 includes/appointments/admin.php:844
+msgid "Add field"
+msgstr "添加字段"
+
+#: includes/appointments/admin.php:65
+msgid "Field name"
+msgstr "字段名称"
+
+#: includes/appointments/admin.php:65
+msgid "Value"
+msgstr "值"
+
+msgid "Provider photo (optional)"
+msgstr "提供者照片（可选）"
+
+msgid "Choose from Media Library"
+msgstr "从媒体库中选择"
+
+msgid "Remove photo"
+msgstr "移除照片"
+
+#: includes/appointments/settings.php:215
+msgid ""
+"Enter one field label per line. These optional fields appear in the booking "
+"form and are saved with each reservation."
+msgstr "每行输入一个字段标签。这些可选字段会显示在预约表单中，并与每笔预约一起保存。"
+
+#: includes/appointments/admin.php:77
+msgid "Add option"
+msgstr "添加选项"
+
+#: includes/appointments/admin.php:79
+msgid "Boolean (checkbox)"
+msgstr "布尔值（复选框）"
+
+#: includes/appointments/settings.php:300
+msgid ""
+"Choose each field type and translate its label and description into the "
+"configured content languages. Dropdown choices can also be translated."
+msgstr "为每个字段选择类型，并将字段标签和说明翻译为已配置的内容语言。下拉选项也可以翻译。"
+
+#: includes/appointments/admin.php:79
+msgid "Dropdown"
+msgstr "下拉列表"
+
+#: includes/appointments/admin.php:78
+msgid "Long text"
+msgstr "长文本"
+
+#: includes/appointments/admin.php:78
+msgid "Number"
+msgstr "数字"
+
+#: includes/appointments/admin.php:76
+msgid "Options"
+msgstr "选项"
+
+#: includes/appointments/frontend.php:74
+msgid "Please check the custom field values."
+msgstr "请检查自定义字段的值。"
+
+#: includes/appointments/frontend.php:73
+msgid "Please complete the required custom fields."
+msgstr "请填写必填的自定义字段。"
+
+#: includes/appointments/admin.php:76
+msgid "Required"
+msgstr "必填"
+
+#: includes/appointments/admin.php:78
+msgid "Text"
+msgstr "文本"
+
+#: includes/appointments/admin.php:76
+msgid "Type"
+msgstr "类型"
+
+#: includes/appointments/admin.php:888
+msgid "Back to customers"
+msgstr "返回客户列表"
+
+#: includes/appointments/admin.php:900
+msgid "Contact card"
+msgstr "联系人卡片"
+
+#: includes/appointments/admin.php:888
+msgid "Customer not found."
+msgstr "未找到客户。"
+
+#: includes/appointments/admin.php:44
+msgid "Customers"
+msgstr "客户"
+
+#: includes/appointments/admin.php:941
+msgid "Last appointment"
+msgstr "最近预约"
+
+#: includes/appointments/admin.php:936
+msgid "Name, email or phone"
+msgstr "姓名、电子邮箱或电话"
+
+#: includes/appointments/admin.php:938
+msgid "No customers found."
+msgstr "未找到客户。"
+
+#: includes/appointments/admin.php:910
+msgid "No preferred providers recorded."
+msgstr "未记录首选服务提供者。"
+
+#: includes/appointments/admin.php:914
+msgid "No reservations found for this customer."
+msgstr "未找到此客户的预约。"
+
+#: includes/appointments/admin.php:904
+msgid "Preferred providers"
+msgstr "首选服务提供者"
+
+#: includes/appointments/admin.php:907
+msgid "Provider no longer available"
+msgstr "服务提供者已不可用"
+
+#: includes/appointments/admin.php:5
+msgid "Reservation"
+msgstr "预约"
+
+#: includes/appointments/admin.php:912
+msgid "Reservation history"
+msgstr "预约记录"
+
+#: includes/appointments/admin.php:936
+msgid "Search customers"
+msgstr "搜索客户"
+
+#: includes/appointments/admin.php:930
+msgid "Upcoming reservations"
+msgstr "即将到来的预约"
+
+#: includes/appointments/admin.php:931
+msgid "No upcoming reservations found for this customer."
+msgstr "未找到该客户的即将到来的预约。"
+
+#: includes/appointments/admin.php:933
+msgid "No past reservations found for this customer."
+msgstr "未找到该客户的过往预约。"
+
+#: includes/appointments/admin.php:78
+msgid "Add time range"
+msgstr "添加时间段"
+
+#: includes/appointments/admin.php:1000
+msgid "Additional information"
+msgstr "补充信息"
+
+#: includes/appointments/admin.php:1015
+msgid "Archive customer"
+msgstr "归档客户"
+
+#: includes/appointments/admin.php:992
+msgid "Archived customer"
+msgstr "已归档客户"
+
+#: includes/appointments/admin.php:1001
+msgid ""
+"Choose the days and time ranges when it is appropriate to contact this "
+"customer. With no ranges, there is no restriction."
+msgstr "设置可以联系此客户的日期和时间段。未设置时间段则不受时间限制。"
+
+#: includes/appointments/admin.php:1001
+msgid "Contact availability"
+msgstr "联系时间"
+
+#: includes/appointments/admin.php:962
+msgid ""
+"Could not save the customer. Check the email address and contact time "
+"ranges."
+msgstr "无法保存客户。请检查电子邮箱地址和联系时间段。"
+
+#: includes/appointments/admin.php:960
+msgid "Customer archived."
+msgstr "客户已归档。"
+
+#: includes/appointments/admin.php:961
+msgid "Customer restored."
+msgstr "客户已恢复。"
+
+#: includes/appointments/admin.php:959
+msgid "Customer saved."
+msgstr "客户已保存。"
+
+#: includes/appointments/admin.php:717
+msgid "Day"
+msgstr "日期"
+
+#: includes/appointments/admin.php:1002
+msgid "End time"
+msgstr "结束时间"
+
+#: includes/appointments/admin.php:1015
+msgid "Restore customer"
+msgstr "恢复客户"
+
+#: includes/appointments/admin.php:1012
+msgid "Save customer"
+msgstr "保存客户"
+
+#: includes/appointments/admin.php:1052
+msgid "Show active customers"
+msgstr "显示有效客户"
+
+#: includes/appointments/admin.php:1052
+msgid "Show archived customers"
+msgstr "显示已归档客户"
+
+#: includes/appointments/admin.php:1002
+msgid "Start time"
+msgstr "开始时间"
+
+#: includes/appointments/admin.php:1001
+msgid "Times use the WordPress site timezone."
+msgstr "时间使用 WordPress 网站时区。"
+
+#: includes/appointments/admin.php:1073
+msgid "Reservation priority"
+msgstr "预约优先级"
+
+#: includes/appointments/admin.php:1073
+msgid "Urgent reservation"
+msgstr "紧急预约"
+
+#: includes/appointments/admin.php:1073
+msgid ""
+"When this client is waiting for an available time, they are contacted before"
+" other people on the waiting list and have at least 60 minutes to confirm."
+msgstr "如果该客户正在等待可用时段，我们会优先于等候名单中的其他人联系他，并给他至少60分钟确认。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:47 includes/appointments/admin.php:47
+#: includes/appointments/admin.php:1125 includes/appointments/frontend.php:76
+#: includes/appointments/settings.php:272
+#: includes/appointments/settings.php:363
+#: includes/appointments/waitlist.php:614
+msgid "Waiting list"
+msgstr "等候名单"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:72
+msgid "No customer found."
+msgstr "未找到客户。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:859
+msgid "Add a new service"
+msgstr "添加新服务"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:863
+msgid "Delete service"
+msgstr "删除服务"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:870
+msgid "Save changes to this service?"
+msgstr "保存对该服务的更改？"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:876
+msgid "To"
+msgstr "至"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:881
+msgid "Offer a waiting list"
+msgstr "提供等候名单"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:881
+msgid ""
+"When a time is taken, customers can wait for it (or for any time) and get an"
+" email with a confirmation link if it becomes free again."
+msgstr "当一个时间段被预订时，客户可以等待该时间段（或任何时间段），如果再次可用，将收到带确认链接的电子邮件。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:987
+msgid "No customer record – link or complete the contact via Edit"
+msgstr "无客户记录 – 通过编辑链接或完成联系人信息"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:998
+msgid "Link to an existing customer"
+msgstr "链接到现有客户"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:998
+msgid "Search by name, email or phone…"
+msgstr "按姓名、电子邮件或电话搜索…"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:998
+msgid ""
+"Replaces the contact details below with the chosen customer. Leave empty to "
+"keep or complete the details below – a reservation with only a name stays "
+"without a customer record until an email is added."
+msgstr "将以下联系信息替换为所选客户。留空则保持或补充以下信息 – 仅包含姓名的预约在添加电子邮件之前不会生成客户记录。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1050
+msgid "Restore this customer?"
+msgstr "恢复此客户？"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1050
+msgid "Archive this customer?"
+msgstr "归档此客户？"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1056
+msgid "Save changes to this customer?"
+msgstr "保存对该客户的更改？"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1078
+msgid "— Choose provider —"
+msgstr "— 选择服务提供者 —"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1082
+msgid ""
+"The first provider is the most preferred. Change a provider with the "
+"dropdown, set the order with the number, or tick Remove."
+msgstr "第一个提供者是最受欢迎的。通过下拉菜单更改提供者，用数字设置顺序，或勾选删除。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1083
+msgid "Order"
+msgstr "顺序"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1127
+msgid "This customer is not on any waiting list."
+msgstr "该客户未在任何等待列表中。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1131 includes/appointments/waitlist.php:613
+msgid "Waiting"
+msgstr "等待中"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1131 includes/appointments/waitlist.php:613
+msgid "Expired"
+msgstr "已过期"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1132 includes/appointments/frontend.php:88
+#: includes/appointments/waitlist.php:620
+msgid "Waiting for"
+msgstr "等待"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1132 includes/appointments/waitlist.php:620
+msgid "Created"
+msgstr "已创建"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1135 includes/appointments/waitlist.php:624
+msgid "Any time"
+msgstr "任何时间"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1139 includes/appointments/waitlist.php:628
+msgid "Anyone"
+msgstr "任何人"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:52
+msgid "Country calling code"
+msgstr "国家区号"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:53
+msgid "Other (custom)"
+msgstr "其他（自定义）"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:54
+msgid "Search…"
+msgstr "搜索…"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:55
+msgid "Choose a country"
+msgstr "选择一个国家"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:77
+msgid "This time is booked. Select it to join the waiting list. If it becomes available, we will email you a link to confirm the reservation."
+msgstr "该时段已预约。选择后即可加入候补名单；如果时段空出，我们会发送预约确认链接给您。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:78
+msgid ""
+"Yes, I will wait for taken times and want to be notified if one becomes free"
+msgstr "是的，我会等待被占用的时间，并希望在有空时收到通知"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:79
+msgid "I can come at any time – notify me about any free time"
+msgstr "我可以在任何时间来——请通知我任何空闲时间"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:80
+msgid ""
+"Choose the taken times you would wait for in the calendar above. You can "
+"pick several days and times."
+msgstr "在上方日历中选择您愿意等待的已占用时间。您可以选择多个日期和时间。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:81
+msgid "Waiting list"
+msgstr "候补名单"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:82
+msgid "✓ Watching"
+msgstr "✓ 候补中"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:83
+msgid "Times you are waiting for"
+msgstr "你正在等待的时间"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:85
+msgid "Continue to the waiting list"
+msgstr "继续加入等待名单"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:86
+msgid "You cannot wait for more times."
+msgstr "你不能再等待更多时间。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:87
+msgid "Any free time"
+msgstr "任何空闲时间"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:89
+msgid "Join the waiting list"
+msgstr "加入等待名单"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:90
+msgid ""
+"You are on the waiting list. If one of the times becomes free, we will email"
+" you a link to confirm it. A confirmation of your waiting list entry was "
+"sent to your email."
+msgstr "你已在等待名单上。如果有时间可用，我们将通过电子邮件发送确认链接。你的等待名单注册确认已发送到你的邮箱。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:96
+msgid "Please enter a valid phone number."
+msgstr "请输入有效的电话号码。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:105
+msgid "One of the times is free now. Please book it instead of waiting."
+msgstr "现在有一个时间可用。请直接预订，而不是等待。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:106
+msgid "You selected too many times."
+msgstr "你选择的时间太多。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:107
+msgid "Choose at least one time or select any time."
+msgstr "请选择至少一个时间或选择任何时间。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:108
+msgid "The waiting list is not available for this service."
+msgstr "此服务不支持等待名单。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:139
+msgid "Reserve for a customer"
+msgstr "为客户预约"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:141
+msgid "Search customer by name, email or phone…"
+msgstr "按姓名、邮箱或电话搜索客户…"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:142
+msgid "No customer found – fill in the name below."
+msgstr "未找到客户 – 请在下方填写姓名。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:143
+msgid ""
+"Or just a name (the contact can be completed or linked to a customer later)"
+msgstr "或者只填写姓名（联系方式可以稍后补充或关联到客户）"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:144
+msgid "Send a confirmation email to the customer"
+msgstr "向客户发送确认电子邮件"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:145
+msgid "The reservation was saved."
+msgstr "预订已保存。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:146
+msgid "Make another reservation"
+msgstr "进行另一次预订"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:147
+msgid "Choose a customer or fill in a name."
+msgstr "选择客户或填写姓名。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:364
+msgid ""
+"When a time is taken, customers can join a waiting list. If the time is "
+"freed, they get an email with a confirmation link. The waiting list is "
+"switched on or off for each service on the Services page."
+msgstr "当时间已被占用时，客户可以加入候补名单。如果时间被释放，他们会收到带有确认链接的电子邮件。候补名单在服务页面上可以为每项服务开启或关闭。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:366
+msgid "Notification mode"
+msgstr "通知模式"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:367
+msgid ""
+"One after another: the next person is notified when the previous one does "
+"not confirm in time"
+msgstr "依次通知：当前一个人未能及时确认时，通知下一个人"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:368
+msgid ""
+"All at once: everyone waiting for the time is notified, the first to confirm"
+" gets it"
+msgstr "全部通知：所有等待该时间的人会同时收到通知，先确认的人获得预订"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:370
+msgid "Confirmation time (minutes)"
+msgstr "确认时间（分钟）"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:372
+msgid ""
+"How long the confirmation link stays valid. In one-after-another mode the "
+"next person is notified after this time."
+msgstr "确认链接的有效时间。在依次通知模式下，下一个人会在此时间后收到通知。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:374
+msgid "People notified at once per time"
+msgstr "每次同时通知的人数"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:376
+msgid "Only for all-at-once mode. 0 means everyone waiting."
+msgstr "仅适用于全部通知模式。0表示通知所有等待的人。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:378
+msgid "Keep a waiting list entry for (days)"
+msgstr "为(天)保留等候名单条目"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:381
+msgid "Maximum times per entry"
+msgstr "每条目最多次数"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:383
+msgid "How many occupied times one customer can wait for."
+msgstr "每位客户可以等待的占用时间次数。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/staff.php:28
+msgid "Appointment staff"
+msgstr "预约员工"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/staff.php:97
+msgid "You are not allowed to book appointments for customers."
+msgstr "您不被允许为客户预约。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/staff.php:97
+msgid "Please log in to book appointments for customers."
+msgstr "请登录以为客户预约。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/staff.php:97
+msgid "Log in"
+msgstr "登录"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:52
+msgid "Every 5 minutes"
+msgstr "每5分钟"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:182
+msgid "You are on the waiting list."
+msgstr "您已在等候名单上。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:186
+msgid "You are waiting for: any free time of this service"
+msgstr "您正在等待：此服务的任何空闲时间"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:188
+msgid "You are waiting for these times:"
+msgstr "您正在等待这些时间："
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:192
+msgid ""
+"If one of these times becomes free, we will send you an email with a link to"
+" confirm the reservation."
+msgstr "如果这些时间中的某一个有空，我们将通过电子邮件发送带有确认预订链接的通知。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:194
+msgid "Your waiting list entry stays active for %d days."
+msgstr "您的等候名单条目将在%d天内保持有效。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:196
+msgid "Waiting list: %s"
+msgstr "等候名单：%s"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:378
+msgid "Good news! A time you were waiting for is available."
+msgstr "好消息！您所等待的时间可用。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:386
+msgid "Open this link and confirm the reservation:"
+msgstr "打开此链接并确认预订："
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:390
+msgid ""
+"The link is valid for %d minutes. The time goes to the first person who "
+"confirms it, so it may already be gone when you open the link."
+msgstr "该链接在 %d 分钟内有效。时间将归第一个确认的人所有，因此当你打开链接时，它可能已经被占用。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:393
+msgid "A time is available: %s"
+msgstr "有一个可用时间：%s"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:446
+msgid "Sorry, this time is no longer available"
+msgstr "抱歉，此时间不再可用"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:446
+msgid ""
+"Sorry, the time was already taken or the confirmation link has expired. You "
+"stay on the waiting list for your other times and we will let you know if "
+"another one becomes free."
+msgstr "抱歉，该时间已被占用或确认链接已过期。你仍然在其他时间的等待名单上，如果有其他时间可用，我们会通知你。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:466
+msgid "This link is invalid."
+msgstr "此链接无效。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:479
+#: includes/appointments/waitlist.php:586
+msgid "Reservation confirmed"
+msgstr "预约已确认"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:479
+msgid ""
+"This time is already reserved for you. Check your email for the "
+"confirmation."
+msgstr "此时间已为你预订。请查看你的电子邮件以获取确认信息。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:505
+msgid "The time goes to the first person who confirms it."
+msgstr "时间将归第一个确认的人所有。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:514
+msgid "Confirm reservation"
+msgstr "确认预约"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:515
+msgid "No, thanks"
+msgstr "不用，谢谢"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:516
+msgid "Remove me from the waiting list"
+msgstr "将我从等待名单中移除"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:517
+msgid "Confirm your reservation"
+msgstr "确认你的预约"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:542
+msgid "You were removed from the waiting list"
+msgstr "你已被从等待名单中移除"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:542
+msgid "Thank you for letting us know"
+msgstr "感谢你告知我们"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:542
+msgid "We will not send you any more offers for this entry."
+msgstr "我们将不再向您发送此条目的任何优惠。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:542
+msgid ""
+"The time was passed on. You stay on the waiting list for your other times."
+msgstr "时间已过。您仍在其他时间的等待名单上。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:584
+msgid "Receipt and payment details"
+msgstr "收据和付款详情"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:615
+msgid "Entry removed."
+msgstr "条目已移除。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:617
+msgid "Nobody is waiting yet."
+msgstr "目前没有人等待。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:620
+msgid "Offers sent"
+msgstr "优惠已发送"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:630
+msgid "Remove this waiting list entry?"
+msgstr "要移除此等待名单条目吗？"
+
+#. Machine translation; review by a native speaker.
+#: assets/appointments-block.js:94
+msgid "Ask for the customer country"
+msgstr "询问客户国家"
+
+#. Machine translation; review by a native speaker.
+#: assets/appointments-block.js:99
+msgid "Ask for the customer street"
+msgstr "询问客户街道"
+
+#. Machine translation; review by a native speaker.
+#: assets/appointments-block.js:104
+msgid "Ask for the customer language"
+msgstr "询问客户语言"
+
+#. Machine translation; review by a native speaker.
+#: assets/appointments-block.js:109
+msgid "Phone is required"
+msgstr "电话为必填项"
+
+#. Machine translation; review by a native speaker.
+#: assets/appointments-block.js:114
+msgid "Street is required"
+msgstr "街道为必填项"
+
+#. Machine translation; review by a native speaker.
+#: assets/appointments-block.js:120
+msgid "Country is required"
+msgstr "国家为必填项"
+
+#. Machine translation; review by a native speaker.
+#: assets/appointments-block.js:126
+msgid "Language is required"
+msgstr "语言为必填项"
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:789
+msgid "Paid overtime booking mode"
+msgstr "付费加班预约模式"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:790
+msgid "Standard: charge only for the appointment"
+msgstr "标准：仅收取预约时段的费用"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:790
+msgid "Fill overtime from the earliest time"
+msgstr "从最早时段开始安排加班"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:790
+msgid "Charge for unfilled overtime before the appointment"
+msgstr "收取预约前未占用加班时段的费用"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:793
+msgid "In the unfilled-time mode, add the surcharge for each unfilled 30-minute overtime block before the appointment."
+msgstr "在未占用时段模式下，预约前每个已开始且未占用的 30 分钟加班时段都会增加一笔费用。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:794
+msgid "Maximum gap between paid overtime appointments (minutes)"
+msgstr "付费加班预约之间的最大间隔（分钟）"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:794
+msgid "Used by the earliest-time mode. Default: 30 minutes."
+msgstr "用于从最早时段开始安排的模式。默认值：30 分钟。"
+
+#: includes/appointments/payments
+msgid "Default bank parser"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Add a bank profile before testing the parser."
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Bank profile %d"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Profile name"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Allowed sender emails or domains, one per line"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Reference templates"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "One pattern per line with delimiters. Capture the values as (?<reference>...), (?<amount>...) and (?<currency>...). Amounts such as 1 234,50 and 1,234.50 and symbols such as €89.00 are recognised automatically."
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Bank parser profiles"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Create one profile per bank. The sender address selects the profile, which has its own reference, amount and currency patterns. Automatic imports need at least one profile with an allowed sender."
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Add bank profile"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Bank profile"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Add a bank profile with an allowed sender address or domain before importing payments."
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Sender matches more than one bank profile."
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Payment amount or currency is missing or does not exactly match the appointment."
+msgstr ""
+
+#: includes/appointments/payments
+msgid "The IBAN %s has an invalid check digit. No QR code will be shown for it."
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Account holder"
+msgstr "账户持有人"
+
+#: includes/appointments/payments
+msgid "IBAN"
+msgstr "IBAN"
+
+#: includes/appointments/payments
+msgid "BIC / SWIFT"
+msgstr "BIC / SWIFT"
+
+#: includes/appointments/payments
+msgid "Account number"
+msgstr "账号"
+
+#: includes/appointments/payments
+msgid "Variable symbol / reference"
+msgstr "付款参考号"
+
+#: includes/appointments/payments
+msgid "Bank account"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "All"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "IBAN / account number"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Bank transfer instructions by language"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Shown to the customer after choosing a bank transfer. Leave all texts empty to generate the instructions from the account. Placeholders: {holder} {iban} {account_number} {bic} {amount} {currency} {reference}."
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Default text (languages without their own text)"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Bank accounts"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Add one account per currency. An account without a currency is used for every currency that has no account of its own. The QR code format follows the country of the IBAN and the currency: CZ (Czech QR payment), SK + EUR (PAY by square), CH/LI + CHF or EUR (Swiss QR-bill) and other SEPA countries + EUR (EPC QR). The Swiss QR-bill also needs the supplier address on the Invoicing tab."
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Add bank account"
+msgstr ""
+
+#: includes/appointments/booking.php
+msgid "Reservation awaiting confirmation: %s"
+msgstr "预约等待确认：%s"
+
+#: includes/appointments/booking.php
+msgid "Thank you for your reservation request."
+msgstr "感谢您提交预约请求。"
+
+#: includes/appointments/booking.php
+msgid "Your reservation is waiting for the provider to confirm or decline it. We will email you as soon as they decide."
+msgstr "您的预约正在等待服务提供者确认或拒绝。一旦有决定，我们会通过电子邮件通知您。"
+
+#: includes/appointments/booking.php
+msgid "Follow the status on your reservation page: %s"
+msgstr "请在您的预约页面查看状态：%s"

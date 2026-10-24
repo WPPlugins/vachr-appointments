@@ -1,0 +1,2760 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Vachr Appointments 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-10 00:00+0200\n"
+"PO-Revision-Date: 2026-10-10 00:00+0200\n"
+"Language-Team: cs_CZ\n"
+"Language: cs_CZ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+"X-Generator: Vachr Appointments catalog migration\n"
+
+msgid "1. Choose a service"
+msgstr "1. Vyberte službu"
+
+msgid "2. Choose who will serve you"
+msgstr "2. Vyberte si, kdo vám bude sloužit"
+
+msgid "3. Choose a day"
+msgstr "3. Vyberte den"
+
+msgid "4. Choose a time"
+msgstr "4. Vyberte čas"
+
+msgid "5. Your details"
+msgstr "5. Vaše údaje"
+
+msgid "Active"
+msgstr "Aktivní"
+
+msgid "Add a new service instead"
+msgstr "Přidejte místo toho novou službu"
+
+msgid "Add at least one working time, otherwise nobody can book."
+msgstr "Přidejte alespoň jednu pracovní dobu, jinak nikdo nemůže rezervovat."
+
+msgid "Add provider"
+msgstr "Přidat poskytovatele"
+
+msgid "Add service"
+msgstr "Přidat službu"
+
+msgid "Add start time"
+msgstr "Přidejte čas zahájení"
+
+msgid "Add working time"
+msgstr "Přidejte pracovní dobu"
+
+msgid "All providers"
+msgstr "Všichni poskytovatelé"
+
+msgid "All services"
+msgstr "Všechny služby"
+
+msgid "Amount"
+msgstr "Částka"
+
+msgid "Any payment"
+msgstr "Jakákoli platba"
+
+msgid "Any status"
+msgstr "Jakýkoli stav"
+
+msgid "Anyone available"
+msgstr "Kdokoli k dispozici"
+
+msgid "Appointment reservations"
+msgstr "Rezervace schůzek"
+
+msgid "Appointments"
+msgstr "Schůzky"
+
+msgid "Appointments settings"
+msgstr "Nastavení schůzek"
+
+msgid "Back to all providers"
+msgstr "Zpět ke všem poskytovatelům"
+
+msgid "Bank account / IBAN"
+msgstr "Bankovní účet / IBAN"
+
+msgid "Bank transfer"
+msgstr "Bankovní převod"
+
+msgid "Bank transfer (QR)"
+msgstr "Bankovní převod (QR)"
+
+msgid "Bank transfer (with QR code)"
+msgstr "Bankovní převod (s QR kódem)"
+
+msgid "Bank transfer instructions"
+msgstr "Pokyny k bankovnímu převodu"
+
+msgid "Base currency"
+msgstr "Základní měna"
+
+msgid "Basic information"
+msgstr "Základní údaje"
+
+msgid "Book at most this many days ahead (0 = no limit)"
+msgstr "Rezervujte maximálně na tolik dní dopředu (0 = bez omezení)"
+
+msgid "Calendar"
+msgstr "Kalendář"
+
+msgid "Calendar rules"
+msgstr "Pravidla kalendáře"
+
+msgid "Cancel"
+msgstr "Zrušit"
+
+msgid "Cash on the spot"
+msgstr "Hotově na místě"
+
+msgid "Choose how customers can pay for this provider's services."
+msgstr "Vyberte, jak mohou zákazníci platit za služby tohoto poskytovatele."
+
+msgid ""
+"Choose how customers pick a time and set the pause between reservations."
+msgstr ""
+"Vyberte, jak si zákazníci vyberou čas, a nastavte pauzu mezi rezervacemi."
+
+msgid ""
+"Choose which services this provider performs, how long they take and when "
+"during the day."
+msgstr ""
+"Vyberte, které služby tento poskytovatel poskytuje, jak dlouho a kdy během "
+"dne."
+
+msgid "City"
+msgstr "Město"
+
+msgid "Cleanup"
+msgstr "Čištění"
+
+msgid "Cleanup after (min)"
+msgstr "Čištění po (min)"
+
+msgid "Cleanup after (minutes)"
+msgstr "Úklid po (minutách)"
+
+msgid "Comma-separated ISO codes, for example EUR,CZK."
+msgstr "ISO kódy oddělené čárkami, například EUR,CZK."
+
+msgid "Comma-separated two-letter codes used for provider and service text."
+msgstr ""
+"Čárkami oddělené dvoupísmenné kódy používané pro text poskytovatele a "
+"služby."
+
+msgid "Company ID"
+msgstr "IČO"
+
+msgid "Company ID label"
+msgstr "Identifikační štítek společnosti"
+
+msgid "Confirm"
+msgstr "Potvrdit"
+
+msgid "Content languages"
+msgstr "Jazyky obsahu"
+
+msgid "Country"
+msgstr "Stát"
+
+msgid "Create a new service"
+msgstr "Vytvořte novou službu"
+
+msgid "Currencies"
+msgstr "Měny"
+
+msgid "Customer"
+msgstr "Odběratel"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Days"
+msgstr "Dny"
+
+msgid "Days off and time off"
+msgstr "Dny volna a volno"
+
+msgid "Delete"
+msgstr "Smazat"
+
+msgid "Delete this provider?"
+msgstr "Smazat tohoto poskytovatele?"
+
+msgid "Delete this service?"
+msgstr "Smazat tuto službu?"
+
+msgid "Description"
+msgstr "Popis"
+
+msgid "Done."
+msgstr "Hotovo."
+
+msgid "Duration"
+msgstr "Doba trvání"
+
+msgid "Duration (min)"
+msgstr "Délka (min)"
+
+msgid "Duration (minutes)"
+msgstr "Doba trvání (minuty)"
+
+msgid "Edit provider"
+msgstr "Upravit poskytovatele"
+
+msgid "Edit service"
+msgstr "Upravit službu"
+
+msgid ""
+"Either way, the length of the chosen service decides how long the time is "
+"blocked, and one provider can never be booked twice at the same time."
+msgstr ""
+"Ať tak či onak, délka zvolené služby rozhoduje o tom, jak dlouho bude čas "
+"blokován, a jednoho poskytovatele nelze nikdy rezervovat dvakrát současně."
+
+msgid "Email"
+msgstr "E-mail"
+
+msgid "Email for new reservations (optional)"
+msgstr "E-mail pro nové rezervace (volitelné)"
+
+msgid "Enter a name before adding the item."
+msgstr "Před přidáním položky zadejte její název."
+
+msgid "Enter the provider name."
+msgstr "Zadejte název poskytovatele."
+
+msgid ""
+"Every working time needs a start, an end after it (when shown) and at least "
+"one weekday."
+msgstr ""
+"Každá pracovní doba potřebuje začátek, po ní konec (je-li zobrazen) a "
+"alespoň jeden den v týdnu."
+
+msgid "Filter"
+msgstr "Filtr"
+
+msgid "First name"
+msgstr "Jméno"
+
+msgid "Fixed start times"
+msgstr "Pevné časy zahájení"
+
+msgid "Fixed start times – only the times I list"
+msgstr "Pevné časy zahájení – pouze časy, které uvádím"
+
+msgid "Free choice – any time inside the working hours"
+msgstr "Volný výběr – kdykoliv v rámci pracovní doby"
+
+msgid "Free choice, every %d min"
+msgstr "Volný výběr, každý %d min"
+
+msgid "From"
+msgstr "Od"
+
+msgid "General"
+msgstr "Obecné"
+
+msgid "How do customers choose a time?"
+msgstr "Jak si zákazníci vybírají čas?"
+
+msgid ""
+"I agree with the processing of my personal data for the purpose of this "
+"reservation."
+msgstr ""
+"Souhlasím se zpracováním mých osobních údajů pro účely této rezervace."
+
+msgid "Inactive"
+msgstr "Neaktivní"
+
+msgid "It has reservations, so it was deactivated instead of deleted."
+msgstr "Má rezervace, takže byl místo smazání deaktivován."
+
+msgid "Item"
+msgstr "Položka"
+
+msgid ""
+"Kept free after every reservation, on top of the cleanup time of the "
+"service."
+msgstr "Udržováno zdarma po každé rezervaci, nad rámec doby čištění služby."
+
+msgid "Last name"
+msgstr "Příjmení"
+
+msgid ""
+"Leave a currency empty to not offer the service in it; enter 0 for a free "
+"service."
+msgstr ""
+"Nechte měnu prázdnou, abyste v ní nenabízeli službu; zadejte 0 pro "
+"bezplatnou službu."
+
+msgid ""
+"List the times at which a reservation can start. Longer services simply "
+"block the following start times."
+msgstr ""
+"Uveďte časy, kdy může rezervace začít. Delší služby jednoduše zablokují "
+"následující časy zahájení."
+
+msgid "Loading…"
+msgstr "Načítám…"
+
+msgid "Manage services"
+msgstr "Správa služeb"
+
+msgid "Mark paid"
+msgstr "Označit jako zaplaceno"
+
+msgid "Minimum notice (hours)"
+msgstr "Minimální předstih (hodiny)"
+
+msgid "Minimum pause between reservations (minutes)"
+msgstr "Minimální pauza mezi rezervacemi (minuty)"
+
+msgid "Mollie API key"
+msgstr "Mollie API klíč"
+
+msgid "Name"
+msgstr "Název"
+
+msgid "Name or email"
+msgstr "Jméno nebo email"
+
+msgid "Name the provider, add a short description and translations."
+msgstr "Pojmenujte poskytovatele, přidejte krátký popis a překlady."
+
+msgid "New appointment: %s"
+msgstr "Nové jmenování: %s"
+
+msgid "Next month"
+msgstr "Další měsíc"
+
+msgid "Next step"
+msgstr "Další krok"
+
+msgid ""
+"No bookable services found. Add a provider with at least one service and "
+"working hours."
+msgstr ""
+"Nebyly nalezeny žádné rezervovatelné služby. Přidejte poskytovatele s "
+"alespoň jednou službou a pracovní dobou."
+
+msgid "No free times on this day."
+msgstr "V tento den nejsou žádné volné časy."
+
+msgid ""
+"No providers yet. A provider is a person with their own calendar, for "
+"example a hairdresser or a masseur."
+msgstr ""
+"Zatím žádní poskytovatelé. Poskytovatel je osoba s vlastním kalendářem, "
+"například kadeřník nebo masér."
+
+msgid "No reservations found."
+msgstr "Nebyly nalezeny žádné rezervace."
+
+msgid "No services defined yet. Create the first one below."
+msgstr "Zatím nejsou definovány žádné služby. Vytvořte první níže."
+
+msgid "No services yet."
+msgstr "Zatím žádné služby."
+
+msgid "Note"
+msgstr "Poznámka"
+
+msgid ""
+"Offered start times are this far apart, e.g. 15 gives 9:00, 9:15, 9:30…"
+msgstr ""
+"Nabízené časy zahájení jsou takto vzdálené, např. 15 dává 9:00, 9:15, 9:30…"
+
+msgid ""
+"One per line: a date (YYYY-MM-DD), a range (YYYY-MM-DD..YYYY-MM-DD) or part "
+"of a day (YYYY-MM-DD HH:MM-HH:MM). Nothing can be booked then."
+msgstr ""
+"Jeden na řádek: datum (RRRR-MM-DD), rozsah (RRRR-MM-DD..RRRR-MM-DD) nebo "
+"část dne (RRRR-MM-DD HH:MM-HH:MM). Pak už nelze nic rezervovat."
+
+msgid "Online (card via Stripe/Mollie)"
+msgstr "Online (karta přes Stripe/Mollie)"
+
+msgid ""
+"Online and bank transfer are offered only when configured under Bookings -> "
+"Settings -> Payments. Free services need no payment."
+msgstr ""
+"Online a bankovní převod jsou nabízeny pouze při konfiguraci v části "
+"Rezervace -> Nastavení -> Platby. Bezplatné služby nevyžadují žádné platby."
+
+msgid "Only from"
+msgstr "Pouze od"
+
+msgid "Optional attributes: service=\"2\" language=\"cs\" currency=\"CZK\"."
+msgstr "Nepovinné atributy: service=\"2\" language=\"cs\" currency=\"CZK\"."
+
+msgid "Optional name and description per language"
+msgstr "Volitelný název a popis pro jazyk"
+
+msgid "Overbooked appointment: reservation #%d"
+msgstr "Přerezervovaný termín: rezervace #%d"
+
+msgid "Overbooked – refund or reschedule"
+msgstr "Přeplněno – vraťte platbu nebo termín změňte"
+
+msgid "Paid"
+msgstr "Zaplaceno"
+
+msgid "Pay online by card"
+msgstr "Zaplatit online kartou"
+
+msgid "Payment"
+msgstr "Platba"
+
+msgid "Payment in cash on the spot."
+msgstr "Platba v hotovosti na místě."
+
+msgid "Payment method"
+msgstr "Způsob platby"
+
+msgid "Payment received. Thank you!"
+msgstr "Platba přijata. Děkujeme!"
+
+msgid "Payment reference"
+msgstr "Platební reference"
+
+msgid "Payment reference: %s"
+msgstr "Platební reference: %s"
+
+msgid "Payments"
+msgstr "Platby"
+
+msgid "Permission denied."
+msgstr "Přístup zamítnut."
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "Photo URL (optional)"
+msgstr "Adresa URL fotky (volitelné)"
+
+msgid "Provider photo (optional)"
+msgstr "Fotografie poskytovatele (nepovinná)"
+
+msgid "Choose from Media Library"
+msgstr "Vybrat z knihovny médií"
+
+msgid "Remove photo"
+msgstr "Odebrat fotografii"
+
+msgid "Please accept the consent."
+msgstr "Přijměte prosím souhlas."
+
+msgid "Please choose a payment method."
+msgstr "Vyberte prosím způsob platby."
+
+msgid "Please complete the provider setup"
+msgstr "Dokončete nastavení poskytovatele"
+
+msgid "Please fill in your name and a valid email."
+msgstr "Vyplňte prosím své jméno a platný e-mail."
+
+msgid "Please pay by bank transfer:"
+msgstr "Prosíme, uhraďte bankovním převodem:"
+
+msgid "Postal code"
+msgstr "PSČ"
+
+msgid "Postal code and city"
+msgstr "PSČ a město"
+
+msgid "Previous month"
+msgstr "Předchozí měsíc"
+
+msgid "Previous step"
+msgstr "Předchozí krok"
+
+msgid "Price"
+msgstr "Cena"
+
+msgid "Price %s"
+msgstr "Cena %s"
+
+msgid "Print"
+msgstr "Vytisknout"
+
+msgid "Proforma invoice"
+msgstr "Zálohová faktura"
+
+msgid "Provider"
+msgstr "Poskytovatel"
+
+msgid "Provider setup"
+msgstr "Nastavení poskytovatele"
+
+msgid "Providers"
+msgstr "Poskytovatelé"
+
+msgid "Receipt"
+msgstr "Doklad o platbě"
+
+msgid "Receipt and payment details: %s"
+msgstr "Doklad a platební údaje: %s"
+
+msgid "Receipt details"
+msgstr "Podrobnosti účtenky"
+
+msgid "Receipt number prefix"
+msgstr "Předčíslí čísla účtenky"
+
+msgid "Redirecting to the payment gateway…"
+msgstr "Přesměrování na platební bránu…"
+
+msgid "Remove"
+msgstr "Odebrat"
+
+msgid "Reservation #%1$d – %2$s"
+msgstr "Rezervace č. %1$d – %2$s"
+
+msgid ""
+"Reservation %d was paid after its hold expired and the time is now taken by "
+"another reservation. Please contact the customer."
+msgstr ""
+"Rezervace %d byla zaplacena po vypršení její blokace a čas nyní zabírá další"
+" rezervace. Kontaktujte prosím zákazníka."
+
+msgid "Reservation confirmed: %s"
+msgstr "Rezervace potvrzena: %s"
+
+msgid "Reservation not found."
+msgstr "Rezervace nebyla nalezena."
+
+msgid "Reservation number: %d"
+msgstr "Číslo rezervace: %d"
+
+msgid "Reservations"
+msgstr "Rezervace"
+
+msgid "Reserve"
+msgstr "Rezervovat"
+
+msgid "Reset"
+msgstr "Resetovat"
+
+msgid "Save provider"
+msgstr "Uložit poskytovatele"
+
+msgid "Save service"
+msgstr "Uložit službu"
+
+msgid "Security check: %1$d %2$s %3$d = ?"
+msgstr "Bezpečnostní kontrola: %1$d %2$s %3$d = ?"
+
+msgid "Service"
+msgstr "Služba"
+
+msgid "Service: %s"
+msgstr "Služba: %s"
+
+msgid "Services"
+msgstr "Služby"
+
+msgid "Set the weekly working hours or fixed start times, and days off."
+msgstr "Nastavte týdenní pracovní dobu nebo pevné časy zahájení a dny volna."
+
+msgid "Settings"
+msgstr "Nastavení"
+
+msgid "Settings saved."
+msgstr "Nastavení uloženo."
+
+msgid "Setup progress"
+msgstr "Průběh nastavení"
+
+msgid "Shortcode"
+msgstr "Shortcode"
+
+msgid "Shortcode:"
+msgstr "Shortcode:"
+
+msgid "Starts at"
+msgstr "Začíná v"
+
+msgid "Status"
+msgstr "Stav"
+
+msgid "Street"
+msgstr "Ulice"
+
+msgid "Stripe secret key"
+msgstr "Proužkový tajný klíč"
+
+msgid "Stripe webhook signing secret"
+msgstr "Tajemství podpisu proužkového webhooku"
+
+msgid "Supplier"
+msgstr "Dodavatel"
+
+msgid "Supplier name"
+msgstr "Jméno dodavatele"
+
+msgid "Tax note"
+msgstr "Daňová poznámka"
+
+msgid "Thank you for your reservation."
+msgstr "Děkujeme za vaši rezervaci."
+
+msgid ""
+"Thank you! Your payment is being processed and your reservation will be "
+"confirmed by email shortly."
+msgstr ""
+"Děkujeme! Vaše platba se zpracovává a rezervaci brzy potvrdíme e-mailem."
+
+msgid ""
+"Thank you! Your reservation is confirmed. A confirmation was sent to your "
+"email."
+msgstr ""
+"Děkujeme! Vaše rezervace je potvrzena. Potvrzení jsme vám poslali e-mailem."
+
+msgid ""
+"The payment gateway could not be reached. Please try again or choose another"
+" payment method."
+msgstr ""
+"Platební bránu se nepodařilo kontaktovat. Zkuste to znovu nebo zvolte jiný "
+"způsob platby."
+
+msgid ""
+"The payment was cancelled. Your time is held for a short while; you can "
+"choose a time and try again."
+msgstr ""
+"Platba byla zrušena. Váš čas je na krátkou chvíli pozastaven; můžete si "
+"vybrat čas a zkusit to znovu."
+
+msgid ""
+"The provider gets a message about every new reservation, in addition to the "
+"site owner."
+msgstr ""
+"Poskytovatel obdrží zprávu o každé nové rezervaci kromě vlastníka webu."
+
+msgid "The reservation could not be saved. Please try again."
+msgstr "Rezervaci se nepodařilo uložit. Zkuste to prosím znovu."
+
+msgid "The security answer is wrong."
+msgstr "Bezpečnostní odpověď není správná."
+
+msgid ""
+"The service is added to the shared list and assigned to this provider when "
+"you save. Details such as translations are on the Services page."
+msgstr ""
+"Služba je přidána do sdíleného seznamu a přiřazena tomuto poskytovateli při "
+"uložení. Podrobnosti, jako jsou překlady, jsou na stránce Služby."
+
+msgid "The step between times must be at least 1 minute."
+msgstr "Krok mezi časy musí být alespoň 1 minuta."
+
+msgid ""
+"The whole service must happen inside this window, e.g. 8:00–14:00 for hair "
+"colouring. Each provider can override it."
+msgstr ""
+"Celá služba musí probíhat uvnitř tohoto okna, např. 8:00–14:00 na barvení "
+"vlasů. Každý poskytovatel to může přepsat."
+
+msgid "This time was just taken. Please choose another."
+msgstr "Tento čas byl právě vyfotografován. Vyberte prosím jiný."
+
+msgid ""
+"Tick the services this provider performs. Empty fields use the service "
+"defaults; fill them in to override them for this provider. The time window "
+"limits when during the day the service can be done, e.g. hair colouring only"
+" in the morning."
+msgstr ""
+"Zaškrtněte služby, které tento poskytovatel poskytuje. Prázdná pole "
+"používají výchozí nastavení služby; vyplňte je, abyste je u tohoto "
+"poskytovatele přepsali. Časové okno omezuje, kdy lze během dne službu "
+"provést, např. barvení vlasů pouze ráno."
+
+msgid ""
+"Tick the weekdays and set when the provider works. Add several rows for a "
+"lunch break, e.g. 9:00–12:00 and 13:00–17:00. A service must fit completely "
+"into one working time."
+msgstr ""
+"Zaškrtněte dny v týdnu a nastavte, kdy poskytovatel pracuje. Přidejte "
+"několik řádků pro přestávku na oběd, např. 9:00–12:00 a 13:00–17:00. Služba "
+"se musí zcela vejít do jedné pracovní doby."
+
+msgid "Time"
+msgstr "Čas"
+
+msgid "Time step (minutes)"
+msgstr "Časový krok (minuty)"
+
+msgid "Time window"
+msgstr "Časové okno"
+
+msgid "Time window of the day (optional)"
+msgstr "Časové okno dne (volitelné)"
+
+msgid "Total"
+msgstr "Celkem"
+
+msgid "Total: %s"
+msgstr "Celkem: %s"
+
+msgid "Translations"
+msgstr "Překlady"
+
+msgid "Unpaid"
+msgstr "Nezaplaceno"
+
+msgid "Until"
+msgstr "Dokud"
+
+msgid "Untitled provider"
+msgstr "Poskytovatel bez názvu"
+
+msgid "Untitled service"
+msgstr "Služba bez názvu"
+
+msgid ""
+"Use [vachr_appointment_form] without attributes to offer all providers and "
+"services in one form."
+msgstr ""
+"Použijte [vachr_appointment_form] bez atributů k nabízení všech "
+"poskytovatelů a služeb v jedné formě."
+
+msgid ""
+"Use the add button to add the service you entered, or clear the unfinished "
+"field."
+msgstr ""
+"Pomocí tlačítka přidat přidejte službu, kterou jste zadali, nebo vymažte "
+"nedokončené pole."
+
+msgid "VAT ID"
+msgstr "DIČ"
+
+msgid "VAT ID label"
+msgstr "štítek s IČ DPH"
+
+msgid "When: %s"
+msgstr "Kdy: %s"
+
+msgid "With: %s"
+msgstr "S: %s"
+
+msgid "Working hours"
+msgstr "Pracovní doba"
+
+msgid "e.g. Hair colouring"
+msgstr "např. Barvení vlasů"
+
+msgid "e.g. Jana Nováková – hairdresser"
+msgstr "např. Jana Nováková – kadeřnice"
+
+msgid "fully booked"
+msgstr "plně obsazeno"
+
+msgid "min"
+msgstr "min"
+
+msgid "pause %d min"
+msgstr "pauza %d min"
+
+#: includes/appointments/page-wizard.php:113
+msgid "A clean page focused on choosing a service and appointment time."
+msgstr "Čistá stránka zaměřená na výběr služby a čas schůzky."
+
+#: includes/appointments/settings.php:234
+msgid "Accent color"
+msgstr "Barva přízvuku"
+
+#: includes/appointments/email-payment-import.php:202
+msgid "Activity"
+msgstr "Aktivita"
+
+#: includes/appointments/page-wizard.php:114
+msgid "Add a short editable introduction above the booking form."
+msgstr "Přidejte krátký upravitelný úvod nad rezervační formulář."
+
+#: includes/appointments/page-wizard.php:87
+msgid ""
+"Add an active provider and assign at least one active service before "
+"creating a booking page."
+msgstr ""
+"Před vytvořením rezervační stránky přidejte aktivního poskytovatele a "
+"přiřaďte alespoň jednu aktivní službu."
+
+#: includes/appointments/email-payment-import.php:213
+msgid ""
+"Add an allowed bank sender address or domain before importing payments."
+msgstr ""
+"Před importem plateb přidejte povolenou adresu bankovního odesílatele nebo "
+"doménu."
+
+#: assets/appointments-block.js:31
+msgid ""
+"Add an appointment booking form and optionally limit it to a provider or "
+"service."
+msgstr ""
+"Přidejte rezervační formulář a případně jej omezte na poskytovatele nebo "
+"službu."
+
+#: includes/appointments/admin.php:480
+msgid "Add overtime date"
+msgstr "Přidejte datum přesčasu"
+
+#: includes/appointments/email-payment-import.php:176
+msgid ""
+"Add the exact sender address used by the bank. Automatic imports require at "
+"least one allowed sender."
+msgstr ""
+"Přidejte přesnou adresu odesílatele používanou bankou. Automatické importy "
+"vyžadují alespoň jednoho povoleného odesílatele."
+
+#: includes/appointments/admin.php:475
+msgid "Additional calendar times"
+msgstr "Další kalendářní časy"
+
+#: includes/appointments/admin.php:474
+msgid "Allow overtime appointments"
+msgstr "Povolit schůzky přesčas"
+
+#: includes/appointments/email-payment-import.php:176
+msgid "Allowed bank senders"
+msgstr "Povolení bankovní odesílatelé"
+
+#: includes/appointments/email-payment-import.php:187
+msgid "Amount pattern"
+msgstr "Vzor množství"
+
+#: includes/appointments/email-payment-import.php:217
+msgid "Another email import is already running."
+msgstr "Další import e-mailů již běží."
+
+#: includes/appointments/settings.php:147
+msgid "Appearance"
+msgstr "Vzhled"
+
+#: includes/appointments/email-payment-import.php:203
+msgid "Appointment"
+msgstr "Jmenování"
+
+#: includes/appointments/booking.php:534
+msgid "Appointment approval requested"
+msgstr "Požadováno schválení schůzky"
+
+#: includes/appointments/email-payment-import.php:267
+msgid "Appointment is already paid."
+msgstr "Termín je již zaplacen."
+
+#: includes/appointments/booking.php:594
+msgid "Appointment payment link could not be created"
+msgstr "Odkaz pro platbu schůzky se nepodařilo vytvořit"
+
+#: includes/appointments/booking.php:587
+msgid "Appointment request declined"
+msgstr "Žádost o schůzku byla zamítnuta"
+
+#: includes/appointments/booking.php:609
+msgid "Appointment request processed"
+msgstr "Žádost o schůzku byla zpracována"
+
+#: includes/appointments/booking.php:569
+msgid "Approve appointment"
+msgstr "Schválit schůzku"
+
+#: includes/appointments/booking.php:568
+msgid "Approve appointment request"
+msgstr "Schválit žádost o schůzku"
+
+#: includes/appointments/booking.php:532
+msgid "Approve this request:"
+msgstr "Schválit tuto žádost:"
+
+#: assets/appointments-block.js:51
+msgid "Automatic"
+msgstr "Automaticky"
+
+#: includes/appointments/email-payment-import.php:163
+msgid "Automatic import"
+msgstr "Automatický import"
+
+#: includes/appointments/admin.php:613
+msgid "Awaiting provider approval"
+msgstr "Čeká se na schválení poskytovatele"
+
+#: includes/appointments/email-payment-import.php:161
+msgid "Bank payment email import"
+msgstr "Import bankovního platebního e-mailu"
+
+#: includes/appointments/page-wizard.php:31
+msgid "Book %s"
+msgstr "Kniha %s"
+
+#: includes/appointments/page-wizard.php:29
+#: includes/appointments/page-wizard.php:99
+#: includes/appointments/page-wizard.php:147
+msgid "Book an appointment"
+msgstr "Zarezervujte si schůzku"
+
+#: includes/appointments/page-wizard.php:30
+msgid "Book with %s"
+msgstr "Rezervujte pomocí %s"
+
+#: includes/appointments/frontend.php:35
+msgid "Booked"
+msgstr "Zarezervováno"
+
+#: includes/appointments/settings.php:231
+msgid "Booking form appearance"
+msgstr "Vzhled rezervačního formuláře"
+
+#: includes/appointments/page-wizard.php:113
+msgid "Booking form only"
+msgstr "Pouze rezervační formulář"
+
+#: assets/appointments-block.js:91
+msgid "Booking form settings"
+msgstr "Nastavení rezervačního formuláře"
+
+#: includes/appointments/page-wizard.php:93
+msgid "Booking options"
+msgstr "Možnosti rezervace"
+
+#: includes/appointments/settings.php:234
+msgid "Borders"
+msgstr "Hranice"
+
+#: includes/appointments/admin.php:613
+msgid "Cancelled"
+msgstr "Zrušeno"
+
+#: includes/appointments/email-payment-import.php:187
+msgid "Capture the received amount as (?<amount>...)."
+msgstr "Zachyťte přijatou částku jako (?<amount>...)."
+
+#: includes/appointments/email-payment-import.php:186
+msgid "Capture the reservation number as (?<reference>...)."
+msgstr "Zachyťte číslo rezervace jako (?<reference>...)."
+
+#: includes/appointments/email-payment-import.php:188
+msgid "Capture the three-letter currency as (?<currency>...)."
+msgstr "Zachyťte třípísmennou měnu jako (?<currency>...)."
+
+#: includes/appointments/email-payment-import.php:161
+msgid ""
+"Checks unread bank notifications over IMAP and marks a matching bank-"
+"transfer appointment as paid only when its reference, amount and currency "
+"match. Message bodies are not stored."
+msgstr ""
+"Kontroluje nepřečtená bankovní oznámení přes IMAP a označí odpovídající "
+"schůzku bankovního převodu jako zaplacenou pouze v případě, že se její "
+"reference, částka a měna shodují. Těla zpráv se neukládají."
+
+#: includes/appointments/admin.php:475
+msgid ""
+"Choose a date and the extra hours available for appointments. The service "
+"must finish by the end time; every request in these hours needs your "
+"approval."
+msgstr ""
+"Vyberte datum a další hodiny dostupné pro schůzky. Služba musí skončit v "
+"čase ukončení; každá žádost v těchto hodinách vyžaduje váš souhlas."
+
+#: includes/appointments/frontend.php:33
+msgid "Choose a provider for this time"
+msgstr "Vyberte poskytovatele pro tuto dobu"
+
+#: includes/appointments/page-wizard.php:81
+msgid ""
+"Choose a service and a time that suits you. We will confirm your appointment"
+" by email."
+msgstr ""
+"Vyberte si službu a čas, který vám vyhovuje. Termín Vám potvrdíme emailem."
+
+#: includes/appointments/email-payment-import.php:179
+msgid ""
+"Choose built-in reference formats or add patterns for your bank "
+"notification."
+msgstr ""
+"Vyberte si vestavěné referenční formáty nebo přidejte vzory pro vaše "
+"bankovní oznámení."
+
+#: includes/appointments/page-wizard.php:111
+msgid "Choose the page content"
+msgstr "Vyberte obsah stránky"
+
+#: includes/appointments/page-wizard.php:98
+msgid "Choose what visitors can book"
+msgstr "Vyberte, co si návštěvníci mohou rezervovat"
+
+#: assets/appointments-block.js:21
+msgid "Compact"
+msgstr "Kompaktní"
+
+#: includes/appointments/admin.php:613
+msgid "Confirmed"
+msgstr "Potvrzeno"
+
+#: includes/appointments/email-payment-import.php:191
+msgid "Control how many unread messages are processed in one run."
+msgstr "Kontrolujte, kolik nepřečtených zpráv se zpracuje v jednom běhu."
+
+#: includes/appointments/settings.php:211
+msgid "Controls printable receipts and proforma invoices."
+msgstr "Řídí tisknutelné účtenky a proforma faktury."
+
+#: includes/appointments/settings.php:237
+msgid "Corner radius (px)"
+msgstr "Poloměr rohu (px)"
+
+#: includes/appointments/page-wizard.php:85
+msgid ""
+"Create an editable WordPress page with the Vachr Appointments booking form. "
+"You can continue editing its content in Gutenberg."
+msgstr ""
+"Vytvořte upravitelnou stránku WordPress pomocí rezervačního formuláře Vachr "
+"Appointments. V úpravě jeho obsahu můžete pokračovat v Gutenbergu."
+
+#: includes/appointments/page-wizard.php:119
+msgid "Create and edit page"
+msgstr "Vytvořit a upravit stránku"
+
+#: includes/appointments/page-wizard.php:84
+msgid "Create appointment page"
+msgstr "Vytvořit stránku schůzky"
+
+#: includes/appointments/admin.php:39 includes/appointments/admin.php:307
+msgid "Create booking page"
+msgstr "Vytvořit rezervační stránku"
+
+#: assets/appointments-block.js:72 includes/appointments/page-wizard.php:107
+msgid "Currency"
+msgstr "Měna"
+
+#: includes/appointments/email-payment-import.php:188
+msgid "Currency pattern"
+msgstr "Vzor měny"
+
+#: includes/appointments/booking.php:529
+msgid "Customer note:"
+msgstr "Poznámka zákazníka:"
+
+#: includes/appointments/admin.php:474
+msgid ""
+"Customers can request times in the additional periods below. Every overtime "
+"request must be approved by you."
+msgstr ""
+"Zákazníci mohou požádat o časy v dodatečných obdobích níže. Každá žádost o "
+"přesčas musí být vámi schválena."
+
+#: assets/appointments-block.js:81
+msgid "Customers can select a provider directly from a time slot."
+msgstr "Zákazníci si mohou vybrat poskytovatele přímo z časového úseku."
+
+#: includes/appointments/email-payment-import.php:181
+msgid "Czech variable symbol (VS)"
+msgstr "Český variabilní symbol (VS)"
+
+#: includes/appointments/booking.php:569
+msgid "Decline appointment"
+msgstr "Odmítnout schůzku"
+
+#: includes/appointments/booking.php:568
+msgid "Decline appointment request"
+msgstr "Odmítnout žádost o schůzku"
+
+#: includes/appointments/booking.php:533
+msgid "Decline this request:"
+msgstr "Odmítněte tuto žádost:"
+
+#: includes/appointments/settings.php:211
+msgid "Document language"
+msgstr "Jazyk dokumentu"
+
+#: includes/appointments/settings.php:148
+msgid "Email Payments"
+msgstr "Platby e-mailem"
+
+#: includes/appointments/email-payment-import.php:179
+msgid "Email parser"
+msgstr "E-mailový analyzátor"
+
+#: includes/appointments/email-payment-import.php:50
+msgid "Email payment import is disabled."
+msgstr "Import e-mailových plateb je vypnutý."
+
+#: includes/appointments/email-payment-import.php:163
+msgid "Enabled"
+msgstr "Zapnuto"
+
+#: includes/appointments/email-payment-import.php:212
+msgid "Enter the IMAP server, username and password before importing."
+msgstr "Před importem zadejte server IMAP, uživatelské jméno a heslo."
+
+#: includes/appointments/email-payment-import.php:164
+msgid ""
+"Enter the connection details for the mailbox receiving your bank "
+"notifications."
+msgstr ""
+"Zadejte podrobnosti o připojení k poštovní schránce, která přijímá vaše "
+"bankovní oznámení."
+
+#: includes/appointments/email-payment-import.php:29
+msgid "Every 15 minutes"
+msgstr "Každých 15 minut"
+
+#: includes/appointments/email-payment-import.php:171
+msgid "Folder"
+msgstr "Složka"
+
+#: includes/appointments/settings.php:234
+msgid "Form surface"
+msgstr "Povrch formy"
+
+#: includes/appointments/settings.php:238
+msgid "Form width (px)"
+msgstr "Šířka formuláře (px)"
+
+#: includes/appointments/email-payment-import.php:181
+msgid "Generic reference labels"
+msgstr "Obecné referenční štítky"
+
+#: includes/appointments/email-payment-import.php:164
+msgid "IMAP connection"
+msgstr "připojení IMAP"
+
+#: includes/appointments/page-wizard.php:117
+msgid "If left unchecked, the page will be created as a draft."
+msgstr "Pokud volbu nezaškrtnete, stránka se vytvoří jako koncept."
+
+#: includes/appointments/email-payment-import.php:191
+msgid "Import behavior"
+msgstr "Chování importu"
+
+#: includes/appointments/email-payment-import.php:230
+msgid ""
+"Import complete: %1$d checked, %2$d paid, %3$d unmatched, %4$d ignored."
+msgstr ""
+"Import dokončen: %1$d zkontrolováno, %2$d zaplaceno, %3$d nepřiřazeno, %4$d "
+"ignorováno."
+
+#: includes/appointments/email-payment-import.php:197
+msgid "Import unread mail now"
+msgstr "Importovat nepřečtenou poštu"
+
+#: includes/appointments/email-payment-import.php:181
+msgid "International bank labels"
+msgstr "Mezinárodní bankovní štítky"
+
+#: includes/appointments/page-wizard.php:114
+msgid "Introduction and booking form"
+msgstr "Úvod a rezervační formulář"
+
+#: includes/appointments/page-wizard.php:116
+msgid "Introduction text"
+msgstr "Úvodní text"
+
+#: includes/appointments/settings.php:209
+msgid "Invoice and receipt number prefix"
+msgstr "Předčíslí čísla faktury a účtenky"
+
+#: includes/appointments/settings.php:146
+#: includes/appointments/settings.php:207
+msgid "Invoicing"
+msgstr "Fakturace"
+
+#: assets/appointments-block.js:71 includes/appointments/page-wizard.php:106
+msgid "Language"
+msgstr "Jazyk"
+
+#: includes/appointments/page-wizard.php:94
+msgid "Language and currency"
+msgstr "Jazyk a měna"
+
+#: includes/appointments/email-payment-import.php:199
+msgid "Last import"
+msgstr "Poslední import"
+
+#: assets/appointments-block.js:73
+msgid "Layout preset"
+msgstr "Přednastavené rozložení"
+
+#: includes/appointments/page-wizard.php:102
+msgid ""
+"Leave either option at its default to let visitors choose from all active "
+"providers or services."
+msgstr ""
+"Nechte kteroukoli možnost ve výchozím nastavení, aby si návštěvníci mohli "
+"vybrat ze všech aktivních poskytovatelů nebo služeb."
+
+#: assets/appointments-block.js:75
+msgid "Let customers choose who will serve them"
+msgstr "Nechte zákazníky vybrat si, kdo je bude obsluhovat"
+
+#: includes/appointments/email-payment-import.php:233
+msgid "Mailbox connection failed: %s"
+msgstr "Připojení ke schránce selhalo: %s"
+
+#: includes/appointments/email-payment-import.php:192
+msgid "Mark evaluated messages as read."
+msgstr "Označit vyhodnocené zprávy jako přečtené."
+
+#: includes/appointments/email-payment-import.php:193
+msgid "Maximum messages per run"
+msgstr "Maximální počet zpráv na běh"
+
+#: includes/appointments/email-payment-import.php:263
+msgid "No active bank-transfer appointment matches this number."
+msgstr "Tomuto číslu neodpovídá žádná aktivní schůzka bankovního převodu."
+
+#: includes/appointments/email-payment-import.php:205
+msgid "No email messages have been evaluated yet."
+msgstr "Dosud nebyly vyhodnoceny žádné e-mailové zprávy."
+
+#: includes/appointments/email-payment-import.php:89
+msgid ""
+"No payment reference was found. Adjust the templates or regular expressions."
+msgstr ""
+"Nebyla nalezena žádná platební reference. Upravte šablony nebo regulární "
+"výrazy."
+
+#: includes/appointments/email-payment-import.php:168
+msgid "None"
+msgstr "Žádné"
+
+#: includes/appointments/frontend.php:34
+msgid "Not available"
+msgstr "Není k dispozici"
+
+#: includes/appointments/email-payment-import.php:199
+msgid "Not run yet."
+msgstr "Zatím nespouštěno."
+
+#: includes/appointments/settings.php:210
+msgid "Number format"
+msgstr "Formát čísel"
+
+#: includes/appointments/admin.php:649
+msgid "Overtime request"
+msgstr "Žádost o přesčas"
+
+#: includes/appointments/page-wizard.php:95
+msgid "Page content"
+msgstr "Obsah stránky"
+
+#: includes/appointments/page-wizard.php:92
+msgid "Page creation progress"
+msgstr "Průběh vytvoření stránky"
+
+#: includes/appointments/page-wizard.php:99
+msgid "Page title"
+msgstr "Název stránky"
+
+#: includes/appointments/email-payment-import.php:88
+msgid "Parser found reference %1$s, amount %2$s, currency %3$s."
+msgstr "Analyzátorem nalezena reference %1$s, částka %2$s, měna %3$s."
+
+#: includes/appointments/email-payment-import.php:173
+msgid "Password / app password"
+msgstr "Heslo / heslo aplikace"
+
+#: includes/appointments/email-payment-import.php:195
+msgid "Paste a sample bank email to check which values the parser finds."
+msgstr ""
+"Vložte vzorový bankovní e-mail a zkontrolujte, které hodnoty analyzátor "
+"našel."
+
+#: includes/appointments/email-payment-import.php:271
+msgid ""
+"Payment amount or currency is missing or does not exactly match the "
+"appointment."
+msgstr "Částka platby nebo měna chybí nebo přesně neodpovídá schůzce."
+
+#: includes/appointments/booking.php:593
+msgid "Payment link unavailable"
+msgstr "Odkaz na platbu není k dispozici"
+
+#: includes/appointments/email-payment-import.php:279
+msgid "Payment matched and appointment marked paid."
+msgstr "Platba spárována a schůzka označena jako zaplacená."
+
+#: includes/appointments/admin.php:613
+msgid "Pending payment"
+msgstr "Čeká na platbu"
+
+#: includes/appointments/settings.php:210
+msgid "Placeholders: {prefix}, {id}, {yyyy}, {yy}, {mm}, {dd}."
+msgstr "Zástupné symboly: {prefix}, {id}, {yyyy}, {yy}, {mm}, {dd}."
+
+#: includes/appointments/booking.php:578
+msgid "Please try again in a moment."
+msgstr "Zkuste to prosím znovu za chvíli."
+
+#: includes/appointments/email-payment-import.php:167
+msgid "Port"
+msgstr "Port"
+
+#: includes/appointments/email-payment-import.php:203
+msgid "Processed"
+msgstr "Zpracováno"
+
+#: includes/appointments/settings.php:185
+msgid "Provider approval"
+msgstr "Souhlas poskytovatele"
+
+#: includes/appointments/page-wizard.php:117
+msgid "Publish the page immediately"
+msgstr "Publikovat stránku okamžitě"
+
+#: includes/appointments/email-payment-import.php:202
+msgid "Recent import results"
+msgstr "Nedávné výsledky importu"
+
+#: includes/appointments/email-payment-import.php:203
+msgid "Reference"
+msgstr "Reference"
+
+#: includes/appointments/email-payment-import.php:256
+msgid "Reference is not a valid appointment number."
+msgstr "Reference není platné číslo schůzky."
+
+#: includes/appointments/email-payment-import.php:186
+msgid "Reference pattern"
+msgstr "Referenční vzor"
+
+#: includes/appointments/admin.php:463
+msgid "Require my approval for every reservation"
+msgstr "Vyžadovat můj souhlas pro každou rezervaci"
+
+#: includes/appointments/settings.php:186
+msgid "Require provider approval for all new reservations by default"
+msgstr ""
+"Ve výchozím nastavení vyžadovat schválení poskytovatele pro všechny nové "
+"rezervace"
+
+#: includes/appointments/booking.php:571
+msgid "Reservation #%d for %s on %s at %s."
+msgstr "Rezervace # %d pro %s na %s na %s."
+
+#: includes/appointments/booking.php:594
+msgid ""
+"Reservation #%d was approved, but its checkout link could not be created."
+msgstr ""
+"Rezervace #%d byla schválena, ale nepodařilo se vytvořit její odkaz k "
+"pokladně."
+
+#: includes/appointments/email-payment-import.php:203
+msgid "Result"
+msgstr "Výsledek"
+
+#: includes/appointments/email-payment-import.php:196
+msgid "Sample message"
+msgstr "Ukázka zprávy"
+
+#: includes/appointments/email-payment-import.php:197
+msgid "Save settings"
+msgstr "Uložte nastavení"
+
+#: includes/appointments/email-payment-import.php:168
+msgid "Security"
+msgstr "Bezpečnost"
+
+#: includes/appointments/page-wizard.php:135
+msgid "Select a valid active provider."
+msgstr "Vyberte platného aktivního poskytovatele."
+
+#: includes/appointments/page-wizard.php:136
+msgid "Select an active service available from the chosen provider."
+msgstr "Vyberte aktivní službu dostupnou od zvoleného poskytovatele."
+
+#: includes/appointments/email-payment-import.php:203
+msgid "Sender"
+msgstr "Odesílatel"
+
+#: includes/appointments/email-payment-import.php:177
+msgid "Sender emails or domains, one per line"
+msgstr "E-maily nebo domény odesílatele, jeden na řádek"
+
+#: includes/appointments/email-payment-import.php:251
+msgid "Sender is not on the allowed list."
+msgstr "Odesílatel není na seznamu povolených."
+
+#: includes/appointments/email-payment-import.php:166
+msgid "Server"
+msgstr "Server"
+
+#: includes/appointments/page-wizard.php:105
+msgid "Set the form language and currency"
+msgstr "Nastavte jazyk formuláře a měnu"
+
+#: includes/appointments/settings.php:155
+msgid "Settings sections"
+msgstr "Sekce nastavení"
+
+#: assets/appointments-block.js:80
+msgid "Show provider mini profiles on available times"
+msgstr "Zobrazit mini profily poskytovatelů v dostupných časech"
+
+#: assets/appointments-block.js:20
+msgid "Standard width"
+msgstr "Standardní šířka"
+
+#: includes/appointments/page-wizard.php:112
+msgid "Starting layout"
+msgstr "Počáteční rozložení"
+
+#: includes/appointments/email-payment-import.php:173
+msgid "Stored; fill only to replace"
+msgstr "Uložené; plnit pouze pro výměnu"
+
+#: includes/appointments/email-payment-import.php:203
+msgid "Subject"
+msgstr "Předmět"
+
+#: includes/appointments/email-payment-import.php:195
+#: includes/appointments/email-payment-import.php:197
+msgid "Test parser"
+msgstr "Test parseru"
+
+#: includes/appointments/settings.php:234
+msgid "Text on accent color"
+msgstr "Text na zvýrazňující barvě"
+
+#: includes/appointments/email-payment-import.php:202
+msgid ""
+"The audit records parsed fields and outcomes; raw email content is not "
+"retained."
+msgstr ""
+"Audit zaznamenává analyzovaná pole a výsledky; nezpracovaný obsah e-mailů "
+"není zachován."
+
+#: assets/appointments-block.js:98
+msgid "The booking form will appear here on the published page."
+msgstr "Rezervační formulář se objeví zde na zveřejněné stránce."
+
+#: includes/appointments/admin.php:463
+msgid ""
+"The customer will receive a confirmation only after you approve the request "
+"by email."
+msgstr "Zákazník obdrží potvrzení až poté, co žádost schválíte emailem."
+
+#: includes/appointments/page-wizard.php:117
+msgid "The page will be created as a draft."
+msgstr "Stránka bude vytvořena jako koncept."
+
+#: includes/appointments/booking.php:547 includes/appointments/booking.php:598
+msgid ""
+"The provider approved reservation #%1$d for %2$s on %3$s at %4$s. Complete "
+"payment here: %5$s"
+msgstr ""
+"Poskytovatel schválil rezervaci # %1$d pro %2$s na %3$s na %4$s. Kompletní "
+"platbu zde: %5$s"
+
+#: includes/appointments/frontend.php:72
+msgid ""
+"The provider cannot receive approval requests right now. Please contact us "
+"to arrange this appointment."
+msgstr ""
+"Poskytovatel momentálně nemůže přijímat žádosti o schválení. Pro domluvení "
+"této schůzky nás prosím kontaktujte."
+
+#: includes/appointments/booking.php:587
+msgid ""
+"The provider could not accept reservation #%1$d for %2$s on %3$s at %4$s. "
+"Please choose another time."
+msgstr ""
+"Poskytovatel nemohl přijmout rezervaci č. %1$d pro %2$s na %3$s na %4$s. "
+"Vyberte prosím jiný čas."
+
+#: includes/appointments/frontend.php:73
+msgid ""
+"The provider could not be notified. Please try again later or contact us."
+msgstr ""
+"Poskytovateli se nepodařilo upozornit. Zkuste to znovu později nebo nás "
+"kontaktujte."
+
+#: includes/appointments/booking.php:595
+msgid ""
+"The request was approved, but the payment link could not be created. The "
+"site administrator has been notified."
+msgstr ""
+"Žádost byla schválena, ale platební odkaz se nepodařilo vytvořit. Správce "
+"stránek byl upozorněn."
+
+#: includes/appointments/booking.php:604
+msgid "The request was approved. The customer has been sent a confirmation."
+msgstr "Žádost byla schválena. Zákazníkovi bylo zasláno potvrzení."
+
+#: includes/appointments/booking.php:599
+msgid "The request was approved. The customer has been sent a payment link."
+msgstr "Žádost byla schválena. Zákazníkovi byl zaslán platební odkaz."
+
+#: includes/appointments/booking.php:588
+msgid "The request was declined. The customer has been notified."
+msgstr "Žádost byla zamítnuta. Zákazník byl upozorněn."
+
+#: includes/appointments/settings.php:232
+msgid ""
+"These settings change colors, corners and width of the public appointment "
+"form."
+msgstr "Tato nastavení mění barvy, rohy a šířku formuláře veřejné schůzky."
+
+#: includes/appointments/page-wizard.php:108
+msgid ""
+"These values are stored on the booking form block and can be changed later "
+"in the page editor."
+msgstr ""
+"Tyto hodnoty jsou uloženy v bloku rezervačního formuláře a lze je později "
+"změnit v editoru stránek."
+
+#: includes/appointments/booking.php:565 includes/appointments/booking.php:583
+msgid "This approval link is invalid or has already been used."
+msgstr "Tento odkaz na schválení je neplatný nebo již byl použit."
+
+#: includes/appointments/settings.php:187
+msgid ""
+"This can also be enabled separately for each provider. Overtime requests "
+"always require provider approval."
+msgstr ""
+"To lze také povolit samostatně pro každého poskytovatele. Žádosti o přesčasy"
+" vždy vyžadují souhlas poskytovatele."
+
+#: includes/appointments/booking.php:530
+msgid "This is an overtime request and needs your approval."
+msgstr "Toto je žádost o přesčas a vyžaduje váš souhlas."
+
+#: includes/appointments/settings.php:211
+msgid "Use reservation language"
+msgstr "Použijte jazyk rezervace"
+
+#: assets/appointments-block.js:48
+msgid "Use site language"
+msgstr "Použijte jazyk webu"
+
+#: includes/appointments/email-payment-import.php:172
+msgid "Username"
+msgstr "Uživatelské jméno"
+
+#: assets/appointments-block.js:30 assets/appointments-block.js:96
+msgid "Vachr Appointments"
+msgstr "Vachr schůzky"
+
+#: assets/appointments-block.js:22
+msgid "Wide"
+msgstr "Široký"
+
+#: includes/appointments/email-payment-import.php:163
+msgid ""
+"WordPress checks the mailbox every 15 minutes when this option is enabled."
+msgstr ""
+"Pokud je tato možnost povolena, WordPress kontroluje poštovní schránku "
+"každých 15 minut."
+
+#: includes/appointments/page-wizard.php:127
+msgid "You are not allowed to create pages."
+msgstr "Nemáte oprávnění vytvářet stránky."
+
+#: includes/appointments/booking.php:593
+msgid ""
+"Your appointment request #%d was approved, but the payment service could not"
+" create a payment link. Please contact us."
+msgstr ""
+"Vaše žádost o schůzku #%d byla schválena, ale platební služba nemohla "
+"vytvořit platební odkaz. Kontaktujte nás prosím."
+
+#: includes/appointments/booking.php:547 includes/appointments/booking.php:598
+msgid "Your appointment was approved — payment required"
+msgstr "Vaše schůzka byla schválena – nutná platba"
+
+#: includes/appointments/frontend.php:32
+msgid "Your provider"
+msgstr "Váš poskytovatel"
+
+#: includes/appointments/frontend.php:64
+msgid ""
+"Your reservation request was sent to the provider. You will receive an email"
+" after it is reviewed."
+msgstr ""
+"Váš požadavek na rezervaci byl odeslán poskytovateli. Po kontrole obdržíte "
+"e-mail."
+
+#: includes/appointments/email-payment-import.php:88
+msgid "not found"
+msgstr "nenalezeno"
+
+#: includes/appointments/admin.php:621
+msgid "Apply to dates"
+msgstr "Použít na termíny"
+
+#: includes/appointments/admin.php:604
+msgid "Bulk change"
+msgstr "Hromadná změna"
+
+#: includes/appointments/admin.php:618
+msgid "Bulk change overtime"
+msgstr "Hromadná změna přesčas"
+
+#: includes/appointments/admin.php:64 includes/appointments/admin.php:817
+msgid "Choose a date in the calendar."
+msgstr "Vyberte datum v kalendáři."
+
+#: includes/appointments/admin.php:621
+msgid "Choose a valid date range."
+msgstr "Vyberte platné časové období."
+
+#: includes/appointments/admin.php:64
+msgid "Choose an available time."
+msgstr "Vyberte dostupný čas."
+
+#: includes/appointments/admin.php:604
+msgid "Clear all"
+msgstr "Vymazat vše"
+
+#: includes/appointments/admin.php:604
+msgid "Clear overtime for every date?"
+msgstr "Vymazat přesčas pro každé rande?"
+
+#: includes/appointments/admin.php:819
+msgid "Close"
+msgstr "Zavřít"
+
+#: includes/appointments/admin.php:811
+msgid "Edit"
+msgstr "Upravit"
+
+#: includes/appointments/admin.php:816
+msgid "Edit reservation"
+msgstr "Upravit rezervaci"
+
+#: includes/appointments/admin.php:603
+msgid ""
+"For each date, enter extra hours before or after the provider’s usual "
+"working time. Leave both fields empty for dates without overtime. These "
+"dates follow the booking advance limit above."
+msgstr ""
+"Pro každé datum zadejte další hodiny před nebo po obvyklé pracovní době "
+"poskytovatele. Nechte obě pole prázdná pro data bez přesčasů. Tyto termíny "
+"se řídí výše uvedeným limitem rezervace předem."
+
+#: includes/appointments/admin.php:619
+msgid "From date"
+msgstr "Od data"
+
+#: includes/appointments/admin.php:613
+msgid "Hours after %s"
+msgstr "Hodiny po %s"
+
+#: includes/appointments/admin.php:620
+msgid "Hours after usual working time"
+msgstr "Hodiny po obvyklé pracovní době"
+
+#: includes/appointments/admin.php:611
+msgid "Hours before %s"
+msgstr "Hodiny před %s"
+
+#: includes/appointments/admin.php:620
+msgid "Hours before usual working time"
+msgstr "Hodiny před obvyklou pracovní dobou"
+
+#: includes/appointments/admin.php:810 includes/appointments/admin.php:818
+msgid "Internal note"
+msgstr "Interní poznámka"
+
+#: includes/appointments/admin.php:63
+msgid "Loading available times…"
+msgstr "Načítání dostupných časů…"
+
+#: includes/appointments/admin.php:63
+msgid "No available times on this day."
+msgstr "V tento den nejsou dostupné žádné časy."
+
+#: includes/appointments/admin.php:605
+msgid "No usual working hours on this date"
+msgstr "V tento den žádná obvyklá pracovní doba"
+
+#: includes/appointments/admin.php:597
+msgid ""
+"Optional. The amount is added for each started 30-minute block of an "
+"overtime appointment. Leave a currency empty or set it to 0 for no "
+"surcharge."
+msgstr ""
+"Volitelné. Částka se připočítává za každý započatý 30minutový blok "
+"přesčasové schůzky. Měnu ponechte prázdnou nebo ji nastavte na 0 bez "
+"příplatku."
+
+#: includes/appointments/frontend.php:38
+msgid "Overtime"
+msgstr "Přesčas"
+
+#: includes/appointments/admin.php:605
+msgid "Overtime by date"
+msgstr "Přesčas podle data"
+
+#: includes/appointments/admin.php:791 includes/appointments/booking.php:708
+#: includes/appointments/frontend.php:40
+msgid "Overtime surcharge"
+msgstr "Příplatek za přesčas"
+
+#: includes/appointments/admin.php:597
+msgid "Overtime surcharge per started 30 minutes of service"
+msgstr "Příplatek za přesčas za započatých 30 minut služby"
+
+#: includes/appointments/booking.php:498
+msgid "Overtime surcharge: %s"
+msgstr "Příplatek za přesčas: %s"
+
+#: includes/appointments/frontend.php:37
+msgid "Overtime times are available on this day"
+msgstr "V tento den jsou k dispozici přesčasové hodiny"
+
+#: includes/appointments/admin.php:819
+msgid "Save changes"
+msgstr "Uložte změny"
+
+#: includes/appointments/admin.php:94
+msgid ""
+"The changes could not be saved. Check the contact details and choose an "
+"available time."
+msgstr ""
+"Změny se nepodařilo uložit. Zkontrolujte kontaktní údaje a vyberte si "
+"dostupný čas."
+
+#: includes/appointments/frontend.php:39
+msgid ""
+"This is an overtime appointment. The provider must approve your request "
+"before it is confirmed."
+msgstr ""
+"Jedná se o termín přesčas. Poskytovatel musí vaši žádost před potvrzením "
+"schválit."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:42
+msgid "This overtime appointment has a surcharge of %s and needs provider approval before confirmation."
+msgstr "Tento přesčasový termín má příplatek %s a před potvrzením jej musí schválit poskytovatel."
+
+#: includes/appointments/admin.php:64
+msgid "This time is unavailable."
+msgstr "Tento čas je nedostupný."
+
+#: includes/appointments/admin.php:619
+msgid "To date"
+msgstr "K dnešnímu dni"
+
+#: includes/appointments/admin.php:596
+msgid ""
+"Turn this on for this provider, then add one or more extra time periods "
+"below. Every overtime request must be approved by you."
+msgstr ""
+"Zapněte toto pro tohoto poskytovatele a poté níže přidejte jedno nebo více "
+"dalších časových období. Každá žádost o přesčas musí být vámi schválena."
+
+#: includes/appointments/admin.php:844
+msgid "Custom fields"
+msgstr "Vlastní pole"
+
+#: includes/appointments/admin.php:65 includes/appointments/admin.php:844
+msgid "Add field"
+msgstr "Přidat pole"
+
+#: includes/appointments/admin.php:65
+msgid "Field name"
+msgstr "Název pole"
+
+#: includes/appointments/admin.php:65
+msgid "Value"
+msgstr "Hodnota"
+
+#: includes/appointments/settings.php:215
+msgid ""
+"Enter one field label per line. These optional fields appear in the booking "
+"form and are saved with each reservation."
+msgstr ""
+"Každé pole zadejte na samostatný řádek. Tato nepovinná pole se zobrazí v "
+"rezervačním formuláři a uloží se ke každé rezervaci."
+
+#: includes/appointments/admin.php:77
+msgid "Add option"
+msgstr "Přidat možnost"
+
+#: includes/appointments/admin.php:79
+msgid "Boolean (checkbox)"
+msgstr "Logická hodnota (zaškrtávací políčko)"
+
+#: includes/appointments/settings.php:300
+msgid ""
+"Choose each field type and translate its label and description into the "
+"configured content languages. Dropdown choices can also be translated."
+msgstr ""
+"U každého pole vyberte typ a přeložte jeho název a popis do nastavených "
+"jazyků obsahu. Přeložit lze také možnosti seznamu."
+
+#: includes/appointments/admin.php:79
+msgid "Dropdown"
+msgstr "Rozbalovací seznam"
+
+#: includes/appointments/admin.php:78
+msgid "Long text"
+msgstr "Dlouhý text"
+
+#: includes/appointments/admin.php:78
+msgid "Number"
+msgstr "Číslo"
+
+#: includes/appointments/admin.php:76
+msgid "Options"
+msgstr "Možnosti"
+
+#: includes/appointments/frontend.php:74
+msgid "Please check the custom field values."
+msgstr "Zkontrolujte hodnoty vlastních polí."
+
+#: includes/appointments/frontend.php:73
+msgid "Please complete the required custom fields."
+msgstr "Vyplňte povinná vlastní pole."
+
+#: includes/appointments/admin.php:76
+msgid "Required"
+msgstr "Povinné"
+
+#: includes/appointments/admin.php:78
+msgid "Text"
+msgstr "Text"
+
+#: includes/appointments/admin.php:76
+msgid "Type"
+msgstr "Typ"
+
+#: includes/appointments/admin.php:888
+msgid "Back to customers"
+msgstr "Zpět na klienty"
+
+#: includes/appointments/admin.php:900
+msgid "Contact card"
+msgstr "Kontaktní karta"
+
+#: includes/appointments/admin.php:888
+msgid "Customer not found."
+msgstr "Klient nebyl nalezen."
+
+#: includes/appointments/admin.php:44
+msgid "Customers"
+msgstr "Klienti"
+
+#: includes/appointments/admin.php:941
+msgid "Last appointment"
+msgstr "Poslední návštěva"
+
+#: includes/appointments/admin.php:936
+msgid "Name, email or phone"
+msgstr "Jméno, e-mail nebo telefon"
+
+#: includes/appointments/admin.php:938
+msgid "No customers found."
+msgstr "Nebyli nalezeni žádní klienti."
+
+#: includes/appointments/admin.php:910
+msgid "No preferred providers recorded."
+msgstr "Nejsou zaznamenáni žádní preferovaní poskytovatelé."
+
+#: includes/appointments/admin.php:914
+msgid "No reservations found for this customer."
+msgstr "Pro tohoto klienta nebyly nalezeny žádné rezervace."
+
+#: includes/appointments/admin.php:904
+msgid "Preferred providers"
+msgstr "Preferovaní poskytovatelé"
+
+#: includes/appointments/admin.php:907
+msgid "Provider no longer available"
+msgstr "Poskytovatel již není dostupný"
+
+#: includes/appointments/admin.php:5
+msgid "Reservation"
+msgstr "Rezervace"
+
+#: includes/appointments/admin.php:912
+msgid "Reservation history"
+msgstr "Historie rezervací"
+
+#: includes/appointments/admin.php:936
+msgid "Search customers"
+msgstr "Hledat klienty"
+
+#: includes/appointments/admin.php:930
+msgid "Upcoming reservations"
+msgstr "Nadcházející rezervace"
+
+#: includes/appointments/admin.php:931
+msgid "No upcoming reservations found for this customer."
+msgstr "Pro tohoto klienta nebyly nalezeny žádné nadcházející rezervace."
+
+#: includes/appointments/admin.php:933
+msgid "No past reservations found for this customer."
+msgstr "Pro tohoto klienta nebyly nalezeny žádné minulé rezervace."
+
+#: includes/appointments/admin.php:78
+msgid "Add time range"
+msgstr "Přidat časové rozmezí"
+
+#: includes/appointments/admin.php:1000
+msgid "Additional information"
+msgstr "Další informace"
+
+#: includes/appointments/admin.php:1015
+msgid "Archive customer"
+msgstr "Archivovat klienta"
+
+#: includes/appointments/admin.php:992
+msgid "Archived customer"
+msgstr "Archivovaný klient"
+
+#: includes/appointments/admin.php:1001
+msgid ""
+"Choose the days and time ranges when it is appropriate to contact this "
+"customer. With no ranges, there is no restriction."
+msgstr ""
+"Nastavte dny a časy, kdy je vhodné klienta kontaktovat. Bez nastavených "
+"rozmezí není kontaktování časově omezeno."
+
+#: includes/appointments/admin.php:1001
+msgid "Contact availability"
+msgstr "Dostupnost pro kontakt"
+
+#: includes/appointments/admin.php:962
+msgid ""
+"Could not save the customer. Check the email address and contact time "
+"ranges."
+msgstr ""
+"Klienta se nepodařilo uložit. Zkontrolujte e-mailovou adresu a časová "
+"rozmezí pro kontakt."
+
+#: includes/appointments/admin.php:960
+msgid "Customer archived."
+msgstr "Klient byl archivován."
+
+#: includes/appointments/admin.php:961
+msgid "Customer restored."
+msgstr "Klient byl obnoven."
+
+#: includes/appointments/admin.php:959
+msgid "Customer saved."
+msgstr "Klient byl uložen."
+
+#: includes/appointments/admin.php:717
+msgid "Day"
+msgstr "Den"
+
+#: includes/appointments/admin.php:1002
+msgid "End time"
+msgstr "Čas do"
+
+#: includes/appointments/admin.php:1015
+msgid "Restore customer"
+msgstr "Obnovit klienta"
+
+#: includes/appointments/admin.php:1012
+msgid "Save customer"
+msgstr "Uložit klienta"
+
+#: includes/appointments/admin.php:1052
+msgid "Show active customers"
+msgstr "Zobrazit aktivní klienty"
+
+#: includes/appointments/admin.php:1052
+msgid "Show archived customers"
+msgstr "Zobrazit archivované klienty"
+
+#: includes/appointments/admin.php:1002
+msgid "Start time"
+msgstr "Čas od"
+
+#: includes/appointments/admin.php:1001
+msgid "Times use the WordPress site timezone."
+msgstr "Časy se řídí časovým pásmem webu WordPress."
+
+#: includes/appointments/admin.php:1073
+msgid "Reservation priority"
+msgstr "Priorita rezervace"
+
+#: includes/appointments/admin.php:1073
+msgid "Urgent reservation"
+msgstr "Akutní rezervace"
+
+#: includes/appointments/admin.php:1073
+msgid ""
+"When this client is waiting for an available time, they are contacted before"
+" other people on the waiting list and have at least 60 minutes to confirm."
+msgstr ""
+"Pokud tento klient čeká na volný termín, bude osloven před ostatními na "
+"čekací listině a na potvrzení bude mít alespoň 60 minut."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:47 includes/appointments/admin.php:47
+#: includes/appointments/admin.php:1125 includes/appointments/frontend.php:76
+#: includes/appointments/settings.php:272
+#: includes/appointments/settings.php:363
+#: includes/appointments/waitlist.php:614
+msgid "Waiting list"
+msgstr "Čekací listina"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:72
+msgid "No customer found."
+msgstr "Žádný zákazník nenalezen."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:859
+msgid "Add a new service"
+msgstr "Přidat novou službu"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:863
+msgid "Delete service"
+msgstr "Smazat službu"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:870
+msgid "Save changes to this service?"
+msgstr "Uložit změny této služby?"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:876
+msgid "To"
+msgstr "Do"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:881
+msgid "Offer a waiting list"
+msgstr "Nabídnout čekací listinu"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:881
+msgid ""
+"When a time is taken, customers can wait for it (or for any time) and get an"
+" email with a confirmation link if it becomes free again."
+msgstr ""
+"Když je čas obsazen, mohou se zákazníci zapsat na čekací list (nebo na "
+"jakýkoli jiný čas) a obdrží e-mail s potvrzovacím odkazem, pokud se čas "
+"uvolní."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:987
+msgid "No customer record – link or complete the contact via Edit"
+msgstr "Žádný záznam zákazníka – propojte nebo doplňte kontakt přes Upravit"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:998
+msgid "Link to an existing customer"
+msgstr "Propojit s existujícím zákazníkem"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:998
+msgid "Search by name, email or phone…"
+msgstr "Hledat podle jména, e-mailu nebo telefonu…"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:998
+msgid ""
+"Replaces the contact details below with the chosen customer. Leave empty to "
+"keep or complete the details below – a reservation with only a name stays "
+"without a customer record until an email is added."
+msgstr ""
+"Nahrazuje kontaktní údaje níže vybraným zákazníkem. Nechte prázdné pro "
+"zachování nebo doplnění údajů níže – rezervace pouze se jménem zůstane bez "
+"záznamu zákazníka, dokud nebude přidán e-mail."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1050
+msgid "Restore this customer?"
+msgstr "Obnovit tohoto zákazníka?"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1050
+msgid "Archive this customer?"
+msgstr "Archivovat tohoto zákazníka?"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1056
+msgid "Save changes to this customer?"
+msgstr "Uložit změny tohoto zákazníka?"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1078
+msgid "— Choose provider —"
+msgstr "— Vyberte poskytovatele —"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1082
+msgid ""
+"The first provider is the most preferred. Change a provider with the "
+"dropdown, set the order with the number, or tick Remove."
+msgstr ""
+"První poskytovatel je nejpreferovanější. Změňte poskytovatele pomocí "
+"rozbalovací nabídky, nastavte pořadí číslem, nebo zaškrtněte Odebrat."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1083
+msgid "Order"
+msgstr "Pořadí"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1127
+msgid "This customer is not on any waiting list."
+msgstr "Tento zákazník není na žádném seznamu čekatelů."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1131 includes/appointments/waitlist.php:613
+msgid "Waiting"
+msgstr "Čekání"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1131 includes/appointments/waitlist.php:613
+msgid "Expired"
+msgstr "Expiroval"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1132 includes/appointments/frontend.php:88
+#: includes/appointments/waitlist.php:620
+msgid "Waiting for"
+msgstr "Čeká na"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1132 includes/appointments/waitlist.php:620
+msgid "Created"
+msgstr "Vytvořeno"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1135 includes/appointments/waitlist.php:624
+msgid "Any time"
+msgstr "Kdykoli"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1139 includes/appointments/waitlist.php:628
+msgid "Anyone"
+msgstr "Kdokoli"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:52
+msgid "Country calling code"
+msgstr "Telefonní kód země"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:53
+msgid "Other (custom)"
+msgstr "Jiné (vlastní)"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:54
+msgid "Search…"
+msgstr "Hledat…"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:55
+msgid "Choose a country"
+msgstr "Vyberte zemi"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:77
+msgid "This time is booked. Select it to join the waiting list. If it becomes available, we will email you a link to confirm the reservation."
+msgstr "Tento termín je obsazený. Kliknutím se přidáte na čekací listinu. Pokud se uvolní, pošleme vám odkaz k potvrzení rezervace."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:78
+msgid ""
+"Yes, I will wait for taken times and want to be notified if one becomes free"
+msgstr ""
+"Ano, budu čekat na obsazené časy a chci být upozorněn, pokud se některý "
+"uvolní"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:79
+msgid "I can come at any time – notify me about any free time"
+msgstr "Mohu přijít kdykoli – upozorněte mě na jakýkoli volný čas"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:80
+msgid ""
+"Choose the taken times you would wait for in the calendar above. You can "
+"pick several days and times."
+msgstr ""
+"Vyberte obsazené časy, na které byste čekali, v kalendáři výše. Můžete "
+"zvolit několik dní a časů."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:81
+msgid "Waiting list"
+msgstr "Čekací listina"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:82
+msgid "✓ Watching"
+msgstr "✓ Sledujete"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:83
+msgid "Times you are waiting for"
+msgstr "Časy, na které čekáte"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:85
+msgid "Continue to the waiting list"
+msgstr "Pokračovat na čekací listinu"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:86
+msgid "You cannot wait for more times."
+msgstr "Nemůžete čekat na více časů."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:87
+msgid "Any free time"
+msgstr "Jakýkoliv volný čas"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:89
+msgid "Join the waiting list"
+msgstr "Připojit se na čekací listinu"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:90
+msgid ""
+"You are on the waiting list. If one of the times becomes free, we will email"
+" you a link to confirm it. A confirmation of your waiting list entry was "
+"sent to your email."
+msgstr ""
+"Jste na čekací listině. Pokud se některý z časů uvolní, zašleme vám e-mail s"
+" odkazem k jeho potvrzení. Potvrzení vašeho zápisu na čekací listinu bylo "
+"zasláno na váš e-mail."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:96
+msgid "Please enter a valid phone number."
+msgstr "Zadejte prosím platné telefonní číslo."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:105
+msgid "One of the times is free now. Please book it instead of waiting."
+msgstr "Jeden z časů je nyní volný. Prosím, rezervujte jej místo čekání."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:106
+msgid "You selected too many times."
+msgstr "Vybrali jste příliš mnoho časů."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:107
+msgid "Choose at least one time or select any time."
+msgstr "Vyberte alespoň jeden čas nebo vyberte jakýkoli čas."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:108
+msgid "The waiting list is not available for this service."
+msgstr "Čekací listina není pro tuto službu k dispozici."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:139
+msgid "Reserve for a customer"
+msgstr "Rezervovat pro zákazníka"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:141
+msgid "Search customer by name, email or phone…"
+msgstr "Hledat zákazníka podle jména, e-mailu nebo telefonu…"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:142
+msgid "No customer found – fill in the name below."
+msgstr "Žádný zákazník nenalezen – vyplňte níže jméno."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:143
+msgid ""
+"Or just a name (the contact can be completed or linked to a customer later)"
+msgstr ""
+"Nebo jen jméno (kontakt může být později doplněn nebo propojen se "
+"zákazníkem)"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:144
+msgid "Send a confirmation email to the customer"
+msgstr "Odeslat zákazníkovi potvrzovací e-mail"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:145
+msgid "The reservation was saved."
+msgstr "Rezervace byla uložena."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:146
+msgid "Make another reservation"
+msgstr "Vytvořit další rezervaci"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:147
+msgid "Choose a customer or fill in a name."
+msgstr "Vyberte zákazníka nebo zadejte jméno."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:364
+msgid ""
+"When a time is taken, customers can join a waiting list. If the time is "
+"freed, they get an email with a confirmation link. The waiting list is "
+"switched on or off for each service on the Services page."
+msgstr ""
+"Když je čas obsazen, mohou se zákazníci přihlásit na čekací listinu. Pokud "
+"se čas uvolní, obdrží e-mail s potvrzovacím odkazem. Čekací listina je pro "
+"každou službu na stránce Služby zapnuta nebo vypnuta."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:366
+msgid "Notification mode"
+msgstr "Režim oznámení"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:367
+msgid ""
+"One after another: the next person is notified when the previous one does "
+"not confirm in time"
+msgstr ""
+"Jeden po druhém: další osoba je oznámena, když předchozí osoba nepotvrdí "
+"včas"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:368
+msgid ""
+"All at once: everyone waiting for the time is notified, the first to confirm"
+" gets it"
+msgstr ""
+"Všichni najednou: všichni čekající na čas jsou oznámeni, první, kdo potvrdí,"
+" ho získá"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:370
+msgid "Confirmation time (minutes)"
+msgstr "Čas pro potvrzení (minuty)"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:372
+msgid ""
+"How long the confirmation link stays valid. In one-after-another mode the "
+"next person is notified after this time."
+msgstr ""
+"Jak dlouho je potvrzovací odkaz platný. V režimu jeden po druhém je další "
+"osoba oznámena po této době."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:374
+msgid "People notified at once per time"
+msgstr "Počet osob oznámených najednou"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:376
+msgid "Only for all-at-once mode. 0 means everyone waiting."
+msgstr "Pouze pro režim všichni najednou. 0 znamená všechny čekající."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:378
+msgid "Keep a waiting list entry for (days)"
+msgstr "Uchovat zápis na čekací listinu po (dny)"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:381
+msgid "Maximum times per entry"
+msgstr "Maximální počet časů na jeden zápis"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:383
+msgid "How many occupied times one customer can wait for."
+msgstr "Kolik obsazených časů může jeden zákazník čekat."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/staff.php:28
+msgid "Appointment staff"
+msgstr "Personál pro objednávání"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/staff.php:97
+msgid "You are not allowed to book appointments for customers."
+msgstr "Není vám dovoleno rezervovat schůzky pro zákazníky."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/staff.php:97
+msgid "Please log in to book appointments for customers."
+msgstr "Prosím, přihlaste se k rezervaci schůzek pro zákazníky."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/staff.php:97
+msgid "Log in"
+msgstr "Přihlásit se"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:52
+msgid "Every 5 minutes"
+msgstr "Každých 5 minut"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:182
+msgid "You are on the waiting list."
+msgstr "Jste na čekací listině."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:186
+msgid "You are waiting for: any free time of this service"
+msgstr "Čekáte na: jakýkoli volný čas této služby"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:188
+msgid "You are waiting for these times:"
+msgstr "Čekáte na tyto časy:"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:192
+msgid ""
+"If one of these times becomes free, we will send you an email with a link to"
+" confirm the reservation."
+msgstr ""
+"Pokud se jeden z těchto časů uvolní, pošleme vám e-mail s odkazem na "
+"potvrzení rezervace."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:194
+msgid "Your waiting list entry stays active for %d days."
+msgstr "Váš zápis na čekací listině zůstává aktivní po dobu %d dní."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:196
+msgid "Waiting list: %s"
+msgstr "Čekací listina: %s"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:378
+msgid "Good news! A time you were waiting for is available."
+msgstr "Dobrá zpráva! Čas, na který jste čekali, je k dispozici."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:386
+msgid "Open this link and confirm the reservation:"
+msgstr "Otevřete tento odkaz a potvrďte rezervaci:"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:390
+msgid ""
+"The link is valid for %d minutes. The time goes to the first person who "
+"confirms it, so it may already be gone when you open the link."
+msgstr ""
+"Odkaz je platný po dobu %d minut. Čas je určen první osobě, která ho "
+"potvrdí, takže když odkaz otevřete, může být již pryč."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:393
+msgid "A time is available: %s"
+msgstr "Je k dispozici čas: %s"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:446
+msgid "Sorry, this time is no longer available"
+msgstr "Omlouváme se, tento čas již není k dispozici"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:446
+msgid ""
+"Sorry, the time was already taken or the confirmation link has expired. You "
+"stay on the waiting list for your other times and we will let you know if "
+"another one becomes free."
+msgstr ""
+"Omlouváme se, čas již byl zabran nebo odkaz na potvrzení vypršel. Zůstáváte "
+"na čekací listině pro vaše ostatní časy a budeme vás informovat, pokud se "
+"uvolní jiný."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:466
+msgid "This link is invalid."
+msgstr "Tento odkaz je neplatný."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:479
+#: includes/appointments/waitlist.php:586
+msgid "Reservation confirmed"
+msgstr "Rezervace potvrzena"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:479
+msgid ""
+"This time is already reserved for you. Check your email for the "
+"confirmation."
+msgstr ""
+"Tento čas je již pro vás rezervován. Zkontrolujte svůj e-mail pro potvrzení."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:505
+msgid "The time goes to the first person who confirms it."
+msgstr "Čas je určen první osobě, která ho potvrdí."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:514
+msgid "Confirm reservation"
+msgstr "Potvrdit rezervaci"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:515
+msgid "No, thanks"
+msgstr "Ne, děkuji"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:516
+msgid "Remove me from the waiting list"
+msgstr "Odstranit mě ze seznamu čekatelů"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:517
+msgid "Confirm your reservation"
+msgstr "Potvrďte svou rezervaci"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:542
+msgid "You were removed from the waiting list"
+msgstr "Byli jste odstraněni ze seznamu čekatelů"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:542
+msgid "Thank you for letting us know"
+msgstr "Děkujeme, že jste nás informovali"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:542
+msgid "We will not send you any more offers for this entry."
+msgstr "Neposíláme vám již žádné další nabídky pro tento záznam."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:542
+msgid ""
+"The time was passed on. You stay on the waiting list for your other times."
+msgstr "Čas uplynul. Zůstáváte na čekací listině pro vaše ostatní časy."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:584
+msgid "Receipt and payment details"
+msgstr "Příjem a údaje o platbě"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:615
+msgid "Entry removed."
+msgstr "Záznam odstraněn."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:617
+msgid "Nobody is waiting yet."
+msgstr "Zatím nikdo nečeká."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:620
+msgid "Offers sent"
+msgstr "Nabídky odeslány"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:630
+msgid "Remove this waiting list entry?"
+msgstr "Odstranit tento záznam z čekací listiny?"
+
+#. Machine translation; review by a native speaker.
+#: assets/appointments-block.js:94
+msgid "Ask for the customer country"
+msgstr "Zeptejte se na zemi zákazníka"
+
+#. Machine translation; review by a native speaker.
+#: assets/appointments-block.js:99
+msgid "Ask for the customer street"
+msgstr "Zeptejte se na ulici zákazníka"
+
+#. Machine translation; review by a native speaker.
+#: assets/appointments-block.js:104
+msgid "Ask for the customer language"
+msgstr "Zeptejte se na jazyk zákazníka"
+
+#. Machine translation; review by a native speaker.
+#: assets/appointments-block.js:109
+msgid "Phone is required"
+msgstr "Telefon je povinný"
+
+#. Machine translation; review by a native speaker.
+#: assets/appointments-block.js:114
+msgid "Street is required"
+msgstr "Ulice je povinná"
+
+#. Machine translation; review by a native speaker.
+#: assets/appointments-block.js:120
+msgid "Country is required"
+msgstr "Země je povinná"
+
+#. Machine translation; review by a native speaker.
+#: assets/appointments-block.js:126
+msgid "Language is required"
+msgstr "Jazyk je povinný"
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:789
+msgid "Paid overtime booking mode"
+msgstr "Režim placených přesčasů"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:790
+msgid "Standard: charge only for the appointment"
+msgstr "Standardní: příplatek jen za rezervovaný termín"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:790
+msgid "Fill overtime from the earliest time"
+msgstr "Obsazovat přesčas od nejdřívějšího času"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:790
+msgid "Charge for unfilled overtime before the appointment"
+msgstr "Účtovat neobsazený přesčas před termínem"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:793
+msgid "In the unfilled-time mode, add the surcharge for each unfilled 30-minute overtime block before the appointment."
+msgstr "V režimu neobsazeného času se před termín připočítá příplatek za každou započatou 30minutovou neobsazenou přesčasovou dobu."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:794
+msgid "Maximum gap between paid overtime appointments (minutes)"
+msgstr "Maximální mezera mezi placenými přesčasy (minuty)"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:794
+msgid "Used by the earliest-time mode. Default: 30 minutes."
+msgstr "Používá se při obsazování od nejdřívějšího času. Výchozí hodnota: 30 minut."
+
+#: includes/appointments/payments
+msgid "Default bank parser"
+msgstr "Výchozí parser banky"
+
+#: includes/appointments/payments
+msgid "Add a bank profile before testing the parser."
+msgstr "Před testem parseru přidejte profil banky."
+
+#: includes/appointments/payments
+msgid "Bank profile %d"
+msgstr "Profil banky %d"
+
+#: includes/appointments/payments
+msgid "Profile name"
+msgstr "Název profilu"
+
+#: includes/appointments/payments
+msgid "Allowed sender emails or domains, one per line"
+msgstr "Povolené e-maily nebo domény odesílatelů, jeden na řádek"
+
+#: includes/appointments/payments
+msgid "Reference templates"
+msgstr "Šablony reference"
+
+#: includes/appointments/payments
+msgid "One pattern per line with delimiters. Capture the values as (?<reference>...), (?<amount>...) and (?<currency>...). Amounts such as 1 234,50 and 1,234.50 and symbols such as €89.00 are recognised automatically."
+msgstr "Jeden vzor na řádek včetně oddělovačů. Hodnoty zachyťte jako (?<reference>...), (?<amount>...) a (?<currency>...). Částky jako 1 234,50 a 1,234.50 i symboly jako €89.00 se rozpoznají automaticky."
+
+#: includes/appointments/payments
+msgid "Bank parser profiles"
+msgstr "Profily parseru bank"
+
+#: includes/appointments/payments
+msgid "Create one profile per bank. The sender address selects the profile, which has its own reference, amount and currency patterns. Automatic imports need at least one profile with an allowed sender."
+msgstr "Vytvořte jeden profil pro každou banku. Profil se vybere podle adresy odesílatele a má vlastní vzory pro referenci, částku a měnu. Automatický import vyžaduje alespoň jeden profil s povoleným odesílatelem."
+
+#: includes/appointments/payments
+msgid "Add bank profile"
+msgstr "Přidat profil banky"
+
+#: includes/appointments/payments
+msgid "Bank profile"
+msgstr "Profil banky"
+
+#: includes/appointments/payments
+msgid "Add a bank profile with an allowed sender address or domain before importing payments."
+msgstr "Před importem plateb přidejte profil banky s povolenou adresou nebo doménou odesílatele."
+
+#: includes/appointments/payments
+msgid "Sender matches more than one bank profile."
+msgstr "Odesílatel odpovídá více profilům banky."
+
+#: includes/appointments/payments
+msgid "Payment amount or currency is missing or does not exactly match the appointment."
+msgstr "Částka nebo měna platby chybí nebo přesně neodpovídá termínu."
+
+#: includes/appointments/payments
+msgid "The IBAN %s has an invalid check digit. No QR code will be shown for it."
+msgstr "IBAN %s má neplatnou kontrolní číslici. Pro něj se nezobrazí QR kód."
+
+#: includes/appointments/payments
+msgid "Account holder"
+msgstr "Majitel účtu"
+
+#: includes/appointments/payments
+msgid "IBAN"
+msgstr "IBAN"
+
+#: includes/appointments/payments
+msgid "BIC / SWIFT"
+msgstr "BIC / SWIFT"
+
+#: includes/appointments/payments
+msgid "Account number"
+msgstr "Číslo účtu"
+
+#: includes/appointments/payments
+msgid "Variable symbol / reference"
+msgstr "Variabilní symbol / reference"
+
+#: includes/appointments/payments
+msgid "Bank account"
+msgstr "Bankovní účet"
+
+#: includes/appointments/payments
+msgid "All"
+msgstr "Všechny"
+
+#: includes/appointments/payments
+msgid "IBAN / account number"
+msgstr "IBAN / číslo účtu"
+
+#: includes/appointments/payments
+msgid "Bank transfer instructions by language"
+msgstr "Pokyny k bankovnímu převodu podle jazyka"
+
+#: includes/appointments/payments
+msgid "Shown to the customer after choosing a bank transfer. Leave all texts empty to generate the instructions from the account. Placeholders: {holder} {iban} {account_number} {bic} {amount} {currency} {reference}."
+msgstr "Zobrazí se zákazníkovi po výběru bankovního převodu. Pokud všechna pole necháte prázdná, pokyny se vygenerují z účtu. Zástupné znaky: {holder} {iban} {account_number} {bic} {amount} {currency} {reference}."
+
+#: includes/appointments/payments
+msgid "Default text (languages without their own text)"
+msgstr "Výchozí text (jazyky bez vlastního textu)"
+
+#: includes/appointments/payments
+msgid "Bank accounts"
+msgstr "Bankovní účet"
+
+#: includes/appointments/payments
+msgid "Add one account per currency. An account without a currency is used for every currency that has no account of its own. The QR code format follows the country of the IBAN and the currency: CZ (Czech QR payment), SK + EUR (PAY by square), CH/LI + CHF or EUR (Swiss QR-bill) and other SEPA countries + EUR (EPC QR). The Swiss QR-bill also needs the supplier address on the Invoicing tab."
+msgstr "Přidejte jeden účet pro každou měnu. Účet bez měny se použije pro každou měnu, která nemá vlastní účet. Formát QR kódu se řídí zemí IBANu a měnou: CZ (české QR platby), SK + EUR (PAY by square), CH/LI + CHF nebo EUR (Swiss QR-bill) a ostatní země SEPA + EUR (EPC QR). Swiss QR-bill navíc vyžaduje adresu dodavatele na kartě Fakturace."
+
+#: includes/appointments/payments
+msgid "Add bank account"
+msgstr "Přidat bankovní účet"
+
+#: includes/appointments/booking.php
+msgid "Reservation awaiting confirmation: %s"
+msgstr "Rezervace čeká na potvrzení: %s"
+
+#: includes/appointments/booking.php
+msgid "Thank you for your reservation request."
+msgstr "Děkujeme za vaši žádost o rezervaci."
+
+#: includes/appointments/booking.php
+msgid "Your reservation is waiting for the provider to confirm or decline it. We will email you as soon as they decide."
+msgstr "Vaše rezervace čeká na potvrzení nebo zamítnutí poskytovatelem. Hned jak se rozhodne, pošleme vám e-mail."
+
+#: includes/appointments/booking.php
+msgid "Follow the status on your reservation page: %s"
+msgstr "Stav sledujte na stránce své rezervace: %s"

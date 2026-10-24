@@ -1,0 +1,2621 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Vachr Appointments 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-10 00:00+0200\n"
+"PO-Revision-Date: 2026-10-10 00:00+0200\n"
+"Language-Team: ja\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Vachr Appointments catalog migration\n"
+
+msgid "1. Choose a service"
+msgstr "1. サービスを選択する"
+
+msgid "2. Choose who will serve you"
+msgstr "2. サービスを提供する人を選択する"
+
+msgid "3. Choose a day"
+msgstr "3. 日を選択してください"
+
+msgid "4. Choose a time"
+msgstr "4. 時間を選択します"
+
+msgid "5. Your details"
+msgstr "5.あなたの詳細"
+
+msgid "Active"
+msgstr "有効"
+
+msgid "Add a new service instead"
+msgstr "代わりに新しいサービスを追加してください"
+
+msgid "Add at least one working time, otherwise nobody can book."
+msgstr "少なくとも 1 つの作業時間を追加してください。そうしないと誰も予約できません。"
+
+msgid "Add provider"
+msgstr "プロバイダーの追加"
+
+msgid "Add service"
+msgstr "サービスの追加"
+
+msgid "Add start time"
+msgstr "開始時刻を追加"
+
+msgid "Add working time"
+msgstr "作業時間を追加する"
+
+msgid "All providers"
+msgstr "すべてのプロバイダー"
+
+msgid "All services"
+msgstr "すべてのサービス"
+
+msgid "Amount"
+msgstr "金額"
+
+msgid "Any payment"
+msgstr "任意の支払い"
+
+msgid "Any status"
+msgstr "あらゆるステータス"
+
+msgid "Anyone available"
+msgstr "誰でも利用可能"
+
+msgid "Appointment reservations"
+msgstr "予約"
+
+msgid "Appointments"
+msgstr "予約"
+
+msgid "Appointments settings"
+msgstr "予定の設定"
+
+msgid "Back to all providers"
+msgstr "すべてのプロバイダーに戻る"
+
+msgid "Bank account / IBAN"
+msgstr "銀行口座 / IBAN"
+
+msgid "Bank transfer"
+msgstr "銀行振込"
+
+msgid "Bank transfer (QR)"
+msgstr "銀行振込 (QR)"
+
+msgid "Bank transfer (with QR code)"
+msgstr "銀行振込（QRコード付き）"
+
+msgid "Bank transfer instructions"
+msgstr "銀行振込のご案内"
+
+msgid "Base currency"
+msgstr "基本通貨"
+
+msgid "Basic information"
+msgstr "基本情報"
+
+msgid "Book at most this many days ahead (0 = no limit)"
+msgstr "最大でもこの何日前まで予約できます (0 = 制限なし)"
+
+msgid "Calendar"
+msgstr "カレンダー"
+
+msgid "Calendar rules"
+msgstr "カレンダーのルール"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Cash on the spot"
+msgstr "現地で現金払い"
+
+msgid "Choose how customers can pay for this provider's services."
+msgstr "顧客がこのプロバイダーのサービスに対して支払う方法を選択します。"
+
+msgid ""
+"Choose how customers pick a time and set the pause between reservations."
+msgstr "顧客が時間を選択し、予約間の一時停止を設定する方法を選択します。"
+
+msgid ""
+"Choose which services this provider performs, how long they take and when "
+"during the day."
+msgstr "このプロバイダーが実行するサービス、所要時間、日中のいつを選択します。"
+
+msgid "City"
+msgstr "市区町村"
+
+msgid "Cleanup"
+msgstr "クリーンアップ"
+
+msgid "Cleanup after (min)"
+msgstr "クリーンアップ後の時間 (分)"
+
+msgid "Cleanup after (minutes)"
+msgstr "(分) 後のクリーンアップ"
+
+msgid "Comma-separated ISO codes, for example EUR,CZK."
+msgstr "カンマ区切りの ISO コード (EUR、CZK など)。"
+
+msgid "Comma-separated two-letter codes used for provider and service text."
+msgstr "プロバイダーおよびサービス テキストに使用されるカンマ区切りの 2 文字のコード。"
+
+msgid "Company ID"
+msgstr "会社ID"
+
+msgid "Company ID label"
+msgstr "企業IDラベル"
+
+msgid "Confirm"
+msgstr "確定"
+
+msgid "Content languages"
+msgstr "コンテンツ言語"
+
+msgid "Country"
+msgstr "国"
+
+msgid "Create a new service"
+msgstr "新しいサービスを作成する"
+
+msgid "Currencies"
+msgstr "通貨"
+
+msgid "Customer"
+msgstr "顧客"
+
+msgid "Date"
+msgstr "日付"
+
+msgid "Days"
+msgstr "日数"
+
+msgid "Days off and time off"
+msgstr "休日と休暇"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "Delete this provider?"
+msgstr "このプロバイダーを削除しますか?"
+
+msgid "Delete this service?"
+msgstr "このサービスを削除しますか?"
+
+msgid "Description"
+msgstr "説明"
+
+msgid "Done."
+msgstr "完了しました。"
+
+msgid "Duration"
+msgstr "期間"
+
+msgid "Duration (min)"
+msgstr "継続時間 (分)"
+
+msgid "Duration (minutes)"
+msgstr "継続時間 (分)"
+
+msgid "Edit provider"
+msgstr "プロバイダーの編集"
+
+msgid "Edit service"
+msgstr "サービスの編集"
+
+msgid ""
+"Either way, the length of the chosen service decides how long the time is "
+"blocked, and one provider can never be booked twice at the same time."
+msgstr "いずれの場合も、選択したサービスの長さによってブロックされる時間が決まり、1 つのプロバイダーを同時に 2 回予約することはできません。"
+
+msgid "Email"
+msgstr "メールアドレス"
+
+msgid "Email for new reservations (optional)"
+msgstr "新規予約のメール (オプション)"
+
+msgid "Enter a name before adding the item."
+msgstr "項目を追加する前に名前を入力します。"
+
+msgid "Enter the provider name."
+msgstr "プロバイダー名を入力します。"
+
+msgid ""
+"Every working time needs a start, an end after it (when shown) and at least "
+"one weekday."
+msgstr "すべての作業時間には、開始日とその後の終了日 (表示されている場合)、および少なくとも 1 つの平日が必要です。"
+
+msgid "Filter"
+msgstr "フィルター"
+
+msgid "First name"
+msgstr "名"
+
+msgid "Fixed start times"
+msgstr "固定開始時間"
+
+msgid "Fixed start times – only the times I list"
+msgstr "固定開始時間 - 私がリストした時間のみ"
+
+msgid "Free choice – any time inside the working hours"
+msgstr "自由選択 - 勤務時間内であればいつでも"
+
+msgid "Free choice, every %d min"
+msgstr "自由選択、%d 分ごと"
+
+msgid "From"
+msgstr "開始"
+
+msgid "General"
+msgstr "ĺ…¨č¬"
+
+msgid "How do customers choose a time?"
+msgstr "顧客はどのように時間を選択しますか?"
+
+msgid ""
+"I agree with the processing of my personal data for the purpose of this "
+"reservation."
+msgstr "この予約の目的で私の個人データが処理されることに同意します。"
+
+msgid "Inactive"
+msgstr "無効"
+
+msgid "It has reservations, so it was deactivated instead of deleted."
+msgstr "予約があるため、削除ではなく無効化されました。"
+
+msgid "Item"
+msgstr "項目"
+
+msgid ""
+"Kept free after every reservation, on top of the cleanup time of the "
+"service."
+msgstr "サービスの清掃時間に加え、予約後は無料でご利用いただけます。"
+
+msgid "Last name"
+msgstr "姓"
+
+msgid ""
+"Leave a currency empty to not offer the service in it; enter 0 for a free "
+"service."
+msgstr "サービスを提供しない場合は、通貨を空のままにしておきます。無料サービスの場合は 0 を入力します。"
+
+msgid ""
+"List the times at which a reservation can start. Longer services simply "
+"block the following start times."
+msgstr "予約を開始できる時間を列挙します。サービスが長いと、単純に次の開始時間がブロックされます。"
+
+msgid "Loading…"
+msgstr "読み込み中…"
+
+msgid "Manage services"
+msgstr "サービスの管理"
+
+msgid "Mark paid"
+msgstr "支払い済みにする"
+
+msgid "Minimum notice (hours)"
+msgstr "最短予約受付時間（時間前）"
+
+msgid "Minimum pause between reservations (minutes)"
+msgstr "予約間の最小休止時間 (分)"
+
+msgid "Mollie API key"
+msgstr "モリー API キー"
+
+msgid "Name"
+msgstr "ĺŤç§°"
+
+msgid "Name or email"
+msgstr "名前またはメールアドレス"
+
+msgid "Name the provider, add a short description and translations."
+msgstr "プロバイダーに名前を付け、短い説明と翻訳を追加します。"
+
+msgid "New appointment: %s"
+msgstr "新しい予定: %s"
+
+msgid "Next month"
+msgstr "次の月"
+
+msgid "Next step"
+msgstr "次のステップ"
+
+msgid ""
+"No bookable services found. Add a provider with at least one service and "
+"working hours."
+msgstr "予約可能なサービスは見つかりませんでした。少なくとも 1 つのサービスと稼働時間を備えたプロバイダーを追加します。"
+
+msgid "No free times on this day."
+msgstr "この日はフリータイムはありません。"
+
+msgid ""
+"No providers yet. A provider is a person with their own calendar, for "
+"example a hairdresser or a masseur."
+msgstr "まだプロバイダーがありません。プロバイダーとは、美容師やマッサージ師など、独自のカレンダーを持つ人です。"
+
+msgid "No reservations found."
+msgstr "予約が見つかりませんでした。"
+
+msgid "No services defined yet. Create the first one below."
+msgstr "まだサービスが定義されていません。以下の最初のものを作成します。"
+
+msgid "No services yet."
+msgstr "まだサービスはありません。"
+
+msgid "Note"
+msgstr "ĺ‚™č€"
+
+msgid ""
+"Offered start times are this far apart, e.g. 15 gives 9:00, 9:15, 9:30…"
+msgstr "提供された開始時間はこれほど離れています。例: 15 は 9:00、9:15、9:30…を表します。"
+
+msgid ""
+"One per line: a date (YYYY-MM-DD), a range (YYYY-MM-DD..YYYY-MM-DD) or part "
+"of a day (YYYY-MM-DD HH:MM-HH:MM). Nothing can be booked then."
+msgstr ""
+"1 行に 1 つ: 日付 (YYYY-MM-DD)、範囲 (YYYY-MM-DD..YYYY-MM-DD)、または 1 日の一部 (YYYY-MM-DD"
+" HH:MM-HH:MM)。それでは何も予約できません。"
+
+msgid "Online (card via Stripe/Mollie)"
+msgstr "オンライン（Stripe/Mollie経由のカード）"
+
+msgid ""
+"Online and bank transfer are offered only when configured under Bookings -> "
+"Settings -> Payments. Free services need no payment."
+msgstr ""
+"オンラインおよび銀行振込は、「予約」→「設定」→「支払い」で設定されている場合にのみ提供されます。無料サービスには支払いの必要はありません。"
+
+msgid "Only from"
+msgstr "からのみ"
+
+msgid "Optional attributes: service=\"2\" language=\"cs\" currency=\"CZK\"."
+msgstr "オプションの属性: service=\"2\" language=\"cs\"通貨=\"CZK\"。"
+
+msgid "Optional name and description per language"
+msgstr "言語ごとのオプションの名前と説明"
+
+msgid "Overbooked appointment: reservation #%d"
+msgstr "オーバーブッキングされた予約: 予約 #%d"
+
+msgid "Overbooked – refund or reschedule"
+msgstr "定員超過 – 返金または日程変更"
+
+msgid "Paid"
+msgstr "支払い済み"
+
+msgid "Pay online by card"
+msgstr "カードでオンライン決済"
+
+msgid "Payment"
+msgstr "支払い"
+
+msgid "Payment in cash on the spot."
+msgstr "現地で現金でお支払いください。"
+
+msgid "Payment method"
+msgstr "お支払い方法"
+
+msgid "Payment received. Thank you!"
+msgstr "お支払いを確認しました。ありがとうございます。"
+
+msgid "Payment reference"
+msgstr "支払い参照番号"
+
+msgid "Payment reference: %s"
+msgstr "支払い参照番号: %s"
+
+msgid "Payments"
+msgstr "支払い"
+
+msgid "Permission denied."
+msgstr "権限がありません。"
+
+msgid "Phone"
+msgstr "電話番号"
+
+msgid "Photo URL (optional)"
+msgstr "写真のURL（オプション）"
+
+msgid "Please accept the consent."
+msgstr "同意してください。"
+
+msgid "Please choose a payment method."
+msgstr "お支払い方法を選択してください。"
+
+msgid "Please complete the provider setup"
+msgstr "プロバイダーのセットアップを完了してください"
+
+msgid "Please fill in your name and a valid email."
+msgstr "お名前と有効なメールアドレスを入力してください。"
+
+msgid "Please pay by bank transfer:"
+msgstr "銀行振込でお支払いください:"
+
+msgid "Postal code"
+msgstr "郵便番号"
+
+msgid "Postal code and city"
+msgstr "郵便番号と都市"
+
+msgid "Previous month"
+msgstr "前の月"
+
+msgid "Previous step"
+msgstr "前のステップ"
+
+msgid "Price"
+msgstr "価格"
+
+msgid "Price %s"
+msgstr "価格%s"
+
+msgid "Print"
+msgstr "印刷"
+
+msgid "Proforma invoice"
+msgstr "プロフォーマ請求書"
+
+msgid "Provider"
+msgstr "プロバイダー"
+
+msgid "Provider setup"
+msgstr "プロバイダーのセットアップ"
+
+msgid "Providers"
+msgstr "プロバイダー"
+
+msgid "Receipt"
+msgstr "領収書"
+
+msgid "Receipt and payment details: %s"
+msgstr "領収書とお支払い情報: %s"
+
+msgid "Receipt details"
+msgstr "領収書の詳細"
+
+msgid "Receipt number prefix"
+msgstr "受付番号プレフィックス"
+
+msgid "Redirecting to the payment gateway…"
+msgstr "決済ページに移動しています…"
+
+msgid "Remove"
+msgstr "削除"
+
+msgid "Reservation #%1$d – %2$s"
+msgstr "予約番号 %1$d – %2$s"
+
+msgid ""
+"Reservation %d was paid after its hold expired and the time is now taken by "
+"another reservation. Please contact the customer."
+msgstr "予約 %d は保留期限が切れた後に支払われ、現在は別の予約によって時間が取られています。お客様にご連絡ください。"
+
+msgid "Reservation confirmed: %s"
+msgstr "予約が確定しました: %s"
+
+msgid "Reservation not found."
+msgstr "予約が見つかりません。"
+
+msgid "Reservation number: %d"
+msgstr "予約番号: %d"
+
+msgid "Reservations"
+msgstr "予約"
+
+msgid "Reserve"
+msgstr "予約する"
+
+msgid "Reset"
+msgstr "リセット"
+
+msgid "Save provider"
+msgstr "プロバイダーを保存"
+
+msgid "Save service"
+msgstr "セーブサービス"
+
+msgid "Security check: %1$d %2$s %3$d = ?"
+msgstr "セキュリティチェック: %1$d %2$s %3$d = ?"
+
+msgid "Service"
+msgstr "サービス"
+
+msgid "Service: %s"
+msgstr "サービス: %s"
+
+msgid "Services"
+msgstr "サービス"
+
+msgid "Set the weekly working hours or fixed start times, and days off."
+msgstr "週の勤務時間または固定開始時刻と休日を設定します。"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Settings saved."
+msgstr "設定を保存しました。"
+
+msgid "Setup progress"
+msgstr "セットアップの進行状況"
+
+msgid "Shortcode"
+msgstr "ショートコード"
+
+msgid "Shortcode:"
+msgstr "ショートコード:"
+
+msgid "Starts at"
+msgstr "から始まります"
+
+msgid "Status"
+msgstr "ステータス"
+
+msgid "Street"
+msgstr "番地"
+
+msgid "Stripe secret key"
+msgstr "ストライプ秘密鍵"
+
+msgid "Stripe webhook signing secret"
+msgstr "Stripe Webhook 署名シークレット"
+
+msgid "Supplier"
+msgstr "発行者"
+
+msgid "Supplier name"
+msgstr "サプライヤー名"
+
+msgid "Tax note"
+msgstr "納税通知書"
+
+msgid "Thank you for your reservation."
+msgstr "ご予約ありがとうございます。"
+
+msgid ""
+"Thank you! Your payment is being processed and your reservation will be "
+"confirmed by email shortly."
+msgstr "ありがとうございます。お支払いを処理中です。まもなくメールで予約が確定します。"
+
+msgid ""
+"Thank you! Your reservation is confirmed. A confirmation was sent to your "
+"email."
+msgstr "ありがとうございます。予約が確定しました。確認メールを送信しました。"
+
+msgid ""
+"The payment gateway could not be reached. Please try again or choose another"
+" payment method."
+msgstr "決済ゲートウェイに接続できませんでした。再試行するか、別のお支払い方法を選択してください。"
+
+msgid ""
+"The payment was cancelled. Your time is held for a short while; you can "
+"choose a time and try again."
+msgstr "支払いはキャンセルされました。あなたの時間は少しの間保留されます。時間を選択して再試行できます。"
+
+msgid ""
+"The provider gets a message about every new reservation, in addition to the "
+"site owner."
+msgstr "プロバイダーは、サイト所有者に加えて、すべての新しい予約に関するメッセージを受け取ります。"
+
+msgid "The reservation could not be saved. Please try again."
+msgstr "予約を保存できませんでした。もう一度お試しください。"
+
+msgid "The security answer is wrong."
+msgstr "セキュリティの回答が正しくありません。"
+
+msgid ""
+"The service is added to the shared list and assigned to this provider when "
+"you save. Details such as translations are on the Services page."
+msgstr "サービスは共有リストに追加され、保存時にこのプロバイダーに割り当てられます。翻訳などの詳細はサービスページに記載しております。"
+
+msgid "The step between times must be at least 1 minute."
+msgstr "時間間の間隔は少なくとも 1 分である必要があります。"
+
+msgid ""
+"The whole service must happen inside this window, e.g. 8:00–14:00 for hair "
+"colouring. Each provider can override it."
+msgstr "サービス全体がこのウィンドウ内で発生する必要があります。ヘアカラーは8:00～14:00。各プロバイダーはこれをオーバーライドできます。"
+
+msgid "This time was just taken. Please choose another."
+msgstr "今回はちょうど撮影した時間です。別のものを選択してください。"
+
+msgid ""
+"Tick the services this provider performs. Empty fields use the service "
+"defaults; fill them in to override them for this provider. The time window "
+"limits when during the day the service can be done, e.g. hair colouring only"
+" in the morning."
+msgstr ""
+"このプロバイダーが実行するサービスにチェックを入れます。空のフィールドにはサービスのデフォルトが使用されます。それらを入力して、このプロバイダーのそれらをオーバーライドします。時間枠は、日中サービスを実行できる時間を制限します。ヘアカラーは朝だけ。"
+
+msgid ""
+"Tick the weekdays and set when the provider works. Add several rows for a "
+"lunch break, e.g. 9:00–12:00 and 13:00–17:00. A service must fit completely "
+"into one working time."
+msgstr ""
+"平日にチェックを入れ、プロバイダーが稼働する時間を設定します。昼休み用にいくつかの行を追加します。 "
+"9:00～12:00、13:00～17:00。サービスは 1 つの作業時間内に完全に収まる必要があります。"
+
+msgid "Time"
+msgstr "時間"
+
+msgid "Time step (minutes)"
+msgstr "時間ステップ (分)"
+
+msgid "Time window"
+msgstr "タイムウィンドウ"
+
+msgid "Time window of the day (optional)"
+msgstr "一日の時間枠 (オプション)"
+
+msgid "Total"
+msgstr "合計"
+
+msgid "Total: %s"
+msgstr "合計: %s"
+
+msgid "Translations"
+msgstr "翻訳"
+
+msgid "Unpaid"
+msgstr "未払い"
+
+msgid "Until"
+msgstr "まで"
+
+msgid "Untitled provider"
+msgstr "無題のプロバイダー"
+
+msgid "Untitled service"
+msgstr "無題のサービス"
+
+msgid ""
+"Use [vachr_appointment_form] without attributes to offer all providers and "
+"services in one form."
+msgstr ""
+"すべてのプロバイダーとサービスを 1 つのフォームで提供するには、属性なしで [vachr_appointment_form] を使用します。"
+
+msgid ""
+"Use the add button to add the service you entered, or clear the unfinished "
+"field."
+msgstr "追加ボタンを使用して入力したサービスを追加するか、未完了のフィールドをクリアします。"
+
+msgid "VAT ID"
+msgstr "VAT番号"
+
+msgid "VAT ID label"
+msgstr "VAT ID ラベル"
+
+msgid "When: %s"
+msgstr "日時: %s"
+
+msgid "With: %s"
+msgstr "あり: %s"
+
+msgid "Working hours"
+msgstr "労働時間"
+
+msgid "e.g. Hair colouring"
+msgstr "例:ヘアカラーリング"
+
+msgid "e.g. Jana Nováková – hairdresser"
+msgstr "例:ヤナ・ノヴァコバ – 美容師"
+
+msgid "fully booked"
+msgstr "満席"
+
+msgid "min"
+msgstr "分"
+
+msgid "pause %d min"
+msgstr "%d 分一時停止します"
+
+#: includes/appointments/page-wizard.php:113
+msgid "A clean page focused on choosing a service and appointment time."
+msgstr "サービスと予約時間の選択に重点を置いたすっきりとしたページ。"
+
+#: includes/appointments/settings.php:234
+msgid "Accent color"
+msgstr "アクセントカラー"
+
+#: includes/appointments/email-payment-import.php:202
+msgid "Activity"
+msgstr "アクティビティ"
+
+#: includes/appointments/page-wizard.php:114
+msgid "Add a short editable introduction above the booking form."
+msgstr "予約フォームの上に編集可能な短い紹介文を追加します。"
+
+#: includes/appointments/page-wizard.php:87
+msgid ""
+"Add an active provider and assign at least one active service before "
+"creating a booking page."
+msgstr "予約ページを作成する前に、アクティブなプロバイダーを追加し、少なくとも 1 つのアクティブなサービスを割り当てます。"
+
+#: includes/appointments/email-payment-import.php:213
+msgid ""
+"Add an allowed bank sender address or domain before importing payments."
+msgstr "支払いをインポートする前に、許可された銀行送信者のアドレスまたはドメインを追加してください。"
+
+#: assets/appointments-block.js:31
+msgid ""
+"Add an appointment booking form and optionally limit it to a provider or "
+"service."
+msgstr "予約フォームを追加し、オプションでプロバイダーまたはサービスに制限します。"
+
+#: includes/appointments/admin.php:480
+msgid "Add overtime date"
+msgstr "残業日を追加"
+
+#: includes/appointments/email-payment-import.php:176
+msgid ""
+"Add the exact sender address used by the bank. Automatic imports require at "
+"least one allowed sender."
+msgstr "銀行が使用する正確な送信者アドレスを追加します。自動インポートには、少なくとも 1 つの許可された送信者が必要です。"
+
+#: includes/appointments/admin.php:475
+msgid "Additional calendar times"
+msgstr "追加のカレンダー時間"
+
+#: includes/appointments/admin.php:474
+msgid "Allow overtime appointments"
+msgstr "時間外の予定を許可する"
+
+#: includes/appointments/email-payment-import.php:176
+msgid "Allowed bank senders"
+msgstr "許可される銀行送金者"
+
+#: includes/appointments/email-payment-import.php:187
+msgid "Amount pattern"
+msgstr "金額パターン"
+
+#: includes/appointments/email-payment-import.php:217
+msgid "Another email import is already running."
+msgstr "別の電子メールのインポートがすでに実行されています。"
+
+#: includes/appointments/settings.php:147
+msgid "Appearance"
+msgstr "外観"
+
+#: includes/appointments/email-payment-import.php:203
+msgid "Appointment"
+msgstr "予約"
+
+#: includes/appointments/booking.php:534
+msgid "Appointment approval requested"
+msgstr "予約の承認が要求されました"
+
+#: includes/appointments/email-payment-import.php:267
+msgid "Appointment is already paid."
+msgstr "予約金はすでに支払われています。"
+
+#: includes/appointments/booking.php:594
+msgid "Appointment payment link could not be created"
+msgstr "予約支払いリンクを作成できませんでした"
+
+#: includes/appointments/booking.php:587
+msgid "Appointment request declined"
+msgstr "予約リクエストが拒否されました"
+
+#: includes/appointments/booking.php:609
+msgid "Appointment request processed"
+msgstr "予約リクエストが処理されました"
+
+#: includes/appointments/booking.php:569
+msgid "Approve appointment"
+msgstr "予定を承認する"
+
+#: includes/appointments/booking.php:568
+msgid "Approve appointment request"
+msgstr "予約リクエストを承認する"
+
+#: includes/appointments/booking.php:532
+msgid "Approve this request:"
+msgstr "このリクエストを承認します:"
+
+#: assets/appointments-block.js:51
+msgid "Automatic"
+msgstr "自動"
+
+#: includes/appointments/email-payment-import.php:163
+msgid "Automatic import"
+msgstr "自動インポート"
+
+#: includes/appointments/admin.php:613
+msgid "Awaiting provider approval"
+msgstr "プロバイダーの承認待ち"
+
+#: includes/appointments/email-payment-import.php:161
+msgid "Bank payment email import"
+msgstr "銀行支払いメールのインポート"
+
+#: includes/appointments/page-wizard.php:31
+msgid "Book %s"
+msgstr "%s を予約する"
+
+#: includes/appointments/page-wizard.php:29
+#: includes/appointments/page-wizard.php:99
+#: includes/appointments/page-wizard.php:147
+msgid "Book an appointment"
+msgstr "予約をする"
+
+#: includes/appointments/page-wizard.php:30
+msgid "Book with %s"
+msgstr "%sで予約する"
+
+#: includes/appointments/frontend.php:35
+msgid "Booked"
+msgstr "予約済み"
+
+#: includes/appointments/settings.php:231
+msgid "Booking form appearance"
+msgstr "予約フォームの外観"
+
+#: includes/appointments/page-wizard.php:113
+msgid "Booking form only"
+msgstr "予約フォームのみ"
+
+#: assets/appointments-block.js:91
+msgid "Booking form settings"
+msgstr "予約フォームの設定"
+
+#: includes/appointments/page-wizard.php:93
+msgid "Booking options"
+msgstr "予約オプション"
+
+#: includes/appointments/settings.php:234
+msgid "Borders"
+msgstr "国境"
+
+#: includes/appointments/admin.php:613
+msgid "Cancelled"
+msgstr "キャンセル済み"
+
+#: includes/appointments/email-payment-import.php:187
+msgid "Capture the received amount as (?<amount>...)."
+msgstr "受信金額を(?<amount>...)としてキャプチャします。"
+
+#: includes/appointments/email-payment-import.php:186
+msgid "Capture the reservation number as (?<reference>...)."
+msgstr "予約番号を (?<reference>...) として取得します。"
+
+#: includes/appointments/email-payment-import.php:188
+msgid "Capture the three-letter currency as (?<currency>...)."
+msgstr "3 文字の通貨を (?<currency>...) としてキャプチャします。"
+
+#: includes/appointments/email-payment-import.php:161
+msgid ""
+"Checks unread bank notifications over IMAP and marks a matching bank-"
+"transfer appointment as paid only when its reference, amount and currency "
+"match. Message bodies are not stored."
+msgstr ""
+"IMAP "
+"経由で未読の銀行通知をチェックし、参照、金額、通貨が一致する場合にのみ、一致する銀行振込予約を支払い済みとしてマークします。メッセージ本文は保存されません。"
+
+#: includes/appointments/admin.php:475
+msgid ""
+"Choose a date and the extra hours available for appointments. The service "
+"must finish by the end time; every request in these hours needs your "
+"approval."
+msgstr ""
+"日付と予約可能な追加時間を選択します。サービスは終了時刻までに終了する必要があります。この時間内のすべてのリクエストにはあなたの承認が必要です。"
+
+#: includes/appointments/frontend.php:33
+msgid "Choose a provider for this time"
+msgstr "今回のプロバイダーを選択してください"
+
+#: includes/appointments/page-wizard.php:81
+msgid ""
+"Choose a service and a time that suits you. We will confirm your appointment"
+" by email."
+msgstr "ご都合のよいサービスと時間をお選びください。メールにてご予約の確認をさせていただきます。"
+
+#: includes/appointments/email-payment-import.php:179
+msgid ""
+"Choose built-in reference formats or add patterns for your bank "
+"notification."
+msgstr "組み込みの参照形式を選択するか、銀行通知のパターンを追加します。"
+
+#: includes/appointments/page-wizard.php:111
+msgid "Choose the page content"
+msgstr "ページコンテンツを選択してください"
+
+#: includes/appointments/page-wizard.php:98
+msgid "Choose what visitors can book"
+msgstr "訪問者が予約できるものを選択してください"
+
+#: assets/appointments-block.js:21
+msgid "Compact"
+msgstr "コンパクト"
+
+#: includes/appointments/admin.php:613
+msgid "Confirmed"
+msgstr "確定済み"
+
+#: includes/appointments/email-payment-import.php:191
+msgid "Control how many unread messages are processed in one run."
+msgstr "1 回の実行で処理される未読メッセージの数を制御します。"
+
+#: includes/appointments/settings.php:211
+msgid "Controls printable receipts and proforma invoices."
+msgstr "印刷可能な領収書と見積請求書を制御します。"
+
+#: includes/appointments/settings.php:237
+msgid "Corner radius (px)"
+msgstr "コーナー半径 (px)"
+
+#: includes/appointments/page-wizard.php:85
+msgid ""
+"Create an editable WordPress page with the Vachr Appointments booking form. "
+"You can continue editing its content in Gutenberg."
+msgstr ""
+"Vachr Appointments 予約フォームを使用して、編集可能な WordPress ページを作成します。 Gutenberg "
+"でコンテンツの編集を続けることができます。"
+
+#: includes/appointments/page-wizard.php:119
+msgid "Create and edit page"
+msgstr "ページの作成と編集"
+
+#: includes/appointments/page-wizard.php:84
+msgid "Create appointment page"
+msgstr "予約ページを作成する"
+
+#: includes/appointments/admin.php:39 includes/appointments/admin.php:307
+msgid "Create booking page"
+msgstr "予約ページを作成する"
+
+#: assets/appointments-block.js:72 includes/appointments/page-wizard.php:107
+msgid "Currency"
+msgstr "通貨"
+
+#: includes/appointments/email-payment-import.php:188
+msgid "Currency pattern"
+msgstr "通貨パターン"
+
+#: includes/appointments/booking.php:529
+msgid "Customer note:"
+msgstr "お客様のメモ:"
+
+#: includes/appointments/admin.php:474
+msgid ""
+"Customers can request times in the additional periods below. Every overtime "
+"request must be approved by you."
+msgstr "お客様は以下の追加期間の時間をリクエストできます。すべての残業申請はあなたによって承認される必要があります。"
+
+#: assets/appointments-block.js:81
+msgid "Customers can select a provider directly from a time slot."
+msgstr "顧客は時間帯から直接プロバイダーを選択できます。"
+
+#: includes/appointments/email-payment-import.php:181
+msgid "Czech variable symbol (VS)"
+msgstr "チェコの可変シンボル (VS)"
+
+#: includes/appointments/booking.php:569
+msgid "Decline appointment"
+msgstr "予約を辞退する"
+
+#: includes/appointments/booking.php:568
+msgid "Decline appointment request"
+msgstr "予約リクエストを拒否する"
+
+#: includes/appointments/booking.php:533
+msgid "Decline this request:"
+msgstr "このリクエストを拒否します:"
+
+#: includes/appointments/settings.php:211
+msgid "Document language"
+msgstr "文書言語"
+
+#: includes/appointments/settings.php:148
+msgid "Email Payments"
+msgstr "メール決済"
+
+#: includes/appointments/email-payment-import.php:179
+msgid "Email parser"
+msgstr "電子メールパーサー"
+
+#: includes/appointments/email-payment-import.php:50
+msgid "Email payment import is disabled."
+msgstr "メール決済のインポートは無効です。"
+
+#: includes/appointments/email-payment-import.php:163
+msgid "Enabled"
+msgstr "有効"
+
+#: includes/appointments/email-payment-import.php:212
+msgid "Enter the IMAP server, username and password before importing."
+msgstr "インポートする前に、IMAP サーバー、ユーザー名、パスワードを入力します。"
+
+#: includes/appointments/email-payment-import.php:164
+msgid ""
+"Enter the connection details for the mailbox receiving your bank "
+"notifications."
+msgstr "銀行通知を受信するメールボックスの接続の詳細を入力します。"
+
+#: includes/appointments/email-payment-import.php:29
+msgid "Every 15 minutes"
+msgstr "15 分ごと"
+
+#: includes/appointments/email-payment-import.php:171
+msgid "Folder"
+msgstr "フォルダー"
+
+#: includes/appointments/settings.php:234
+msgid "Form surface"
+msgstr "形状面"
+
+#: includes/appointments/settings.php:238
+msgid "Form width (px)"
+msgstr "フォーム幅 (px)"
+
+#: includes/appointments/email-payment-import.php:181
+msgid "Generic reference labels"
+msgstr "一般的な参照ラベル"
+
+#: includes/appointments/email-payment-import.php:164
+msgid "IMAP connection"
+msgstr "IMAP接続"
+
+#: includes/appointments/page-wizard.php:117
+msgid "If left unchecked, the page will be created as a draft."
+msgstr "チェックを外した場合、ページは下書きとして作成されます。"
+
+#: includes/appointments/email-payment-import.php:191
+msgid "Import behavior"
+msgstr "インポート動作"
+
+#: includes/appointments/email-payment-import.php:230
+msgid ""
+"Import complete: %1$d checked, %2$d paid, %3$d unmatched, %4$d ignored."
+msgstr "インポート完了: %1$d はチェックされ、%2$d は支払われ、%3$d は一致せず、%4$d は無視されました。"
+
+#: includes/appointments/email-payment-import.php:197
+msgid "Import unread mail now"
+msgstr "未読メールを今すぐインポート"
+
+#: includes/appointments/email-payment-import.php:181
+msgid "International bank labels"
+msgstr "国際銀行ラベル"
+
+#: includes/appointments/page-wizard.php:114
+msgid "Introduction and booking form"
+msgstr "紹介・予約フォーム"
+
+#: includes/appointments/page-wizard.php:116
+msgid "Introduction text"
+msgstr "紹介文"
+
+#: includes/appointments/settings.php:209
+msgid "Invoice and receipt number prefix"
+msgstr "請求書と領収書番号のプレフィックス"
+
+#: includes/appointments/settings.php:146
+#: includes/appointments/settings.php:207
+msgid "Invoicing"
+msgstr "請求書発行"
+
+#: assets/appointments-block.js:71 includes/appointments/page-wizard.php:106
+msgid "Language"
+msgstr "言語"
+
+#: includes/appointments/page-wizard.php:94
+msgid "Language and currency"
+msgstr "言語と通貨"
+
+#: includes/appointments/email-payment-import.php:199
+msgid "Last import"
+msgstr "最後のインポート"
+
+#: assets/appointments-block.js:73
+msgid "Layout preset"
+msgstr "レイアウトプリセット"
+
+#: includes/appointments/page-wizard.php:102
+msgid ""
+"Leave either option at its default to let visitors choose from all active "
+"providers or services."
+msgstr "訪問者がアクティブなすべてのプロバイダーまたはサービスから選択できるようにするには、どちらのオプションもデフォルトのままにしておきます。"
+
+#: assets/appointments-block.js:75
+msgid "Let customers choose who will serve them"
+msgstr "誰がサービスを提供するかを顧客が選択できるようにする"
+
+#: includes/appointments/email-payment-import.php:233
+msgid "Mailbox connection failed: %s"
+msgstr "メールボックスへの接続に失敗しました: %s"
+
+#: includes/appointments/email-payment-import.php:192
+msgid "Mark evaluated messages as read."
+msgstr "評価されたメッセージを既読としてマークします。"
+
+#: includes/appointments/email-payment-import.php:193
+msgid "Maximum messages per run"
+msgstr "実行ごとの最大メッセージ数"
+
+#: includes/appointments/email-payment-import.php:263
+msgid "No active bank-transfer appointment matches this number."
+msgstr "この番号と一致する有効な銀行振込予約はありません。"
+
+#: includes/appointments/email-payment-import.php:205
+msgid "No email messages have been evaluated yet."
+msgstr "まだ評価された電子メール メッセージはありません。"
+
+#: includes/appointments/email-payment-import.php:89
+msgid ""
+"No payment reference was found. Adjust the templates or regular expressions."
+msgstr "支払い参照が見つかりませんでした。テンプレートまたは正規表現を調整します。"
+
+#: includes/appointments/email-payment-import.php:168
+msgid "None"
+msgstr "なし"
+
+#: includes/appointments/frontend.php:34
+msgid "Not available"
+msgstr "利用できません"
+
+#: includes/appointments/email-payment-import.php:199
+msgid "Not run yet."
+msgstr "未実行です。"
+
+#: includes/appointments/settings.php:210
+msgid "Number format"
+msgstr "数値形式"
+
+#: includes/appointments/admin.php:649
+msgid "Overtime request"
+msgstr "残業申請"
+
+#: includes/appointments/page-wizard.php:95
+msgid "Page content"
+msgstr "ページコンテンツ"
+
+#: includes/appointments/page-wizard.php:92
+msgid "Page creation progress"
+msgstr "ページ作成の進捗状況"
+
+#: includes/appointments/page-wizard.php:99
+msgid "Page title"
+msgstr "ページタイトル"
+
+#: includes/appointments/email-payment-import.php:88
+msgid "Parser found reference %1$s, amount %2$s, currency %3$s."
+msgstr "パーサーは参照 %1$s、金額 %2$s、通貨 %3$s を検出しました。"
+
+#: includes/appointments/email-payment-import.php:173
+msgid "Password / app password"
+msgstr "パスワード / アプリパスワード"
+
+#: includes/appointments/email-payment-import.php:195
+msgid "Paste a sample bank email to check which values the parser finds."
+msgstr "サンプルの銀行メールを貼り付けて、パーサーがどの値を検出するかを確認します。"
+
+#: includes/appointments/email-payment-import.php:271
+msgid ""
+"Payment amount or currency is missing or does not exactly match the "
+"appointment."
+msgstr "支払い金額または通貨が不足しているか、予定と正確に一致しません。"
+
+#: includes/appointments/booking.php:593
+msgid "Payment link unavailable"
+msgstr "支払いリンクは利用できません"
+
+#: includes/appointments/email-payment-import.php:279
+msgid "Payment matched and appointment marked paid."
+msgstr "支払いが一致し、予約は支払い済みとしてマークされました。"
+
+#: includes/appointments/admin.php:613
+msgid "Pending payment"
+msgstr "支払い保留中"
+
+#: includes/appointments/settings.php:210
+msgid "Placeholders: {prefix}, {id}, {yyyy}, {yy}, {mm}, {dd}."
+msgstr "プレースホルダー: {prefix}、{id}、{yyyy}、{yy}、{mm}、{dd}。"
+
+#: includes/appointments/booking.php:578
+msgid "Please try again in a moment."
+msgstr "しばらくしてからもう一度お試しください。"
+
+#: includes/appointments/email-payment-import.php:167
+msgid "Port"
+msgstr "港"
+
+#: includes/appointments/email-payment-import.php:203
+msgid "Processed"
+msgstr "処理済み"
+
+#: includes/appointments/settings.php:185
+msgid "Provider approval"
+msgstr "プロバイダーの承認"
+
+#: includes/appointments/page-wizard.php:117
+msgid "Publish the page immediately"
+msgstr "すぐにページを公開する"
+
+#: includes/appointments/email-payment-import.php:202
+msgid "Recent import results"
+msgstr "最近の輸入実績"
+
+#: includes/appointments/email-payment-import.php:203
+msgid "Reference"
+msgstr "参照"
+
+#: includes/appointments/email-payment-import.php:256
+msgid "Reference is not a valid appointment number."
+msgstr "参照番号は有効な予約番号ではありません。"
+
+#: includes/appointments/email-payment-import.php:186
+msgid "Reference pattern"
+msgstr "基準パターン"
+
+#: includes/appointments/admin.php:463
+msgid "Require my approval for every reservation"
+msgstr "予約ごとに私の承認を必要とする"
+
+#: includes/appointments/settings.php:186
+msgid "Require provider approval for all new reservations by default"
+msgstr "デフォルトですべての新規予約にプロバイダーの承認が必要"
+
+#: includes/appointments/booking.php:571
+msgid "Reservation #%d for %s on %s at %s."
+msgstr "%s、%sの%sの予約#%d。"
+
+#: includes/appointments/booking.php:594
+msgid ""
+"Reservation #%d was approved, but its checkout link could not be created."
+msgstr "予約 #%d は承認されましたが、チェックアウト リンクを作成できませんでした。"
+
+#: includes/appointments/email-payment-import.php:203
+msgid "Result"
+msgstr "結果"
+
+#: includes/appointments/email-payment-import.php:196
+msgid "Sample message"
+msgstr "サンプルメッセージ"
+
+#: includes/appointments/email-payment-import.php:197
+msgid "Save settings"
+msgstr "設定を保存する"
+
+#: includes/appointments/email-payment-import.php:168
+msgid "Security"
+msgstr "セキュリティ"
+
+#: includes/appointments/page-wizard.php:135
+msgid "Select a valid active provider."
+msgstr "有効なアクティブなプロバイダーを選択します。"
+
+#: includes/appointments/page-wizard.php:136
+msgid "Select an active service available from the chosen provider."
+msgstr "選択したプロバイダーから利用可能なアクティブなサービスを選択します。"
+
+#: includes/appointments/email-payment-import.php:203
+msgid "Sender"
+msgstr "送信者"
+
+#: includes/appointments/email-payment-import.php:177
+msgid "Sender emails or domains, one per line"
+msgstr "送信者の電子メールまたはドメイン (1 行に 1 つ)"
+
+#: includes/appointments/email-payment-import.php:251
+msgid "Sender is not on the allowed list."
+msgstr "送信者は許可リストに載っていません。"
+
+#: includes/appointments/email-payment-import.php:166
+msgid "Server"
+msgstr "サーバー"
+
+#: includes/appointments/page-wizard.php:105
+msgid "Set the form language and currency"
+msgstr "フォームの言語と通貨を設定する"
+
+#: includes/appointments/settings.php:155
+msgid "Settings sections"
+msgstr "設定セクション"
+
+#: assets/appointments-block.js:80
+msgid "Show provider mini profiles on available times"
+msgstr "利用可能な時間にプロバイダーのミニ プロフィールを表示する"
+
+#: assets/appointments-block.js:20
+msgid "Standard width"
+msgstr "標準幅"
+
+#: includes/appointments/page-wizard.php:112
+msgid "Starting layout"
+msgstr "開始レイアウト"
+
+#: includes/appointments/email-payment-import.php:173
+msgid "Stored; fill only to replace"
+msgstr "保管されています。交換するためだけに充填する"
+
+#: includes/appointments/email-payment-import.php:203
+msgid "Subject"
+msgstr "件名"
+
+#: includes/appointments/email-payment-import.php:195
+#: includes/appointments/email-payment-import.php:197
+msgid "Test parser"
+msgstr "パーサーをテスト"
+
+#: includes/appointments/settings.php:234
+msgid "Text on accent color"
+msgstr "アクセントカラーの文字"
+
+#: includes/appointments/email-payment-import.php:202
+msgid ""
+"The audit records parsed fields and outcomes; raw email content is not "
+"retained."
+msgstr "監査記録は解析されたフィールドと結果を記録します。生の電子メールの内容は保持されません。"
+
+#: assets/appointments-block.js:98
+msgid "The booking form will appear here on the published page."
+msgstr "予約フォームは公開ページに表示されます。"
+
+#: includes/appointments/admin.php:463
+msgid ""
+"The customer will receive a confirmation only after you approve the request "
+"by email."
+msgstr "お客様がリクエストを電子メールで承認した場合にのみ、顧客は確認を受け取ります。"
+
+#: includes/appointments/page-wizard.php:117
+msgid "The page will be created as a draft."
+msgstr "ページは下書きとして作成されます。"
+
+#: includes/appointments/booking.php:547 includes/appointments/booking.php:598
+msgid ""
+"The provider approved reservation #%1$d for %2$s on %3$s at %4$s. Complete "
+"payment here: %5$s"
+msgstr "プロバイダーは、%3$s (%4$s) の %2$s の予約 #%1$d を承認しました。ここで支払いを完了してください: %5$s"
+
+#: includes/appointments/frontend.php:72
+msgid ""
+"The provider cannot receive approval requests right now. Please contact us "
+"to arrange this appointment."
+msgstr "プロバイダーは現在、承認リクエストを受信できません。この予定を調整するには、当社までご連絡ください。"
+
+#: includes/appointments/booking.php:587
+msgid ""
+"The provider could not accept reservation #%1$d for %2$s on %3$s at %4$s. "
+"Please choose another time."
+msgstr "プロバイダーは、%3$s (%4$s) の %2$s の予約 #%1$d を受け入れることができませんでした。別の時間を選択してください。"
+
+#: includes/appointments/frontend.php:73
+msgid ""
+"The provider could not be notified. Please try again later or contact us."
+msgstr "プロバイダーに通知できませんでした。しばらくしてからもう一度お試しいただくか、お問い合わせください。"
+
+#: includes/appointments/booking.php:595
+msgid ""
+"The request was approved, but the payment link could not be created. The "
+"site administrator has been notified."
+msgstr "リクエストは承認されましたが、支払いリンクを作成できませんでした。サイト管理者に通知されました。"
+
+#: includes/appointments/booking.php:604
+msgid "The request was approved. The customer has been sent a confirmation."
+msgstr "リクエストは承認されました。顧客には確認が送信されました。"
+
+#: includes/appointments/booking.php:599
+msgid "The request was approved. The customer has been sent a payment link."
+msgstr "リクエストは承認されました。顧客には支払いリンクが送信されました。"
+
+#: includes/appointments/booking.php:588
+msgid "The request was declined. The customer has been notified."
+msgstr "リクエストは拒否されました。お客様には通知済みです。"
+
+#: includes/appointments/settings.php:232
+msgid ""
+"These settings change colors, corners and width of the public appointment "
+"form."
+msgstr "これらの設定により、公開予定フォームの色、角、幅が変更されます。"
+
+#: includes/appointments/page-wizard.php:108
+msgid ""
+"These values are stored on the booking form block and can be changed later "
+"in the page editor."
+msgstr "これらの値は予約フォーム ブロックに保存され、後でページ エディターで変更できます。"
+
+#: includes/appointments/booking.php:565 includes/appointments/booking.php:583
+msgid "This approval link is invalid or has already been used."
+msgstr "この承認リンクは無効であるか、すでに使用されています。"
+
+#: includes/appointments/settings.php:187
+msgid ""
+"This can also be enabled separately for each provider. Overtime requests "
+"always require provider approval."
+msgstr "これはプロバイダーごとに個別に有効にすることもできます。残業リクエストには常にプロバイダーの承認が必要です。"
+
+#: includes/appointments/booking.php:530
+msgid "This is an overtime request and needs your approval."
+msgstr "これは時間外勤務のリクエストであり、あなたの承認が必要です。"
+
+#: includes/appointments/settings.php:211
+msgid "Use reservation language"
+msgstr "予約言語を使用する"
+
+#: assets/appointments-block.js:48
+msgid "Use site language"
+msgstr "サイト言語を使用する"
+
+#: includes/appointments/email-payment-import.php:172
+msgid "Username"
+msgstr "ユーザー名"
+
+#: assets/appointments-block.js:30 assets/appointments-block.js:96
+msgid "Vachr Appointments"
+msgstr "ヴァクルの予定"
+
+#: assets/appointments-block.js:22
+msgid "Wide"
+msgstr "ワイド"
+
+#: includes/appointments/email-payment-import.php:163
+msgid ""
+"WordPress checks the mailbox every 15 minutes when this option is enabled."
+msgstr "このオプションが有効になっている場合、WordPress は 15 分ごとにメールボックスをチェックします。"
+
+#: includes/appointments/page-wizard.php:127
+msgid "You are not allowed to create pages."
+msgstr "ページの作成は許可されていません。"
+
+#: includes/appointments/booking.php:593
+msgid ""
+"Your appointment request #%d was approved, but the payment service could not"
+" create a payment link. Please contact us."
+msgstr "あなたの予約リクエスト #%d は承認されましたが、支払いサービスは支払いリンクを作成できませんでした。お問い合わせください。"
+
+#: includes/appointments/booking.php:547 includes/appointments/booking.php:598
+msgid "Your appointment was approved — payment required"
+msgstr "あなたの予約は承認されました - 支払いが必要です"
+
+#: includes/appointments/frontend.php:32
+msgid "Your provider"
+msgstr "あなたのプロバイダー"
+
+#: includes/appointments/frontend.php:64
+msgid ""
+"Your reservation request was sent to the provider. You will receive an email"
+" after it is reviewed."
+msgstr "予約リクエストがプロバイダーに送信されました。審査後、メールが届きます。"
+
+#: includes/appointments/email-payment-import.php:88
+msgid "not found"
+msgstr "見つかりません"
+
+#: includes/appointments/admin.php:621
+msgid "Apply to dates"
+msgstr "日付に適用する"
+
+#: includes/appointments/admin.php:604
+msgid "Bulk change"
+msgstr "一括変更"
+
+#: includes/appointments/admin.php:618
+msgid "Bulk change overtime"
+msgstr "時間外一括変更"
+
+#: includes/appointments/admin.php:64 includes/appointments/admin.php:817
+msgid "Choose a date in the calendar."
+msgstr "カレンダーで日付を選択します。"
+
+#: includes/appointments/admin.php:621
+msgid "Choose a valid date range."
+msgstr "有効な日付範囲を選択してください。"
+
+#: includes/appointments/admin.php:64
+msgid "Choose an available time."
+msgstr "利用可能な時間を選択してください。"
+
+#: includes/appointments/admin.php:604
+msgid "Clear all"
+msgstr "すべてクリア"
+
+#: includes/appointments/admin.php:604
+msgid "Clear overtime for every date?"
+msgstr "すべてのデートの残業をクリアしますか?"
+
+#: includes/appointments/admin.php:819
+msgid "Close"
+msgstr "閉じる"
+
+#: includes/appointments/admin.php:811
+msgid "Edit"
+msgstr "編集"
+
+#: includes/appointments/admin.php:816
+msgid "Edit reservation"
+msgstr "予約の編集"
+
+#: includes/appointments/admin.php:603
+msgid ""
+"For each date, enter extra hours before or after the provider’s usual "
+"working time. Leave both fields empty for dates without overtime. These "
+"dates follow the booking advance limit above."
+msgstr ""
+"日付ごとに、プロバイダーの通常の勤務時間の前後の追加時間を入力します。残業なしの日付の場合は、両方のフィールドを空のままにします。これらの日付は、上記の事前予約制限に従います。"
+
+#: includes/appointments/admin.php:619
+msgid "From date"
+msgstr "日付から"
+
+#: includes/appointments/admin.php:613
+msgid "Hours after %s"
+msgstr "%sから数時間後"
+
+#: includes/appointments/admin.php:620
+msgid "Hours after usual working time"
+msgstr "通常の勤務時間から数時間後"
+
+#: includes/appointments/admin.php:611
+msgid "Hours before %s"
+msgstr "%s の時間前"
+
+#: includes/appointments/admin.php:620
+msgid "Hours before usual working time"
+msgstr "通常の勤務時間の数時間前"
+
+#: includes/appointments/admin.php:810 includes/appointments/admin.php:818
+msgid "Internal note"
+msgstr "内部メモ"
+
+#: includes/appointments/admin.php:63
+msgid "Loading available times…"
+msgstr "利用可能な時間を読み込み中…"
+
+#: includes/appointments/admin.php:63
+msgid "No available times on this day."
+msgstr "この日はご利用可能な時間がありません。"
+
+#: includes/appointments/admin.php:605
+msgid "No usual working hours on this date"
+msgstr "この日は通常の勤務時間はありません"
+
+#: includes/appointments/admin.php:597
+msgid ""
+"Optional. The amount is added for each started 30-minute block of an "
+"overtime appointment. Leave a currency empty or set it to 0 for no "
+"surcharge."
+msgstr "オプション。この金額は、時間外予約の開始 30 分ブロックごとに加算されます。通貨を空のままにするか、追加料金なしで 0 に設定します。"
+
+#: includes/appointments/frontend.php:38
+msgid "Overtime"
+msgstr "残業"
+
+#: includes/appointments/admin.php:605
+msgid "Overtime by date"
+msgstr "日付別残業時間"
+
+#: includes/appointments/admin.php:791 includes/appointments/booking.php:708
+#: includes/appointments/frontend.php:40
+msgid "Overtime surcharge"
+msgstr "時間外割増料金"
+
+#: includes/appointments/admin.php:597
+msgid "Overtime surcharge per started 30 minutes of service"
+msgstr "サービス開始30分あたりの時間外割増料金"
+
+#: includes/appointments/booking.php:498
+msgid "Overtime surcharge: %s"
+msgstr "時間外割増料金: %s"
+
+#: includes/appointments/frontend.php:37
+msgid "Overtime times are available on this day"
+msgstr "この日は残業も可能です"
+
+#: includes/appointments/admin.php:819
+msgid "Save changes"
+msgstr "変更を保存する"
+
+#: includes/appointments/admin.php:94
+msgid ""
+"The changes could not be saved. Check the contact details and choose an "
+"available time."
+msgstr "変更を保存できませんでした。連絡先の詳細を確認し、空いている時間を選択してください。"
+
+#: includes/appointments/frontend.php:39
+msgid ""
+"This is an overtime appointment. The provider must approve your request "
+"before it is confirmed."
+msgstr "これは時間外勤務の予定です。プロバイダーはリクエストを確認する前に承認する必要があります。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:42
+msgid "This overtime appointment has a surcharge of %s and needs provider approval before confirmation."
+msgstr "この時間外予約には%sの追加料金がかかり、確定前に担当者の承認が必要です。"
+
+#: includes/appointments/admin.php:64
+msgid "This time is unavailable."
+msgstr "この時間は利用できません。"
+
+#: includes/appointments/admin.php:619
+msgid "To date"
+msgstr "現在まで"
+
+#: includes/appointments/admin.php:596
+msgid ""
+"Turn this on for this provider, then add one or more extra time periods "
+"below. Every overtime request must be approved by you."
+msgstr ""
+"このプロバイダーに対してこれをオンにして、以下に 1 つ以上の追加の期間を追加します。すべての残業申請はあなたによって承認される必要があります。"
+
+#: includes/appointments/admin.php:844
+msgid "Custom fields"
+msgstr "カスタムフィールド"
+
+#: includes/appointments/admin.php:65 includes/appointments/admin.php:844
+msgid "Add field"
+msgstr "フィールドを追加"
+
+#: includes/appointments/admin.php:65
+msgid "Field name"
+msgstr "フィールド名"
+
+#: includes/appointments/admin.php:65
+msgid "Value"
+msgstr "値"
+
+msgid "Provider photo (optional)"
+msgstr "提供者の写真（任意）"
+
+msgid "Choose from Media Library"
+msgstr "メディアライブラリから選択"
+
+msgid "Remove photo"
+msgstr "写真を削除"
+
+#: includes/appointments/settings.php:215
+msgid ""
+"Enter one field label per line. These optional fields appear in the booking "
+"form and are saved with each reservation."
+msgstr "フィールド名を1行に1つ入力してください。これらの任意項目は予約フォームに表示され、各予約に保存されます。"
+
+#: includes/appointments/admin.php:77
+msgid "Add option"
+msgstr "選択肢を追加"
+
+#: includes/appointments/admin.php:79
+msgid "Boolean (checkbox)"
+msgstr "真偽値（チェックボックス）"
+
+#: includes/appointments/settings.php:300
+msgid ""
+"Choose each field type and translate its label and description into the "
+"configured content languages. Dropdown choices can also be translated."
+msgstr "各フィールドの種類を選び、設定したコンテンツ言語ごとにラベルと説明を翻訳します。ドロップダウンの選択肢も翻訳できます。"
+
+#: includes/appointments/admin.php:79
+msgid "Dropdown"
+msgstr "ドロップダウン"
+
+#: includes/appointments/admin.php:78
+msgid "Long text"
+msgstr "長文"
+
+#: includes/appointments/admin.php:78
+msgid "Number"
+msgstr "数値"
+
+#: includes/appointments/admin.php:76
+msgid "Options"
+msgstr "選択肢"
+
+#: includes/appointments/frontend.php:74
+msgid "Please check the custom field values."
+msgstr "カスタムフィールドの値を確認してください。"
+
+#: includes/appointments/frontend.php:73
+msgid "Please complete the required custom fields."
+msgstr "必須のカスタムフィールドを入力してください。"
+
+#: includes/appointments/admin.php:76
+msgid "Required"
+msgstr "必須"
+
+#: includes/appointments/admin.php:78
+msgid "Text"
+msgstr "テキスト"
+
+#: includes/appointments/admin.php:76
+msgid "Type"
+msgstr "種類"
+
+#: includes/appointments/admin.php:888
+msgid "Back to customers"
+msgstr "顧客一覧に戻る"
+
+#: includes/appointments/admin.php:900
+msgid "Contact card"
+msgstr "連絡先カード"
+
+#: includes/appointments/admin.php:888
+msgid "Customer not found."
+msgstr "顧客が見つかりません。"
+
+#: includes/appointments/admin.php:44
+msgid "Customers"
+msgstr "顧客"
+
+#: includes/appointments/admin.php:941
+msgid "Last appointment"
+msgstr "最終予約"
+
+#: includes/appointments/admin.php:936
+msgid "Name, email or phone"
+msgstr "名前、メールアドレス、または電話番号"
+
+#: includes/appointments/admin.php:938
+msgid "No customers found."
+msgstr "顧客が見つかりません。"
+
+#: includes/appointments/admin.php:910
+msgid "No preferred providers recorded."
+msgstr "優先プロバイダーは登録されていません。"
+
+#: includes/appointments/admin.php:914
+msgid "No reservations found for this customer."
+msgstr "この顧客の予約は見つかりませんでした。"
+
+#: includes/appointments/admin.php:904
+msgid "Preferred providers"
+msgstr "優先プロバイダー"
+
+#: includes/appointments/admin.php:907
+msgid "Provider no longer available"
+msgstr "このプロバイダーは利用できません"
+
+#: includes/appointments/admin.php:5
+msgid "Reservation"
+msgstr "予約"
+
+#: includes/appointments/admin.php:912
+msgid "Reservation history"
+msgstr "予約履歴"
+
+#: includes/appointments/admin.php:936
+msgid "Search customers"
+msgstr "顧客を検索"
+
+#: includes/appointments/admin.php:930
+msgid "Upcoming reservations"
+msgstr "今後の予約"
+
+#: includes/appointments/admin.php:931
+msgid "No upcoming reservations found for this customer."
+msgstr "この顧客の今後の予約は見つかりませんでした。"
+
+#: includes/appointments/admin.php:933
+msgid "No past reservations found for this customer."
+msgstr "この顧客の過去の予約は見つかりませんでした。"
+
+#: includes/appointments/admin.php:78
+msgid "Add time range"
+msgstr "時間帯を追加"
+
+#: includes/appointments/admin.php:1000
+msgid "Additional information"
+msgstr "追加情報"
+
+#: includes/appointments/admin.php:1015
+msgid "Archive customer"
+msgstr "顧客をアーカイブ"
+
+#: includes/appointments/admin.php:992
+msgid "Archived customer"
+msgstr "アーカイブ済みの顧客"
+
+#: includes/appointments/admin.php:1001
+msgid ""
+"Choose the days and time ranges when it is appropriate to contact this "
+"customer. With no ranges, there is no restriction."
+msgstr "この顧客に連絡できる曜日と時間帯を設定します。時間帯が未設定の場合、制限はありません。"
+
+#: includes/appointments/admin.php:1001
+msgid "Contact availability"
+msgstr "連絡可能な時間"
+
+#: includes/appointments/admin.php:962
+msgid ""
+"Could not save the customer. Check the email address and contact time "
+"ranges."
+msgstr "顧客を保存できませんでした。メールアドレスと連絡可能な時間帯を確認してください。"
+
+#: includes/appointments/admin.php:960
+msgid "Customer archived."
+msgstr "顧客をアーカイブしました。"
+
+#: includes/appointments/admin.php:961
+msgid "Customer restored."
+msgstr "顧客を復元しました。"
+
+#: includes/appointments/admin.php:959
+msgid "Customer saved."
+msgstr "顧客を保存しました。"
+
+#: includes/appointments/admin.php:717
+msgid "Day"
+msgstr "曜日"
+
+#: includes/appointments/admin.php:1002
+msgid "End time"
+msgstr "終了時刻"
+
+#: includes/appointments/admin.php:1015
+msgid "Restore customer"
+msgstr "顧客を復元"
+
+#: includes/appointments/admin.php:1012
+msgid "Save customer"
+msgstr "顧客を保存"
+
+#: includes/appointments/admin.php:1052
+msgid "Show active customers"
+msgstr "有効な顧客を表示"
+
+#: includes/appointments/admin.php:1052
+msgid "Show archived customers"
+msgstr "アーカイブ済みの顧客を表示"
+
+#: includes/appointments/admin.php:1002
+msgid "Start time"
+msgstr "開始時刻"
+
+#: includes/appointments/admin.php:1001
+msgid "Times use the WordPress site timezone."
+msgstr "時刻はWordPressサイトのタイムゾーンを使用します。"
+
+#: includes/appointments/admin.php:1073
+msgid "Reservation priority"
+msgstr "予約の優先度"
+
+#: includes/appointments/admin.php:1073
+msgid "Urgent reservation"
+msgstr "優先予約"
+
+#: includes/appointments/admin.php:1073
+msgid ""
+"When this client is waiting for an available time, they are contacted before"
+" other people on the waiting list and have at least 60 minutes to confirm."
+msgstr "空き時間を待っているこのお客様には、待機リストの他の方より先に連絡し、予約を確定するまで少なくとも60分お待ちします。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:47 includes/appointments/admin.php:47
+#: includes/appointments/admin.php:1125 includes/appointments/frontend.php:76
+#: includes/appointments/settings.php:272
+#: includes/appointments/settings.php:363
+#: includes/appointments/waitlist.php:614
+msgid "Waiting list"
+msgstr "待機リスト"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:72
+msgid "No customer found."
+msgstr "顧客が見つかりません。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:859
+msgid "Add a new service"
+msgstr "新しいサービスを追加"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:863
+msgid "Delete service"
+msgstr "サービスを削除"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:870
+msgid "Save changes to this service?"
+msgstr "このサービスへの変更を保存しますか？"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:876
+msgid "To"
+msgstr "宛先"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:881
+msgid "Offer a waiting list"
+msgstr "待機リストを提供"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:881
+msgid ""
+"When a time is taken, customers can wait for it (or for any time) and get an"
+" email with a confirmation link if it becomes free again."
+msgstr "時間が埋まっている場合、顧客はその時間（または任意の時間）を待つことができ、再び空きが出た場合に確認リンク付きのメールを受け取ります。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:987
+msgid "No customer record – link or complete the contact via Edit"
+msgstr "顧客記録なし – 編集で連絡先をリンクまたは完成させてください"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:998
+msgid "Link to an existing customer"
+msgstr "既存の顧客にリンク"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:998
+msgid "Search by name, email or phone…"
+msgstr "名前、メール、または電話で検索…"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:998
+msgid ""
+"Replaces the contact details below with the chosen customer. Leave empty to "
+"keep or complete the details below – a reservation with only a name stays "
+"without a customer record until an email is added."
+msgstr ""
+"下記の連絡先情報を選んだ顧客で置き換えます。空欄のままにすると下記の情報を保持または補完します – "
+"名前のみの予約は、メールが追加されるまで顧客記録なしのままです。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1050
+msgid "Restore this customer?"
+msgstr "この顧客を復元しますか？"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1050
+msgid "Archive this customer?"
+msgstr "この顧客をアーカイブしますか？"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1056
+msgid "Save changes to this customer?"
+msgstr "この顧客への変更を保存しますか？"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1078
+msgid "— Choose provider —"
+msgstr "— プロバイダーを選択 —"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1082
+msgid ""
+"The first provider is the most preferred. Change a provider with the "
+"dropdown, set the order with the number, or tick Remove."
+msgstr ""
+"最初のプロバイダーが最も好まれます。ドロップダウンでプロバイダーを変更したり、番号で順序を設定したり、[削除] にチェックを入れることができます。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1083
+msgid "Order"
+msgstr "順序"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1127
+msgid "This customer is not on any waiting list."
+msgstr "この顧客はどの待機リストにも登録されていません。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1131 includes/appointments/waitlist.php:613
+msgid "Waiting"
+msgstr "待機中"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1131 includes/appointments/waitlist.php:613
+msgid "Expired"
+msgstr "期限切れ"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1132 includes/appointments/frontend.php:88
+#: includes/appointments/waitlist.php:620
+msgid "Waiting for"
+msgstr "待機中の"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1132 includes/appointments/waitlist.php:620
+msgid "Created"
+msgstr "作成済み"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1135 includes/appointments/waitlist.php:624
+msgid "Any time"
+msgstr "いつでも"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1139 includes/appointments/waitlist.php:628
+msgid "Anyone"
+msgstr "誰でも"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:52
+msgid "Country calling code"
+msgstr "国番号"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:53
+msgid "Other (custom)"
+msgstr "その他（カスタム）"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:54
+msgid "Search…"
+msgstr "検索…"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:55
+msgid "Choose a country"
+msgstr "国を選択"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:77
+msgid "This time is booked. Select it to join the waiting list. If it becomes available, we will email you a link to confirm the reservation."
+msgstr "この時間は予約済みです。選択するとキャンセル待ちに登録され、空きが出た場合に予約確認用のリンクをメールでお送りします。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:78
+msgid ""
+"Yes, I will wait for taken times and want to be notified if one becomes free"
+msgstr "はい、埋まった時間を待ち、空きが出たら通知を受け取りたいです"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:79
+msgid "I can come at any time – notify me about any free time"
+msgstr "いつでも来られます – 空き時間があれば通知してください"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:80
+msgid ""
+"Choose the taken times you would wait for in the calendar above. You can "
+"pick several days and times."
+msgstr "上のカレンダーで待つ時間を選択してください。複数の日付や時間を選択できます。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:81
+msgid "Waiting list"
+msgstr "キャンセル待ち"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:82
+msgid "✓ Watching"
+msgstr "✓ キャンセル待ち中"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:83
+msgid "Times you are waiting for"
+msgstr "あなたが待機している時間"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:85
+msgid "Continue to the waiting list"
+msgstr "待機リストに進む"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:86
+msgid "You cannot wait for more times."
+msgstr "これ以上待機できません。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:87
+msgid "Any free time"
+msgstr "空いている時間"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:89
+msgid "Join the waiting list"
+msgstr "待機リストに参加する"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:90
+msgid ""
+"You are on the waiting list. If one of the times becomes free, we will email"
+" you a link to confirm it. A confirmation of your waiting list entry was "
+"sent to your email."
+msgstr ""
+"あなたは待機リストに登録されています。時間の一部が空いた場合、確認用リンクをメールでお送りします。待機リスト登録の確認があなたのメールに送信されました。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:96
+msgid "Please enter a valid phone number."
+msgstr "有効な電話番号を入力してください。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:105
+msgid "One of the times is free now. Please book it instead of waiting."
+msgstr "今、1つの時間が空いています。待機する代わりにこちらを予約してください。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:106
+msgid "You selected too many times."
+msgstr "選択した時間が多すぎます。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:107
+msgid "Choose at least one time or select any time."
+msgstr "少なくとも1つの時間を選択するか、任意の時間を選んでください。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:108
+msgid "The waiting list is not available for this service."
+msgstr "このサービスでは待機リストは利用できません。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:139
+msgid "Reserve for a customer"
+msgstr "顧客のために予約する"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:141
+msgid "Search customer by name, email or phone…"
+msgstr "名前、メール、または電話で顧客を検索…"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:142
+msgid "No customer found – fill in the name below."
+msgstr "顧客が見つかりません – 下に名前を入力してください。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:143
+msgid ""
+"Or just a name (the contact can be completed or linked to a customer later)"
+msgstr "または名前のみ（連絡先は後で顧客に追加またはリンクできます）"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:144
+msgid "Send a confirmation email to the customer"
+msgstr "顧客に確認メールを送信する"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:145
+msgid "The reservation was saved."
+msgstr "予約が保存されました。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:146
+msgid "Make another reservation"
+msgstr "別の予約を作る"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:147
+msgid "Choose a customer or fill in a name."
+msgstr "顧客を選択するか、名前を入力してください。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:364
+msgid ""
+"When a time is taken, customers can join a waiting list. If the time is "
+"freed, they get an email with a confirmation link. The waiting list is "
+"switched on or off for each service on the Services page."
+msgstr ""
+"時間が埋まっている場合、顧客はウェイティングリストに参加できます。時間が空くと、確認リンク付きのメールが送信されます。ウェイティングリストはサービスページで各サービスごとにオンまたはオフに設定できます。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:366
+msgid "Notification mode"
+msgstr "通知モード"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:367
+msgid ""
+"One after another: the next person is notified when the previous one does "
+"not confirm in time"
+msgstr "次々に: 前の人が期限内に確認しなかった場合、次の人に通知されます"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:368
+msgid ""
+"All at once: everyone waiting for the time is notified, the first to confirm"
+" gets it"
+msgstr "一斉に: 時間を待っている全員に通知され、最初に確認した人が予約を取得します"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:370
+msgid "Confirmation time (minutes)"
+msgstr "確認時間（分）"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:372
+msgid ""
+"How long the confirmation link stays valid. In one-after-another mode the "
+"next person is notified after this time."
+msgstr "確認リンクが有効な時間。一つずつモードでは、この時間後に次の人に通知されます。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:374
+msgid "People notified at once per time"
+msgstr "一度に通知される人数"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:376
+msgid "Only for all-at-once mode. 0 means everyone waiting."
+msgstr "一斉通知モードのみ。0は待っている全員を意味します。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:378
+msgid "Keep a waiting list entry for (days)"
+msgstr "（日数）間、ウェイティングリストに登録する"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:381
+msgid "Maximum times per entry"
+msgstr "エントリーごとの最大回数"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:383
+msgid "How many occupied times one customer can wait for."
+msgstr "一人の顧客が待機できる占有時間の回数。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/staff.php:28
+msgid "Appointment staff"
+msgstr "予約担当スタッフ"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/staff.php:97
+msgid "You are not allowed to book appointments for customers."
+msgstr "顧客の予約を行うことは許可されていません。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/staff.php:97
+msgid "Please log in to book appointments for customers."
+msgstr "顧客の予約を行うにはログインしてください。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/staff.php:97
+msgid "Log in"
+msgstr "ログイン"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:52
+msgid "Every 5 minutes"
+msgstr "5分ごとに"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:182
+msgid "You are on the waiting list."
+msgstr "あなたはウェイティングリストにあります。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:186
+msgid "You are waiting for: any free time of this service"
+msgstr "あなたは次の時間を待っています：このサービスの空いている時間すべて"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:188
+msgid "You are waiting for these times:"
+msgstr "あなたはこれらの時間を待っています："
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:192
+msgid ""
+"If one of these times becomes free, we will send you an email with a link to"
+" confirm the reservation."
+msgstr "これらの時間のうちの一つが空いた場合、確認リンク付きのメールを送信します。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:194
+msgid "Your waiting list entry stays active for %d days."
+msgstr "あなたのウェイティングリスト登録は%d日間有効です。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:196
+msgid "Waiting list: %s"
+msgstr "ウェイティングリスト：%s"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:378
+msgid "Good news! A time you were waiting for is available."
+msgstr "朗報です！あなたが待っていた時間が利用可能です。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:386
+msgid "Open this link and confirm the reservation:"
+msgstr "このリンクを開き、予約を確認してください："
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:390
+msgid ""
+"The link is valid for %d minutes. The time goes to the first person who "
+"confirms it, so it may already be gone when you open the link."
+msgstr "リンクは%d分間有効です。この時間は確認した最初の人に渡るので、リンクを開いたときにはすでに利用できない場合があります。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:393
+msgid "A time is available: %s"
+msgstr "時間が空いています: %s"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:446
+msgid "Sorry, this time is no longer available"
+msgstr "申し訳ありません、この時間はもう利用できません"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:446
+msgid ""
+"Sorry, the time was already taken or the confirmation link has expired. You "
+"stay on the waiting list for your other times and we will let you know if "
+"another one becomes free."
+msgstr ""
+"申し訳ありません、その時間はすでに予約済みであるか、確認リンクの有効期限が切れています。他の時間についてはウェイティングリストに残り、別の時間が空いた場合にはお知らせします。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:466
+msgid "This link is invalid."
+msgstr "このリンクは無効です。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:479
+#: includes/appointments/waitlist.php:586
+msgid "Reservation confirmed"
+msgstr "予約が確認されました"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:479
+msgid ""
+"This time is already reserved for you. Check your email for the "
+"confirmation."
+msgstr "この時間はすでにあなたのために予約されています。確認メールをご確認ください。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:505
+msgid "The time goes to the first person who confirms it."
+msgstr "この時間は確認した最初の人に渡ります。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:514
+msgid "Confirm reservation"
+msgstr "予約を確認する"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:515
+msgid "No, thanks"
+msgstr "いいえ、結構です"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:516
+msgid "Remove me from the waiting list"
+msgstr "ウェイティングリストから削除する"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:517
+msgid "Confirm your reservation"
+msgstr "予約を確認してください"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:542
+msgid "You were removed from the waiting list"
+msgstr "ウェイティングリストから削除されました"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:542
+msgid "Thank you for letting us know"
+msgstr "お知らせいただきありがとうございます"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:542
+msgid "We will not send you any more offers for this entry."
+msgstr "このエントリーについて、これ以上オファーを送ることはありません。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:542
+msgid ""
+"The time was passed on. You stay on the waiting list for your other times."
+msgstr "時間は過ぎました。他の時間については、引き続き待機リストに残ります。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:584
+msgid "Receipt and payment details"
+msgstr "領収書と支払いの詳細"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:615
+msgid "Entry removed."
+msgstr "エントリーが削除されました。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:617
+msgid "Nobody is waiting yet."
+msgstr "まだ誰も待っていません。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:620
+msgid "Offers sent"
+msgstr "送信されたオファー"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:630
+msgid "Remove this waiting list entry?"
+msgstr "この待機リストのエントリーを削除しますか？"
+
+#. Machine translation; review by a native speaker.
+#: assets/appointments-block.js:94
+msgid "Ask for the customer country"
+msgstr "顧客の国を尋ねる"
+
+#. Machine translation; review by a native speaker.
+#: assets/appointments-block.js:99
+msgid "Ask for the customer street"
+msgstr "顧客の住所を尋ねる"
+
+#. Machine translation; review by a native speaker.
+#: assets/appointments-block.js:104
+msgid "Ask for the customer language"
+msgstr "顧客の言語を尋ねる"
+
+#. Machine translation; review by a native speaker.
+#: assets/appointments-block.js:109
+msgid "Phone is required"
+msgstr "電話番号は必須です"
+
+#. Machine translation; review by a native speaker.
+#: assets/appointments-block.js:114
+msgid "Street is required"
+msgstr "住所は必須です"
+
+#. Machine translation; review by a native speaker.
+#: assets/appointments-block.js:120
+msgid "Country is required"
+msgstr "国は必須です"
+
+#. Machine translation; review by a native speaker.
+#: assets/appointments-block.js:126
+msgid "Language is required"
+msgstr "言語は必須です"
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:789
+msgid "Paid overtime booking mode"
+msgstr "有給残業の予約モード"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:790
+msgid "Standard: charge only for the appointment"
+msgstr "標準：予約した時間のみ追加料金を請求"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:790
+msgid "Fill overtime from the earliest time"
+msgstr "最も早い時間から残業枠を埋める"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:790
+msgid "Charge for unfilled overtime before the appointment"
+msgstr "予約前の未予約残業時間を請求"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:793
+msgid "In the unfilled-time mode, add the surcharge for each unfilled 30-minute overtime block before the appointment."
+msgstr "未予約時間モードでは、予約前の未予約残業時間について、30分単位（端数切り上げ）で追加料金を加算します。"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:794
+msgid "Maximum gap between paid overtime appointments (minutes)"
+msgstr "有給残業予約間の最大間隔（分）"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:794
+msgid "Used by the earliest-time mode. Default: 30 minutes."
+msgstr "最も早い時間から埋めるモードで使用します。初期値：30分。"
+
+#: includes/appointments/payments
+msgid "Default bank parser"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Add a bank profile before testing the parser."
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Bank profile %d"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Profile name"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Allowed sender emails or domains, one per line"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Reference templates"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "One pattern per line with delimiters. Capture the values as (?<reference>...), (?<amount>...) and (?<currency>...). Amounts such as 1 234,50 and 1,234.50 and symbols such as €89.00 are recognised automatically."
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Bank parser profiles"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Create one profile per bank. The sender address selects the profile, which has its own reference, amount and currency patterns. Automatic imports need at least one profile with an allowed sender."
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Add bank profile"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Bank profile"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Add a bank profile with an allowed sender address or domain before importing payments."
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Sender matches more than one bank profile."
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Payment amount or currency is missing or does not exactly match the appointment."
+msgstr ""
+
+#: includes/appointments/payments
+msgid "The IBAN %s has an invalid check digit. No QR code will be shown for it."
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Account holder"
+msgstr "口座名義人"
+
+#: includes/appointments/payments
+msgid "IBAN"
+msgstr "IBAN"
+
+#: includes/appointments/payments
+msgid "BIC / SWIFT"
+msgstr "BIC / SWIFT"
+
+#: includes/appointments/payments
+msgid "Account number"
+msgstr "口座番号"
+
+#: includes/appointments/payments
+msgid "Variable symbol / reference"
+msgstr "支払い参照番号"
+
+#: includes/appointments/payments
+msgid "Bank account"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "All"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "IBAN / account number"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Bank transfer instructions by language"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Shown to the customer after choosing a bank transfer. Leave all texts empty to generate the instructions from the account. Placeholders: {holder} {iban} {account_number} {bic} {amount} {currency} {reference}."
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Default text (languages without their own text)"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Bank accounts"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Add one account per currency. An account without a currency is used for every currency that has no account of its own. The QR code format follows the country of the IBAN and the currency: CZ (Czech QR payment), SK + EUR (PAY by square), CH/LI + CHF or EUR (Swiss QR-bill) and other SEPA countries + EUR (EPC QR). The Swiss QR-bill also needs the supplier address on the Invoicing tab."
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Add bank account"
+msgstr ""
+
+#: includes/appointments/booking.php
+msgid "Reservation awaiting confirmation: %s"
+msgstr "予約は確認待ちです：%s"
+
+#: includes/appointments/booking.php
+msgid "Thank you for your reservation request."
+msgstr "ご予約のリクエストありがとうございます。"
+
+#: includes/appointments/booking.php
+msgid "Your reservation is waiting for the provider to confirm or decline it. We will email you as soon as they decide."
+msgstr "ご予約は、提供者による承認または拒否を待っています。決定次第、メールでお知らせします。"
+
+#: includes/appointments/booking.php
+msgid "Follow the status on your reservation page: %s"
+msgstr "状況は予約ページでご確認ください：%s"

@@ -1,0 +1,34 @@
+body {
+	max-width: 720px;
+	margin: 30px auto;
+	color: #222;
+	font-family: sans-serif;
+}
+
+table {
+	width: 100%;
+	margin: 16px 0;
+	border-collapse: collapse;
+}
+
+td,
+th {
+	padding: 6px;
+	border-bottom: 1px solid #ddd;
+	text-align: left;
+}
+
+.r {
+	text-align: right;
+}
+
+.cols {
+	display: flex;
+	gap: 40px;
+}
+
+@media print {
+	.noprint {
+		display: none;
+	}
+}

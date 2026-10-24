@@ -1,0 +1,2802 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Vachr Appointments 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-10 00:00+0200\n"
+"PO-Revision-Date: 2026-10-10 00:00+0200\n"
+"Language-Team: es_ES\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Vachr Appointments catalog migration\n"
+
+msgid "1. Choose a service"
+msgstr "1. Elige un servicio"
+
+msgid "2. Choose who will serve you"
+msgstr "2. Elige quién te atenderá"
+
+msgid "3. Choose a day"
+msgstr "3. Elige un día"
+
+msgid "4. Choose a time"
+msgstr "4. Elige una hora"
+
+msgid "5. Your details"
+msgstr "5. Tus datos"
+
+msgid "Active"
+msgstr "Activo"
+
+msgid "Add a new service instead"
+msgstr "Añade un nuevo servicio en su lugar"
+
+msgid "Add at least one working time, otherwise nobody can book."
+msgstr ""
+"Añade al menos un tiempo de trabajo, de lo contrario nadie podrá reservar."
+
+msgid "Add provider"
+msgstr "Agregar proveedor"
+
+msgid "Add service"
+msgstr "Agregar servicio"
+
+msgid "Add start time"
+msgstr "Agregar hora de inicio"
+
+msgid "Add working time"
+msgstr "Agregar tiempo de trabajo"
+
+msgid "All providers"
+msgstr "Todos los proveedores"
+
+msgid "All services"
+msgstr "Todos los servicios"
+
+msgid "Amount"
+msgstr "Importe"
+
+msgid "Any payment"
+msgstr "cualquier pago"
+
+msgid "Any status"
+msgstr "cualquier estado"
+
+msgid "Anyone available"
+msgstr "Cualquiera disponible"
+
+msgid "Appointment reservations"
+msgstr "Reservas de citas"
+
+msgid "Appointments"
+msgstr "Citas"
+
+msgid "Appointments settings"
+msgstr "Configuración de citas"
+
+msgid "Back to all providers"
+msgstr "Volver a todos los proveedores"
+
+msgid "Bank account / IBAN"
+msgstr "Cuenta bancaria / IBAN"
+
+msgid "Bank transfer"
+msgstr "transferencia bancaria"
+
+msgid "Bank transfer (QR)"
+msgstr "Transferencia bancaria (QR)"
+
+msgid "Bank transfer (with QR code)"
+msgstr "Transferencia bancaria (con código QR)"
+
+msgid "Bank transfer instructions"
+msgstr "Instrucciones de transferencia bancaria"
+
+msgid "Base currency"
+msgstr "Moneda base"
+
+msgid "Basic information"
+msgstr "Información básica"
+
+msgid "Book at most this many days ahead (0 = no limit)"
+msgstr "Reserve como máximo con estos días de anticipación (0 = sin límite)"
+
+msgid "Calendar"
+msgstr "Calendario"
+
+msgid "Calendar rules"
+msgstr "Reglas del calendario"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Cash on the spot"
+msgstr "Efectivo en el lugar"
+
+msgid "Choose how customers can pay for this provider's services."
+msgstr "Elija cómo los clientes pueden pagar los servicios de este proveedor."
+
+msgid ""
+"Choose how customers pick a time and set the pause between reservations."
+msgstr ""
+"Elija cómo los clientes eligen un horario y establezca la pausa entre "
+"reservas."
+
+msgid ""
+"Choose which services this provider performs, how long they take and when "
+"during the day."
+msgstr ""
+"Elija qué servicios realiza este proveedor, cuánto tiempo tardan y en qué "
+"momento del día."
+
+msgid "City"
+msgstr "Ciudad"
+
+msgid "Cleanup"
+msgstr "limpieza"
+
+msgid "Cleanup after (min)"
+msgstr "Limpieza después (min)"
+
+msgid "Cleanup after (minutes)"
+msgstr "Limpieza después (minutos)"
+
+msgid "Comma-separated ISO codes, for example EUR,CZK."
+msgstr "Códigos ISO separados por comas, por ejemplo EUR,CZK."
+
+msgid "Comma-separated two-letter codes used for provider and service text."
+msgstr ""
+"Códigos de dos letras separados por comas que se utilizan para el texto del "
+"proveedor y del servicio."
+
+msgid "Company ID"
+msgstr "N.º de empresa"
+
+msgid "Company ID label"
+msgstr "Etiqueta de identificación de la empresa"
+
+msgid "Confirm"
+msgstr "Confirmar"
+
+msgid "Content languages"
+msgstr "Idiomas del contenido"
+
+msgid "Country"
+msgstr "País"
+
+msgid "Create a new service"
+msgstr "Crear un nuevo servicio"
+
+msgid "Currencies"
+msgstr "Monedas"
+
+msgid "Customer"
+msgstr "Cliente"
+
+msgid "Date"
+msgstr "Fecha"
+
+msgid "Days"
+msgstr "dias"
+
+msgid "Days off and time off"
+msgstr "Días libres y tiempo libre"
+
+msgid "Delete"
+msgstr "Eliminar"
+
+msgid "Delete this provider?"
+msgstr "¿Eliminar este proveedor?"
+
+msgid "Delete this service?"
+msgstr "¿Eliminar este servicio?"
+
+msgid "Description"
+msgstr "Descripción"
+
+msgid "Done."
+msgstr "Hecho."
+
+msgid "Duration"
+msgstr "Duración"
+
+msgid "Duration (min)"
+msgstr "Duración (min)"
+
+msgid "Duration (minutes)"
+msgstr "Duración (minutos)"
+
+msgid "Edit provider"
+msgstr "Editar proveedor"
+
+msgid "Edit service"
+msgstr "Editar servicio"
+
+msgid ""
+"Either way, the length of the chosen service decides how long the time is "
+"blocked, and one provider can never be booked twice at the same time."
+msgstr ""
+"De cualquier manera, la duración del servicio elegido decide cuánto tiempo "
+"estará bloqueado el tiempo, y nunca se puede reservar un proveedor dos veces"
+" al mismo tiempo."
+
+msgid "Email"
+msgstr "Correo electrónico"
+
+msgid "Email for new reservations (optional)"
+msgstr "Correo electrónico para nuevas reservas (opcional)"
+
+msgid "Enter a name before adding the item."
+msgstr "Ingrese un nombre antes de agregar el artículo."
+
+msgid "Enter the provider name."
+msgstr "Ingrese el nombre del proveedor."
+
+msgid ""
+"Every working time needs a start, an end after it (when shown) and at least "
+"one weekday."
+msgstr ""
+"Cada jornada laboral necesita un comienzo, un final después (cuando se "
+"muestra) y al menos un día laborable."
+
+msgid "Filter"
+msgstr "Filtrar"
+
+msgid "First name"
+msgstr "Nombre"
+
+msgid "Fixed start times"
+msgstr "Horarios de inicio fijos"
+
+msgid "Fixed start times – only the times I list"
+msgstr "Horas de inicio fijas: solo las horas que enumero"
+
+msgid "Free choice – any time inside the working hours"
+msgstr "Libre elección – en cualquier momento dentro del horario laboral"
+
+msgid "Free choice, every %d min"
+msgstr "Libre elección, cada %d min"
+
+msgid "From"
+msgstr "Desde"
+
+msgid "General"
+msgstr "General"
+
+msgid "How do customers choose a time?"
+msgstr "¿Cómo eligen los clientes el horario?"
+
+msgid ""
+"I agree with the processing of my personal data for the purpose of this "
+"reservation."
+msgstr ""
+"Acepto el tratamiento de mis datos personales con el fin de realizar esta "
+"reserva."
+
+msgid "Inactive"
+msgstr "Inactivo"
+
+msgid "It has reservations, so it was deactivated instead of deleted."
+msgstr "Tiene reservas, por lo que fue desactivado en lugar de eliminado."
+
+msgid "Item"
+msgstr "Concepto"
+
+msgid ""
+"Kept free after every reservation, on top of the cleanup time of the "
+"service."
+msgstr ""
+"Se mantiene gratuito después de cada reserva, además del tiempo de limpieza "
+"del servicio."
+
+msgid "Last name"
+msgstr "Apellidos"
+
+msgid ""
+"Leave a currency empty to not offer the service in it; enter 0 for a free "
+"service."
+msgstr ""
+"Dejar una moneda vacía para no ofrecer el servicio en ella; ingrese 0 para "
+"un servicio gratuito."
+
+msgid ""
+"List the times at which a reservation can start. Longer services simply "
+"block the following start times."
+msgstr ""
+"Enumere los horarios en los que se puede iniciar una reserva. Los servicios "
+"más largos simplemente bloquean las siguientes horas de inicio."
+
+msgid "Loading…"
+msgstr "Cargando…"
+
+msgid "Manage services"
+msgstr "Administrar servicios"
+
+msgid "Mark paid"
+msgstr "Marcar como pagado"
+
+msgid "Minimum notice (hours)"
+msgstr "Antelación mínima (horas)"
+
+msgid "Minimum pause between reservations (minutes)"
+msgstr "Pausa mínima entre reservas (minutos)"
+
+msgid "Mollie API key"
+msgstr "Clave API de Mollie"
+
+msgid "Name"
+msgstr "Nombre"
+
+msgid "Name or email"
+msgstr "Nombre o correo electrónico"
+
+msgid "Name the provider, add a short description and translations."
+msgstr "Nombre el proveedor, agregue una breve descripción y traducciones."
+
+msgid "New appointment: %s"
+msgstr "Nueva cita: %s"
+
+msgid "Next month"
+msgstr "Mes siguiente"
+
+msgid "Next step"
+msgstr "Siguiente paso"
+
+msgid ""
+"No bookable services found. Add a provider with at least one service and "
+"working hours."
+msgstr ""
+"No se encontraron servicios reservables. Añade un proveedor con al menos un "
+"servicio y horario laboral."
+
+msgid "No free times on this day."
+msgstr "No hay tiempos libres en este día."
+
+msgid ""
+"No providers yet. A provider is a person with their own calendar, for "
+"example a hairdresser or a masseur."
+msgstr ""
+"Aún no hay proveedores. Un proveedor es una persona con su propia agenda, "
+"por ejemplo un peluquero o un masajista."
+
+msgid "No reservations found."
+msgstr "No se encontraron reservas."
+
+msgid "No services defined yet. Create the first one below."
+msgstr "Aún no hay servicios definidos. Crea el primero a continuación."
+
+msgid "No services yet."
+msgstr "Aún no hay servicios."
+
+msgid "Note"
+msgstr "Nota"
+
+msgid ""
+"Offered start times are this far apart, e.g. 15 gives 9:00, 9:15, 9:30…"
+msgstr ""
+"Los horarios de inicio ofrecidos están tan separados, p. 15 da 9:00, 9:15, "
+"9:30…"
+
+msgid ""
+"One per line: a date (YYYY-MM-DD), a range (YYYY-MM-DD..YYYY-MM-DD) or part "
+"of a day (YYYY-MM-DD HH:MM-HH:MM). Nothing can be booked then."
+msgstr ""
+"Uno por línea: una fecha (AAAA-MM-DD), un rango (AAAA-MM-DD..AAAA-MM-DD) o "
+"parte de un día (AAAA-MM-DD HH:MM-HH:MM). Entonces no se puede reservar "
+"nada."
+
+msgid "Online (card via Stripe/Mollie)"
+msgstr "En línea (tarjeta con Stripe/Mollie)"
+
+msgid ""
+"Online and bank transfer are offered only when configured under Bookings -> "
+"Settings -> Payments. Free services need no payment."
+msgstr ""
+"Las transferencias bancarias y en línea se ofrecen solo cuando se configuran"
+" en Reservas -> Configuración -> Pagos. Los servicios gratuitos no necesitan"
+" pago."
+
+msgid "Only from"
+msgstr "Sólo de"
+
+msgid "Optional attributes: service=\"2\" language=\"cs\" currency=\"CZK\"."
+msgstr "Atributos opcionales: servicio=\"2\" idioma=\"cs\" moneda=\"CZK\"."
+
+msgid "Optional name and description per language"
+msgstr "Nombre opcional y descripción por idioma."
+
+msgid "Overbooked appointment: reservation #%d"
+msgstr "Cita con overbooking: reserva #%d"
+
+msgid "Overbooked – refund or reschedule"
+msgstr "Sobrecarga – reembolsar o reprogramar"
+
+msgid "Paid"
+msgstr "Pagada"
+
+msgid "Pay online by card"
+msgstr "Pagar en línea con tarjeta"
+
+msgid "Payment"
+msgstr "Pago"
+
+msgid "Payment in cash on the spot."
+msgstr "Pago en efectivo en el lugar."
+
+msgid "Payment method"
+msgstr "Método de pago"
+
+msgid "Payment received. Thank you!"
+msgstr "Pago recibido. ¡Gracias!"
+
+msgid "Payment reference"
+msgstr "Referencia de pago"
+
+msgid "Payment reference: %s"
+msgstr "Referencia de pago: %s"
+
+msgid "Payments"
+msgstr "Pagos"
+
+msgid "Permission denied."
+msgstr "Permiso denegado."
+
+msgid "Phone"
+msgstr "Teléfono"
+
+msgid "Photo URL (optional)"
+msgstr "URL de la foto (opcional)"
+
+msgid "Please accept the consent."
+msgstr "Por favor acepte el consentimiento."
+
+msgid "Please choose a payment method."
+msgstr "Elija un método de pago."
+
+msgid "Please complete the provider setup"
+msgstr "Por favor complete la configuración del proveedor"
+
+msgid "Please fill in your name and a valid email."
+msgstr "Introduzca su nombre y un correo electrónico válido."
+
+msgid "Please pay by bank transfer:"
+msgstr "Por favor, pague mediante transferencia bancaria:"
+
+msgid "Postal code"
+msgstr "Código postal"
+
+msgid "Postal code and city"
+msgstr "Código postal y ciudad"
+
+msgid "Previous month"
+msgstr "Mes anterior"
+
+msgid "Previous step"
+msgstr "Paso anterior"
+
+msgid "Price"
+msgstr "Precio"
+
+msgid "Price %s"
+msgstr "Precio %s"
+
+msgid "Print"
+msgstr "Imprimir"
+
+msgid "Proforma invoice"
+msgstr "Factura proforma"
+
+msgid "Provider"
+msgstr "Proveedor"
+
+msgid "Provider setup"
+msgstr "Configuración del proveedor"
+
+msgid "Providers"
+msgstr "Proveedores"
+
+msgid "Receipt"
+msgstr "Recibo"
+
+msgid "Receipt and payment details: %s"
+msgstr "Recibo y datos de pago: %s"
+
+msgid "Receipt details"
+msgstr "Detalles del recibo"
+
+msgid "Receipt number prefix"
+msgstr "Prefijo del número de recibo"
+
+msgid "Redirecting to the payment gateway…"
+msgstr "Redirigiendo a la pasarela de pago…"
+
+msgid "Remove"
+msgstr "Eliminar"
+
+msgid "Reservation #%1$d – %2$s"
+msgstr "Reserva n.º %1$d – %2$s"
+
+msgid ""
+"Reservation %d was paid after its hold expired and the time is now taken by "
+"another reservation. Please contact the customer."
+msgstr ""
+"La reserva %d se pagó después de que expirara su retención y ahora otra "
+"reserva está tomando el tiempo. Por favor contacte al cliente."
+
+msgid "Reservation confirmed: %s"
+msgstr "Reserva confirmada: %s"
+
+msgid "Reservation not found."
+msgstr "Reserva no encontrada."
+
+msgid "Reservation number: %d"
+msgstr "Número de reserva: %d"
+
+msgid "Reservations"
+msgstr "Reservas"
+
+msgid "Reserve"
+msgstr "Reservar"
+
+msgid "Reset"
+msgstr "Reiniciar"
+
+msgid "Save provider"
+msgstr "Guardar proveedor"
+
+msgid "Save service"
+msgstr "Guardar servicio"
+
+msgid "Security check: %1$d %2$s %3$d = ?"
+msgstr "Verificación de seguridad: %1$d %2$s %3$d = ?"
+
+msgid "Service"
+msgstr "Servicio"
+
+msgid "Service: %s"
+msgstr "Servicio: %s"
+
+msgid "Services"
+msgstr "Servicios"
+
+msgid "Set the weekly working hours or fixed start times, and days off."
+msgstr ""
+"Establecer el horario laboral semanal o horas fijas de inicio y días libres."
+
+msgid "Settings"
+msgstr "Ajustes"
+
+msgid "Settings saved."
+msgstr "Ajustes guardados."
+
+msgid "Setup progress"
+msgstr "Progreso de la configuración"
+
+msgid "Shortcode"
+msgstr "Shortcode"
+
+msgid "Shortcode:"
+msgstr "Shortcode:"
+
+msgid "Starts at"
+msgstr "Comienza en"
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Street"
+msgstr "Calle"
+
+msgid "Stripe secret key"
+msgstr "Clave secreta de rayas"
+
+msgid "Stripe webhook signing secret"
+msgstr "Secreto de firma del webhook de Stripe"
+
+msgid "Supplier"
+msgstr "Proveedor"
+
+msgid "Supplier name"
+msgstr "Nombre del proveedor"
+
+msgid "Tax note"
+msgstr "nota fiscal"
+
+msgid "Thank you for your reservation."
+msgstr "Gracias por su reserva."
+
+msgid ""
+"Thank you! Your payment is being processed and your reservation will be "
+"confirmed by email shortly."
+msgstr ""
+"¡Gracias! Su pago se está procesando y su reserva se confirmará en breve por"
+" correo electrónico."
+
+msgid ""
+"Thank you! Your reservation is confirmed. A confirmation was sent to your "
+"email."
+msgstr ""
+"¡Gracias! Su reserva está confirmada. Se ha enviado una confirmación a su "
+"correo electrónico."
+
+msgid ""
+"The payment gateway could not be reached. Please try again or choose another"
+" payment method."
+msgstr ""
+"No se pudo conectar con la pasarela de pago. Inténtelo de nuevo o elija otro"
+" método de pago."
+
+msgid ""
+"The payment was cancelled. Your time is held for a short while; you can "
+"choose a time and try again."
+msgstr ""
+"El pago fue cancelado. Tu tiempo se retiene por un corto tiempo; puedes "
+"elegir una hora y volver a intentarlo."
+
+msgid ""
+"The provider gets a message about every new reservation, in addition to the "
+"site owner."
+msgstr ""
+"El proveedor recibe un mensaje sobre cada nueva reserva, además del "
+"propietario del sitio."
+
+msgid "The reservation could not be saved. Please try again."
+msgstr "No se pudo guardar la reserva. Inténtelo de nuevo."
+
+msgid "The security answer is wrong."
+msgstr "La respuesta de seguridad es incorrecta."
+
+msgid ""
+"The service is added to the shared list and assigned to this provider when "
+"you save. Details such as translations are on the Services page."
+msgstr ""
+"El servicio se agrega a la lista compartida y se asigna a este proveedor "
+"cuando lo guarda. Detalles como las traducciones se encuentran en la página "
+"de Servicios."
+
+msgid "The step between times must be at least 1 minute."
+msgstr "El paso entre tiempos debe ser de al menos 1 minuto."
+
+msgid ""
+"The whole service must happen inside this window, e.g. 8:00–14:00 for hair "
+"colouring. Each provider can override it."
+msgstr ""
+"Todo el servicio debe ocurrir dentro de esta ventana, p.e. De 8:00 a 14:00 "
+"para teñir el cabello. Cada proveedor puede anularlo."
+
+msgid "This time was just taken. Please choose another."
+msgstr "Esta vez acaba de ser tomada. Por favor elige otro."
+
+msgid ""
+"Tick the services this provider performs. Empty fields use the service "
+"defaults; fill them in to override them for this provider. The time window "
+"limits when during the day the service can be done, e.g. hair colouring only"
+" in the morning."
+msgstr ""
+"Marque los servicios que realiza este proveedor. Los campos vacíos utilizan "
+"los valores predeterminados del servicio; rellénelos para anularlos para "
+"este proveedor. La ventana de tiempo limita cuándo durante el día se puede "
+"realizar el servicio, p. teñir el cabello solo por la mañana."
+
+msgid ""
+"Tick the weekdays and set when the provider works. Add several rows for a "
+"lunch break, e.g. 9:00–12:00 and 13:00–17:00. A service must fit completely "
+"into one working time."
+msgstr ""
+"Marque los días de la semana y establezca cuándo trabaja el proveedor. "
+"Agregue varias filas para la pausa del almuerzo, p. 9:00 a 12:00 y 13:00 a "
+"17:00. Un servicio debe encajar completamente en un horario de trabajo."
+
+msgid "Time"
+msgstr "Hora"
+
+msgid "Time step (minutes)"
+msgstr "Paso de tiempo (minutos)"
+
+msgid "Time window"
+msgstr "ventana de tiempo"
+
+msgid "Time window of the day (optional)"
+msgstr "Ventana horaria del día (opcional)"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Total: %s"
+msgstr "Total: %s"
+
+msgid "Translations"
+msgstr "Traducciones"
+
+msgid "Unpaid"
+msgstr "Sin pagar"
+
+msgid "Until"
+msgstr "hasta"
+
+msgid "Untitled provider"
+msgstr "Proveedor sin título"
+
+msgid "Untitled service"
+msgstr "Servicio sin título"
+
+msgid ""
+"Use [vachr_appointment_form] without attributes to offer all providers and "
+"services in one form."
+msgstr ""
+"Utilice [vachr_appointment_form] sin atributos para ofrecer todos los "
+"proveedores y servicios en un solo formulario."
+
+msgid ""
+"Use the add button to add the service you entered, or clear the unfinished "
+"field."
+msgstr ""
+"Utilice el botón Agregar para agregar el servicio que ingresó o borre el "
+"campo sin terminar."
+
+msgid "VAT ID"
+msgstr "N.º de IVA"
+
+msgid "VAT ID label"
+msgstr "Etiqueta de identificación del IVA"
+
+msgid "When: %s"
+msgstr "Cuándo: %s"
+
+msgid "With: %s"
+msgstr "Con: %s"
+
+msgid "Working hours"
+msgstr "Horas de trabajo"
+
+msgid "e.g. Hair colouring"
+msgstr "por ej. coloración del cabello"
+
+msgid "e.g. Jana Nováková – hairdresser"
+msgstr "por ej. Jana Nováková – peluquera"
+
+msgid "fully booked"
+msgstr "completamente reservado"
+
+msgid "min"
+msgstr "mín."
+
+msgid "pause %d min"
+msgstr "pausa %d min"
+
+#: includes/appointments/page-wizard.php:113
+msgid "A clean page focused on choosing a service and appointment time."
+msgstr "Una página limpia enfocada a elegir un servicio y horario de cita."
+
+#: includes/appointments/settings.php:234
+msgid "Accent color"
+msgstr "Color de acento"
+
+#: includes/appointments/email-payment-import.php:202
+msgid "Activity"
+msgstr "Actividad"
+
+#: includes/appointments/page-wizard.php:114
+msgid "Add a short editable introduction above the booking form."
+msgstr ""
+"Agregue una breve introducción editable encima del formulario de reserva."
+
+#: includes/appointments/page-wizard.php:87
+msgid ""
+"Add an active provider and assign at least one active service before "
+"creating a booking page."
+msgstr ""
+"Agregue un proveedor activo y asigne al menos un servicio activo antes de "
+"crear una página de reserva."
+
+#: includes/appointments/email-payment-import.php:213
+msgid ""
+"Add an allowed bank sender address or domain before importing payments."
+msgstr ""
+"Agregue una dirección o dominio de remitente bancario permitido antes de "
+"importar pagos."
+
+#: assets/appointments-block.js:31
+msgid ""
+"Add an appointment booking form and optionally limit it to a provider or "
+"service."
+msgstr ""
+"Agregue un formulario de reserva de citas y, opcionalmente, limítelo a un "
+"proveedor o servicio."
+
+#: includes/appointments/admin.php:480
+msgid "Add overtime date"
+msgstr "Agregar fecha de horas extras"
+
+#: includes/appointments/email-payment-import.php:176
+msgid ""
+"Add the exact sender address used by the bank. Automatic imports require at "
+"least one allowed sender."
+msgstr ""
+"Agregue la dirección exacta del remitente utilizada por el banco. Las "
+"importaciones automáticas requieren al menos un remitente permitido."
+
+#: includes/appointments/admin.php:475
+msgid "Additional calendar times"
+msgstr "Horarios adicionales del calendario"
+
+#: includes/appointments/admin.php:474
+msgid "Allow overtime appointments"
+msgstr "Permitir citas de horas extras"
+
+#: includes/appointments/email-payment-import.php:176
+msgid "Allowed bank senders"
+msgstr "Remitentes bancarios permitidos"
+
+#: includes/appointments/email-payment-import.php:187
+msgid "Amount pattern"
+msgstr "Patrón de cantidad"
+
+#: includes/appointments/email-payment-import.php:217
+msgid "Another email import is already running."
+msgstr "Ya se está ejecutando otra importación de correo electrónico."
+
+#: includes/appointments/settings.php:147
+msgid "Appearance"
+msgstr "Apariencia"
+
+#: includes/appointments/email-payment-import.php:203
+msgid "Appointment"
+msgstr "Cita"
+
+#: includes/appointments/booking.php:534
+msgid "Appointment approval requested"
+msgstr "Se solicita aprobación de cita"
+
+#: includes/appointments/email-payment-import.php:267
+msgid "Appointment is already paid."
+msgstr "La cita ya está pagada."
+
+#: includes/appointments/booking.php:594
+msgid "Appointment payment link could not be created"
+msgstr "No se pudo crear el enlace de pago de la cita"
+
+#: includes/appointments/booking.php:587
+msgid "Appointment request declined"
+msgstr "Solicitud de cita rechazada"
+
+#: includes/appointments/booking.php:609
+msgid "Appointment request processed"
+msgstr "Solicitud de cita procesada"
+
+#: includes/appointments/booking.php:569
+msgid "Approve appointment"
+msgstr "Aprobar cita"
+
+#: includes/appointments/booking.php:568
+msgid "Approve appointment request"
+msgstr "Aprobar solicitud de cita"
+
+#: includes/appointments/booking.php:532
+msgid "Approve this request:"
+msgstr "Aprobar esta solicitud:"
+
+#: assets/appointments-block.js:51
+msgid "Automatic"
+msgstr "Automático"
+
+#: includes/appointments/email-payment-import.php:163
+msgid "Automatic import"
+msgstr "Importación automática"
+
+#: includes/appointments/admin.php:613
+msgid "Awaiting provider approval"
+msgstr "A la espera de la aprobación del proveedor"
+
+#: includes/appointments/email-payment-import.php:161
+msgid "Bank payment email import"
+msgstr "Importación de correo electrónico de pago bancario"
+
+#: includes/appointments/page-wizard.php:31
+msgid "Book %s"
+msgstr "Reservar %s"
+
+#: includes/appointments/page-wizard.php:29
+#: includes/appointments/page-wizard.php:99
+#: includes/appointments/page-wizard.php:147
+msgid "Book an appointment"
+msgstr "Reservar una cita"
+
+#: includes/appointments/page-wizard.php:30
+msgid "Book with %s"
+msgstr "Reserva con %s"
+
+#: includes/appointments/frontend.php:35
+msgid "Booked"
+msgstr "Reservado"
+
+#: includes/appointments/settings.php:231
+msgid "Booking form appearance"
+msgstr "Apariencia del formulario de reserva"
+
+#: includes/appointments/page-wizard.php:113
+msgid "Booking form only"
+msgstr "Sólo formulario de reserva"
+
+#: assets/appointments-block.js:91
+msgid "Booking form settings"
+msgstr "Configuración del formulario de reserva"
+
+#: includes/appointments/page-wizard.php:93
+msgid "Booking options"
+msgstr "Opciones de reserva"
+
+#: includes/appointments/settings.php:234
+msgid "Borders"
+msgstr "Fronteras"
+
+#: includes/appointments/admin.php:613
+msgid "Cancelled"
+msgstr "Cancelada"
+
+#: includes/appointments/email-payment-import.php:187
+msgid "Capture the received amount as (?<amount>...)."
+msgstr "Capture el monto recibido como (?<amount>...)."
+
+#: includes/appointments/email-payment-import.php:186
+msgid "Capture the reservation number as (?<reference>...)."
+msgstr "Capture el número de reserva como (?<reference>...)."
+
+#: includes/appointments/email-payment-import.php:188
+msgid "Capture the three-letter currency as (?<currency>...)."
+msgstr "Capture la moneda de tres letras como (?<currency>...)."
+
+#: includes/appointments/email-payment-import.php:161
+msgid ""
+"Checks unread bank notifications over IMAP and marks a matching bank-"
+"transfer appointment as paid only when its reference, amount and currency "
+"match. Message bodies are not stored."
+msgstr ""
+"Comprueba las notificaciones bancarias no leídas a través de IMAP y marca "
+"una cita de transferencia bancaria coincidente como pagada solo cuando su "
+"referencia, monto y moneda coinciden. Los cuerpos de los mensajes no se "
+"almacenan."
+
+#: includes/appointments/admin.php:475
+msgid ""
+"Choose a date and the extra hours available for appointments. The service "
+"must finish by the end time; every request in these hours needs your "
+"approval."
+msgstr ""
+"Elige una fecha y las horas extra disponibles para citas. El servicio debe "
+"finalizar antes de la hora de finalización; Cada solicitud en estas horas "
+"necesita su aprobación."
+
+#: includes/appointments/frontend.php:33
+msgid "Choose a provider for this time"
+msgstr "Elija un proveedor para este tiempo"
+
+#: includes/appointments/page-wizard.php:81
+msgid ""
+"Choose a service and a time that suits you. We will confirm your appointment"
+" by email."
+msgstr ""
+"Elige un servicio y un horario que más te convenga. Le confirmaremos su cita"
+" por correo electrónico."
+
+#: includes/appointments/email-payment-import.php:179
+msgid ""
+"Choose built-in reference formats or add patterns for your bank "
+"notification."
+msgstr ""
+"Elija formatos de referencia integrados o agregue patrones para su "
+"notificación bancaria."
+
+#: includes/appointments/page-wizard.php:111
+msgid "Choose the page content"
+msgstr "Elige el contenido de la página"
+
+#: includes/appointments/page-wizard.php:98
+msgid "Choose what visitors can book"
+msgstr "Elige qué pueden reservar los visitantes"
+
+#: assets/appointments-block.js:21
+msgid "Compact"
+msgstr "Compacto"
+
+#: includes/appointments/admin.php:613
+msgid "Confirmed"
+msgstr "Confirmada"
+
+#: includes/appointments/email-payment-import.php:191
+msgid "Control how many unread messages are processed in one run."
+msgstr "Controle cuántos mensajes no leídos se procesan en una ejecución."
+
+#: includes/appointments/settings.php:211
+msgid "Controls printable receipts and proforma invoices."
+msgstr "Controla recibos imprimibles y facturas proforma."
+
+#: includes/appointments/settings.php:237
+msgid "Corner radius (px)"
+msgstr "Radio de esquina (px)"
+
+#: includes/appointments/page-wizard.php:85
+msgid ""
+"Create an editable WordPress page with the Vachr Appointments booking form. "
+"You can continue editing its content in Gutenberg."
+msgstr ""
+"Cree una página de WordPress editable con el formulario de reserva de citas "
+"de Vachr. Puedes seguir editando su contenido en Gutenberg."
+
+#: includes/appointments/page-wizard.php:119
+msgid "Create and edit page"
+msgstr "Crear y editar página"
+
+#: includes/appointments/page-wizard.php:84
+msgid "Create appointment page"
+msgstr "Crear página de cita"
+
+#: includes/appointments/admin.php:39 includes/appointments/admin.php:307
+msgid "Create booking page"
+msgstr "Crear página de reserva"
+
+#: assets/appointments-block.js:72 includes/appointments/page-wizard.php:107
+msgid "Currency"
+msgstr "Moneda"
+
+#: includes/appointments/email-payment-import.php:188
+msgid "Currency pattern"
+msgstr "Patrón de moneda"
+
+#: includes/appointments/booking.php:529
+msgid "Customer note:"
+msgstr "Nota al cliente:"
+
+#: includes/appointments/admin.php:474
+msgid ""
+"Customers can request times in the additional periods below. Every overtime "
+"request must be approved by you."
+msgstr ""
+"Los clientes pueden solicitar horarios en los períodos adicionales a "
+"continuación. Cada solicitud de horas extras debe ser aprobada por usted."
+
+#: assets/appointments-block.js:81
+msgid "Customers can select a provider directly from a time slot."
+msgstr ""
+"Los clientes pueden seleccionar un proveedor directamente desde una franja "
+"horaria."
+
+#: includes/appointments/email-payment-import.php:181
+msgid "Czech variable symbol (VS)"
+msgstr "Símbolo variable checo (VS)"
+
+#: includes/appointments/booking.php:569
+msgid "Decline appointment"
+msgstr "Rechazar cita"
+
+#: includes/appointments/booking.php:568
+msgid "Decline appointment request"
+msgstr "Rechazar solicitud de cita"
+
+#: includes/appointments/booking.php:533
+msgid "Decline this request:"
+msgstr "Rechazar esta solicitud:"
+
+#: includes/appointments/settings.php:211
+msgid "Document language"
+msgstr "Idioma del documento"
+
+#: includes/appointments/settings.php:148
+msgid "Email Payments"
+msgstr "Pagos por correo electrónico"
+
+#: includes/appointments/email-payment-import.php:179
+msgid "Email parser"
+msgstr "analizador de correo electrónico"
+
+#: includes/appointments/email-payment-import.php:50
+msgid "Email payment import is disabled."
+msgstr "La importación de pagos por correo está desactivada."
+
+#: includes/appointments/email-payment-import.php:163
+msgid "Enabled"
+msgstr "Activado"
+
+#: includes/appointments/email-payment-import.php:212
+msgid "Enter the IMAP server, username and password before importing."
+msgstr ""
+"Ingrese el servidor IMAP, el nombre de usuario y la contraseña antes de "
+"importar."
+
+#: includes/appointments/email-payment-import.php:164
+msgid ""
+"Enter the connection details for the mailbox receiving your bank "
+"notifications."
+msgstr ""
+"Ingrese los detalles de conexión del buzón que recibe sus notificaciones "
+"bancarias."
+
+#: includes/appointments/email-payment-import.php:29
+msgid "Every 15 minutes"
+msgstr "Cada 15 minutos"
+
+#: includes/appointments/email-payment-import.php:171
+msgid "Folder"
+msgstr "Carpeta"
+
+#: includes/appointments/settings.php:234
+msgid "Form surface"
+msgstr "Superficie del formulario"
+
+#: includes/appointments/settings.php:238
+msgid "Form width (px)"
+msgstr "Ancho del formulario (px)"
+
+#: includes/appointments/email-payment-import.php:181
+msgid "Generic reference labels"
+msgstr "Etiquetas de referencia genéricas"
+
+#: includes/appointments/email-payment-import.php:164
+msgid "IMAP connection"
+msgstr "conexión IMAP"
+
+#: includes/appointments/page-wizard.php:117
+msgid "If left unchecked, the page will be created as a draft."
+msgstr "Si no se marca, la página se creará como borrador."
+
+#: includes/appointments/email-payment-import.php:191
+msgid "Import behavior"
+msgstr "Comportamiento de importación"
+
+#: includes/appointments/email-payment-import.php:230
+msgid ""
+"Import complete: %1$d checked, %2$d paid, %3$d unmatched, %4$d ignored."
+msgstr ""
+"Importación completa: %1$d marcado, %2$d pagado, %3$d no coincidente, %4$d "
+"ignorado."
+
+#: includes/appointments/email-payment-import.php:197
+msgid "Import unread mail now"
+msgstr "Importar correo no leído ahora"
+
+#: includes/appointments/email-payment-import.php:181
+msgid "International bank labels"
+msgstr "Etiquetas bancarias internacionales"
+
+#: includes/appointments/page-wizard.php:114
+msgid "Introduction and booking form"
+msgstr "Formulario de introducción y reserva."
+
+#: includes/appointments/page-wizard.php:116
+msgid "Introduction text"
+msgstr "Texto de introducción"
+
+#: includes/appointments/settings.php:209
+msgid "Invoice and receipt number prefix"
+msgstr "Prefijo del número de factura y recibo"
+
+#: includes/appointments/settings.php:146
+#: includes/appointments/settings.php:207
+msgid "Invoicing"
+msgstr "Facturación"
+
+#: assets/appointments-block.js:71 includes/appointments/page-wizard.php:106
+msgid "Language"
+msgstr "Idioma"
+
+#: includes/appointments/page-wizard.php:94
+msgid "Language and currency"
+msgstr "Idioma y moneda"
+
+#: includes/appointments/email-payment-import.php:199
+msgid "Last import"
+msgstr "Última importación"
+
+#: assets/appointments-block.js:73
+msgid "Layout preset"
+msgstr "Diseño preestablecido"
+
+#: includes/appointments/page-wizard.php:102
+msgid ""
+"Leave either option at its default to let visitors choose from all active "
+"providers or services."
+msgstr ""
+"Deje cualquiera de las opciones predeterminadas para permitir que los "
+"visitantes elijan entre todos los proveedores o servicios activos."
+
+#: assets/appointments-block.js:75
+msgid "Let customers choose who will serve them"
+msgstr "Deje que los clientes elijan quién les atenderá"
+
+#: includes/appointments/email-payment-import.php:233
+msgid "Mailbox connection failed: %s"
+msgstr "No se pudo conectar al buzón: %s"
+
+#: includes/appointments/email-payment-import.php:192
+msgid "Mark evaluated messages as read."
+msgstr "Marcar los mensajes evaluados como leídos."
+
+#: includes/appointments/email-payment-import.php:193
+msgid "Maximum messages per run"
+msgstr "Mensajes máximos por ejecución"
+
+#: includes/appointments/email-payment-import.php:263
+msgid "No active bank-transfer appointment matches this number."
+msgstr ""
+"Ninguna cita de transferencia bancaria activa coincide con este número."
+
+#: includes/appointments/email-payment-import.php:205
+msgid "No email messages have been evaluated yet."
+msgstr "Aún no se han evaluado mensajes de correo electrónico."
+
+#: includes/appointments/email-payment-import.php:89
+msgid ""
+"No payment reference was found. Adjust the templates or regular expressions."
+msgstr ""
+"No se encontró ninguna referencia de pago. Ajusta las plantillas o "
+"expresiones regulares."
+
+#: includes/appointments/email-payment-import.php:168
+msgid "None"
+msgstr "Ninguno"
+
+#: includes/appointments/frontend.php:34
+msgid "Not available"
+msgstr "No disponible"
+
+#: includes/appointments/email-payment-import.php:199
+msgid "Not run yet."
+msgstr "Aún no se ha ejecutado."
+
+#: includes/appointments/settings.php:210
+msgid "Number format"
+msgstr "Formato de número"
+
+#: includes/appointments/admin.php:649
+msgid "Overtime request"
+msgstr "Solicitud de horas extras"
+
+#: includes/appointments/page-wizard.php:95
+msgid "Page content"
+msgstr "Contenido de la página"
+
+#: includes/appointments/page-wizard.php:92
+msgid "Page creation progress"
+msgstr "Progreso de la creación de la página"
+
+#: includes/appointments/page-wizard.php:99
+msgid "Page title"
+msgstr "Título de la página"
+
+#: includes/appointments/email-payment-import.php:88
+msgid "Parser found reference %1$s, amount %2$s, currency %3$s."
+msgstr "El analizador encontró la referencia %1$s, monto %2$s, moneda %3$s."
+
+#: includes/appointments/email-payment-import.php:173
+msgid "Password / app password"
+msgstr "Contraseña / contraseña de aplicación"
+
+#: includes/appointments/email-payment-import.php:195
+msgid "Paste a sample bank email to check which values the parser finds."
+msgstr ""
+"Pegue un correo electrónico bancario de muestra para comprobar qué valores "
+"encuentra el analizador."
+
+#: includes/appointments/email-payment-import.php:271
+msgid ""
+"Payment amount or currency is missing or does not exactly match the "
+"appointment."
+msgstr ""
+"Falta el monto del pago o la moneda o no coincide exactamente con la cita."
+
+#: includes/appointments/booking.php:593
+msgid "Payment link unavailable"
+msgstr "Enlace de pago no disponible"
+
+#: includes/appointments/email-payment-import.php:279
+msgid "Payment matched and appointment marked paid."
+msgstr "Pago igualado y cita marcada como pagada."
+
+#: includes/appointments/admin.php:613
+msgid "Pending payment"
+msgstr "Pago pendiente"
+
+#: includes/appointments/settings.php:210
+msgid "Placeholders: {prefix}, {id}, {yyyy}, {yy}, {mm}, {dd}."
+msgstr "Marcadores de posición: {prefix}, {id}, {yyyy}, {yy}, {mm}, {dd}."
+
+#: includes/appointments/booking.php:578
+msgid "Please try again in a moment."
+msgstr "Inténtelo de nuevo en un momento."
+
+#: includes/appointments/email-payment-import.php:167
+msgid "Port"
+msgstr "Puerto"
+
+#: includes/appointments/email-payment-import.php:203
+msgid "Processed"
+msgstr "Procesado"
+
+#: includes/appointments/settings.php:185
+msgid "Provider approval"
+msgstr "Aprobación del proveedor"
+
+#: includes/appointments/page-wizard.php:117
+msgid "Publish the page immediately"
+msgstr "Publicar la página inmediatamente."
+
+#: includes/appointments/email-payment-import.php:202
+msgid "Recent import results"
+msgstr "Resultados de importaciones recientes"
+
+#: includes/appointments/email-payment-import.php:203
+msgid "Reference"
+msgstr "Referencia"
+
+#: includes/appointments/email-payment-import.php:256
+msgid "Reference is not a valid appointment number."
+msgstr "La referencia no es un número de cita válido."
+
+#: includes/appointments/email-payment-import.php:186
+msgid "Reference pattern"
+msgstr "Patrón de referencia"
+
+#: includes/appointments/admin.php:463
+msgid "Require my approval for every reservation"
+msgstr "Requerir mi aprobación para cada reserva."
+
+#: includes/appointments/settings.php:186
+msgid "Require provider approval for all new reservations by default"
+msgstr ""
+"Requerir la aprobación del proveedor para todas las reservas nuevas de forma"
+" predeterminada"
+
+#: includes/appointments/booking.php:571
+msgid "Reservation #%d for %s on %s at %s."
+msgstr "Reserva #%d para %s en %s en %s."
+
+#: includes/appointments/booking.php:594
+msgid ""
+"Reservation #%d was approved, but its checkout link could not be created."
+msgstr "La reserva #%d fue aprobada, pero no se pudo crear su enlace de pago."
+
+#: includes/appointments/email-payment-import.php:203
+msgid "Result"
+msgstr "Resultado"
+
+#: includes/appointments/email-payment-import.php:196
+msgid "Sample message"
+msgstr "Mensaje de muestra"
+
+#: includes/appointments/email-payment-import.php:197
+msgid "Save settings"
+msgstr "Guardar configuración"
+
+#: includes/appointments/email-payment-import.php:168
+msgid "Security"
+msgstr "Seguridad"
+
+#: includes/appointments/page-wizard.php:135
+msgid "Select a valid active provider."
+msgstr "Seleccione un proveedor activo válido."
+
+#: includes/appointments/page-wizard.php:136
+msgid "Select an active service available from the chosen provider."
+msgstr "Seleccione un servicio activo disponible del proveedor elegido."
+
+#: includes/appointments/email-payment-import.php:203
+msgid "Sender"
+msgstr "Remitente"
+
+#: includes/appointments/email-payment-import.php:177
+msgid "Sender emails or domains, one per line"
+msgstr "Correos electrónicos o dominios del remitente, uno por línea"
+
+#: includes/appointments/email-payment-import.php:251
+msgid "Sender is not on the allowed list."
+msgstr "El remitente no está en la lista de permitidos."
+
+#: includes/appointments/email-payment-import.php:166
+msgid "Server"
+msgstr "Servidor"
+
+#: includes/appointments/page-wizard.php:105
+msgid "Set the form language and currency"
+msgstr "Establecer el idioma y la moneda del formulario"
+
+#: includes/appointments/settings.php:155
+msgid "Settings sections"
+msgstr "Secciones de configuración"
+
+#: assets/appointments-block.js:80
+msgid "Show provider mini profiles on available times"
+msgstr "Mostrar mini perfiles de proveedores en los horarios disponibles"
+
+#: assets/appointments-block.js:20
+msgid "Standard width"
+msgstr "Ancho estándar"
+
+#: includes/appointments/page-wizard.php:112
+msgid "Starting layout"
+msgstr "Diseño inicial"
+
+#: includes/appointments/email-payment-import.php:173
+msgid "Stored; fill only to replace"
+msgstr "almacenado; llenar solo para reemplazar"
+
+#: includes/appointments/email-payment-import.php:203
+msgid "Subject"
+msgstr "Asunto"
+
+#: includes/appointments/email-payment-import.php:195
+#: includes/appointments/email-payment-import.php:197
+msgid "Test parser"
+msgstr "Probar analizador"
+
+#: includes/appointments/settings.php:234
+msgid "Text on accent color"
+msgstr "Texto en color de acento"
+
+#: includes/appointments/email-payment-import.php:202
+msgid ""
+"The audit records parsed fields and outcomes; raw email content is not "
+"retained."
+msgstr ""
+"Los registros de auditoría analizaron campos y resultados; El contenido del "
+"correo electrónico sin procesar no se conserva."
+
+#: assets/appointments-block.js:98
+msgid "The booking form will appear here on the published page."
+msgstr "El formulario de reserva aparecerá aquí en la página publicada."
+
+#: includes/appointments/admin.php:463
+msgid ""
+"The customer will receive a confirmation only after you approve the request "
+"by email."
+msgstr ""
+"El cliente recibirá una confirmación solo después de que usted apruebe la "
+"solicitud por correo electrónico."
+
+#: includes/appointments/page-wizard.php:117
+msgid "The page will be created as a draft."
+msgstr "La página se creará como un borrador."
+
+#: includes/appointments/booking.php:547 includes/appointments/booking.php:598
+msgid ""
+"The provider approved reservation #%1$d for %2$s on %3$s at %4$s. Complete "
+"payment here: %5$s"
+msgstr ""
+"El proveedor aprobó la reserva #%1$d para %2$s en %3$s en %4$s. Complete el "
+"pago aquí: %5$s"
+
+#: includes/appointments/frontend.php:72
+msgid ""
+"The provider cannot receive approval requests right now. Please contact us "
+"to arrange this appointment."
+msgstr ""
+"El proveedor no puede recibir solicitudes de aprobación en este momento. Por"
+" favor contáctenos para concertar esta cita."
+
+#: includes/appointments/booking.php:587
+msgid ""
+"The provider could not accept reservation #%1$d for %2$s on %3$s at %4$s. "
+"Please choose another time."
+msgstr ""
+"El proveedor no pudo aceptar la reserva #%1$d para %2$s en %3$s en %4$s. Por"
+" favor elige otro horario."
+
+#: includes/appointments/frontend.php:73
+msgid ""
+"The provider could not be notified. Please try again later or contact us."
+msgstr ""
+"No se pudo notificar al proveedor. Inténtelo de nuevo más tarde o "
+"contáctenos."
+
+#: includes/appointments/booking.php:595
+msgid ""
+"The request was approved, but the payment link could not be created. The "
+"site administrator has been notified."
+msgstr ""
+"La solicitud fue aprobada, pero no se pudo crear el enlace de pago. El "
+"administrador del sitio ha sido notificado."
+
+#: includes/appointments/booking.php:604
+msgid "The request was approved. The customer has been sent a confirmation."
+msgstr "La solicitud fue aprobada. Se ha enviado una confirmación al cliente."
+
+#: includes/appointments/booking.php:599
+msgid "The request was approved. The customer has been sent a payment link."
+msgstr ""
+"La solicitud fue aprobada. Se ha enviado al cliente un enlace de pago."
+
+#: includes/appointments/booking.php:588
+msgid "The request was declined. The customer has been notified."
+msgstr "La solicitud fue rechazada. El cliente ha sido notificado."
+
+#: includes/appointments/settings.php:232
+msgid ""
+"These settings change colors, corners and width of the public appointment "
+"form."
+msgstr ""
+"Estas configuraciones cambian los colores, las esquinas y el ancho del "
+"formulario de cita pública."
+
+#: includes/appointments/page-wizard.php:108
+msgid ""
+"These values are stored on the booking form block and can be changed later "
+"in the page editor."
+msgstr ""
+"Estos valores se almacenan en el bloque del formulario de reserva y se "
+"pueden cambiar más adelante en el editor de páginas."
+
+#: includes/appointments/booking.php:565 includes/appointments/booking.php:583
+msgid "This approval link is invalid or has already been used."
+msgstr "Este enlace de aprobación no es válido o ya se ha utilizado."
+
+#: includes/appointments/settings.php:187
+msgid ""
+"This can also be enabled separately for each provider. Overtime requests "
+"always require provider approval."
+msgstr ""
+"Esto también se puede habilitar por separado para cada proveedor. Las "
+"solicitudes de horas extras siempre requieren la aprobación del proveedor."
+
+#: includes/appointments/booking.php:530
+msgid "This is an overtime request and needs your approval."
+msgstr "Esta es una solicitud de horas extras y necesita su aprobación."
+
+#: includes/appointments/settings.php:211
+msgid "Use reservation language"
+msgstr "Usar idioma de reserva"
+
+#: assets/appointments-block.js:48
+msgid "Use site language"
+msgstr "Usar el idioma del sitio"
+
+#: includes/appointments/email-payment-import.php:172
+msgid "Username"
+msgstr "Usuario"
+
+#: assets/appointments-block.js:30 assets/appointments-block.js:96
+msgid "Vachr Appointments"
+msgstr "Nombramientos en Vachr"
+
+#: assets/appointments-block.js:22
+msgid "Wide"
+msgstr "ancho"
+
+#: includes/appointments/email-payment-import.php:163
+msgid ""
+"WordPress checks the mailbox every 15 minutes when this option is enabled."
+msgstr ""
+"WordPress revisa el buzón cada 15 minutos cuando esta opción está "
+"habilitada."
+
+#: includes/appointments/page-wizard.php:127
+msgid "You are not allowed to create pages."
+msgstr "No se le permite crear páginas."
+
+#: includes/appointments/booking.php:593
+msgid ""
+"Your appointment request #%d was approved, but the payment service could not"
+" create a payment link. Please contact us."
+msgstr ""
+"Su solicitud de cita #%d fue aprobada, pero el servicio de pago no pudo "
+"crear un enlace de pago. Por favor contáctenos."
+
+#: includes/appointments/booking.php:547 includes/appointments/booking.php:598
+msgid "Your appointment was approved — payment required"
+msgstr "Su cita fue aprobada: se requiere pago"
+
+#: includes/appointments/frontend.php:32
+msgid "Your provider"
+msgstr "Tu proveedor"
+
+#: includes/appointments/frontend.php:64
+msgid ""
+"Your reservation request was sent to the provider. You will receive an email"
+" after it is reviewed."
+msgstr ""
+"Su solicitud de reserva fue enviada al proveedor. Recibirá un correo "
+"electrónico después de que sea revisado."
+
+#: includes/appointments/email-payment-import.php:88
+msgid "not found"
+msgstr "no encontrado"
+
+#: includes/appointments/admin.php:621
+msgid "Apply to dates"
+msgstr "Aplicar a fechas"
+
+#: includes/appointments/admin.php:604
+msgid "Bulk change"
+msgstr "cambio masivo"
+
+#: includes/appointments/admin.php:618
+msgid "Bulk change overtime"
+msgstr "Cambio masivo en horas extras"
+
+#: includes/appointments/admin.php:64 includes/appointments/admin.php:817
+msgid "Choose a date in the calendar."
+msgstr "Elige una fecha en el calendario."
+
+#: includes/appointments/admin.php:621
+msgid "Choose a valid date range."
+msgstr "Elija un rango de fechas válido."
+
+#: includes/appointments/admin.php:64
+msgid "Choose an available time."
+msgstr "Elija un horario disponible."
+
+#: includes/appointments/admin.php:604
+msgid "Clear all"
+msgstr "Borrar todo"
+
+#: includes/appointments/admin.php:604
+msgid "Clear overtime for every date?"
+msgstr "¿Limpiar horas extras para cada fecha?"
+
+#: includes/appointments/admin.php:819
+msgid "Close"
+msgstr "Cerrar"
+
+#: includes/appointments/admin.php:811
+msgid "Edit"
+msgstr "Editar"
+
+#: includes/appointments/admin.php:816
+msgid "Edit reservation"
+msgstr "Editar reserva"
+
+#: includes/appointments/admin.php:603
+msgid ""
+"For each date, enter extra hours before or after the provider’s usual "
+"working time. Leave both fields empty for dates without overtime. These "
+"dates follow the booking advance limit above."
+msgstr ""
+"Para cada fecha, ingrese las horas adicionales antes o después del horario "
+"laboral habitual del proveedor. Deje ambos campos vacíos para fechas sin "
+"horas extras. Estas fechas siguen el límite de anticipación de reserva "
+"mencionado anteriormente."
+
+#: includes/appointments/admin.php:619
+msgid "From date"
+msgstr "Desde la fecha"
+
+#: includes/appointments/admin.php:613
+msgid "Hours after %s"
+msgstr "Horas después de %s"
+
+#: includes/appointments/admin.php:620
+msgid "Hours after usual working time"
+msgstr "Horas posteriores al horario habitual de trabajo"
+
+#: includes/appointments/admin.php:611
+msgid "Hours before %s"
+msgstr "Horas antes de %s"
+
+#: includes/appointments/admin.php:620
+msgid "Hours before usual working time"
+msgstr "Horas antes del horario habitual de trabajo"
+
+#: includes/appointments/admin.php:810 includes/appointments/admin.php:818
+msgid "Internal note"
+msgstr "nota interna"
+
+#: includes/appointments/admin.php:63
+msgid "Loading available times…"
+msgstr "Cargando horarios disponibles…"
+
+#: includes/appointments/admin.php:63
+msgid "No available times on this day."
+msgstr "No hay horarios disponibles para este día."
+
+#: includes/appointments/admin.php:605
+msgid "No usual working hours on this date"
+msgstr "No hay horario habitual de trabajo en esta fecha."
+
+#: includes/appointments/admin.php:597
+msgid ""
+"Optional. The amount is added for each started 30-minute block of an "
+"overtime appointment. Leave a currency empty or set it to 0 for no "
+"surcharge."
+msgstr ""
+"Opcional. El monto se suma por cada bloque de 30 minutos iniciado de una "
+"cita de horas extras. Deje una moneda vacía o configúrela en 0 sin recargo."
+
+#: includes/appointments/frontend.php:38
+msgid "Overtime"
+msgstr "horas extras"
+
+#: includes/appointments/admin.php:605
+msgid "Overtime by date"
+msgstr "Horas extras por fecha"
+
+#: includes/appointments/admin.php:791 includes/appointments/booking.php:708
+#: includes/appointments/frontend.php:40
+msgid "Overtime surcharge"
+msgstr "Recargo por horas extras"
+
+#: includes/appointments/admin.php:597
+msgid "Overtime surcharge per started 30 minutes of service"
+msgstr "Recargo por horas extras por 30 minutos de servicio iniciados"
+
+#: includes/appointments/booking.php:498
+msgid "Overtime surcharge: %s"
+msgstr "Recargo por horas extras: %s"
+
+#: includes/appointments/frontend.php:37
+msgid "Overtime times are available on this day"
+msgstr "Las horas extras están disponibles en este día."
+
+#: includes/appointments/admin.php:819
+msgid "Save changes"
+msgstr "Guardar cambios"
+
+#: includes/appointments/admin.php:94
+msgid ""
+"The changes could not be saved. Check the contact details and choose an "
+"available time."
+msgstr ""
+"No se pudieron guardar los cambios. Consulta los datos de contacto y elige "
+"un horario disponible."
+
+#: includes/appointments/frontend.php:39
+msgid ""
+"This is an overtime appointment. The provider must approve your request "
+"before it is confirmed."
+msgstr ""
+"Esta es una cita de horas extras. El proveedor debe aprobar su solicitud "
+"antes de que sea confirmada."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:42
+msgid "This overtime appointment has a surcharge of %s and needs provider approval before confirmation."
+msgstr "Esta cita fuera del horario habitual tiene un recargo de %s y el proveedor debe aprobarla antes de confirmarla."
+
+#: includes/appointments/admin.php:64
+msgid "This time is unavailable."
+msgstr "Esta vez no está disponible."
+
+#: includes/appointments/admin.php:619
+msgid "To date"
+msgstr "hasta la fecha"
+
+#: includes/appointments/admin.php:596
+msgid ""
+"Turn this on for this provider, then add one or more extra time periods "
+"below. Every overtime request must be approved by you."
+msgstr ""
+"Active esto para este proveedor y luego agregue uno o más períodos de tiempo"
+" adicionales a continuación. Cada solicitud de horas extras debe ser "
+"aprobada por usted."
+
+#: includes/appointments/admin.php:844
+msgid "Custom fields"
+msgstr "Campos personalizados"
+
+#: includes/appointments/admin.php:65 includes/appointments/admin.php:844
+msgid "Add field"
+msgstr "Añadir campo"
+
+#: includes/appointments/admin.php:65
+msgid "Field name"
+msgstr "Nombre del campo"
+
+#: includes/appointments/admin.php:65
+msgid "Value"
+msgstr "Valor"
+
+msgid "Provider photo (optional)"
+msgstr "Foto del proveedor (opcional)"
+
+msgid "Choose from Media Library"
+msgstr "Elegir de la biblioteca de medios"
+
+msgid "Remove photo"
+msgstr "Eliminar foto"
+
+#: includes/appointments/settings.php:215
+msgid ""
+"Enter one field label per line. These optional fields appear in the booking "
+"form and are saved with each reservation."
+msgstr ""
+"Introduce una etiqueta de campo por línea. Estos campos opcionales aparecen "
+"en el formulario de reserva y se guardan con cada reserva."
+
+#: includes/appointments/admin.php:77
+msgid "Add option"
+msgstr "Añadir opción"
+
+#: includes/appointments/admin.php:79
+msgid "Boolean (checkbox)"
+msgstr "Booleano (casilla)"
+
+#: includes/appointments/settings.php:300
+msgid ""
+"Choose each field type and translate its label and description into the "
+"configured content languages. Dropdown choices can also be translated."
+msgstr ""
+"Elige el tipo de cada campo y traduce su etiqueta y descripción a los "
+"idiomas de contenido configurados. También puedes traducir las opciones de "
+"las listas."
+
+#: includes/appointments/admin.php:79
+msgid "Dropdown"
+msgstr "Lista desplegable"
+
+#: includes/appointments/admin.php:78
+msgid "Long text"
+msgstr "Texto largo"
+
+#: includes/appointments/admin.php:78
+msgid "Number"
+msgstr "Número"
+
+#: includes/appointments/admin.php:76
+msgid "Options"
+msgstr "Opciones"
+
+#: includes/appointments/frontend.php:74
+msgid "Please check the custom field values."
+msgstr "Revisa los valores de los campos personalizados."
+
+#: includes/appointments/frontend.php:73
+msgid "Please complete the required custom fields."
+msgstr "Completa los campos personalizados obligatorios."
+
+#: includes/appointments/admin.php:76
+msgid "Required"
+msgstr "Obligatorio"
+
+#: includes/appointments/admin.php:78
+msgid "Text"
+msgstr "Texto"
+
+#: includes/appointments/admin.php:76
+msgid "Type"
+msgstr "Tipo"
+
+#: includes/appointments/admin.php:888
+msgid "Back to customers"
+msgstr "Volver a los clientes"
+
+#: includes/appointments/admin.php:900
+msgid "Contact card"
+msgstr "Ficha de contacto"
+
+#: includes/appointments/admin.php:888
+msgid "Customer not found."
+msgstr "No se encontró el cliente."
+
+#: includes/appointments/admin.php:44
+msgid "Customers"
+msgstr "Clientes"
+
+#: includes/appointments/admin.php:941
+msgid "Last appointment"
+msgstr "Última cita"
+
+#: includes/appointments/admin.php:936
+msgid "Name, email or phone"
+msgstr "Nombre, correo electrónico o teléfono"
+
+#: includes/appointments/admin.php:938
+msgid "No customers found."
+msgstr "No se encontraron clientes."
+
+#: includes/appointments/admin.php:910
+msgid "No preferred providers recorded."
+msgstr "No hay proveedores preferidos registrados."
+
+#: includes/appointments/admin.php:914
+msgid "No reservations found for this customer."
+msgstr "No se encontraron reservas para este cliente."
+
+#: includes/appointments/admin.php:904
+msgid "Preferred providers"
+msgstr "Proveedores preferidos"
+
+#: includes/appointments/admin.php:907
+msgid "Provider no longer available"
+msgstr "Proveedor ya no disponible"
+
+#: includes/appointments/admin.php:5
+msgid "Reservation"
+msgstr "Reserva"
+
+#: includes/appointments/admin.php:912
+msgid "Reservation history"
+msgstr "Historial de reservas"
+
+#: includes/appointments/admin.php:936
+msgid "Search customers"
+msgstr "Buscar clientes"
+
+#: includes/appointments/admin.php:930
+msgid "Upcoming reservations"
+msgstr "Próximas reservas"
+
+#: includes/appointments/admin.php:931
+msgid "No upcoming reservations found for this customer."
+msgstr "No se encontraron próximas reservas para este cliente."
+
+#: includes/appointments/admin.php:933
+msgid "No past reservations found for this customer."
+msgstr "No se encontraron reservas anteriores para este cliente."
+
+#: includes/appointments/admin.php:78
+msgid "Add time range"
+msgstr "Añadir franja horaria"
+
+#: includes/appointments/admin.php:1000
+msgid "Additional information"
+msgstr "Información adicional"
+
+#: includes/appointments/admin.php:1015
+msgid "Archive customer"
+msgstr "Archivar cliente"
+
+#: includes/appointments/admin.php:992
+msgid "Archived customer"
+msgstr "Cliente archivado"
+
+#: includes/appointments/admin.php:1001
+msgid ""
+"Choose the days and time ranges when it is appropriate to contact this "
+"customer. With no ranges, there is no restriction."
+msgstr ""
+"Indique los días y horarios en los que se puede contactar con este cliente. "
+"Si no añade horarios, no habrá restricciones."
+
+#: includes/appointments/admin.php:1001
+msgid "Contact availability"
+msgstr "Disponibilidad de contacto"
+
+#: includes/appointments/admin.php:962
+msgid ""
+"Could not save the customer. Check the email address and contact time "
+"ranges."
+msgstr ""
+"No se pudo guardar el cliente. Compruebe el correo electrónico y los "
+"horarios de contacto."
+
+#: includes/appointments/admin.php:960
+msgid "Customer archived."
+msgstr "Cliente archivado."
+
+#: includes/appointments/admin.php:961
+msgid "Customer restored."
+msgstr "Cliente restaurado."
+
+#: includes/appointments/admin.php:959
+msgid "Customer saved."
+msgstr "Cliente guardado."
+
+#: includes/appointments/admin.php:717
+msgid "Day"
+msgstr "Día"
+
+#: includes/appointments/admin.php:1002
+msgid "End time"
+msgstr "Hora de fin"
+
+#: includes/appointments/admin.php:1015
+msgid "Restore customer"
+msgstr "Restaurar cliente"
+
+#: includes/appointments/admin.php:1012
+msgid "Save customer"
+msgstr "Guardar cliente"
+
+#: includes/appointments/admin.php:1052
+msgid "Show active customers"
+msgstr "Mostrar clientes activos"
+
+#: includes/appointments/admin.php:1052
+msgid "Show archived customers"
+msgstr "Mostrar clientes archivados"
+
+#: includes/appointments/admin.php:1002
+msgid "Start time"
+msgstr "Hora de inicio"
+
+#: includes/appointments/admin.php:1001
+msgid "Times use the WordPress site timezone."
+msgstr "Las horas siguen la zona horaria del sitio de WordPress."
+
+#: includes/appointments/admin.php:1073
+msgid "Reservation priority"
+msgstr "Prioridad de la reserva"
+
+#: includes/appointments/admin.php:1073
+msgid "Urgent reservation"
+msgstr "Reserva urgente"
+
+#: includes/appointments/admin.php:1073
+msgid ""
+"When this client is waiting for an available time, they are contacted before"
+" other people on the waiting list and have at least 60 minutes to confirm."
+msgstr ""
+"Si este cliente espera una cita disponible, se le contactará antes que a las"
+" demás personas de la lista de espera y tendrá al menos 60 minutos para "
+"confirmar."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:47 includes/appointments/admin.php:47
+#: includes/appointments/admin.php:1125 includes/appointments/frontend.php:76
+#: includes/appointments/settings.php:272
+#: includes/appointments/settings.php:363
+#: includes/appointments/waitlist.php:614
+msgid "Waiting list"
+msgstr "Lista de espera"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:72
+msgid "No customer found."
+msgstr "No se encontró cliente."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:859
+msgid "Add a new service"
+msgstr "Agregar un nuevo servicio"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:863
+msgid "Delete service"
+msgstr "Eliminar servicio"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:870
+msgid "Save changes to this service?"
+msgstr "¿Guardar los cambios en este servicio?"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:876
+msgid "To"
+msgstr "Para"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:881
+msgid "Offer a waiting list"
+msgstr "Ofrecer una lista de espera"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:881
+msgid ""
+"When a time is taken, customers can wait for it (or for any time) and get an"
+" email with a confirmation link if it becomes free again."
+msgstr ""
+"Cuando un horario se ocupa, los clientes pueden esperar para ese horario (o "
+"para cualquier horario) y recibir un correo electrónico con un enlace de "
+"confirmación si vuelve a estar disponible."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:987
+msgid "No customer record – link or complete the contact via Edit"
+msgstr ""
+"No hay registro del cliente – vincula o completa el contacto mediante Editar"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:998
+msgid "Link to an existing customer"
+msgstr "Vincular con un cliente existente"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:998
+msgid "Search by name, email or phone…"
+msgstr "Buscar por nombre, correo electrónico o teléfono…"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:998
+msgid ""
+"Replaces the contact details below with the chosen customer. Leave empty to "
+"keep or complete the details below – a reservation with only a name stays "
+"without a customer record until an email is added."
+msgstr ""
+"Reemplaza los detalles de contacto a continuación con el cliente elegido. "
+"Deja en blanco para mantener o completar los detalles a continuación – una "
+"reserva con solo un nombre permanece sin registro de cliente hasta que se "
+"añada un correo electrónico."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1050
+msgid "Restore this customer?"
+msgstr "¿Restaurar este cliente?"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1050
+msgid "Archive this customer?"
+msgstr "¿Archivar este cliente?"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1056
+msgid "Save changes to this customer?"
+msgstr "¿Guardar los cambios en este cliente?"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1078
+msgid "— Choose provider —"
+msgstr "— Elegir proveedor —"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1082
+msgid ""
+"The first provider is the most preferred. Change a provider with the "
+"dropdown, set the order with the number, or tick Remove."
+msgstr ""
+"El primer proveedor es el más preferido. Cambia un proveedor con el menú "
+"desplegable, establece el orden con el número o marca Quitar."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1083
+msgid "Order"
+msgstr "Orden"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1127
+msgid "This customer is not on any waiting list."
+msgstr "Este cliente no está en ninguna lista de espera."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1131 includes/appointments/waitlist.php:613
+msgid "Waiting"
+msgstr "Esperando"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1131 includes/appointments/waitlist.php:613
+msgid "Expired"
+msgstr "Caducado"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1132 includes/appointments/frontend.php:88
+#: includes/appointments/waitlist.php:620
+msgid "Waiting for"
+msgstr "Esperando por"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1132 includes/appointments/waitlist.php:620
+msgid "Created"
+msgstr "Creado"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1135 includes/appointments/waitlist.php:624
+msgid "Any time"
+msgstr "En cualquier momento"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:1139 includes/appointments/waitlist.php:628
+msgid "Anyone"
+msgstr "Cualquiera"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:52
+msgid "Country calling code"
+msgstr "Código de país"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:53
+msgid "Other (custom)"
+msgstr "Otro (personalizado)"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:54
+msgid "Search…"
+msgstr "Buscar…"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:55
+msgid "Choose a country"
+msgstr "Elige un país"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:77
+msgid "This time is booked. Select it to join the waiting list. If it becomes available, we will email you a link to confirm the reservation."
+msgstr "Este horario está ocupado. Selecciónalo para unirte a la lista de espera. Si queda libre, te enviaremos un enlace para confirmar la reserva."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:78
+msgid ""
+"Yes, I will wait for taken times and want to be notified if one becomes free"
+msgstr ""
+"Sí, esperaré los horarios ocupados y quiero ser notificado si alguno se "
+"libera"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:79
+msgid "I can come at any time – notify me about any free time"
+msgstr ""
+"Puedo venir en cualquier momento – notifíquenme sobre cualquier horario "
+"libre"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:80
+msgid ""
+"Choose the taken times you would wait for in the calendar above. You can "
+"pick several days and times."
+msgstr ""
+"Elige los horarios ocupados por los cuales esperarías en el calendario "
+"arriba. Puedes seleccionar varios días y horas."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:81
+msgid "Waiting list"
+msgstr "Lista de espera"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:82
+msgid "✓ Watching"
+msgstr "✓ En lista de espera"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:83
+msgid "Times you are waiting for"
+msgstr "Tiempos que estás esperando"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:85
+msgid "Continue to the waiting list"
+msgstr "Continuar con la lista de espera"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:86
+msgid "You cannot wait for more times."
+msgstr "No puedes esperar más tiempos."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:87
+msgid "Any free time"
+msgstr "Cualquier tiempo libre"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:89
+msgid "Join the waiting list"
+msgstr "Unirse a la lista de espera"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:90
+msgid ""
+"You are on the waiting list. If one of the times becomes free, we will email"
+" you a link to confirm it. A confirmation of your waiting list entry was "
+"sent to your email."
+msgstr ""
+"Estás en la lista de espera. Si uno de los tiempos se libera, te enviaremos "
+"un correo electrónico con un enlace para confirmarlo. Se envió una "
+"confirmación de tu entrada en la lista de espera a tu correo electrónico."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:96
+msgid "Please enter a valid phone number."
+msgstr "Por favor, ingresa un número de teléfono válido."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:105
+msgid "One of the times is free now. Please book it instead of waiting."
+msgstr ""
+"Uno de los tiempos está libre ahora. Por favor, resérvalo en lugar de "
+"esperar."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:106
+msgid "You selected too many times."
+msgstr "Has seleccionado demasiados tiempos."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:107
+msgid "Choose at least one time or select any time."
+msgstr "Elige al menos un tiempo o selecciona cualquier tiempo."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:108
+msgid "The waiting list is not available for this service."
+msgstr "La lista de espera no está disponible para este servicio."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:139
+msgid "Reserve for a customer"
+msgstr "Reservar para un cliente"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:141
+msgid "Search customer by name, email or phone…"
+msgstr "Buscar cliente por nombre, correo electrónico o teléfono…"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:142
+msgid "No customer found – fill in the name below."
+msgstr "No se encontró ningún cliente – completa el nombre a continuación."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:143
+msgid ""
+"Or just a name (the contact can be completed or linked to a customer later)"
+msgstr ""
+"O solo un nombre (el contacto se puede completar o vincular a un cliente más"
+" tarde)"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:144
+msgid "Send a confirmation email to the customer"
+msgstr "Enviar un correo electrónico de confirmación al cliente"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:145
+msgid "The reservation was saved."
+msgstr "La reserva ha sido guardada."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:146
+msgid "Make another reservation"
+msgstr "Hacer otra reserva"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/frontend.php:147
+msgid "Choose a customer or fill in a name."
+msgstr "Elija un cliente o escriba un nombre."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:364
+msgid ""
+"When a time is taken, customers can join a waiting list. If the time is "
+"freed, they get an email with a confirmation link. The waiting list is "
+"switched on or off for each service on the Services page."
+msgstr ""
+"Cuando un horario está ocupado, los clientes pueden unirse a una lista de "
+"espera. Si el horario se libera, reciben un correo electrónico con un enlace"
+" de confirmación. La lista de espera se activa o desactiva para cada "
+"servicio en la página de Servicios."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:366
+msgid "Notification mode"
+msgstr "Modo de notificación"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:367
+msgid ""
+"One after another: the next person is notified when the previous one does "
+"not confirm in time"
+msgstr ""
+"Uno tras otro: la siguiente persona es notificada cuando la anterior no "
+"confirma a tiempo"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:368
+msgid ""
+"All at once: everyone waiting for the time is notified, the first to confirm"
+" gets it"
+msgstr ""
+"Todos a la vez: todos los que esperan el horario son notificados, el primero"
+" que confirma lo obtiene"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:370
+msgid "Confirmation time (minutes)"
+msgstr "Tiempo de confirmación (minutos)"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:372
+msgid ""
+"How long the confirmation link stays valid. In one-after-another mode the "
+"next person is notified after this time."
+msgstr ""
+"Cuánto tiempo permanece válido el enlace de confirmación. En el modo uno "
+"tras otro, la siguiente persona es notificada después de este tiempo."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:374
+msgid "People notified at once per time"
+msgstr "Personas notificadas a la vez por horario"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:376
+msgid "Only for all-at-once mode. 0 means everyone waiting."
+msgstr ""
+"Solo para el modo todos a la vez. 0 significa que todos los que esperan."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:378
+msgid "Keep a waiting list entry for (days)"
+msgstr "Mantener una entrada en la lista de espera durante (días)"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:381
+msgid "Maximum times per entry"
+msgstr "Número máximo de veces por entrada"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/settings.php:383
+msgid "How many occupied times one customer can wait for."
+msgstr "Cuántas veces ocupadas puede esperar un cliente."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/staff.php:28
+msgid "Appointment staff"
+msgstr "Personal de citas"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/staff.php:97
+msgid "You are not allowed to book appointments for customers."
+msgstr "No tiene permitido reservar citas para clientes."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/staff.php:97
+msgid "Please log in to book appointments for customers."
+msgstr "Por favor, inicie sesión para reservar citas para clientes."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/staff.php:97
+msgid "Log in"
+msgstr "Iniciar sesión"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:52
+msgid "Every 5 minutes"
+msgstr "Cada 5 minutos"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:182
+msgid "You are on the waiting list."
+msgstr "Está en la lista de espera."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:186
+msgid "You are waiting for: any free time of this service"
+msgstr "Está esperando: cualquier horario disponible de este servicio"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:188
+msgid "You are waiting for these times:"
+msgstr "Está esperando estos horarios:"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:192
+msgid ""
+"If one of these times becomes free, we will send you an email with a link to"
+" confirm the reservation."
+msgstr ""
+"Si uno de estos horarios queda libre, le enviaremos un correo electrónico "
+"con un enlace para confirmar la reserva."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:194
+msgid "Your waiting list entry stays active for %d days."
+msgstr "Su entrada en la lista de espera permanecerá activa durante %d días."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:196
+msgid "Waiting list: %s"
+msgstr "Lista de espera: %s"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:378
+msgid "Good news! A time you were waiting for is available."
+msgstr "¡Buenas noticias! Un horario que estaba esperando está disponible."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:386
+msgid "Open this link and confirm the reservation:"
+msgstr "Abra este enlace y confirme la reserva:"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:390
+msgid ""
+"The link is valid for %d minutes. The time goes to the first person who "
+"confirms it, so it may already be gone when you open the link."
+msgstr ""
+"El enlace es válido por %d minutos. El tiempo se asigna a la primera persona"
+" que lo confirme, por lo que podría ya no estar disponible cuando abras el "
+"enlace."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:393
+msgid "A time is available: %s"
+msgstr "Hay un horario disponible: %s"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:446
+msgid "Sorry, this time is no longer available"
+msgstr "Lo sentimos, este horario ya no está disponible"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:446
+msgid ""
+"Sorry, the time was already taken or the confirmation link has expired. You "
+"stay on the waiting list for your other times and we will let you know if "
+"another one becomes free."
+msgstr ""
+"Lo sentimos, el horario ya fue tomado o el enlace de confirmación ha "
+"expirado. Permaneces en la lista de espera para tus otros horarios y te "
+"informaremos si otro se libera."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:466
+msgid "This link is invalid."
+msgstr "Este enlace no es válido."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:479
+#: includes/appointments/waitlist.php:586
+msgid "Reservation confirmed"
+msgstr "Reserva confirmada"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:479
+msgid ""
+"This time is already reserved for you. Check your email for the "
+"confirmation."
+msgstr ""
+"Este horario ya está reservado para ti. Revisa tu correo electrónico para la"
+" confirmación."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:505
+msgid "The time goes to the first person who confirms it."
+msgstr "El horario se asigna a la primera persona que lo confirme."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:514
+msgid "Confirm reservation"
+msgstr "Confirmar reserva"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:515
+msgid "No, thanks"
+msgstr "No, gracias"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:516
+msgid "Remove me from the waiting list"
+msgstr "Eliminarme de la lista de espera"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:517
+msgid "Confirm your reservation"
+msgstr "Confirma tu reserva"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:542
+msgid "You were removed from the waiting list"
+msgstr "Has sido eliminado de la lista de espera"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:542
+msgid "Thank you for letting us know"
+msgstr "Gracias por informarnos"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:542
+msgid "We will not send you any more offers for this entry."
+msgstr "No le enviaremos más ofertas para esta entrada."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:542
+msgid ""
+"The time was passed on. You stay on the waiting list for your other times."
+msgstr ""
+"El tiempo ha pasado. Permanece en la lista de espera para sus otros "
+"horarios."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:584
+msgid "Receipt and payment details"
+msgstr "Detalles de recibo y pago"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:615
+msgid "Entry removed."
+msgstr "Entrada eliminada."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:617
+msgid "Nobody is waiting yet."
+msgstr "Todavía nadie está esperando."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:620
+msgid "Offers sent"
+msgstr "Ofertas enviadas"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/waitlist.php:630
+msgid "Remove this waiting list entry?"
+msgstr "¿Eliminar esta entrada de la lista de espera?"
+
+#. Machine translation; review by a native speaker.
+#: assets/appointments-block.js:94
+msgid "Ask for the customer country"
+msgstr "Preguntar por el país del cliente"
+
+#. Machine translation; review by a native speaker.
+#: assets/appointments-block.js:99
+msgid "Ask for the customer street"
+msgstr "Preguntar por la calle del cliente"
+
+#. Machine translation; review by a native speaker.
+#: assets/appointments-block.js:104
+msgid "Ask for the customer language"
+msgstr "Preguntar por el idioma del cliente"
+
+#. Machine translation; review by a native speaker.
+#: assets/appointments-block.js:109
+msgid "Phone is required"
+msgstr "Se requiere teléfono"
+
+#. Machine translation; review by a native speaker.
+#: assets/appointments-block.js:114
+msgid "Street is required"
+msgstr "Se requiere calle"
+
+#. Machine translation; review by a native speaker.
+#: assets/appointments-block.js:120
+msgid "Country is required"
+msgstr "Se requiere país"
+
+#. Machine translation; review by a native speaker.
+#: assets/appointments-block.js:126
+msgid "Language is required"
+msgstr "Se requiere idioma"
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:789
+msgid "Paid overtime booking mode"
+msgstr "Modo de horas extra remuneradas"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:790
+msgid "Standard: charge only for the appointment"
+msgstr "Estándar: cobrar solo por la cita"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:790
+msgid "Fill overtime from the earliest time"
+msgstr "Completar las horas extra desde la hora más temprana"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:790
+msgid "Charge for unfilled overtime before the appointment"
+msgstr "Cobrar las horas extra sin cubrir antes de la cita"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:793
+msgid "In the unfilled-time mode, add the surcharge for each unfilled 30-minute overtime block before the appointment."
+msgstr "En el modo de tiempo sin cubrir, se añade un suplemento por cada bloque iniciado de 30 minutos de horas extra sin cubrir antes de la cita."
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:794
+msgid "Maximum gap between paid overtime appointments (minutes)"
+msgstr "Intervalo máximo entre citas de horas extra remuneradas (minutos)"
+
+#. Machine translation; review by a native speaker.
+#: includes/appointments/admin.php:794
+msgid "Used by the earliest-time mode. Default: 30 minutes."
+msgstr "Se usa en el modo que empieza por la hora más temprana. Valor predeterminado: 30 minutos."
+
+#: includes/appointments/payments
+msgid "Default bank parser"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Add a bank profile before testing the parser."
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Bank profile %d"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Profile name"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Allowed sender emails or domains, one per line"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Reference templates"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "One pattern per line with delimiters. Capture the values as (?<reference>...), (?<amount>...) and (?<currency>...). Amounts such as 1 234,50 and 1,234.50 and symbols such as €89.00 are recognised automatically."
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Bank parser profiles"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Create one profile per bank. The sender address selects the profile, which has its own reference, amount and currency patterns. Automatic imports need at least one profile with an allowed sender."
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Add bank profile"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Bank profile"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Add a bank profile with an allowed sender address or domain before importing payments."
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Sender matches more than one bank profile."
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Payment amount or currency is missing or does not exactly match the appointment."
+msgstr ""
+
+#: includes/appointments/payments
+msgid "The IBAN %s has an invalid check digit. No QR code will be shown for it."
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Account holder"
+msgstr "Titular de la cuenta"
+
+#: includes/appointments/payments
+msgid "IBAN"
+msgstr "IBAN"
+
+#: includes/appointments/payments
+msgid "BIC / SWIFT"
+msgstr "BIC / SWIFT"
+
+#: includes/appointments/payments
+msgid "Account number"
+msgstr "Número de cuenta"
+
+#: includes/appointments/payments
+msgid "Variable symbol / reference"
+msgstr "Referencia de pago"
+
+#: includes/appointments/payments
+msgid "Bank account"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "All"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "IBAN / account number"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Bank transfer instructions by language"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Shown to the customer after choosing a bank transfer. Leave all texts empty to generate the instructions from the account. Placeholders: {holder} {iban} {account_number} {bic} {amount} {currency} {reference}."
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Default text (languages without their own text)"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Bank accounts"
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Add one account per currency. An account without a currency is used for every currency that has no account of its own. The QR code format follows the country of the IBAN and the currency: CZ (Czech QR payment), SK + EUR (PAY by square), CH/LI + CHF or EUR (Swiss QR-bill) and other SEPA countries + EUR (EPC QR). The Swiss QR-bill also needs the supplier address on the Invoicing tab."
+msgstr ""
+
+#: includes/appointments/payments
+msgid "Add bank account"
+msgstr ""
+
+#: includes/appointments/booking.php
+msgid "Reservation awaiting confirmation: %s"
+msgstr "Reserva pendiente de confirmación: %s"
+
+#: includes/appointments/booking.php
+msgid "Thank you for your reservation request."
+msgstr "Gracias por su solicitud de reserva."
+
+#: includes/appointments/booking.php
+msgid "Your reservation is waiting for the provider to confirm or decline it. We will email you as soon as they decide."
+msgstr "Su reserva está pendiente de que el proveedor la confirme o la rechace. Le enviaremos un correo en cuanto decida."
+
+#: includes/appointments/booking.php
+msgid "Follow the status on your reservation page: %s"
+msgstr "Consulte el estado en la página de su reserva: %s"

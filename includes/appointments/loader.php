@@ -1,0 +1,46 @@
+<?php
+/**
+ * Appointments module bootstrap (hairdressers, pedicure, massages, other services with a provider's own calendar).
+ *
+ * The module is self-contained: its own tables (Vachr_Appointment_DB), license, admin pages, REST routes and shortcode.
+ * Appointment tables, settings, payment callbacks and security challenge are self-contained.
+ *
+ * @package Vachr Short-Term Rental Reservations
+ * @license GPLv2 or later
+ */
+if (!defined('ABSPATH')) exit;
+
+require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/countries.php';
+require_once __DIR__ . '/customers.php';
+require_once __DIR__ . '/util.php';
+require_once __DIR__ . '/pay-by-square.php';
+require_once __DIR__ . '/payment-qr.php';
+require_once __DIR__ . '/captcha.php';
+require_once __DIR__ . '/settings.php';
+require_once __DIR__ . '/email-payment-import.php';
+require_once __DIR__ . '/data.php';
+require_once __DIR__ . '/engine.php';
+require_once __DIR__ . '/booking.php';
+require_once __DIR__ . '/portal.php';
+require_once __DIR__ . '/waitlist.php';
+require_once __DIR__ . '/frontend.php';
+require_once __DIR__ . '/staff.php';
+require_once __DIR__ . '/block.php';
+require_once __DIR__ . '/page-wizard.php';
+require_once __DIR__ . '/admin.php';
+
+add_action('plugins_loaded', ['Vachr_Appointment_DB', 'maybe_migrate']);
+add_action('vachr_appointment_payment_event', ['Vachr_Appointment_Booking', 'handle_payment_event'], 10, 5);
+add_action('plugins_loaded', static function () {
+	if (get_option('vachr_appointments_legacy_license_cleanup_done')) return;
+	foreach (['vachr_appointment_license_key', 'vachr_appointment_license_status', 'vachr_appointment_license_checked_at', 'vachr_appointment_license_last_attempt'] as $option) {
+		delete_option($option);
+	}
+	add_option('vachr_appointments_legacy_license_cleanup_done', 1, '', false);
+}, 20);
+// Keep loading the plugin's bundled catalogs from /languages for sites that do not install WordPress language packs.
+add_action('init', static function () {
+	// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Needed for the translation catalogs shipped with this plugin.
+	load_plugin_textdomain('vachr-appointments', false, dirname(plugin_basename(VACHR_APPOINTMENTS_PLUGIN_FILE)) . '/languages');
+});
