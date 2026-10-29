@@ -172,6 +172,9 @@ msgstr "客户"
 msgid "Date"
 msgstr "日期"
 
+msgid "Date and time"
+msgstr "日期和时间"
+
 msgid "Days"
 msgstr "天数"
 
@@ -685,11 +688,11 @@ msgstr "增值税 ID"
 msgid "VAT ID label"
 msgstr "增值税 ID 标签"
 
-msgid "When: %s"
-msgstr "时间：%s"
+msgid "Date and time: %s"
+msgstr "日期和时间：%s"
 
-msgid "With: %s"
-msgstr "与：%s"
+msgid "Provider: %s"
+msgstr "服务人员：%s"
 
 msgid "Working hours"
 msgstr "工作时间"
@@ -2602,3 +2605,235 @@ msgstr "您的预约正在等待服务提供者确认或拒绝。一旦有决定
 #: includes/appointments/booking.php
 msgid "Follow the status on your reservation page: %s"
 msgstr "请在您的预约页面查看状态：%s"
+
+msgid "Classic"
+msgstr "经典"
+
+msgid "Soft card"
+msgstr "柔和卡片"
+
+msgid "Bold outlines"
+msgstr "粗边框"
+
+msgid "Green (default)"
+msgstr "绿色（默认）"
+
+msgid "Ocean"
+msgstr "海洋"
+
+msgid "Violet"
+msgstr "紫罗兰"
+
+msgid "Sunset"
+msgstr "日落"
+
+msgid "Rose"
+msgstr "玫瑰"
+
+msgid "Graphite"
+msgstr "石墨"
+
+msgid "Midnight (dark)"
+msgstr "午夜（深色）"
+
+msgid "Forest (dark)"
+msgstr "森林（深色）"
+
+msgid "Consultation"
+msgstr "咨询"
+
+msgid "Follow-up visit"
+msgstr "复诊"
+
+msgid "Occupied"
+msgstr "已占用"
+
+msgid "Your details"
+msgstr "您的信息"
+
+msgid "Book appointment"
+msgstr "预约"
+
+msgid "Pick a ready-made look or set the colors yourself. The preview updates immediately; nothing is published until you save."
+msgstr "选择现成的外观，或自行设置颜色。预览会立即更新；保存之前不会发布任何内容。"
+
+msgid "Calendar day"
+msgstr "日历日期"
+
+msgid "Available time"
+msgstr "可预约时间"
+
+msgid "Available time border"
+msgstr "可预约时间边框"
+
+msgid "Occupied time"
+msgstr "已占用时间"
+
+msgid "Occupied time border"
+msgstr "已占用时间边框"
+
+msgid "Occupied time text"
+msgstr "已占用时间文字"
+
+msgid "Text color"
+msgstr "文字颜色"
+
+msgid "Form background"
+msgstr "表单背景"
+
+msgid "Theme"
+msgstr "主题"
+
+msgid "Design"
+msgstr "设计"
+
+msgid "Use theme color"
+msgstr "使用主题颜色"
+
+msgid "Font size (px)"
+msgstr "字体大小（px）"
+
+msgid "0 uses the theme font size; otherwise 12 to 22."
+msgstr "0 表示使用主题字体大小；否则为 12 到 22。"
+
+msgid "Live preview"
+msgstr "实时预览"
+
+msgid "Preview width"
+msgstr "预览宽度"
+
+msgid "Desktop"
+msgstr "桌面"
+
+msgid "Mobile"
+msgstr "移动端"
+
+msgid "Add fee level"
+msgstr "添加费用档位"
+
+msgid "Allow customers to cancel their reservation"
+msgstr "允许客户取消预约"
+
+msgid "Cancel reservation"
+msgstr "取消预约"
+
+msgid "Cancel this reservation"
+msgstr "取消此预约"
+
+msgid "Cancellation"
+msgstr "取消"
+
+msgid "Cancellation fee (% of the total)"
+msgstr "取消费用（占总价的百分比）"
+
+msgid "Cancellation fee: %1$s (%2$s %% of the total)."
+msgstr "取消费用：%1$s（占总价的 %2$s %%）。"
+
+msgid "Cancellation fees:"
+msgstr "取消费用："
+
+msgid "Cancelled at least %d h before the start"
+msgstr "至少在开始前 %d 小时取消"
+
+msgid "Cancelled at least (hours before the start)"
+msgstr "至少提前（开始前的小时数）取消"
+
+msgid "Cancelled by the customer"
+msgstr "客户已取消"
+
+msgid "Cancelling frees the time. Refunds and fees are not moved automatically: you get an email with the amount to refund or to collect."
+msgstr "取消后时段会被释放。退款和费用不会自动处理：您会收到一封邮件，注明需退还或收取的金额。"
+
+msgid "Customer cancellation"
+msgstr "客户取消"
+
+msgid "Customer cancelled reservation #%d"
+msgstr "客户取消了预约 #%d"
+
+msgid "Fee levels"
+msgstr "费用档位"
+
+msgid "Fee to collect from the customer: %s"
+msgstr "需向客户收取的费用：%s"
+
+msgid "If you cancel now:"
+msgstr "如果您现在取消："
+
+msgid "It is no longer possible to cancel this reservation online. Please contact us."
+msgstr "此预约已无法在线取消。请联系我们。"
+
+msgid "Later"
+msgstr "更晚"
+
+msgid "Lets customers cancel a reservation themselves from their reservation page. The longer before the appointment they cancel, the lower the fee can be."
+msgstr "允许客户在其预约页面自行取消预约。越早在预约时间之前取消，费用可以越低。"
+
+msgid "No cancellation fee applies."
+msgstr "不收取取消费用。"
+
+msgid "Payment for a cancelled reservation: #%d"
+msgstr "已取消预约的付款：#%d"
+
+msgid "Refund to the customer: %s"
+msgstr "退还给客户：%s"
+
+msgid "Reservation #%d cancelled"
+msgstr "预约 #%d 已取消"
+
+msgid "Reservation %d was cancelled by the customer, but a payment arrived afterwards. Please refund it, less any cancellation fee."
+msgstr "预约 %d 已被客户取消，但随后收到了付款。请退款，如有取消费用请先扣除。"
+
+msgid "Shorter notice"
+msgstr "较短的提前时间"
+
+msgid "Still allow cancelling with shorter notice than the lowest level, for a fee of"
+msgstr "即使提前时间短于最低档位，也允许取消，费用为"
+
+msgid "The customer cancelled reservation #%1$d (%2$s, %3$s)."
+msgstr "客户取消了预约 #%1$d（%2$s，%3$s）。"
+
+msgid "The full amount paid will be refunded."
+msgstr "将退还已支付的全部金额。"
+
+msgid "The level with the longest notice that the customer still meets applies. For example: at least 48 hours before = 0 %, at least 24 hours before = 50 %. Fees are a share of the reservation total."
+msgstr "适用客户仍满足的、提前时间最长的档位。例如：至少提前 48 小时 = 0 %，至少提前 24 小时 = 50 %。费用按预约总价的比例计算。"
+
+msgid "The payment is not refunded."
+msgstr "付款不予退还。"
+
+msgid "The remaining %s will be refunded."
+msgstr "其余 %s 将被退还。"
+
+msgid "The reservation could not be cancelled online. Please contact us."
+msgstr "无法在线取消预约。请联系我们。"
+
+msgid "This reservation has been cancelled."
+msgstr "此预约已被取消。"
+
+msgid "We will contact you about paying the fee."
+msgstr "我们会就费用的支付与您联系。"
+
+msgid "When this is off, customers cannot cancel online once the shortest notice has passed and have to contact you. Customers can never cancel after the appointment has started."
+msgstr "关闭后，一旦超过最短提前时间，客户将无法在线取消，需要联系您。预约开始后始终无法取消。"
+
+msgid "Yes, cancel the reservation"
+msgstr "是的，取消预约"
+
+msgid "Your reservation #%1$d (%2$s, %3$s) has been cancelled."
+msgstr "您的预约 #%1$d（%2$s，%3$s）已取消。"
+
+msgid "Your reservation page (details, cancellation): %s"
+msgstr "您的预约页面（详情、取消）：%s"
+
+msgid "fee"
+msgstr "费用"
+
+msgid "full refund due"
+msgstr "需全额退款"
+
+msgid "no fee"
+msgstr "无费用"
+
+msgid "refund"
+msgstr "退款"
+

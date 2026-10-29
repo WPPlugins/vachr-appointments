@@ -172,6 +172,9 @@ msgstr "顧客"
 msgid "Date"
 msgstr "日付"
 
+msgid "Date and time"
+msgstr "日時"
+
 msgid "Days"
 msgstr "日数"
 
@@ -689,11 +692,11 @@ msgstr "VAT番号"
 msgid "VAT ID label"
 msgstr "VAT ID ラベル"
 
-msgid "When: %s"
+msgid "Date and time: %s"
 msgstr "日時: %s"
 
-msgid "With: %s"
-msgstr "あり: %s"
+msgid "Provider: %s"
+msgstr "担当者: %s"
 
 msgid "Working hours"
 msgstr "労働時間"
@@ -2619,3 +2622,235 @@ msgstr "ご予約は、提供者による承認または拒否を待っていま
 #: includes/appointments/booking.php
 msgid "Follow the status on your reservation page: %s"
 msgstr "状況は予約ページでご確認ください：%s"
+
+msgid "Classic"
+msgstr "クラシック"
+
+msgid "Soft card"
+msgstr "ソフトカード"
+
+msgid "Bold outlines"
+msgstr "太い枠線"
+
+msgid "Green (default)"
+msgstr "グリーン（デフォルト）"
+
+msgid "Ocean"
+msgstr "オーシャン"
+
+msgid "Violet"
+msgstr "バイオレット"
+
+msgid "Sunset"
+msgstr "サンセット"
+
+msgid "Rose"
+msgstr "ローズ"
+
+msgid "Graphite"
+msgstr "グラファイト"
+
+msgid "Midnight (dark)"
+msgstr "ミッドナイト（ダーク）"
+
+msgid "Forest (dark)"
+msgstr "フォレスト（ダーク）"
+
+msgid "Consultation"
+msgstr "ご相談"
+
+msgid "Follow-up visit"
+msgstr "再診"
+
+msgid "Occupied"
+msgstr "予約済み"
+
+msgid "Your details"
+msgstr "お客様情報"
+
+msgid "Book appointment"
+msgstr "予約する"
+
+msgid "Pick a ready-made look or set the colors yourself. The preview updates immediately; nothing is published until you save."
+msgstr "用意されたデザインを選ぶか、色を自分で設定してください。プレビューはすぐに更新されます。保存するまで何も公開されません。"
+
+msgid "Calendar day"
+msgstr "カレンダーの日"
+
+msgid "Available time"
+msgstr "空き時間"
+
+msgid "Available time border"
+msgstr "空き時間の枠線"
+
+msgid "Occupied time"
+msgstr "予約済みの時間"
+
+msgid "Occupied time border"
+msgstr "予約済みの時間の枠線"
+
+msgid "Occupied time text"
+msgstr "予約済みの時間の文字"
+
+msgid "Text color"
+msgstr "文字色"
+
+msgid "Form background"
+msgstr "フォームの背景"
+
+msgid "Theme"
+msgstr "テーマ"
+
+msgid "Design"
+msgstr "デザイン"
+
+msgid "Use theme color"
+msgstr "テーマの色を使用"
+
+msgid "Font size (px)"
+msgstr "フォントサイズ（px）"
+
+msgid "0 uses the theme font size; otherwise 12 to 22."
+msgstr "0 の場合はテーマのフォントサイズを使用します。それ以外は 12～22。"
+
+msgid "Live preview"
+msgstr "ライブプレビュー"
+
+msgid "Preview width"
+msgstr "プレビュー幅"
+
+msgid "Desktop"
+msgstr "デスクトップ"
+
+msgid "Mobile"
+msgstr "モバイル"
+
+msgid "Add fee level"
+msgstr "料金レベルを追加"
+
+msgid "Allow customers to cancel their reservation"
+msgstr "お客様による予約のキャンセルを許可する"
+
+msgid "Cancel reservation"
+msgstr "予約のキャンセル"
+
+msgid "Cancel this reservation"
+msgstr "この予約をキャンセルする"
+
+msgid "Cancellation"
+msgstr "キャンセル"
+
+msgid "Cancellation fee (% of the total)"
+msgstr "キャンセル料（合計金額の％）"
+
+msgid "Cancellation fee: %1$s (%2$s %% of the total)."
+msgstr "キャンセル料：%1$s（合計金額の%2$s %%）。"
+
+msgid "Cancellation fees:"
+msgstr "キャンセル料："
+
+msgid "Cancelled at least %d h before the start"
+msgstr "開始の %d 時間前までにキャンセル"
+
+msgid "Cancelled at least (hours before the start)"
+msgstr "開始の何時間前までにキャンセル（時間）"
+
+msgid "Cancelled by the customer"
+msgstr "お客様によりキャンセル済み"
+
+msgid "Cancelling frees the time. Refunds and fees are not moved automatically: you get an email with the amount to refund or to collect."
+msgstr "キャンセルすると枠が空きます。返金や料金は自動処理されません。返金または請求する金額をメールでお知らせします。"
+
+msgid "Customer cancellation"
+msgstr "お客様によるキャンセル"
+
+msgid "Customer cancelled reservation #%d"
+msgstr "お客様が予約 #%d をキャンセルしました"
+
+msgid "Fee levels"
+msgstr "料金レベル"
+
+msgid "Fee to collect from the customer: %s"
+msgstr "お客様から請求する料金：%s"
+
+msgid "If you cancel now:"
+msgstr "今キャンセルした場合："
+
+msgid "It is no longer possible to cancel this reservation online. Please contact us."
+msgstr "この予約はオンラインでキャンセルできなくなりました。お問い合わせください。"
+
+msgid "Later"
+msgstr "それ以降"
+
+msgid "Lets customers cancel a reservation themselves from their reservation page. The longer before the appointment they cancel, the lower the fee can be."
+msgstr "お客様が予約ページから自分で予約をキャンセルできるようにします。予約日より早くキャンセルするほど、料金を低くできます。"
+
+msgid "No cancellation fee applies."
+msgstr "キャンセル料はかかりません。"
+
+msgid "Payment for a cancelled reservation: #%d"
+msgstr "キャンセルされた予約への入金：#%d"
+
+msgid "Refund to the customer: %s"
+msgstr "お客様への返金：%s"
+
+msgid "Reservation #%d cancelled"
+msgstr "予約 #%d がキャンセルされました"
+
+msgid "Reservation %d was cancelled by the customer, but a payment arrived afterwards. Please refund it, less any cancellation fee."
+msgstr "予約 %d はお客様によりキャンセルされましたが、その後入金がありました。キャンセル料がある場合は差し引いて返金してください。"
+
+msgid "Shorter notice"
+msgstr "直前のキャンセル"
+
+msgid "Still allow cancelling with shorter notice than the lowest level, for a fee of"
+msgstr "最も低いレベルより直前でもキャンセルを許可し、料金を次の割合とする："
+
+msgid "The customer cancelled reservation #%1$d (%2$s, %3$s)."
+msgstr "お客様が予約 #%1$d（%2$s、%3$s）をキャンセルしました。"
+
+msgid "The full amount paid will be refunded."
+msgstr "お支払い済みの全額が返金されます。"
+
+msgid "The level with the longest notice that the customer still meets applies. For example: at least 48 hours before = 0 %, at least 24 hours before = 50 %. Fees are a share of the reservation total."
+msgstr "お客様が満たしている最も早い期限のレベルが適用されます。例：48時間前まで＝0％、24時間前まで＝50％。料金は予約合計金額に対する割合です。"
+
+msgid "The payment is not refunded."
+msgstr "お支払いは返金されません。"
+
+msgid "The remaining %s will be refunded."
+msgstr "残りの %s が返金されます。"
+
+msgid "The reservation could not be cancelled online. Please contact us."
+msgstr "予約をオンラインでキャンセルできませんでした。お問い合わせください。"
+
+msgid "This reservation has been cancelled."
+msgstr "この予約はキャンセルされました。"
+
+msgid "We will contact you about paying the fee."
+msgstr "料金のお支払いについてご連絡します。"
+
+msgid "When this is off, customers cannot cancel online once the shortest notice has passed and have to contact you. Customers can never cancel after the appointment has started."
+msgstr "オフにすると、最も短い期限を過ぎた後はオンラインでキャンセルできず、お問い合わせが必要になります。予約時間が始まった後は、いつでもキャンセルできません。"
+
+msgid "Yes, cancel the reservation"
+msgstr "はい、予約をキャンセルする"
+
+msgid "Your reservation #%1$d (%2$s, %3$s) has been cancelled."
+msgstr "ご予約 #%1$d（%2$s、%3$s）はキャンセルされました。"
+
+msgid "Your reservation page (details, cancellation): %s"
+msgstr "ご予約ページ（詳細・キャンセル）：%s"
+
+msgid "fee"
+msgstr "料金"
+
+msgid "full refund due"
+msgstr "全額返金が必要"
+
+msgid "no fee"
+msgstr "料金なし"
+
+msgid "refund"
+msgstr "返金"
+

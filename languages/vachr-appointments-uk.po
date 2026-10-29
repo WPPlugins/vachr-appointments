@@ -178,6 +178,9 @@ msgstr "Замовник"
 msgid "Date"
 msgstr "Дата"
 
+msgid "Date and time"
+msgstr "Дата й час"
+
 msgid "Days"
 msgstr "днів"
 
@@ -739,11 +742,11 @@ msgstr "Ідентифікаційний номер платника ПДВ"
 msgid "VAT ID label"
 msgstr "ідентифікаційний номер платника ПДВ"
 
-msgid "When: %s"
-msgstr "Коли: %s"
+msgid "Date and time: %s"
+msgstr "Дата й час: %s"
 
-msgid "With: %s"
-msgstr "З: %s"
+msgid "Provider: %s"
+msgstr "Фахівець: %s"
 
 msgid "Working hours"
 msgstr "Робочий час"
@@ -2778,3 +2781,235 @@ msgstr "Ваше бронювання очікує підтвердження а
 #: includes/appointments/booking.php
 msgid "Follow the status on your reservation page: %s"
 msgstr "Стежте за статусом на сторінці вашого бронювання: %s"
+
+msgid "Classic"
+msgstr "Класичний"
+
+msgid "Soft card"
+msgstr "М'яка картка"
+
+msgid "Bold outlines"
+msgstr "Виразні межі"
+
+msgid "Green (default)"
+msgstr "Зелена (за замовчуванням)"
+
+msgid "Ocean"
+msgstr "Океан"
+
+msgid "Violet"
+msgstr "Фіолетова"
+
+msgid "Sunset"
+msgstr "Захід сонця"
+
+msgid "Rose"
+msgstr "Рожева"
+
+msgid "Graphite"
+msgstr "Графіт"
+
+msgid "Midnight (dark)"
+msgstr "Північ (темна)"
+
+msgid "Forest (dark)"
+msgstr "Ліс (темна)"
+
+msgid "Consultation"
+msgstr "Консультація"
+
+msgid "Follow-up visit"
+msgstr "Повторний прийом"
+
+msgid "Occupied"
+msgstr "Зайнято"
+
+msgid "Your details"
+msgstr "Ваші дані"
+
+msgid "Book appointment"
+msgstr "Записатися"
+
+msgid "Pick a ready-made look or set the colors yourself. The preview updates immediately; nothing is published until you save."
+msgstr "Виберіть готовий стиль або налаштуйте кольори самостійно. Попередній перегляд оновлюється одразу; нічого не публікується, доки ви не збережете."
+
+msgid "Calendar day"
+msgstr "День календаря"
+
+msgid "Available time"
+msgstr "Вільний час"
+
+msgid "Available time border"
+msgstr "Межа вільного часу"
+
+msgid "Occupied time"
+msgstr "Зайнятий час"
+
+msgid "Occupied time border"
+msgstr "Межа зайнятого часу"
+
+msgid "Occupied time text"
+msgstr "Текст зайнятого часу"
+
+msgid "Text color"
+msgstr "Колір тексту"
+
+msgid "Form background"
+msgstr "Тло форми"
+
+msgid "Theme"
+msgstr "Тема"
+
+msgid "Design"
+msgstr "Оформлення"
+
+msgid "Use theme color"
+msgstr "Використати колір теми"
+
+msgid "Font size (px)"
+msgstr "Розмір шрифту (px)"
+
+msgid "0 uses the theme font size; otherwise 12 to 22."
+msgstr "0 — використати розмір шрифту теми; інакше від 12 до 22."
+
+msgid "Live preview"
+msgstr "Попередній перегляд наживо"
+
+msgid "Preview width"
+msgstr "Ширина попереднього перегляду"
+
+msgid "Desktop"
+msgstr "Комп'ютер"
+
+msgid "Mobile"
+msgstr "Телефон"
+
+msgid "Add fee level"
+msgstr "Додати рівень штрафу"
+
+msgid "Allow customers to cancel their reservation"
+msgstr "Дозволити клієнтам скасовувати бронювання"
+
+msgid "Cancel reservation"
+msgstr "Скасування бронювання"
+
+msgid "Cancel this reservation"
+msgstr "Скасувати це бронювання"
+
+msgid "Cancellation"
+msgstr "Скасування"
+
+msgid "Cancellation fee (% of the total)"
+msgstr "Штраф за скасування (% від загальної суми)"
+
+msgid "Cancellation fee: %1$s (%2$s %% of the total)."
+msgstr "Штраф за скасування: %1$s (%2$s %% від загальної суми)."
+
+msgid "Cancellation fees:"
+msgstr "Штрафи за скасування:"
+
+msgid "Cancelled at least %d h before the start"
+msgstr "Скасовано щонайменше за %d год до початку"
+
+msgid "Cancelled at least (hours before the start)"
+msgstr "Скасовано щонайменше (годин до початку)"
+
+msgid "Cancelled by the customer"
+msgstr "Скасовано клієнтом"
+
+msgid "Cancelling frees the time. Refunds and fees are not moved automatically: you get an email with the amount to refund or to collect."
+msgstr "Скасування звільняє час. Повернення коштів і штрафи не проводяться автоматично: ви отримаєте лист із сумою до повернення або до стягнення."
+
+msgid "Customer cancellation"
+msgstr "Скасування клієнтом"
+
+msgid "Customer cancelled reservation #%d"
+msgstr "Клієнт скасував бронювання № %d"
+
+msgid "Fee levels"
+msgstr "Рівні штрафу"
+
+msgid "Fee to collect from the customer: %s"
+msgstr "Штраф до стягнення з клієнта: %s"
+
+msgid "If you cancel now:"
+msgstr "Якщо ви скасуєте зараз:"
+
+msgid "It is no longer possible to cancel this reservation online. Please contact us."
+msgstr "Скасувати це бронювання онлайн уже не можна. Будь ласка, зв'яжіться з нами."
+
+msgid "Later"
+msgstr "Пізніше"
+
+msgid "Lets customers cancel a reservation themselves from their reservation page. The longer before the appointment they cancel, the lower the fee can be."
+msgstr "Дозволяє клієнтам самостійно скасовувати бронювання на сторінці бронювання. Чим раніше до візиту вони скасовують, тим нижчим може бути штраф."
+
+msgid "No cancellation fee applies."
+msgstr "Штраф за скасування не стягується."
+
+msgid "Payment for a cancelled reservation: #%d"
+msgstr "Платіж за скасоване бронювання: № %d"
+
+msgid "Refund to the customer: %s"
+msgstr "Повернення клієнту: %s"
+
+msgid "Reservation #%d cancelled"
+msgstr "Бронювання № %d скасовано"
+
+msgid "Reservation %d was cancelled by the customer, but a payment arrived afterwards. Please refund it, less any cancellation fee."
+msgstr "Бронювання %d було скасоване клієнтом, але згодом надійшов платіж. Поверніть його за вирахуванням можливого штрафу за скасування."
+
+msgid "Shorter notice"
+msgstr "Коротший строк"
+
+msgid "Still allow cancelling with shorter notice than the lowest level, for a fee of"
+msgstr "Дозволити скасування і з коротшим строком, ніж найнижчий рівень, зі штрафом"
+
+msgid "The customer cancelled reservation #%1$d (%2$s, %3$s)."
+msgstr "Клієнт скасував бронювання № %1$d (%2$s, %3$s)."
+
+msgid "The full amount paid will be refunded."
+msgstr "Усю сплачену суму буде повернено."
+
+msgid "The level with the longest notice that the customer still meets applies. For example: at least 48 hours before = 0 %, at least 24 hours before = 50 %. Fees are a share of the reservation total."
+msgstr "Застосовується рівень із найдовшим строком, який клієнт ще дотримується. Наприклад: щонайменше за 48 годин = 0 %, щонайменше за 24 години = 50 %. Штрафи — це частка від загальної суми бронювання."
+
+msgid "The payment is not refunded."
+msgstr "Платіж не повертається."
+
+msgid "The remaining %s will be refunded."
+msgstr "Решту суми %s буде повернено."
+
+msgid "The reservation could not be cancelled online. Please contact us."
+msgstr "Не вдалося скасувати бронювання онлайн. Будь ласка, зв'яжіться з нами."
+
+msgid "This reservation has been cancelled."
+msgstr "Це бронювання скасовано."
+
+msgid "We will contact you about paying the fee."
+msgstr "Ми зв'яжемося з вами щодо сплати штрафу."
+
+msgid "When this is off, customers cannot cancel online once the shortest notice has passed and have to contact you. Customers can never cancel after the appointment has started."
+msgstr "Якщо вимкнено, клієнти не можуть скасувати бронювання онлайн після спливу найкоротшого строку й мають зв'язатися з вами. Після початку візиту скасувати не можна ніколи."
+
+msgid "Yes, cancel the reservation"
+msgstr "Так, скасувати бронювання"
+
+msgid "Your reservation #%1$d (%2$s, %3$s) has been cancelled."
+msgstr "Ваше бронювання № %1$d (%2$s, %3$s) скасовано."
+
+msgid "Your reservation page (details, cancellation): %s"
+msgstr "Сторінка вашого бронювання (подробиці, скасування): %s"
+
+msgid "fee"
+msgstr "штраф"
+
+msgid "full refund due"
+msgstr "потрібне повне повернення"
+
+msgid "no fee"
+msgstr "без штрафу"
+
+msgid "refund"
+msgstr "повернення"
+

@@ -180,6 +180,9 @@ msgstr "Клиент"
 msgid "Date"
 msgstr "Дата"
 
+msgid "Date and time"
+msgstr "Дата и время"
+
 msgid "Days"
 msgstr "Дни"
 
@@ -745,11 +748,11 @@ msgstr "Номер НДС"
 msgid "VAT ID label"
 msgstr "Этикетка с идентификатором НДС"
 
-msgid "When: %s"
-msgstr "Когда: %s"
+msgid "Date and time: %s"
+msgstr "Дата и время: %s"
 
-msgid "With: %s"
-msgstr "С: %s"
+msgid "Provider: %s"
+msgstr "Специалист: %s"
 
 msgid "Working hours"
 msgstr "Рабочее время"
@@ -2794,3 +2797,235 @@ msgstr "Ваше бронирование ожидает подтвержден�
 #: includes/appointments/booking.php
 msgid "Follow the status on your reservation page: %s"
 msgstr "Следите за статусом на странице вашего бронирования: %s"
+
+msgid "Classic"
+msgstr "Классический"
+
+msgid "Soft card"
+msgstr "Мягкая карточка"
+
+msgid "Bold outlines"
+msgstr "Выразительные границы"
+
+msgid "Green (default)"
+msgstr "Зелёная (по умолчанию)"
+
+msgid "Ocean"
+msgstr "Океан"
+
+msgid "Violet"
+msgstr "Фиолетовая"
+
+msgid "Sunset"
+msgstr "Закат"
+
+msgid "Rose"
+msgstr "Розовая"
+
+msgid "Graphite"
+msgstr "Графит"
+
+msgid "Midnight (dark)"
+msgstr "Полночь (тёмная)"
+
+msgid "Forest (dark)"
+msgstr "Лес (тёмная)"
+
+msgid "Consultation"
+msgstr "Консультация"
+
+msgid "Follow-up visit"
+msgstr "Повторный приём"
+
+msgid "Occupied"
+msgstr "Занято"
+
+msgid "Your details"
+msgstr "Ваши данные"
+
+msgid "Book appointment"
+msgstr "Записаться"
+
+msgid "Pick a ready-made look or set the colors yourself. The preview updates immediately; nothing is published until you save."
+msgstr "Выберите готовый стиль или настройте цвета сами. Предпросмотр обновляется сразу; ничего не публикуется, пока вы не сохраните."
+
+msgid "Calendar day"
+msgstr "День календаря"
+
+msgid "Available time"
+msgstr "Свободное время"
+
+msgid "Available time border"
+msgstr "Граница свободного времени"
+
+msgid "Occupied time"
+msgstr "Занятое время"
+
+msgid "Occupied time border"
+msgstr "Граница занятого времени"
+
+msgid "Occupied time text"
+msgstr "Текст занятого времени"
+
+msgid "Text color"
+msgstr "Цвет текста"
+
+msgid "Form background"
+msgstr "Фон формы"
+
+msgid "Theme"
+msgstr "Тема"
+
+msgid "Design"
+msgstr "Оформление"
+
+msgid "Use theme color"
+msgstr "Использовать цвет темы"
+
+msgid "Font size (px)"
+msgstr "Размер шрифта (px)"
+
+msgid "0 uses the theme font size; otherwise 12 to 22."
+msgstr "0 — использовать размер шрифта темы; иначе от 12 до 22."
+
+msgid "Live preview"
+msgstr "Живой предпросмотр"
+
+msgid "Preview width"
+msgstr "Ширина предпросмотра"
+
+msgid "Desktop"
+msgstr "Компьютер"
+
+msgid "Mobile"
+msgstr "Телефон"
+
+msgid "Add fee level"
+msgstr "Добавить уровень штрафа"
+
+msgid "Allow customers to cancel their reservation"
+msgstr "Разрешить клиентам отменять бронирование"
+
+msgid "Cancel reservation"
+msgstr "Отмена бронирования"
+
+msgid "Cancel this reservation"
+msgstr "Отменить это бронирование"
+
+msgid "Cancellation"
+msgstr "Отмена"
+
+msgid "Cancellation fee (% of the total)"
+msgstr "Штраф за отмену (% от общей суммы)"
+
+msgid "Cancellation fee: %1$s (%2$s %% of the total)."
+msgstr "Штраф за отмену: %1$s (%2$s %% от общей суммы)."
+
+msgid "Cancellation fees:"
+msgstr "Штрафы за отмену:"
+
+msgid "Cancelled at least %d h before the start"
+msgstr "Отмена не позднее чем за %d ч до начала"
+
+msgid "Cancelled at least (hours before the start)"
+msgstr "Отмена не позднее чем (часов до начала)"
+
+msgid "Cancelled by the customer"
+msgstr "Отменено клиентом"
+
+msgid "Cancelling frees the time. Refunds and fees are not moved automatically: you get an email with the amount to refund or to collect."
+msgstr "Отмена освобождает время. Возвраты и штрафы не проводятся автоматически: вы получите письмо с суммой к возврату или к взысканию."
+
+msgid "Customer cancellation"
+msgstr "Отмена клиентом"
+
+msgid "Customer cancelled reservation #%d"
+msgstr "Клиент отменил бронирование № %d"
+
+msgid "Fee levels"
+msgstr "Уровни штрафа"
+
+msgid "Fee to collect from the customer: %s"
+msgstr "Штраф к взысканию с клиента: %s"
+
+msgid "If you cancel now:"
+msgstr "Если вы отмените сейчас:"
+
+msgid "It is no longer possible to cancel this reservation online. Please contact us."
+msgstr "Отменить это бронирование онлайн уже нельзя. Пожалуйста, свяжитесь с нами."
+
+msgid "Later"
+msgstr "Позже"
+
+msgid "Lets customers cancel a reservation themselves from their reservation page. The longer before the appointment they cancel, the lower the fee can be."
+msgstr "Позволяет клиентам самостоятельно отменять бронирование на странице бронирования. Чем раньше до приёма они отменяют, тем ниже может быть штраф."
+
+msgid "No cancellation fee applies."
+msgstr "Штраф за отмену не взимается."
+
+msgid "Payment for a cancelled reservation: #%d"
+msgstr "Платёж за отменённое бронирование: № %d"
+
+msgid "Refund to the customer: %s"
+msgstr "Возврат клиенту: %s"
+
+msgid "Reservation #%d cancelled"
+msgstr "Бронирование № %d отменено"
+
+msgid "Reservation %d was cancelled by the customer, but a payment arrived afterwards. Please refund it, less any cancellation fee."
+msgstr "Бронирование %d было отменено клиентом, но позже поступил платёж. Верните его за вычетом возможного штрафа за отмену."
+
+msgid "Shorter notice"
+msgstr "Более короткий срок"
+
+msgid "Still allow cancelling with shorter notice than the lowest level, for a fee of"
+msgstr "Разрешить отмену и при более коротком сроке, чем самый низкий уровень, со штрафом"
+
+msgid "The customer cancelled reservation #%1$d (%2$s, %3$s)."
+msgstr "Клиент отменил бронирование № %1$d (%2$s, %3$s)."
+
+msgid "The full amount paid will be refunded."
+msgstr "Вся уплаченная сумма будет возвращена."
+
+msgid "The level with the longest notice that the customer still meets applies. For example: at least 48 hours before = 0 %, at least 24 hours before = 50 %. Fees are a share of the reservation total."
+msgstr "Применяется уровень с самым длинным сроком, который клиент ещё соблюдает. Например: не позднее чем за 48 часов = 0 %, не позднее чем за 24 часа = 50 %. Штрафы — это доля от общей суммы бронирования."
+
+msgid "The payment is not refunded."
+msgstr "Платёж не возвращается."
+
+msgid "The remaining %s will be refunded."
+msgstr "Оставшаяся сумма %s будет возвращена."
+
+msgid "The reservation could not be cancelled online. Please contact us."
+msgstr "Не удалось отменить бронирование онлайн. Пожалуйста, свяжитесь с нами."
+
+msgid "This reservation has been cancelled."
+msgstr "Это бронирование отменено."
+
+msgid "We will contact you about paying the fee."
+msgstr "Мы свяжемся с вами по поводу оплаты штрафа."
+
+msgid "When this is off, customers cannot cancel online once the shortest notice has passed and have to contact you. Customers can never cancel after the appointment has started."
+msgstr "Если отключено, клиенты не могут отменить бронирование онлайн после истечения самого короткого срока и должны связаться с вами. После начала приёма отменить нельзя никогда."
+
+msgid "Yes, cancel the reservation"
+msgstr "Да, отменить бронирование"
+
+msgid "Your reservation #%1$d (%2$s, %3$s) has been cancelled."
+msgstr "Ваше бронирование № %1$d (%2$s, %3$s) отменено."
+
+msgid "Your reservation page (details, cancellation): %s"
+msgstr "Страница вашего бронирования (подробности, отмена): %s"
+
+msgid "fee"
+msgstr "штраф"
+
+msgid "full refund due"
+msgstr "полный возврат к выплате"
+
+msgid "no fee"
+msgstr "без штрафа"
+
+msgid "refund"
+msgstr "возврат"
+

@@ -578,6 +578,15 @@ class Vachr_Appointment_Booking {
 		$t = self::t();
 		$b = self::reservation($booking_id);
 		if (!$b || $b['payment_status'] === 'paid') return;
+		if (!empty($b['cancelled_at'])) {
+			// The customer cancelled while the payment was still in progress: keep it cancelled and let the owner refund.
+			if ($state === 'paid') {
+				$wpdb->update($t['reservations'], ['payment_status' => 'paid', 'paid_at' => current_time('mysql'), 'payment_ref' => (string) $reference], ['id' => (int) $b['id']]);
+				wp_mail(get_option('admin_email'), sprintf(/* translators: %d: reservation number */ __('Payment for a cancelled reservation: #%d', 'vachr-appointments'), $b['id']),
+					sprintf(/* translators: %d: reservation number */ __('Reservation %d was cancelled by the customer, but a payment arrived afterwards. Please refund it, less any cancellation fee.', 'vachr-appointments'), $b['id']) . "\n" . admin_url('admin.php?page=' . Vachr_Appointment_Admin::BOOKINGS_PAGE));
+			}
+			return;
+		}
 		if ($state === 'paid') {
 			$enough = $amount === null || ((float) $amount >= (float) $b['total_price'] - 0.01 && ($currency === '' || strtoupper($currency) === strtoupper($b['currency'])));
 			if (!$enough) {
@@ -622,9 +631,9 @@ class Vachr_Appointment_Booking {
 			/* translators: %s: service name */
 			sprintf(__('Service: %s', 'vachr-appointments'), $b['service_name']),
 			/* translators: %s: name of the person performing the service */
-			sprintf(__('With: %s', 'vachr-appointments'), $provider_name),
+			sprintf(__('Provider: %s', 'vachr-appointments'), $provider_name),
 			/* translators: %s: date and time range */
-			sprintf(__('When: %s', 'vachr-appointments'), $when),
+			sprintf(__('Date and time: %s', 'vachr-appointments'), $when),
 		];
 		if ((float) ($b['overtime_fee'] ?? 0) > 0) {
 			/* translators: %s: formatted overtime surcharge amount and currency. */
@@ -660,6 +669,11 @@ class Vachr_Appointment_Booking {
 				} elseif ($b['payment_method'] === 'cash') {
 					$lines[] = __('Payment in cash on the spot.', 'vachr-appointments');
 				}
+			}
+			// Free reservations have no payment page, but the page is still where the customer can cancel.
+			if ((float) $b['total_price'] <= 0 && Vachr_Appointment_Cancellation::settings()['enabled']) {
+				/* translators: %s: URL of the customer reservation page */
+				$lines[] = sprintf(__('Your reservation page (details, cancellation): %s', 'vachr-appointments'), Vachr_Appointment_Portal::url((int) $b['id']));
 			}
 			return implode("\n", $lines);
 		};

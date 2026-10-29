@@ -166,6 +166,9 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
+msgid "Date and time"
+msgstr ""
+
 msgid "Days"
 msgstr ""
 
@@ -685,10 +688,10 @@ msgstr ""
 msgid "VAT ID label"
 msgstr ""
 
-msgid "When: %s"
+msgid "Date and time: %s"
 msgstr ""
 
-msgid "With: %s"
+msgid "Provider: %s"
 msgstr ""
 
 msgid "Working hours"
@@ -2487,3 +2490,106 @@ msgstr ""
 #: includes/appointments/booking.php
 msgid "Follow the status on your reservation page: %s"
 msgstr ""
+
+msgid "Classic"
+msgstr ""
+
+msgid "Soft card"
+msgstr ""
+
+msgid "Bold outlines"
+msgstr ""
+
+msgid "Green (default)"
+msgstr ""
+
+msgid "Ocean"
+msgstr ""
+
+msgid "Violet"
+msgstr ""
+
+msgid "Sunset"
+msgstr ""
+
+msgid "Rose"
+msgstr ""
+
+msgid "Graphite"
+msgstr ""
+
+msgid "Midnight (dark)"
+msgstr ""
+
+msgid "Forest (dark)"
+msgstr ""
+
+msgid "Consultation"
+msgstr ""
+
+msgid "Follow-up visit"
+msgstr ""
+
+msgid "Occupied"
+msgstr ""
+
+msgid "Your details"
+msgstr ""
+
+msgid "Book appointment"
+msgstr ""
+
+msgid "Pick a ready-made look or set the colors yourself. The preview updates immediately; nothing is published until you save."
+msgstr ""
+
+msgid "Calendar day"
+msgstr ""
+
+msgid "Available time"
+msgstr ""
+
+msgid "Available time border"
+msgstr ""
+
+msgid "Occupied time"
+msgstr ""
+
+msgid "Occupied time border"
+msgstr ""
+
+msgid "Occupied time text"
+msgstr ""
+
+msgid "Text color"
+msgstr ""
+
+msgid "Form background"
+msgstr ""
+
+msgid "Theme"
+msgstr ""
+
+msgid "Design"
+msgstr ""
+
+msgid "Use theme color"
+msgstr ""
+
+msgid "Font size (px)"
+msgstr ""
+
+msgid "0 uses the theme font size; otherwise 12 to 22."
+msgstr ""
+
+msgid "Live preview"
+msgstr ""
+
+msgid "Preview width"
+msgstr ""
+
+msgid "Desktop"
+msgstr ""
+
+msgid "Mobile"
+msgstr ""
+

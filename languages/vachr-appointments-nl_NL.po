@@ -178,6 +178,9 @@ msgstr "Klant"
 msgid "Date"
 msgstr "Datum"
 
+msgid "Date and time"
+msgstr "Datum en tijd"
+
 msgid "Days"
 msgstr "Dagen"
 
@@ -745,11 +748,11 @@ msgstr "Btw-nummer"
 msgid "VAT ID label"
 msgstr "Btw-identificatielabel"
 
-msgid "When: %s"
-msgstr "Wanneer: %s"
+msgid "Date and time: %s"
+msgstr "Datum en tijd: %s"
 
-msgid "With: %s"
-msgstr "Met: %s"
+msgid "Provider: %s"
+msgstr "Aanbieder: %s"
 
 msgid "Working hours"
 msgstr "Werktijden"
@@ -2794,3 +2797,235 @@ msgstr "Uw reservering wacht tot de aanbieder deze bevestigt of afwijst. Zodra d
 #: includes/appointments/booking.php
 msgid "Follow the status on your reservation page: %s"
 msgstr "Volg de status op uw reserveringspagina: %s"
+
+msgid "Classic"
+msgstr "Klassiek"
+
+msgid "Soft card"
+msgstr "Zachte kaart"
+
+msgid "Bold outlines"
+msgstr "Opvallende randen"
+
+msgid "Green (default)"
+msgstr "Groen (standaard)"
+
+msgid "Ocean"
+msgstr "Oceaan"
+
+msgid "Violet"
+msgstr "Paars"
+
+msgid "Sunset"
+msgstr "Zonsondergang"
+
+msgid "Rose"
+msgstr "Roze"
+
+msgid "Graphite"
+msgstr "Grafiet"
+
+msgid "Midnight (dark)"
+msgstr "Middernacht (donker)"
+
+msgid "Forest (dark)"
+msgstr "Bos (donker)"
+
+msgid "Consultation"
+msgstr "Consult"
+
+msgid "Follow-up visit"
+msgstr "Controlebezoek"
+
+msgid "Occupied"
+msgstr "Bezet"
+
+msgid "Your details"
+msgstr "Uw gegevens"
+
+msgid "Book appointment"
+msgstr "Afspraak boeken"
+
+msgid "Pick a ready-made look or set the colors yourself. The preview updates immediately; nothing is published until you save."
+msgstr "Kies een kant-en-klare stijl of stel de kleuren zelf in. Het voorbeeld wordt direct bijgewerkt; er wordt niets gepubliceerd totdat u opslaat."
+
+msgid "Calendar day"
+msgstr "Kalenderdag"
+
+msgid "Available time"
+msgstr "Beschikbare tijd"
+
+msgid "Available time border"
+msgstr "Rand van beschikbare tijd"
+
+msgid "Occupied time"
+msgstr "Bezette tijd"
+
+msgid "Occupied time border"
+msgstr "Rand van bezette tijd"
+
+msgid "Occupied time text"
+msgstr "Tekst van bezette tijd"
+
+msgid "Text color"
+msgstr "Tekstkleur"
+
+msgid "Form background"
+msgstr "Formulierachtergrond"
+
+msgid "Theme"
+msgstr "Thema"
+
+msgid "Design"
+msgstr "Ontwerp"
+
+msgid "Use theme color"
+msgstr "Themakleur gebruiken"
+
+msgid "Font size (px)"
+msgstr "Lettergrootte (px)"
+
+msgid "0 uses the theme font size; otherwise 12 to 22."
+msgstr "0 gebruikt de lettergrootte van het thema; anders 12 tot 22."
+
+msgid "Live preview"
+msgstr "Live voorbeeld"
+
+msgid "Preview width"
+msgstr "Breedte van voorbeeld"
+
+msgid "Desktop"
+msgstr "Desktop"
+
+msgid "Mobile"
+msgstr "Mobiel"
+
+msgid "Add fee level"
+msgstr "Kostenniveau toevoegen"
+
+msgid "Allow customers to cancel their reservation"
+msgstr "Klanten toestaan hun reservering te annuleren"
+
+msgid "Cancel reservation"
+msgstr "Reservering annuleren"
+
+msgid "Cancel this reservation"
+msgstr "Deze reservering annuleren"
+
+msgid "Cancellation"
+msgstr "Annulering"
+
+msgid "Cancellation fee (% of the total)"
+msgstr "Annuleringskosten (% van het totaal)"
+
+msgid "Cancellation fee: %1$s (%2$s %% of the total)."
+msgstr "Annuleringskosten: %1$s (%2$s %% van het totaal)."
+
+msgid "Cancellation fees:"
+msgstr "Annuleringskosten:"
+
+msgid "Cancelled at least %d h before the start"
+msgstr "Minimaal %d u vóór aanvang geannuleerd"
+
+msgid "Cancelled at least (hours before the start)"
+msgstr "Minimaal (uren vóór aanvang) geannuleerd"
+
+msgid "Cancelled by the customer"
+msgstr "Geannuleerd door de klant"
+
+msgid "Cancelling frees the time. Refunds and fees are not moved automatically: you get an email with the amount to refund or to collect."
+msgstr "Annuleren maakt de tijd weer vrij. Terugbetalingen en kosten worden niet automatisch verwerkt: u krijgt een e-mail met het terug te betalen of te innen bedrag."
+
+msgid "Customer cancellation"
+msgstr "Annulering door klant"
+
+msgid "Customer cancelled reservation #%d"
+msgstr "Klant heeft reservering #%d geannuleerd"
+
+msgid "Fee levels"
+msgstr "Kostenniveaus"
+
+msgid "Fee to collect from the customer: %s"
+msgstr "Te innen kosten van de klant: %s"
+
+msgid "If you cancel now:"
+msgstr "Als u nu annuleert:"
+
+msgid "It is no longer possible to cancel this reservation online. Please contact us."
+msgstr "Deze reservering kan niet meer online worden geannuleerd. Neem contact met ons op."
+
+msgid "Later"
+msgstr "Later"
+
+msgid "Lets customers cancel a reservation themselves from their reservation page. The longer before the appointment they cancel, the lower the fee can be."
+msgstr "Laat klanten een reservering zelf annuleren via hun reserveringspagina. Hoe eerder vóór de afspraak ze annuleren, hoe lager de kosten kunnen zijn."
+
+msgid "No cancellation fee applies."
+msgstr "Er zijn geen annuleringskosten van toepassing."
+
+msgid "Payment for a cancelled reservation: #%d"
+msgstr "Betaling voor een geannuleerde reservering: #%d"
+
+msgid "Refund to the customer: %s"
+msgstr "Terugbetaling aan de klant: %s"
+
+msgid "Reservation #%d cancelled"
+msgstr "Reservering #%d geannuleerd"
+
+msgid "Reservation %d was cancelled by the customer, but a payment arrived afterwards. Please refund it, less any cancellation fee."
+msgstr "Reservering %d is door de klant geannuleerd, maar daarna is er een betaling binnengekomen. Betaal deze terug, minus eventuele annuleringskosten."
+
+msgid "Shorter notice"
+msgstr "Kortere termijn"
+
+msgid "Still allow cancelling with shorter notice than the lowest level, for a fee of"
+msgstr "Annuleren ook toestaan met een kortere termijn dan het laagste niveau, tegen kosten van"
+
+msgid "The customer cancelled reservation #%1$d (%2$s, %3$s)."
+msgstr "De klant heeft reservering #%1$d (%2$s, %3$s) geannuleerd."
+
+msgid "The full amount paid will be refunded."
+msgstr "Het volledige betaalde bedrag wordt terugbetaald."
+
+msgid "The level with the longest notice that the customer still meets applies. For example: at least 48 hours before = 0 %, at least 24 hours before = 50 %. Fees are a share of the reservation total."
+msgstr "Het niveau met de langste termijn waaraan de klant nog voldoet, is van toepassing. Bijvoorbeeld: minimaal 48 uur vooraf = 0 %, minimaal 24 uur vooraf = 50 %. De kosten zijn een deel van het reserveringstotaal."
+
+msgid "The payment is not refunded."
+msgstr "De betaling wordt niet terugbetaald."
+
+msgid "The remaining %s will be refunded."
+msgstr "De resterende %s wordt terugbetaald."
+
+msgid "The reservation could not be cancelled online. Please contact us."
+msgstr "De reservering kon niet online worden geannuleerd. Neem contact met ons op."
+
+msgid "This reservation has been cancelled."
+msgstr "Deze reservering is geannuleerd."
+
+msgid "We will contact you about paying the fee."
+msgstr "We nemen contact met u op over de betaling van de kosten."
+
+msgid "When this is off, customers cannot cancel online once the shortest notice has passed and have to contact you. Customers can never cancel after the appointment has started."
+msgstr "Als dit is uitgeschakeld, kunnen klanten niet meer online annuleren zodra de kortste termijn is verstreken en moeten ze contact met u opnemen. Na aanvang van de afspraak kan nooit meer worden geannuleerd."
+
+msgid "Yes, cancel the reservation"
+msgstr "Ja, reservering annuleren"
+
+msgid "Your reservation #%1$d (%2$s, %3$s) has been cancelled."
+msgstr "Uw reservering #%1$d (%2$s, %3$s) is geannuleerd."
+
+msgid "Your reservation page (details, cancellation): %s"
+msgstr "Uw reserveringspagina (details, annulering): %s"
+
+msgid "fee"
+msgstr "kosten"
+
+msgid "full refund due"
+msgstr "volledige terugbetaling verschuldigd"
+
+msgid "no fee"
+msgstr "geen kosten"
+
+msgid "refund"
+msgstr "terugbetaling"
+

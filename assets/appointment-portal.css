@@ -190,3 +190,20 @@ body {
 	border-color: #0f766e;
 	background: #f0fdfa;
 }
+
+.vap-portal details.cancel summary {
+	display: inline-block;
+	list-style: none;
+}
+
+.vap-portal details.cancel summary::-webkit-details-marker {
+	display: none;
+}
+
+.vap-portal details.cancel[open] summary {
+	margin-bottom: 12px;
+}
+
+.vap-portal .button.danger {
+	background: #b32d2e;
+}

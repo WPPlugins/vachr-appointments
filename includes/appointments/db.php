@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) exit;
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.SchemaChange, PluginCheck.Security.DirectDB.UnescapedDBParameter
 class Vachr_Appointment_DB {
 	const SCHEMA_OPTION = 'vachr_appointment_schema';
-	const SCHEMA_VERSION = '21';
+	const SCHEMA_VERSION = '22';
 
 	public static function tables() {
 		global $wpdb;
@@ -208,6 +208,8 @@ class Vachr_Appointment_DB {
 			payment_ref VARCHAR(190) NULL,
 			paid_at DATETIME NULL,
 			overbooked TINYINT(1) NOT NULL DEFAULT 0,
+			cancelled_at DATETIME NULL,
+			cancel_fee DECIMAL(10,2) NOT NULL DEFAULT 0,
 			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 			updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 			PRIMARY KEY  (id),

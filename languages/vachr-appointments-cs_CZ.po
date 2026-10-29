@@ -172,10 +172,13 @@ msgid "Currencies"
 msgstr "Měny"
 
 msgid "Customer"
-msgstr "Odběratel"
+msgstr "Zákazník"
 
 msgid "Date"
 msgstr "Datum"
+
+msgid "Date and time"
+msgstr "Datum a čas"
 
 msgid "Days"
 msgstr "Dny"
@@ -738,11 +741,11 @@ msgstr "DIČ"
 msgid "VAT ID label"
 msgstr "štítek s IČ DPH"
 
-msgid "When: %s"
-msgstr "Kdy: %s"
+msgid "Date and time: %s"
+msgstr "Datum a čas: %s"
 
-msgid "With: %s"
-msgstr "S: %s"
+msgid "Provider: %s"
+msgstr "Poskytovatel: %s"
 
 msgid "Working hours"
 msgstr "Pracovní doba"
@@ -839,7 +842,7 @@ msgstr "Vzhled"
 
 #: includes/appointments/email-payment-import.php:203
 msgid "Appointment"
-msgstr "Jmenování"
+msgstr "Rezervace"
 
 #: includes/appointments/booking.php:534
 msgid "Appointment approval requested"
@@ -2758,3 +2761,235 @@ msgstr "Vaše rezervace čeká na potvrzení nebo zamítnutí poskytovatelem. Hn
 #: includes/appointments/booking.php
 msgid "Follow the status on your reservation page: %s"
 msgstr "Stav sledujte na stránce své rezervace: %s"
+
+msgid "Classic"
+msgstr "Klasický"
+
+msgid "Soft card"
+msgstr "Měkká karta"
+
+msgid "Bold outlines"
+msgstr "Výrazné okraje"
+
+msgid "Green (default)"
+msgstr "Zelená (výchozí)"
+
+msgid "Ocean"
+msgstr "Oceán"
+
+msgid "Violet"
+msgstr "Fialová"
+
+msgid "Sunset"
+msgstr "Západ slunce"
+
+msgid "Rose"
+msgstr "Růžová"
+
+msgid "Graphite"
+msgstr "Grafit"
+
+msgid "Midnight (dark)"
+msgstr "Půlnoc (tmavý)"
+
+msgid "Forest (dark)"
+msgstr "Les (tmavý)"
+
+msgid "Consultation"
+msgstr "Konzultace"
+
+msgid "Follow-up visit"
+msgstr "Kontrolní návštěva"
+
+msgid "Occupied"
+msgstr "Obsazeno"
+
+msgid "Your details"
+msgstr "Vaše údaje"
+
+msgid "Book appointment"
+msgstr "Rezervovat termín"
+
+msgid "Pick a ready-made look or set the colors yourself. The preview updates immediately; nothing is published until you save."
+msgstr "Vyberte hotový vzhled nebo si nastavte barvy sami. Náhled se mění okamžitě; nic se nezveřejní, dokud nastavení neuložíte."
+
+msgid "Calendar day"
+msgstr "Den v kalendáři"
+
+msgid "Available time"
+msgstr "Volný čas"
+
+msgid "Available time border"
+msgstr "Okraj volného času"
+
+msgid "Occupied time"
+msgstr "Obsazený čas"
+
+msgid "Occupied time border"
+msgstr "Okraj obsazeného času"
+
+msgid "Occupied time text"
+msgstr "Text obsazeného času"
+
+msgid "Text color"
+msgstr "Barva textu"
+
+msgid "Form background"
+msgstr "Pozadí formuláře"
+
+msgid "Theme"
+msgstr "Motiv"
+
+msgid "Design"
+msgstr "Design"
+
+msgid "Use theme color"
+msgstr "Použít barvu šablony"
+
+msgid "Font size (px)"
+msgstr "Velikost písma (px)"
+
+msgid "0 uses the theme font size; otherwise 12 to 22."
+msgstr "0 použije velikost písma šablony; jinak 12 až 22."
+
+msgid "Live preview"
+msgstr "Živý náhled"
+
+msgid "Preview width"
+msgstr "Šířka náhledu"
+
+msgid "Desktop"
+msgstr "Počítač"
+
+msgid "Mobile"
+msgstr "Mobil"
+
+msgid "Add fee level"
+msgstr "Přidat úroveň poplatku"
+
+msgid "Allow customers to cancel their reservation"
+msgstr "Povolit zákazníkům zrušit rezervaci"
+
+msgid "Cancel reservation"
+msgstr "Zrušení rezervace"
+
+msgid "Cancel this reservation"
+msgstr "Zrušit tuto rezervaci"
+
+msgid "Cancellation"
+msgstr "Storno"
+
+msgid "Cancellation fee (% of the total)"
+msgstr "Storno poplatek (% z celkové ceny)"
+
+msgid "Cancellation fee: %1$s (%2$s %% of the total)."
+msgstr "Storno poplatek: %1$s (%2$s %% z celkové ceny)."
+
+msgid "Cancellation fees:"
+msgstr "Storno poplatky:"
+
+msgid "Cancelled at least %d h before the start"
+msgstr "Zrušeno nejméně %d h před začátkem"
+
+msgid "Cancelled at least (hours before the start)"
+msgstr "Zrušeno nejméně (hodin před začátkem)"
+
+msgid "Cancelled by the customer"
+msgstr "Zrušeno zákazníkem"
+
+msgid "Cancelling frees the time. Refunds and fees are not moved automatically: you get an email with the amount to refund or to collect."
+msgstr "Zrušení uvolní termín. Vratky a poplatky se neprovádějí automaticky: pošleme vám e-mail s částkou k vrácení nebo k vybrání."
+
+msgid "Customer cancellation"
+msgstr "Zrušení rezervace zákazníkem"
+
+msgid "Customer cancelled reservation #%d"
+msgstr "Zákazník zrušil rezervaci č. %d"
+
+msgid "Fee levels"
+msgstr "Úrovně poplatků"
+
+msgid "Fee to collect from the customer: %s"
+msgstr "Poplatek k vybrání od zákazníka: %s"
+
+msgid "If you cancel now:"
+msgstr "Pokud zrušíte nyní:"
+
+msgid "It is no longer possible to cancel this reservation online. Please contact us."
+msgstr "Tuto rezervaci už není možné zrušit online. Kontaktujte nás prosím."
+
+msgid "Later"
+msgstr "Později"
+
+msgid "Lets customers cancel a reservation themselves from their reservation page. The longer before the appointment they cancel, the lower the fee can be."
+msgstr "Umožní zákazníkům zrušit rezervaci sami na stránce jejich rezervace. Čím dříve před termínem zruší, tím nižší může být poplatek."
+
+msgid "No cancellation fee applies."
+msgstr "Neplatí žádný storno poplatek."
+
+msgid "Payment for a cancelled reservation: #%d"
+msgstr "Platba za zrušenou rezervaci: č. %d"
+
+msgid "Refund to the customer: %s"
+msgstr "Vrácení platby zákazníkovi: %s"
+
+msgid "Reservation #%d cancelled"
+msgstr "Rezervace č. %d zrušena"
+
+msgid "Reservation %d was cancelled by the customer, but a payment arrived afterwards. Please refund it, less any cancellation fee."
+msgstr "Rezervaci %d zrušil zákazník, ale poté dorazila platba. Vraťte ji prosím, po odečtení případného storno poplatku."
+
+msgid "Shorter notice"
+msgstr "Kratší předstih"
+
+msgid "Still allow cancelling with shorter notice than the lowest level, for a fee of"
+msgstr "Povolit zrušení i s kratším předstihem než nejnižší úroveň, za poplatek"
+
+msgid "The customer cancelled reservation #%1$d (%2$s, %3$s)."
+msgstr "Zákazník zrušil rezervaci č. %1$d (%2$s, %3$s)."
+
+msgid "The full amount paid will be refunded."
+msgstr "Celá zaplacená částka bude vrácena."
+
+msgid "The level with the longest notice that the customer still meets applies. For example: at least 48 hours before = 0 %, at least 24 hours before = 50 %. Fees are a share of the reservation total."
+msgstr "Platí úroveň s nejdelším předstihem, který zákazník ještě splňuje. Například: nejméně 48 hodin předem = 0 %, nejméně 24 hodin předem = 50 %. Poplatky jsou podílem z celkové ceny rezervace."
+
+msgid "The payment is not refunded."
+msgstr "Platba nebude vrácena."
+
+msgid "The remaining %s will be refunded."
+msgstr "Zbývajících %s bude vráceno."
+
+msgid "The reservation could not be cancelled online. Please contact us."
+msgstr "Rezervaci se nepodařilo zrušit online. Kontaktujte nás prosím."
+
+msgid "This reservation has been cancelled."
+msgstr "Tato rezervace byla zrušena."
+
+msgid "We will contact you about paying the fee."
+msgstr "O zaplacení poplatku vás budeme kontaktovat."
+
+msgid "When this is off, customers cannot cancel online once the shortest notice has passed and have to contact you. Customers can never cancel after the appointment has started."
+msgstr "Když je tato volba vypnutá, zákazníci nemohou po uplynutí nejkratšího předstihu zrušit rezervaci online a musí vás kontaktovat. Po začátku termínu zrušit rezervaci nelze nikdy."
+
+msgid "Yes, cancel the reservation"
+msgstr "Ano, zrušit rezervaci"
+
+msgid "Your reservation #%1$d (%2$s, %3$s) has been cancelled."
+msgstr "Vaše rezervace č. %1$d (%2$s, %3$s) byla zrušena."
+
+msgid "Your reservation page (details, cancellation): %s"
+msgstr "Stránka vaší rezervace (podrobnosti, zrušení): %s"
+
+msgid "fee"
+msgstr "poplatek"
+
+msgid "full refund due"
+msgstr "nutná plná vratka"
+
+msgid "no fee"
+msgstr "bez poplatku"
+
+msgid "refund"
+msgstr "vratka"
+

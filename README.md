@@ -41,7 +41,7 @@ It suits doctors and private practices, hairdressers, barbers, massage therapist
 - **Payments:** Stripe, Mollie, bank transfer (an account per currency, QR codes for CZ, SK, CH/LI and SEPA IBANs), cash and IMAP email payment matching.
 - **Customers:** records linked by email, searchable directory, contact cards, notes, history, archiving and typed custom fields that can be assigned per service.
 - **Waiting list:** customers wait for taken or any times and confirm freed slots by email.
-- **Customer reservation page:** the confirmation email links to a private page with the appointment details, status, price, payment (bank transfer instructions with QR code, online card payment, cash), a change of payment method and the proforma invoice or receipt.
+- **Customer reservation page:** the confirmation email links to a private page with the appointment details, status, price, payment (bank transfer instructions with QR code, online card payment, cash), a change of payment method and the proforma invoice or receipt. Optional self-service cancellation with fee levels by notice time.
 - **Invoicing:** printable receipts and proforma invoices with configurable numbering and tax details.
 - **Multilingual, multi-currency:** 13 translations, multiple currencies with a base currency.
 - **Customizable:** accent and surface colors, corner radius, maximum width; built-in CAPTCHA.
@@ -118,6 +118,10 @@ Supplier and tax details for printable receipts can also be entered in the same 
 ### Customer reservation page
 
 The confirmation email contains a private link (`admin-post.php?action=vachr_appointment_portal`, signed with a key derived from the reservation and the WordPress salts; no page needs to be created). It shows the appointment, its status, the price breakdown, the payment state and the provider's contact, plus a link to the proforma invoice or receipt. While a reservation is unpaid the customer can choose from the payment methods configured for the provider: online card payment (Stripe or Mollie keys set), bank transfer (an account exists for the reservation currency; the QR code appears when the IBAN is valid and its country and currency have a QR format) or cash. The page is not indexed and is shown in the language of the reservation.
+
+### Cancellation by the customer
+
+Settings > Cancellation lets customers cancel from their reservation page (off by default). Fee levels read "cancelled at least N hours before the start: fee P % of the total"; the level with the longest notice that the customer still meets applies. Shorter notice can be refused or allowed for a fixed percentage; after the start cancelling is never possible. The customer sees the levels, the cost of cancelling now and confirms; the time is freed for the waiting list, and the customer, the site owner and the provider are emailed the refund or fee amount. Refunds and fees are not moved automatically.
 
 When a reservation needs the provider's approval (overtime, or provider confirmation enabled), the customer immediately gets an email saying that the reservation awaits confirmation or decline, with this link. After the provider decides, the customer receives a second email: payment instructions if approved, or a notice that the request was declined.
 

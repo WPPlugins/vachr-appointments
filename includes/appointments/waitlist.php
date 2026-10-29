@@ -388,9 +388,9 @@ class Vachr_Appointment_Waitlist {
 				/* translators: %s: service name */
 				sprintf(__('Service: %s', 'vachr-appointments'), $name),
 				/* translators: %s: name of the person performing the service */
-				sprintf(__('With: %s', 'vachr-appointments'), Vachr_Appointment_Util::text($provider, $entry['language'])),
+				sprintf(__('Provider: %s', 'vachr-appointments'), Vachr_Appointment_Util::text($provider, $entry['language'])),
 				/* translators: %s: date and time */
-				sprintf(__('When: %s', 'vachr-appointments'), self::when_text($date, $time)),
+				sprintf(__('Date and time: %s', 'vachr-appointments'), self::when_text($date, $time)),
 				'',
 				__('Open this link and confirm the reservation:', 'vachr-appointments'),
 				$url,

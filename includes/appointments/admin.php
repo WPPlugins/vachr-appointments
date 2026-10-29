@@ -98,7 +98,7 @@ class Vachr_Appointment_Admin {
 					'weekdays' => self::weekday_labels(),
 					'labels' => ['addTimeRange' => __('Add time range', 'vachr-appointments'), 'remove' => __('Remove', 'vachr-appointments')],
 				]);
-			} elseif ($is_settings && in_array(sanitize_key(wp_unslash($_GET['tab'] ?? 'general')), ['payments', 'email-payments'], true)) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only selection of the active settings tab.
+			} elseif ($is_settings && in_array(sanitize_key(wp_unslash($_GET['tab'] ?? 'general')), ['payments', 'email-payments', 'cancellation'], true)) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only selection of the active settings tab.
 				$js = VACHR_APPOINTMENTS_PLUGIN_DIR . 'assets/appointments-payments-admin.js';
 				wp_enqueue_script('vachr-appointments-payments-admin', VACHR_APPOINTMENTS_PLUGIN_URL . 'assets/appointments-payments-admin.js', [], VACHR_APPOINTMENTS_VERSION . '.' . (string) @filemtime($js), true);
 			} elseif ($is_settings && sanitize_key(wp_unslash($_GET['tab'] ?? 'general')) === 'appearance') { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only selection of the active settings tab.
@@ -1088,6 +1088,11 @@ class Vachr_Appointment_Admin {
 			if ((float) $b['total_price'] > 0) $actions[] = '<a href="' . esc_url(Vachr_Appointment_Booking::receipt_url((int) $b['id'])) . '" target="_blank" rel="noopener">' . esc_html__('Receipt', 'vachr-appointments') . '</a>';
 			$details = [];
 			if (!empty($b['overbooked'])) $details[] = '⚠ ' . __('Overbooked – refund or reschedule', 'vachr-appointments');
+			if (!empty($b['cancelled_at'])) {
+				$details[] = __('Cancelled by the customer', 'vachr-appointments') . ': ' . ((float) $b['cancel_fee'] > 0
+					? __('fee', 'vachr-appointments') . ' ' . number_format_i18n((float) $b['cancel_fee'], 2) . ' ' . $b['currency'] . ($b['payment_status'] === 'paid' ? ' · ' . __('refund', 'vachr-appointments') . ' ' . number_format_i18n(max(0, (float) $b['total_price'] - (float) $b['cancel_fee']), 2) . ' ' . $b['currency'] : '')
+					: ($b['payment_status'] === 'paid' ? __('full refund due', 'vachr-appointments') : __('no fee', 'vachr-appointments')));
+			}
 			if (!empty($b['is_overtime'])) $details[] = __('Overtime request', 'vachr-appointments');
 			if ((float) ($b['overtime_fee'] ?? 0) > 0) $details[] = __('Overtime surcharge', 'vachr-appointments') . ': ' . number_format_i18n((float) $b['overtime_fee'], 2) . ' ' . $b['currency'];
 			if ($b['note'] !== '') $details[] = __('Note', 'vachr-appointments') . ': ' . $b['note'];

@@ -62,6 +62,11 @@ class Vachr_Appointment_Settings {
 				'default' => $default,
 			]);
 		}
+		register_setting(self::GROUP, Vachr_Appointment_Cancellation::OPTION, [
+			'type' => 'array',
+			'sanitize_callback' => ['Vachr_Appointment_Cancellation', 'sanitize'],
+			'default' => Vachr_Appointment_Cancellation::defaults(),
+		]);
 		register_setting(self::GROUP, 'vachr_appointment_booking_custom_fields', [
 			'type' => 'string',
 			'sanitize_callback' => [__CLASS__, 'sanitize_booking_custom_fields'],
@@ -406,6 +411,7 @@ class Vachr_Appointment_Settings {
 			'general' => __('General', 'vachr-appointments'),
 			'payments' => __('Payments', 'vachr-appointments'),
 			'invoicing' => __('Invoicing', 'vachr-appointments'),
+			'cancellation' => __('Cancellation', 'vachr-appointments'),
 			'waitlist' => __('Waiting list', 'vachr-appointments'),
 			'appearance' => __('Appearance', 'vachr-appointments'),
 			'email-payments' => __('Email Payments', 'vachr-appointments'),
@@ -501,6 +507,7 @@ class Vachr_Appointment_Settings {
 					<tr><th scope="row"><label for="vachr-appointment-tax-note"><?php esc_html_e('Tax note', 'vachr-appointments'); ?></label></th><td><textarea id="vachr-appointment-tax-note" class="large-text" rows="3" name="vachr_appointment_supplier_tax_note"><?php echo esc_textarea((string) get_option('vachr_appointment_supplier_tax_note', '')); ?></textarea></td></tr>
 				</tbody></table>
 				<?php endif; ?>
+				<?php if ($active_tab === 'cancellation') Vachr_Appointment_Cancellation::render_settings(); ?>
 				<?php if ($active_tab === 'waitlist') : $waitlist = Vachr_Appointment_Waitlist::settings(); ?>
 				<h2><?php esc_html_e('Waiting list', 'vachr-appointments'); ?></h2>
 				<p><?php esc_html_e('When a time is taken, customers can join a waiting list. If the time is freed, they get an email with a confirmation link. The waiting list is switched on or off for each service on the Services page.', 'vachr-appointments'); ?></p>

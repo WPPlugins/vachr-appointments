@@ -10,9 +10,10 @@ if (!defined('ABSPATH')) exit;
 class Vachr_Appointment_Portal {
 	const VIEW_ACTION = 'vachr_appointment_portal';
 	const PAY_ACTION = 'vachr_appointment_portal_pay';
+	const CANCEL_ACTION = 'vachr_appointment_portal_cancel';
 
 	public static function init() {
-		foreach ([self::VIEW_ACTION => 'handle_view', self::PAY_ACTION => 'handle_pay'] as $action => $method) {
+		foreach ([self::VIEW_ACTION => 'handle_view', self::PAY_ACTION => 'handle_pay', self::CANCEL_ACTION => 'handle_cancel'] as $action => $method) {
 			add_action('admin_post_' . $action, [__CLASS__, $method]);
 			add_action('admin_post_nopriv_' . $action, [__CLASS__, $method]);
 		}
@@ -82,6 +83,47 @@ class Vachr_Appointment_Portal {
 		exit;
 	}
 
+	/** Cancels the reservation for the customer under the configured cancellation policy. */
+	public static function handle_cancel() {
+		$id = absint(wp_unslash($_POST['id'] ?? 0)); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- authorised by signed key below.
+		$key = sanitize_text_field(wp_unslash($_POST['key'] ?? '')); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		[$b] = self::authorized_reservation($id, $key);
+		$result = Vachr_Appointment_Cancellation::cancel($b);
+		wp_safe_redirect(add_query_arg($result ? 'vachr_portal_cancelled' : 'vachr_portal_cancel_error', '1', self::url($id)));
+		exit;
+	}
+
+	/** Cancellation box: the fee levels, what cancelling costs right now, and a confirmed button. */
+	private static function render_cancellation(array $b) {
+		$quote = Vachr_Appointment_Cancellation::quote($b);
+		if (!$quote) {
+			if (Vachr_Appointment_Cancellation::settings()['enabled'] && in_array($b['status'], ['awaiting_provider', 'pending', 'confirmed'], true)) {
+				echo '<section><h2>' . esc_html__('Cancel reservation', 'vachr-appointments') . '</h2><p>' . esc_html__('It is no longer possible to cancel this reservation online. Please contact us.', 'vachr-appointments') . '</p></section>';
+			}
+			return;
+		}
+		$id = (int) $b['id'];
+		$settings = Vachr_Appointment_Cancellation::settings();
+		$percent = static function ($v) { return number_format_i18n((float) $v, 2) . ' %'; };
+		echo '<section><h2>' . esc_html__('Cancel reservation', 'vachr-appointments') . '</h2>';
+		if (isset($_GET['vachr_portal_cancel_error'])) echo '<p class="notice bad" role="alert">' . esc_html__('The reservation could not be cancelled online. Please contact us.', 'vachr-appointments') . '</p>'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display-only flag.
+		if ((float) $b['total_price'] > 0 && $settings['tiers']) {
+			echo '<p>' . esc_html__('Cancellation fees:', 'vachr-appointments') . '</p><table><tbody>';
+			foreach ($settings['tiers'] as $tier) {
+				/* translators: %d: number of hours */
+				echo '<tr><th>' . esc_html(sprintf(__('Cancelled at least %d h before the start', 'vachr-appointments'), $tier['hours'])) . '</th><td>' . esc_html($percent($tier['fee'])) . '</td></tr>';
+			}
+			if ($settings['late_allowed']) echo '<tr><th>' . esc_html__('Later', 'vachr-appointments') . '</th><td>' . esc_html($percent($settings['late_fee'])) . '</td></tr>';
+			echo '</tbody></table>';
+		}
+		echo '<details class="cancel"><summary class="button secondary">' . esc_html__('Cancel this reservation', 'vachr-appointments') . '</summary>';
+		if ((float) $b['total_price'] > 0) {
+			$text = Vachr_Appointment_Cancellation::outcome_text($b, $quote);
+			if ($text !== '') echo '<p class="notice ' . ($quote['fee'] > 0 ? 'bad' : 'ok') . '">' . esc_html__('If you cancel now:', 'vachr-appointments') . ' ' . esc_html($text) . '</p>';
+		}
+		echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '"><input type="hidden" name="action" value="' . esc_attr(self::CANCEL_ACTION) . '"><input type="hidden" name="id" value="' . $id . '"><input type="hidden" name="key" value="' . esc_attr(self::key($id)) . '"><button type="submit" class="button danger">' . esc_html__('Yes, cancel the reservation', 'vachr-appointments') . '</button></form></details></section>';
+	}
+
 	private static function render(array $b, array $provider) {
 		$id = (int) $b['id'];
 		$language = $b['language'];
@@ -110,12 +152,18 @@ class Vachr_Appointment_Portal {
 		wp_print_styles('vachr-appointments-portal');
 		echo '</head><body><main class="vap-portal">';
 		echo '<h1>' . esc_html($title) . '</h1><p class="lead">' . esc_html(get_bloginfo('name')) . '</p>';
+		if ($status === 'cancelled' && !empty($b['cancelled_at'])) {
+			$total_price = max(0, (float) $b['total_price']);
+			$fee = (float) $b['cancel_fee'];
+			$outcome = Vachr_Appointment_Cancellation::outcome_text($b, ['fee' => $fee, 'fee_percent' => $total_price > 0 ? round($fee / $total_price * 100, 2) : 0, 'refund' => round($total_price - $fee, 2)]);
+			echo '<p class="notice ok" role="status">' . esc_html(trim(__('This reservation has been cancelled.', 'vachr-appointments') . ' ' . $outcome)) . '</p>';
+		}
 
 		echo '<section><h2>' . esc_html__('Appointment', 'vachr-appointments') . '</h2><dl>';
 		echo '<div><dt>' . esc_html__('Status', 'vachr-appointments') . '</dt><dd><span class="badge ' . esc_attr($status_class) . '">' . esc_html($status_labels[$status] ?? $status) . '</span></dd></div>';
 		echo '<div><dt>' . esc_html__('Service', 'vachr-appointments') . '</dt><dd>' . esc_html($b['service_name']) . '</dd></div>';
-		echo '<div><dt>' . esc_html__('With', 'vachr-appointments') . '</dt><dd>' . esc_html($provider_name) . '</dd></div>';
-		echo '<div><dt>' . esc_html__('When', 'vachr-appointments') . '</dt><dd>' . esc_html($when) . '</dd></div>';
+		echo '<div><dt>' . esc_html__('Provider', 'vachr-appointments') . '</dt><dd>' . esc_html($provider_name) . '</dd></div>';
+		echo '<div><dt>' . esc_html__('Date and time', 'vachr-appointments') . '</dt><dd>' . esc_html($when) . '</dd></div>';
 		echo '<div><dt>' . esc_html__('Customer', 'vachr-appointments') . '</dt><dd>' . esc_html(trim($b['customer_name'] . ' ' . $b['customer_lastname'])) . '<br><small>' . esc_html($b['customer_email']) . '</small></dd></div>';
 		echo '</dl>';
 		if (trim((string) $b['note']) !== '') echo '<p class="note"><strong>' . esc_html__('Your note', 'vachr-appointments') . ':</strong> ' . esc_html($b['note']) . '</p>';
@@ -135,6 +183,8 @@ class Vachr_Appointment_Portal {
 			echo '<p><a class="button secondary" href="' . esc_url(Vachr_Appointment_Booking::receipt_url($id)) . '" target="_blank" rel="noopener">' . esc_html($paid ? __('Receipt', 'vachr-appointments') : __('Proforma invoice', 'vachr-appointments')) . '</a></p>';
 			echo '</section>';
 		}
+
+		self::render_cancellation($b);
 
 		$contact = array_filter([
 			is_email($provider['email'] ?? '') ? '<a href="mailto:' . esc_attr($provider['email']) . '">' . esc_html($provider['email']) . '</a>' : '',

@@ -4,7 +4,7 @@ Tags: appointment booking, booking system, appointments, reservations, calendar
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.15
+Stable tag: 1.0.18
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -93,7 +93,7 @@ Yes. Put `[vachr_appointment_staff]` on a page. It is shown only to administrato
 
 = Can customers see their reservation online? =
 
-Yes. The confirmation email links to a private reservation page with the appointment details, payment status, bank transfer instructions with a QR code, online payment and the proforma invoice or receipt. Unpaid reservations can switch between the payment methods the provider offers.
+Yes. The confirmation email links to a private reservation page with the appointment details, payment status, bank transfer instructions with a QR code, online payment and the proforma invoice or receipt. Unpaid reservations can switch between the payment methods the provider offers. If you enable cancellation, customers can also cancel there, with fee levels depending on how long before the appointment they cancel.
 
 = Which payment methods are supported? =
 
@@ -113,6 +113,22 @@ Stripe, Mollie, bank transfer, cash and automatic matching of bank notification 
 10. Configure currencies, provider approval and custom booking fields.
 
 == Changelog ==
+
+= 1.0.18 =
+* Fixed the reservation page labels for the provider and date and time.
+* Updated the affected translations in all bundled languages.
+
+= 1.0.17 =
+* Customers can cancel a reservation themselves from their reservation page. Switch it on in Settings > Cancellation.
+* Configurable fee levels: for example free cancellation at least 48 hours before the appointment, a 50 % fee at least 24 hours before, and either no online cancellation or a fixed fee for shorter notice. Fees are a percentage of the reservation total.
+* The customer sees the fee levels and what cancelling costs right now, and confirms before the reservation is cancelled. The time is freed for the waiting list.
+* The customer, the site owner and the provider get an email with the amount to refund or to collect. Refunds and fees are not moved automatically. The reservations list shows the fee and refund.
+* A payment that arrives after the customer cancelled keeps the reservation cancelled and notifies the site owner.
+* Free reservations now also get the link to the reservation page when cancellation is enabled.
+* Translations of all new texts into all bundled languages.
+
+= 1.0.16 =
+* Translations of the new appearance settings and preview into all bundled languages.
 
 = 1.0.15 =
 * Appearance settings: choose from eight ready-made themes (including two dark ones) and three designs, and fine-tune colors for the form, calendar days and available or occupied times, text, background, corner radius, width and font size.
@@ -166,6 +182,15 @@ Stripe, Mollie, bank transfer, cash and automatic matching of bank notification 
 * Optional overtime surcharge per currency and per started 30-minute block.
 
 == Upgrade Notice ==
+
+= 1.0.18 =
+Fixed reservation page labels and updated their translations.
+
+= 1.0.17 =
+New: customers can cancel their reservation from the reservation page, with configurable fee levels (off by default, Settings > Cancellation). The database gets two new columns on update.
+
+= 1.0.16 =
+The new appearance themes and live preview are now translated.
 
 = 1.0.15 =
 Booking form appearance: ready-made themes, more color options and a live preview in the settings.

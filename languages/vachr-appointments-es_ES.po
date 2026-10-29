@@ -179,6 +179,9 @@ msgstr "Cliente"
 msgid "Date"
 msgstr "Fecha"
 
+msgid "Date and time"
+msgstr "Fecha y hora"
+
 msgid "Days"
 msgstr "dias"
 
@@ -743,11 +746,11 @@ msgstr "N.º de IVA"
 msgid "VAT ID label"
 msgstr "Etiqueta de identificación del IVA"
 
-msgid "When: %s"
-msgstr "Cuándo: %s"
+msgid "Date and time: %s"
+msgstr "Fecha y hora: %s"
 
-msgid "With: %s"
-msgstr "Con: %s"
+msgid "Provider: %s"
+msgstr "Proveedor: %s"
 
 msgid "Working hours"
 msgstr "Horas de trabajo"
@@ -2800,3 +2803,235 @@ msgstr "Su reserva está pendiente de que el proveedor la confirme o la rechace.
 #: includes/appointments/booking.php
 msgid "Follow the status on your reservation page: %s"
 msgstr "Consulte el estado en la página de su reserva: %s"
+
+msgid "Classic"
+msgstr "Clásico"
+
+msgid "Soft card"
+msgstr "Tarjeta suave"
+
+msgid "Bold outlines"
+msgstr "Contornos marcados"
+
+msgid "Green (default)"
+msgstr "Verde (predeterminado)"
+
+msgid "Ocean"
+msgstr "Océano"
+
+msgid "Violet"
+msgstr "Violeta"
+
+msgid "Sunset"
+msgstr "Atardecer"
+
+msgid "Rose"
+msgstr "Rosa"
+
+msgid "Graphite"
+msgstr "Grafito"
+
+msgid "Midnight (dark)"
+msgstr "Medianoche (oscuro)"
+
+msgid "Forest (dark)"
+msgstr "Bosque (oscuro)"
+
+msgid "Consultation"
+msgstr "Consulta"
+
+msgid "Follow-up visit"
+msgstr "Visita de seguimiento"
+
+msgid "Occupied"
+msgstr "Ocupado"
+
+msgid "Your details"
+msgstr "Sus datos"
+
+msgid "Book appointment"
+msgstr "Reservar cita"
+
+msgid "Pick a ready-made look or set the colors yourself. The preview updates immediately; nothing is published until you save."
+msgstr "Elija un aspecto predefinido o configure los colores usted mismo. La vista previa se actualiza al instante; nada se publica hasta que guarde."
+
+msgid "Calendar day"
+msgstr "Día del calendario"
+
+msgid "Available time"
+msgstr "Hora disponible"
+
+msgid "Available time border"
+msgstr "Borde de la hora disponible"
+
+msgid "Occupied time"
+msgstr "Hora ocupada"
+
+msgid "Occupied time border"
+msgstr "Borde de la hora ocupada"
+
+msgid "Occupied time text"
+msgstr "Texto de la hora ocupada"
+
+msgid "Text color"
+msgstr "Color del texto"
+
+msgid "Form background"
+msgstr "Fondo del formulario"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Design"
+msgstr "Diseño"
+
+msgid "Use theme color"
+msgstr "Usar el color del tema"
+
+msgid "Font size (px)"
+msgstr "Tamaño de fuente (px)"
+
+msgid "0 uses the theme font size; otherwise 12 to 22."
+msgstr "0 usa el tamaño de fuente del tema; de lo contrario, de 12 a 22."
+
+msgid "Live preview"
+msgstr "Vista previa en vivo"
+
+msgid "Preview width"
+msgstr "Ancho de la vista previa"
+
+msgid "Desktop"
+msgstr "Escritorio"
+
+msgid "Mobile"
+msgstr "Móvil"
+
+msgid "Add fee level"
+msgstr "Añadir nivel de tarifa"
+
+msgid "Allow customers to cancel their reservation"
+msgstr "Permitir a los clientes cancelar su reserva"
+
+msgid "Cancel reservation"
+msgstr "Cancelar reserva"
+
+msgid "Cancel this reservation"
+msgstr "Cancelar esta reserva"
+
+msgid "Cancellation"
+msgstr "Cancelación"
+
+msgid "Cancellation fee (% of the total)"
+msgstr "Gasto de cancelación (% del total)"
+
+msgid "Cancellation fee: %1$s (%2$s %% of the total)."
+msgstr "Gasto de cancelación: %1$s (%2$s %% del total)."
+
+msgid "Cancellation fees:"
+msgstr "Gastos de cancelación:"
+
+msgid "Cancelled at least %d h before the start"
+msgstr "Cancelada al menos %d h antes del inicio"
+
+msgid "Cancelled at least (hours before the start)"
+msgstr "Cancelada al menos (horas antes del inicio)"
+
+msgid "Cancelled by the customer"
+msgstr "Cancelada por el cliente"
+
+msgid "Cancelling frees the time. Refunds and fees are not moved automatically: you get an email with the amount to refund or to collect."
+msgstr "Cancelar libera el horario. Los reembolsos y los gastos no se tramitan automáticamente: recibirá un correo con el importe a reembolsar o a cobrar."
+
+msgid "Customer cancellation"
+msgstr "Cancelación por el cliente"
+
+msgid "Customer cancelled reservation #%d"
+msgstr "El cliente canceló la reserva n.º %d"
+
+msgid "Fee levels"
+msgstr "Niveles de gastos"
+
+msgid "Fee to collect from the customer: %s"
+msgstr "Gasto a cobrar al cliente: %s"
+
+msgid "If you cancel now:"
+msgstr "Si cancela ahora:"
+
+msgid "It is no longer possible to cancel this reservation online. Please contact us."
+msgstr "Ya no es posible cancelar esta reserva en línea. Póngase en contacto con nosotros."
+
+msgid "Later"
+msgstr "Más tarde"
+
+msgid "Lets customers cancel a reservation themselves from their reservation page. The longer before the appointment they cancel, the lower the fee can be."
+msgstr "Permite a los clientes cancelar una reserva por sí mismos desde su página de reserva. Cuanto antes cancelen respecto a la cita, menor puede ser el gasto."
+
+msgid "No cancellation fee applies."
+msgstr "No se aplica ningún gasto de cancelación."
+
+msgid "Payment for a cancelled reservation: #%d"
+msgstr "Pago de una reserva cancelada: n.º %d"
+
+msgid "Refund to the customer: %s"
+msgstr "Reembolso al cliente: %s"
+
+msgid "Reservation #%d cancelled"
+msgstr "Reserva n.º %d cancelada"
+
+msgid "Reservation %d was cancelled by the customer, but a payment arrived afterwards. Please refund it, less any cancellation fee."
+msgstr "La reserva %d fue cancelada por el cliente, pero después llegó un pago. Reembólselo, descontando el posible gasto de cancelación."
+
+msgid "Shorter notice"
+msgstr "Aviso más corto"
+
+msgid "Still allow cancelling with shorter notice than the lowest level, for a fee of"
+msgstr "Permitir también cancelar con menos antelación que el nivel más bajo, con un gasto de"
+
+msgid "The customer cancelled reservation #%1$d (%2$s, %3$s)."
+msgstr "El cliente canceló la reserva n.º %1$d (%2$s, %3$s)."
+
+msgid "The full amount paid will be refunded."
+msgstr "Se reembolsará el importe completo pagado."
+
+msgid "The level with the longest notice that the customer still meets applies. For example: at least 48 hours before = 0 %, at least 24 hours before = 50 %. Fees are a share of the reservation total."
+msgstr "Se aplica el nivel con mayor antelación que el cliente aún cumple. Por ejemplo: al menos 48 horas antes = 0 %, al menos 24 horas antes = 50 %. Los gastos son una parte del total de la reserva."
+
+msgid "The payment is not refunded."
+msgstr "El pago no se reembolsa."
+
+msgid "The remaining %s will be refunded."
+msgstr "Los %s restantes serán reembolsados."
+
+msgid "The reservation could not be cancelled online. Please contact us."
+msgstr "No se pudo cancelar la reserva en línea. Póngase en contacto con nosotros."
+
+msgid "This reservation has been cancelled."
+msgstr "Esta reserva ha sido cancelada."
+
+msgid "We will contact you about paying the fee."
+msgstr "Nos pondremos en contacto con usted para el pago del gasto."
+
+msgid "When this is off, customers cannot cancel online once the shortest notice has passed and have to contact you. Customers can never cancel after the appointment has started."
+msgstr "Si está desactivado, los clientes no pueden cancelar en línea una vez pasado el aviso más corto y deben contactar con usted. Nunca se puede cancelar una vez iniciada la cita."
+
+msgid "Yes, cancel the reservation"
+msgstr "Sí, cancelar la reserva"
+
+msgid "Your reservation #%1$d (%2$s, %3$s) has been cancelled."
+msgstr "Su reserva n.º %1$d (%2$s, %3$s) ha sido cancelada."
+
+msgid "Your reservation page (details, cancellation): %s"
+msgstr "Su página de reserva (detalles, cancelación): %s"
+
+msgid "fee"
+msgstr "gasto"
+
+msgid "full refund due"
+msgstr "reembolso completo pendiente"
+
+msgid "no fee"
+msgstr "sin gasto"
+
+msgid "refund"
+msgstr "reembolso"
+
