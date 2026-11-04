@@ -29,7 +29,11 @@ class Vachr_Appointment_Payment_QR {
 	 * Configured accounts. A row with an empty currency is the default for every currency without its own row.
 	 * Sites that saved a single account before per-currency accounts existed keep working through the legacy options.
 	 */
-	public static function accounts() {
+	public static function accounts($provider_id = 0) {
+		if ($provider_id > 0) {
+			$own = self::provider_accounts((int) $provider_id);
+			if ($own) return $own;
+		}
 		$stored = get_option(self::OPTION, null);
 		if (is_array($stored)) {
 			$rows = [];
@@ -45,6 +49,31 @@ class Vachr_Appointment_Payment_QR {
 			'instructions' => ['' => (string) get_option('vachr_appointment_payment_bank_details', '')],
 		]);
 		return $legacy ? [$legacy] : [];
+	}
+
+	/**
+	 * Accounts a provider keeps for themselves (rented chair in a salon, separate practice...). When a provider has any,
+	 * they replace the site-wide accounts for that provider; an empty holder falls back to the provider's name.
+	 */
+	public static function provider_accounts($provider_id) {
+		static $cache = [];
+		$provider_id = (int) $provider_id;
+		if ($provider_id <= 0) return [];
+		if (!isset($cache[$provider_id])) {
+			global $wpdb;
+			$table = Vachr_Appointment_DB::tables()['providers'];
+			$r = $wpdb->get_row($wpdb->prepare("SELECT name, bank_accounts FROM {$table} WHERE id = %d", $provider_id), ARRAY_A); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$stored = $r ? json_decode((string) $r['bank_accounts'], true) : null;
+			$rows = [];
+			foreach (is_array($stored) ? $stored : [] as $row) {
+				$row = self::normalize_row($row);
+				if (!$row) continue;
+				if ($row['holder'] === '') $row['holder'] = trim((string) $r['name']);
+				$rows[] = $row;
+			}
+			$cache[$provider_id] = $rows;
+		}
+		return $cache[$provider_id];
 	}
 
 	private static function normalize_row($row) {
@@ -104,15 +133,15 @@ class Vachr_Appointment_Payment_QR {
 		return $rows;
 	}
 
-	public static function has_accounts() {
-		return (bool) self::accounts();
+	public static function has_accounts($provider_id = 0) {
+		return (bool) self::accounts($provider_id);
 	}
 
 	/** The account for a currency: the row of that currency, otherwise the default row without a currency. */
-	public static function account_for($currency) {
+	public static function account_for($currency, $provider_id = 0) {
 		$currency = strtoupper(trim((string) $currency));
 		$default = null;
-		foreach (self::accounts() as $row) {
+		foreach (self::accounts($provider_id) as $row) {
 			if ($row['currency'] !== '' && $row['currency'] === $currency) return $row;
 			if ($row['currency'] === '' && $default === null) $default = $row;
 		}
@@ -120,9 +149,9 @@ class Vachr_Appointment_Payment_QR {
 	}
 
 	/** Currencies a bank transfer can be offered for; '*' means every currency. */
-	public static function covered_currencies() {
+	public static function covered_currencies($provider_id = 0) {
 		$out = [];
-		foreach (self::accounts() as $row) $out[] = $row['currency'] !== '' ? $row['currency'] : '*';
+		foreach (self::accounts($provider_id) as $row) $out[] = $row['currency'] !== '' ? $row['currency'] : '*';
 		return array_values(array_unique($out));
 	}
 
@@ -156,8 +185,8 @@ class Vachr_Appointment_Payment_QR {
 	}
 
 	/** Account details for a currency (empty strings when there is no account). */
-	public static function supplier_account_details($currency = '') {
-		$row = self::account_for($currency);
+	public static function supplier_account_details($currency = '', $provider_id = 0) {
+		$row = self::account_for($currency, $provider_id);
 		return $row ? self::details($row) : ['iban' => '', 'account_number' => '', 'country' => '', 'bic' => '', 'holder' => '', 'currency' => ''];
 	}
 
@@ -191,8 +220,8 @@ class Vachr_Appointment_Payment_QR {
 	 * instructions generated from the account; the generated labels are translated by the plugin catalogs.
 	 * Placeholders: {iban} {account_number} {bic} {holder} {amount} {currency} {reference} {country}
 	 */
-	public static function instructions($currency, $lang, $amount, $reference) {
-		$row = self::account_for($currency);
+	public static function instructions($currency, $lang, $amount, $reference, $provider_id = 0) {
+		$row = self::account_for($currency, $provider_id);
 		if (!$row) return '';
 		$details = self::details($row);
 		$lang = Vachr_Appointment_Util::lang_code($lang);
@@ -229,8 +258,8 @@ class Vachr_Appointment_Payment_QR {
 	 * QR payload
 	 * ---------------------------------------------------------------- */
 
-	public static function payload($amount, $currency, $reference = '', $message = '') {
-		$row = self::account_for($currency);
+	public static function payload($amount, $currency, $reference = '', $message = '', $provider_id = 0) {
+		$row = self::account_for($currency, $provider_id);
 		if (!$row) return '';
 		$account = self::details($row);
 		$iban = $account['iban'];

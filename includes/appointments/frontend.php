@@ -195,9 +195,11 @@ class Vachr_Appointment_Frontend {
 
 		$people = [];
 		$methods = [];
+		$bank_currencies = [];
 		foreach ($providers as $id => $provider) {
 			$people[$id] = ['name' => Vachr_Appointment_Util::text($provider, $language), 'bio' => wp_strip_all_tags(Vachr_Appointment_Util::text($provider, $language, 'bio')), 'photo' => $provider['photo_url'], 'link' => esc_url_raw((string) ($provider['link_url'] ?? ''))];
 			$methods[$id] = Vachr_Appointment_Data::payment_methods($provider);
+			$bank_currencies[$id] = Vachr_Appointment_Payment_QR::covered_currencies((int) $id);
 		}
 		$payload = [
 			'language' => $language,
@@ -222,7 +224,7 @@ class Vachr_Appointment_Frontend {
 			'providers' => (object) $people,
 			'providerIds' => $provider_filter,
 			'methods' => (object) $methods,
-			'bankCurrencies' => Vachr_Appointment_Payment_QR::covered_currencies(),
+			'bankCurrencies' => (object) $bank_currencies,
 			'customFields' => Vachr_Appointment_Settings::booking_custom_fields_for_language($language),
 			'i18n' => Vachr_Appointment_Util::in_language($language, static function () { return self::strings(); }),
 		];

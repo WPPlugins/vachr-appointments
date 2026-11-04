@@ -53,9 +53,33 @@ class Vachr_Appointment_Booking {
 		]);
 	}
 
+	/** Webhook URL of a gateway; a provider with their own keys has a URL carrying their ID so the right keys verify it. */
+	public static function webhook_url($gateway, $provider_id = 0) {
+		$url = rest_url('vachr-appointments/v1/payment/' . $gateway . '/webhook');
+		return $provider_id > 0 ? add_query_arg('provider', (int) $provider_id, $url) : $url;
+	}
+
+	/** The gateway keys a webhook request is verified with: the provider's own keys on a provider URL, otherwise the site-wide keys. */
+	private static function webhook_gateway($request, $type) {
+		$provider_id = (int) $request->get_param('provider');
+		$gateway = $provider_id > 0 ? Vachr_Appointment_Util::online_gateway($provider_id) : [];
+		if ($provider_id > 0) return ($gateway && $gateway['own'] && $gateway['type'] === $type) ? $gateway + ['provider_id' => $provider_id] : [];
+		$key = trim((string) get_option($type === 'stripe' ? 'vachr_appointment_payment_stripe_secret_key' : 'vachr_appointment_payment_mollie_api_key', ''));
+		if ($key === '' && $type === 'mollie') return [];
+		return ['type' => $type, 'key' => $key, 'webhook_secret' => (string) get_option('vachr_appointment_payment_stripe_webhook_secret', ''), 'own' => false, 'provider_id' => 0];
+	}
+
+	/** A webhook on a provider URL may only settle that provider's own reservations. */
+	private static function booking_matches_provider($booking_id, $provider_id) {
+		if ($provider_id < 1) return true;
+		$b = self::reservation($booking_id);
+		return $b && (int) $b['provider_id'] === (int) $provider_id;
+	}
+
 	public static function stripe_webhook($request) {
 		$payload = (string) $request->get_body();
-		$secret = (string) get_option('vachr_appointment_payment_stripe_webhook_secret', '');
+		$gateway = self::webhook_gateway($request, 'stripe');
+		$secret = $gateway ? (string) $gateway['webhook_secret'] : '';
 		if ($secret === '') return new WP_REST_Response(['error' => 'webhook_secret_missing'], 400);
 		if (!self::stripe_signature_is_valid($payload, (string) $request->get_header('stripe-signature'), $secret)) {
 			return new WP_REST_Response(['error' => 'invalid_signature'], 400);
@@ -67,7 +91,7 @@ class Vachr_Appointment_Booking {
 		if (!is_array($object)) return new WP_REST_Response(['error' => 'invalid_event_object'], 400);
 		$metadata = is_array($object['metadata'] ?? null) ? $object['metadata'] : [];
 		$booking_id = (int) ($metadata['appt_booking_id'] ?? 0);
-		if ($booking_id < 1) return new WP_REST_Response(['ok' => true, 'ignored' => true], 200);
+		if ($booking_id < 1 || !self::booking_matches_provider($booking_id, $gateway['provider_id'])) return new WP_REST_Response(['ok' => true, 'ignored' => true], 200);
 
 		$is_checkout = in_array($type, ['checkout.session.completed', 'checkout.session.async_payment_succeeded'], true);
 		if ($is_checkout && ($object['payment_status'] ?? '') === 'paid') {
@@ -113,7 +137,8 @@ class Vachr_Appointment_Booking {
 		$payment_id = sanitize_text_field((string) ($data['id'] ?? ''));
 		if ($payment_id === '') return new WP_REST_Response(['error' => 'missing_payment_id'], 400);
 
-		$key = trim((string) get_option('vachr_appointment_payment_mollie_api_key', ''));
+		$gateway = self::webhook_gateway($request, 'mollie');
+		$key = $gateway ? $gateway['key'] : '';
 		if ($key === '') return new WP_REST_Response(['error' => 'payment_provider_not_configured'], 400);
 		$response = wp_remote_get('https://api.mollie.com/v2/payments/' . rawurlencode($payment_id), [
 			'timeout' => 15,
@@ -126,7 +151,7 @@ class Vachr_Appointment_Booking {
 		if (!is_array($payment)) return new WP_REST_Response(['error' => 'invalid_provider_response'], 502);
 		$metadata = is_array($payment['metadata'] ?? null) ? $payment['metadata'] : [];
 		$booking_id = (int) ($metadata['appt_booking_id'] ?? 0);
-		if ($booking_id < 1) return new WP_REST_Response(['ok' => true, 'ignored' => true], 200);
+		if ($booking_id < 1 || !self::booking_matches_provider($booking_id, $gateway['provider_id'])) return new WP_REST_Response(['ok' => true, 'ignored' => true], 200);
 
 		$states = ['paid' => 'paid', 'failed' => 'failed', 'expired' => 'failed', 'canceled' => 'cancelled', 'cancelled' => 'cancelled'];
 		$status = sanitize_key((string) ($payment['status'] ?? ''));
@@ -497,7 +522,7 @@ class Vachr_Appointment_Booking {
 	/** Payment methods a booking may use; staff cannot start an online checkout on the customer's behalf. */
 	public static function allowed_methods(array $provider, $staff, $currency) {
 		$methods = Vachr_Appointment_Data::payment_methods($provider);
-		if (!Vachr_Appointment_Payment_QR::account_for($currency)) $methods = array_values(array_diff($methods, ['bank']));
+		if (!Vachr_Appointment_Payment_QR::account_for($currency, (int) $provider['id'])) $methods = array_values(array_diff($methods, ['bank']));
 		return $staff ? array_values(array_diff($methods, ['online'])) : $methods;
 	}
 
@@ -507,19 +532,21 @@ class Vachr_Appointment_Booking {
 
 	public static function bank_info($id, $language, $currency, $total) {
 		$b = self::reservation($id);
+		$provider_id = $b ? (int) $b['provider_id'] : 0;
 		return [
-			'instructions' => wp_kses_post(wpautop(Vachr_Appointment_Payment_QR::instructions($currency, $language, $total, (string) $id))),
+			'instructions' => wp_kses_post(wpautop(Vachr_Appointment_Payment_QR::instructions($currency, $language, $total, (string) $id, $provider_id))),
 			'reference' => (string) $id,
-			'qr' => Vachr_Appointment_Payment_QR::payload($total, $currency, (string) $id, $b ? $b['service_name'] : ''),
+			'qr' => Vachr_Appointment_Payment_QR::payload($total, $currency, (string) $id, $b ? $b['service_name'] : '', $provider_id),
 		];
 	}
 
 	/** Create a hosted checkout at the configured provider. Returns ['id' => ..., 'url' => ...] or [] on failure. */
 	private static function create_checkout($id, $total, $currency, $email, $return_url, $language) {
-		$provider = Vachr_Appointment_Util::online_provider();
+		$b = self::reservation($id);
+		$gateway = Vachr_Appointment_Util::online_gateway($b ? (int) $b['provider_id'] : 0);
+		$provider = $gateway ? $gateway['type'] : '';
 		$success = add_query_arg(['vachr_appointment_payment' => 'success', 'appt_booking' => $id], $return_url);
 		$cancel = add_query_arg(['vachr_appointment_payment' => 'cancel', 'appt_booking' => $id], $return_url);
-		$b = self::reservation($id);
 		$service_name = $b ? $b['service_name'] : '';
 		$title = Vachr_Appointment_Util::in_language($language, static function () use ($id, $service_name) {
 			/* translators: 1: reservation number, 2: service name */
@@ -528,7 +555,7 @@ class Vachr_Appointment_Booking {
 		if ($provider === 'stripe') {
 			$response = wp_remote_post('https://api.stripe.com/v1/checkout/sessions', [
 				'timeout' => 20,
-				'headers' => ['Authorization' => 'Bearer ' . trim((string) get_option('vachr_appointment_payment_stripe_secret_key', '')), 'Idempotency-Key' => 'appt-' . $id . '-' . wp_generate_uuid4()],
+				'headers' => ['Authorization' => 'Bearer ' . $gateway['key'], 'Idempotency-Key' => 'appt-' . $id . '-' . wp_generate_uuid4()],
 				'body' => [
 					'mode' => 'payment',
 					'success_url' => $success,
@@ -548,12 +575,12 @@ class Vachr_Appointment_Booking {
 		if ($provider === 'mollie') {
 			$response = wp_remote_post('https://api.mollie.com/v2/payments', [
 				'timeout' => 20,
-				'headers' => ['Authorization' => 'Bearer ' . trim((string) get_option('vachr_appointment_payment_mollie_api_key', '')), 'Content-Type' => 'application/json', 'Idempotency-Key' => 'appt-' . $id . '-' . wp_generate_uuid4()],
+				'headers' => ['Authorization' => 'Bearer ' . $gateway['key'], 'Content-Type' => 'application/json', 'Idempotency-Key' => 'appt-' . $id . '-' . wp_generate_uuid4()],
 				'body' => wp_json_encode([
 					'amount' => ['currency' => $currency, 'value' => number_format($total, 2, '.', '')],
 					'description' => $title,
 					'redirectUrl' => $success,
-					'webhookUrl' => rest_url('vachr-appointments/v1/payment/mollie/webhook'),
+					'webhookUrl' => self::webhook_url('mollie', $gateway['own'] ? (int) $b['provider_id'] : 0),
 					'metadata' => ['appt_booking_id' => (string) $id],
 				]),
 			]);

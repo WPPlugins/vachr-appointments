@@ -4,7 +4,7 @@ Tags: appointment booking, booking system, appointments, reservations, calendar
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.18
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,6 +39,7 @@ This plugin connects to external services only when the site owner enables and c
 
 * Stripe and Mollie online payments with webhook verification.
 * Bank transfer with a bank account per currency and payment instructions in every content language; QR payment codes for Czech (SPAYD), Slovak (PAY by square), Swiss (QR-bill) and other SEPA (EPC) accounts.
+* Own payment details for every provider, for example a salon where providers rent a chair: separate bank accounts (QR codes and payment instructions follow the provider) and separate Stripe or Mollie keys, so each provider is paid directly. Providers without their own details use the site-wide ones.
 * Cash payments.
 * Email payment import: match bank notification emails from an IMAP inbox to reservations by number, amount and currency, with a parser profile per bank.
 
@@ -114,6 +115,15 @@ Stripe, Mollie, bank transfer, cash and automatic matching of bank notification 
 
 == Changelog ==
 
+= 1.1.1 =
+* Fixed saving a provider after using "Bulk change" for overtime with a date in the past (or with older overtime values): the browser silently blocked the form and nothing was saved.
+* Overtime hour fields now accept any value between 0 and 12 hours.
+
+= 1.1.0 =
+* Every provider can have their own bank accounts and their own Stripe or Mollie keys (provider page, Payment step). Bank transfer instructions, QR codes, e-mails, receipts and online payments then use the details of the provider of the reservation. Providers without their own details keep using the site-wide settings.
+* Stripe webhooks of a provider with their own keys use a provider-specific URL shown on the provider page, and can only confirm that provider's reservations.
+* Translations of the new settings in all bundled languages. The database gets two new columns on update.
+
 = 1.0.18 =
 * Fixed the reservation page labels for the provider and date and time.
 * Updated the affected translations in all bundled languages.
@@ -182,6 +192,12 @@ Stripe, Mollie, bank transfer, cash and automatic matching of bank notification 
 * Optional overtime surcharge per currency and per started 30-minute block.
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+Fixes a provider that could not be saved after a bulk overtime change with a past date.
+
+= 1.0.19 =
+New: separate bank accounts and Stripe or Mollie keys for each provider, e.g. for salons with providers renting space. Nothing changes until you fill them in. The database gets two new columns on update.
 
 = 1.0.18 =
 Fixed reservation page labels and updated their translations.

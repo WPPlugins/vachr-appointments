@@ -562,7 +562,7 @@ msgid "Street"
 msgstr "番地"
 
 msgid "Stripe secret key"
-msgstr "ストライプ秘密鍵"
+msgstr "Stripe シークレットキー"
 
 msgid "Stripe webhook signing secret"
 msgstr "Stripe Webhook 署名シークレット"
@@ -2854,3 +2854,22 @@ msgstr "料金なし"
 msgid "refund"
 msgstr "返金"
 
+#: includes/appointments/admin
+msgid "Own bank accounts"
+msgstr "専用の銀行口座"
+
+#: includes/appointments/admin
+msgid "Leave empty to use the bank accounts from Bookings -> Settings -> Payments. When this provider has an account of their own, bank transfers, QR codes and payment instructions use only the accounts listed here (one per currency; a row without a currency covers every other currency)."
+msgstr "空欄の場合は、予約 -> 設定 -> 支払い の銀行口座が使用されます。このスタッフに専用口座がある場合、銀行振込、QRコード、支払い案内にはここに登録した口座のみが使用されます（通貨ごとに1件。通貨を指定しない行はその他すべての通貨に適用されます）。"
+
+#: includes/appointments/admin
+msgid "Own card payments"
+msgstr "専用のカード決済"
+
+#: includes/appointments/admin
+msgid "Leave empty to use the Stripe or Mollie keys from Bookings -> Settings -> Payments. With keys of their own, online payments for this provider go directly to their Stripe or Mollie account."
+msgstr "空欄の場合は、予約 -> 設定 -> 支払い の Stripe または Mollie キーが使用されます。専用キーを設定すると、このスタッフのオンライン決済は本人の Stripe または Mollie アカウントに直接入金されます。"
+
+#: includes/appointments/admin
+msgid "Stripe webhook URL for this provider:"
+msgstr "このスタッフ用の Stripe Webhook URL:"

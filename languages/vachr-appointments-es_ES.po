@@ -594,7 +594,7 @@ msgid "Street"
 msgstr "Calle"
 
 msgid "Stripe secret key"
-msgstr "Clave secreta de rayas"
+msgstr "Clave secreta de Stripe"
 
 msgid "Stripe webhook signing secret"
 msgstr "Secreto de firma del webhook de Stripe"
@@ -3035,3 +3035,22 @@ msgstr "sin gasto"
 msgid "refund"
 msgstr "reembolso"
 
+#: includes/appointments/admin
+msgid "Own bank accounts"
+msgstr "Cuentas bancarias propias"
+
+#: includes/appointments/admin
+msgid "Leave empty to use the bank accounts from Bookings -> Settings -> Payments. When this provider has an account of their own, bank transfers, QR codes and payment instructions use only the accounts listed here (one per currency; a row without a currency covers every other currency)."
+msgstr "Déjelo vacío para usar las cuentas bancarias de Reservas -> Ajustes -> Pagos. Si este profesional tiene una cuenta propia, las transferencias bancarias, los códigos QR y las instrucciones de pago usan solo las cuentas indicadas aquí (una por moneda; una fila sin moneda cubre el resto de monedas)."
+
+#: includes/appointments/admin
+msgid "Own card payments"
+msgstr "Pagos con tarjeta propios"
+
+#: includes/appointments/admin
+msgid "Leave empty to use the Stripe or Mollie keys from Bookings -> Settings -> Payments. With keys of their own, online payments for this provider go directly to their Stripe or Mollie account."
+msgstr "Déjelo vacío para usar las claves de Stripe o Mollie de Reservas -> Ajustes -> Pagos. Con claves propias, los pagos en línea de este profesional van directamente a su cuenta de Stripe o Mollie."
+
+#: includes/appointments/admin
+msgid "Stripe webhook URL for this provider:"
+msgstr "URL del webhook de Stripe para este profesional:"

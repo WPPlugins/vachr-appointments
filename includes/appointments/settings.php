@@ -376,8 +376,8 @@ class Vachr_Appointment_Settings {
 	}
 
 	/** One bank account row of the Payments tab; also rendered with the index __INDEX__ as the template for new rows. */
-	private static function render_bank_account_row(array $account, $index) {
-		$name = Vachr_Appointment_Payment_QR::OPTION . '[' . $index . ']';
+	public static function render_bank_account_row(array $account, $index, $field = '') {
+		$name = ($field !== '' ? $field : Vachr_Appointment_Payment_QR::OPTION) . '[' . $index . ']';
 		$languages = Vachr_Appointment_Util::languages();
 		?>
 		<fieldset class="vap-repeater__item vap-bank-account">

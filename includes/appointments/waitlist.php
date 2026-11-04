@@ -515,7 +515,7 @@ class Vachr_Appointment_Waitlist {
 		$html .= '</p><p>' . esc_html__('The time goes to the first person who confirms it.', 'vachr-appointments') . '</p>';
 		$html .= '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '"><input type="hidden" name="action" value="vachr_appointment_waitlist_offer"><input type="hidden" name="id" value="' . (int) $id . '"><input type="hidden" name="key" value="' . esc_attr($token) . '">';
 		$methods = $total > 0 ? Vachr_Appointment_Data::payment_methods($provider) : [];
-		if (!Vachr_Appointment_Payment_QR::account_for($currency)) $methods = array_values(array_diff($methods, ['bank']));
+		if (!Vachr_Appointment_Payment_QR::account_for($currency, (int) $provider['id'])) $methods = array_values(array_diff($methods, ['bank']));
 		if ($methods) {
 			$labels = ['online' => __('Pay online by card', 'vachr-appointments'), 'bank' => __('Bank transfer', 'vachr-appointments'), 'cash' => __('Cash on the spot', 'vachr-appointments')];
 			$html .= '<fieldset style="margin:12px 0"><legend><strong>' . esc_html__('Payment method', 'vachr-appointments') . '</strong></legend>';

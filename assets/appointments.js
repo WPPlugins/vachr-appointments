@@ -36,7 +36,7 @@
 
 		/** Payment methods for a time; a bank transfer needs a bank account for the currency of the time. */
 		function paymentMethods(tm) {
-			var bank = cfg.bankCurrencies || [];
+			var bank = (cfg.bankCurrencies || {})[tm.provider_id] || [];
 			var hasBank = bank.indexOf('*') !== -1 || bank.indexOf(String(tm.currency || '').toUpperCase()) !== -1;
 			return (cfg.methods[tm.provider_id] || []).filter(function (m) { return m !== 'bank' || hasBank; });
 		}

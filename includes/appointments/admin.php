@@ -128,6 +128,8 @@ class Vachr_Appointment_Admin {
 			return;
 		}
 		wp_enqueue_media();
+		$repeater_js = VACHR_APPOINTMENTS_PLUGIN_DIR . 'assets/appointments-payments-admin.js';
+		wp_enqueue_script('vachr-appointments-payments-admin', VACHR_APPOINTMENTS_PLUGIN_URL . 'assets/appointments-payments-admin.js', [], VACHR_APPOINTMENTS_VERSION . '.' . (string) @filemtime($repeater_js), true);
 		$js = VACHR_APPOINTMENTS_PLUGIN_DIR . 'assets/appointments-admin.js';
 		wp_enqueue_script('vachr-appointments-admin', VACHR_APPOINTMENTS_PLUGIN_URL . 'assets/appointments-admin.js', [], VACHR_APPOINTMENTS_VERSION . '.' . (string) @filemtime($js), true);
 	}
@@ -191,6 +193,10 @@ class Vachr_Appointment_Admin {
 			'overtime_mode' => in_array(($p['overtime_mode'] ?? 'standard'), ['standard', 'fill', 'paid_gaps'], true) ? $p['overtime_mode'] : 'standard',
 			'overtime_max_gap' => max(0, min(240, (int) ($p['overtime_max_gap'] ?? 30))),
 			'payment_methods' => implode(',', array_values(array_intersect(['online', 'bank', 'cash'], array_map('sanitize_key', (array) ($p['payment_methods'] ?? []))))),
+			'bank_accounts' => wp_json_encode(Vachr_Appointment_Payment_QR::sanitize_accounts($p['bank_accounts'] ?? [])),
+			'online_payment' => wp_json_encode(array_filter(array_map(static function ($key) use ($p) {
+				return trim(sanitize_text_field((string) ($p['online_payment'][$key] ?? '')));
+			}, array_combine($keys = ['stripe_secret_key', 'stripe_webhook_secret', 'mollie_api_key'], $keys)), 'strlen')),
 			'i18n' => Vachr_Appointment_Util::i18n_from_input($p['tr'] ?? [], ['name', 'bio']),
 		];
 		if ($row['name'] === '') $row['name'] = __('Untitled provider', 'vachr-appointments');
@@ -756,7 +762,7 @@ class Vachr_Appointment_Admin {
 		$p = $id ? Vachr_Appointment_Data::get_provider($id) : null;
 		$p = $p ?: [
 			'id' => 0, 'name' => '', 'bio' => '', 'photo_url' => '', 'link_url' => '', 'email' => '', 'phone' => '', 'status' => 'active', 'mode' => 'free', 'step_minutes' => 15, 'gap_minutes' => 0,
-			'min_notice_hours' => 2, 'max_advance_days' => 90, 'closed_dates' => '', 'require_confirmation' => 0, 'overtime_enabled' => 0, 'overtime_slots' => '', 'overtime_fees' => [], 'overtime_mode' => 'standard', 'overtime_max_gap' => 30, 'payment_methods' => 'online,bank,cash', 'i18n' => [],
+			'min_notice_hours' => 2, 'max_advance_days' => 90, 'closed_dates' => '', 'require_confirmation' => 0, 'overtime_enabled' => 0, 'overtime_slots' => '', 'overtime_fees' => [], 'overtime_mode' => 'standard', 'overtime_max_gap' => 30, 'payment_methods' => 'online,bank,cash', 'bank_accounts' => [], 'online_payment' => [], 'i18n' => [],
 			'ranges' => [1 => [[540, 1020]], 2 => [[540, 1020]], 3 => [[540, 1020]], 4 => [[540, 1020]], 5 => [[540, 1020]]], 'starts' => [], 'offers' => [],
 		];
 		$currencies = Vachr_Appointment_Util::available_currencies();
@@ -882,21 +888,21 @@ class Vachr_Appointment_Admin {
 		echo '<div class="vachr-overtime-date-list" aria-label="' . esc_attr__('Overtime by date', 'vachr-appointments') . '" data-no-hours-label="' . esc_attr__('No usual working hours on this date', 'vachr-appointments') . '"><div class="vachr-overtime-date-grid">';
 		foreach ($overtime_dates as $date => $day) {
 			$values = $overtime_values[$date] ?? [];
-			$before = isset($values['before']) && $values['before'] > 0 ? rtrim(rtrim(number_format((float) $values['before'], 2, '.', ''), '0'), '.') : '';
-			$after = isset($values['after']) && $values['after'] > 0 ? rtrim(rtrim(number_format((float) $values['after'], 2, '.', ''), '0'), '.') : '';
+			$before = isset($values['before']) && $values['before'] > 0 ? rtrim(rtrim(number_format(min(12, (float) $values['before']), 2, '.', ''), '0'), '.') : '';
+			$after = isset($values['after']) && $values['after'] > 0 ? rtrim(rtrim(number_format(min(12, (float) $values['after']), 2, '.', ''), '0'), '.') : '';
 			$date_label = wp_date('D j. n.', $day->getTimestamp(), wp_timezone());
 			/* translators: %s: date for which the additional hours apply. */
-			echo '<div class="vachr-overtime-date-row" data-vachr-overtime-day="' . esc_attr($date) . '"><label class="vachr-overtime-hours"><span class="screen-reader-text">' . esc_html(sprintf(__('Hours before %s', 'vachr-appointments'), $date_label)) . '</span><input type="number" name="overtime[' . esc_attr($date) . '][before]" value="' . esc_attr($before) . '" min="0" max="12" step="0.5" placeholder="+" /><span>h</span></label>';
+			echo '<div class="vachr-overtime-date-row" data-vachr-overtime-day="' . esc_attr($date) . '"><label class="vachr-overtime-hours"><span class="screen-reader-text">' . esc_html(sprintf(__('Hours before %s', 'vachr-appointments'), $date_label)) . '</span><input type="number" name="overtime[' . esc_attr($date) . '][before]" value="' . esc_attr($before) . '" min="0" max="12" step="any" placeholder="+" /><span>h</span></label>';
 			echo '<strong class="vachr-overtime-date-label"><time datetime="' . esc_attr($date) . '">' . esc_html($date_label) . '</time></strong>';
 			/* translators: %s: date for which the additional hours apply. */
-			echo '<label class="vachr-overtime-hours"><span class="screen-reader-text">' . esc_html(sprintf(__('Hours after %s', 'vachr-appointments'), $date_label)) . '</span><input type="number" name="overtime[' . esc_attr($date) . '][after]" value="' . esc_attr($after) . '" min="0" max="12" step="0.5" placeholder="+" /><span>h</span></label><small class="vachr-overtime-final" data-vachr-overtime-preview hidden></small></div>';
+			echo '<label class="vachr-overtime-hours"><span class="screen-reader-text">' . esc_html(sprintf(__('Hours after %s', 'vachr-appointments'), $date_label)) . '</span><input type="number" name="overtime[' . esc_attr($date) . '][after]" value="' . esc_attr($after) . '" min="0" max="12" step="any" placeholder="+" /><span>h</span></label><small class="vachr-overtime-final" data-vachr-overtime-preview hidden></small></div>';
 		}
 		echo '</div></div>';
 		$first_date = array_key_first($overtime_dates);
 		$last_date = array_key_last($overtime_dates);
 		echo '<dialog class="vachr-overtime-bulk-dialog" data-vachr-overtime-bulk-dialog aria-labelledby="vachr-overtime-bulk-title"><div class="vachr-overtime-bulk-dialog__content"><h3 id="vachr-overtime-bulk-title">' . esc_html__('Bulk change overtime', 'vachr-appointments') . '</h3>';
-		echo '<p class="vachr-overtime-bulk-dates"><label>' . esc_html__('From date', 'vachr-appointments') . '<input type="date" data-vachr-overtime-bulk-from min="' . esc_attr($first_date) . '" max="' . esc_attr($last_date) . '" /></label><label>' . esc_html__('To date', 'vachr-appointments') . '<input type="date" data-vachr-overtime-bulk-to min="' . esc_attr($first_date) . '" max="' . esc_attr($last_date) . '" /></label></p>';
-		echo '<p class="vachr-overtime-bulk-hours"><label>' . esc_html__('Hours before usual working time', 'vachr-appointments') . '<span><input type="number" data-vachr-overtime-bulk-before min="0" max="12" step="0.5" placeholder="+" /> h</span></label><label>' . esc_html__('Hours after usual working time', 'vachr-appointments') . '<span><input type="number" data-vachr-overtime-bulk-after min="0" max="12" step="0.5" placeholder="+" /> h</span></label></p>';
+		echo '<p class="vachr-overtime-bulk-dates"><label>' . esc_html__('From date', 'vachr-appointments') . '<input form="vachr-overtime-bulk-detached" type="date" data-vachr-overtime-bulk-from min="' . esc_attr($first_date) . '" max="' . esc_attr($last_date) . '" /></label><label>' . esc_html__('To date', 'vachr-appointments') . '<input form="vachr-overtime-bulk-detached" type="date" data-vachr-overtime-bulk-to min="' . esc_attr($first_date) . '" max="' . esc_attr($last_date) . '" /></label></p>';
+		echo '<p class="vachr-overtime-bulk-hours"><label>' . esc_html__('Hours before usual working time', 'vachr-appointments') . '<span><input form="vachr-overtime-bulk-detached" type="number" data-vachr-overtime-bulk-before min="0" max="12" step="any" placeholder="+" /> h</span></label><label>' . esc_html__('Hours after usual working time', 'vachr-appointments') . '<span><input form="vachr-overtime-bulk-detached" type="number" data-vachr-overtime-bulk-after min="0" max="12" step="any" placeholder="+" /> h</span></label></p>';
 		echo '<p class="vachr-overtime-bulk-error" data-vachr-overtime-bulk-error hidden>' . esc_html__('Choose a valid date range.', 'vachr-appointments') . '</p><p class="vachr-overtime-bulk-dialog__actions"><button type="button" class="button" data-vachr-overtime-bulk-cancel>' . esc_html__('Cancel', 'vachr-appointments') . '</button> <button type="button" class="button button-primary" data-vachr-overtime-bulk-apply>' . esc_html__('Apply to dates', 'vachr-appointments') . '</button></p></div></dialog></section>';
 
 		// Step 4: services.
@@ -942,7 +948,27 @@ class Vachr_Appointment_Admin {
 		$allowed = array_map('trim', explode(',', $p['payment_methods']));
 		$labels = ['online' => __('Online (card via Stripe/Mollie)', 'vachr-appointments'), 'bank' => __('Bank transfer (with QR code)', 'vachr-appointments'), 'cash' => __('Cash on the spot', 'vachr-appointments')];
 		foreach ($labels as $key => $label) echo '<label style="display:block;margin-bottom:4px"><input type="checkbox" name="payment_methods[]" value="' . esc_attr($key) . '"' . checked(in_array($key, $allowed, true), true, false) . ' /> ' . esc_html($label) . '</label>';
-		echo '<p class="description">' . esc_html__('Online and bank transfer are offered only when configured under Bookings -> Settings -> Payments. Free services need no payment.', 'vachr-appointments') . '</p></section>';
+		echo '<p class="description">' . esc_html__('Online and bank transfer are offered only when configured under Bookings -> Settings -> Payments. Free services need no payment.', 'vachr-appointments') . '</p>';
+		// Own bank accounts: e.g. a salon where every provider rents a chair and is paid directly.
+		$own_accounts = array_values(array_filter(array_map(static function ($row) {
+			return is_array($row) ? $row + ['currency' => '', 'account' => '', 'bic' => '', 'holder' => '', 'instructions' => []] : null;
+		}, (array) $p['bank_accounts'])));
+		$blank_account = ['currency' => '', 'account' => '', 'bic' => '', 'holder' => '', 'instructions' => []];
+		echo '<h4>' . esc_html__('Own bank accounts', 'vachr-appointments') . '</h4><p class="description">' . esc_html__('Leave empty to use the bank accounts from Bookings -> Settings -> Payments. When this provider has an account of their own, bank transfers, QR codes and payment instructions use only the accounts listed here (one per currency; a row without a currency covers every other currency).', 'vachr-appointments') . '</p>';
+		echo '<div class="vap-repeater" data-vap-repeater data-next-index="' . esc_attr((string) count($own_accounts)) . '">';
+		foreach ($own_accounts as $index => $account) Vachr_Appointment_Settings::render_bank_account_row($account, $index, 'bank_accounts');
+		echo '</div><template data-vap-repeater-template>';
+		Vachr_Appointment_Settings::render_bank_account_row($blank_account, '__INDEX__', 'bank_accounts');
+		echo '</template><p><button type="button" class="button" data-vap-repeater-add>' . esc_html__('Add bank account', 'vachr-appointments') . '</button></p>';
+		// Own card payment gateway: the money goes straight to the provider's Stripe or Mollie account.
+		$online = (array) $p['online_payment'];
+		$gateway_field = static function ($key, $label) use ($online) {
+			return '<tr><th scope="row"><label>' . esc_html($label) . '</label></th><td><input type="password" class="regular-text" name="online_payment[' . esc_attr($key) . ']" value="' . esc_attr((string) ($online[$key] ?? '')) . '" autocomplete="new-password"></td></tr>';
+		};
+		echo '<h4>' . esc_html__('Own card payments', 'vachr-appointments') . '</h4><p class="description">' . esc_html__('Leave empty to use the Stripe or Mollie keys from Bookings -> Settings -> Payments. With keys of their own, online payments for this provider go directly to their Stripe or Mollie account.', 'vachr-appointments') . '</p>';
+		echo '<table class="form-table" role="presentation">' . $gateway_field('stripe_secret_key', __('Stripe secret key', 'vachr-appointments')) . $gateway_field('stripe_webhook_secret', __('Stripe webhook signing secret', 'vachr-appointments')) . $gateway_field('mollie_api_key', __('Mollie API key', 'vachr-appointments')) . '</table>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts.
+		if ($p['id']) echo '<p class="description">' . esc_html__('Stripe webhook URL for this provider:', 'vachr-appointments') . ' <code>' . esc_html(Vachr_Appointment_Booking::webhook_url('stripe', (int) $p['id'])) . '</code></p>';
+		echo '</section>';
 
 		echo '</form>';
 		if ($p['id']) echo '<p>' . esc_html__('Shortcode:', 'vachr-appointments') . ' <code>[vachr_appointment_form provider="' . (int) $p['id'] . '"]</code> ' . esc_html__('Optional attributes: service="2" language="cs" currency="CZK".', 'vachr-appointments') . '</p>';

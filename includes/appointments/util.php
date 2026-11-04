@@ -114,10 +114,37 @@ class Vachr_Appointment_Util {
 		return is_array($data) ? $data : [];
 	}
 
-	public static function online_provider() {
-		if (trim((string) get_option('vachr_appointment_payment_stripe_secret_key', '')) !== '') return 'stripe';
-		if (trim((string) get_option('vachr_appointment_payment_mollie_api_key', '')) !== '') return 'mollie';
-		return '';
+	/**
+	 * Card payment gateway for a provider. A provider with their own Stripe or Mollie keys (providers.online_payment)
+	 * is paid through those; everyone else uses the site-wide keys. Empty array when no gateway is configured.
+	 * Keys: type (stripe|mollie), key (secret key / API key), webhook_secret (Stripe), own (provider's own keys).
+	 */
+	public static function online_gateway($provider_id = 0) {
+		static $own_cache = [];
+		$provider_id = (int) $provider_id;
+		if ($provider_id > 0) {
+			if (!isset($own_cache[$provider_id])) {
+				global $wpdb;
+				$table = Vachr_Appointment_DB::tables()['providers'];
+				$json = $wpdb->get_var($wpdb->prepare("SELECT online_payment FROM {$table} WHERE id = %d", $provider_id)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				$own_cache[$provider_id] = is_array($own = json_decode((string) $json, true)) ? $own : [];
+			}
+			$own = $own_cache[$provider_id];
+			$stripe = trim((string) ($own['stripe_secret_key'] ?? ''));
+			$mollie = trim((string) ($own['mollie_api_key'] ?? ''));
+			if ($stripe !== '') return ['type' => 'stripe', 'key' => $stripe, 'webhook_secret' => trim((string) ($own['stripe_webhook_secret'] ?? '')), 'own' => true];
+			if ($mollie !== '') return ['type' => 'mollie', 'key' => $mollie, 'webhook_secret' => '', 'own' => true];
+		}
+		$stripe = trim((string) get_option('vachr_appointment_payment_stripe_secret_key', ''));
+		if ($stripe !== '') return ['type' => 'stripe', 'key' => $stripe, 'webhook_secret' => (string) get_option('vachr_appointment_payment_stripe_webhook_secret', ''), 'own' => false];
+		$mollie = trim((string) get_option('vachr_appointment_payment_mollie_api_key', ''));
+		if ($mollie !== '') return ['type' => 'mollie', 'key' => $mollie, 'webhook_secret' => '', 'own' => false];
+		return [];
+	}
+
+	public static function online_provider($provider_id = 0) {
+		$gateway = self::online_gateway($provider_id);
+		return $gateway ? $gateway['type'] : '';
 	}
 
 	private static function mofile($locale) {

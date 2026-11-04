@@ -130,6 +130,8 @@ class Vachr_Appointment_Data {
 				'overtime_mode' => in_array(($r['overtime_mode'] ?? 'standard'), ['standard', 'fill', 'paid_gaps'], true) ? $r['overtime_mode'] : 'standard',
 				'overtime_max_gap' => max(0, min(240, (int) ($r['overtime_max_gap'] ?? 30))),
 				'payment_methods' => (string) $r['payment_methods'],
+				'bank_accounts' => is_array($bank_accounts = json_decode((string) ($r['bank_accounts'] ?? ''), true)) ? $bank_accounts : [],
+				'online_payment' => is_array($online_payment = json_decode((string) ($r['online_payment'] ?? ''), true)) ? $online_payment : [],
 				'i18n' => Vachr_Appointment_Util::decode_i18n($r['i18n']),
 				'ranges' => $ranges[$pid] ?? [],
 				'starts' => $starts[$pid] ?? [],
@@ -214,8 +216,8 @@ class Vachr_Appointment_Data {
 	public static function payment_methods(array $provider) {
 		$allowed = array_map('trim', explode(',', $provider['payment_methods']));
 		$out = [];
-		if (in_array('online', $allowed, true) && Vachr_Appointment_Util::online_provider() !== '') $out[] = 'online';
-		if (in_array('bank', $allowed, true) && Vachr_Appointment_Payment_QR::has_accounts()) $out[] = 'bank';
+		if (in_array('online', $allowed, true) && Vachr_Appointment_Util::online_provider((int) $provider['id']) !== '') $out[] = 'online';
+		if (in_array('bank', $allowed, true) && Vachr_Appointment_Payment_QR::has_accounts((int) $provider['id'])) $out[] = 'bank';
 		if (in_array('cash', $allowed, true)) $out[] = 'cash';
 		return $out;
 	}
