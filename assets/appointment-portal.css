@@ -139,6 +139,12 @@ body {
 	color: #14532d;
 }
 
+.vap-portal .notice.warn {
+	border-color: #b45309;
+	background: #fffbeb;
+	color: #78350f;
+}
+
 .vap-portal .notice.bad {
 	border-color: #b32d2e;
 	background: #fcf0f1;

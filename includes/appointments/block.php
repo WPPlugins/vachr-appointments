@@ -9,6 +9,7 @@ if (!defined('ABSPATH')) exit;
 
 class Vachr_Appointment_Block {
 	const NAME = 'vachr-appointments/booking-form';
+	const DESK_NAME = 'vachr-appointments/reception-desk';
 	const SCRIPT = 'vachr-appointments-block-editor';
 
 	public static function init() {
@@ -53,6 +54,29 @@ class Vachr_Appointment_Block {
 			'supports' => ['align' => ['wide', 'full'], 'html' => false],
 			'render_callback' => [__CLASS__, 'render'],
 		]);
+		// The reception desk uses the simple provider/service/language/currency attributes.
+		$simple = [
+			'providerIds' => ['type' => 'array', 'items' => ['type' => 'number'], 'default' => []],
+			'serviceIds' => ['type' => 'array', 'items' => ['type' => 'number'], 'default' => []],
+			'language' => ['type' => 'string', 'default' => ''],
+			'currency' => ['type' => 'string', 'default' => ''],
+		];
+		register_block_type(self::DESK_NAME, ['api_version' => 2, 'editor_script' => self::SCRIPT, 'editor_style' => 'vachr-appointments-block-editor', 'attributes' => $simple, 'supports' => ['align' => ['wide', 'full'], 'html' => false], 'render_callback' => [__CLASS__, 'render_desk']]);
+	}
+
+	/** Shortcode attributes from the simple block attributes. */
+	public static function simple_atts($attributes) {
+		$attributes = is_array($attributes) ? $attributes : [];
+		return [
+			'provider' => implode(',', Vachr_Appointment_Util::record_ids($attributes['providerIds'] ?? [])),
+			'service' => implode(',', Vachr_Appointment_Util::record_ids($attributes['serviceIds'] ?? [])),
+			'language' => is_scalar($attributes['language'] ?? null) ? Vachr_Appointment_Util::lang_code($attributes['language']) : '',
+			'currency' => is_scalar($attributes['currency'] ?? null) ? strtoupper(sanitize_text_field($attributes['currency'])) : '',
+		];
+	}
+
+	public static function render_desk($attributes = []) {
+		return Vachr_Appointment_Desk::shortcode(self::simple_atts($attributes));
 	}
 
 	public static function enqueue_editor_data() {

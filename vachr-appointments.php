@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: Vachr Appointments - Online Booking System
- * Description: Online appointment booking system for doctors, salons and service professionals. Staff calendars, payments, reservations and waiting list.
- * Version: 1.1.1
+ * Plugin Name: Vachr Appointments - Free Appointment Booking with PayPal & Stripe
+ * Description: Free appointment booking, no Pro version: unlimited providers, PayPal, Stripe & Mollie, bank QR payments, waiting list, invoices, reception desk.
+ * Version: 1.2.0
  * Author: chuckumi
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -13,7 +13,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('VACHR_APPOINTMENTS_VERSION', '1.1.1');
+define('VACHR_APPOINTMENTS_VERSION', '1.2.0');
 define('VACHR_APPOINTMENTS_PLUGIN_FILE', __FILE__);
 define('VACHR_APPOINTMENTS_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('VACHR_APPOINTMENTS_PLUGIN_URL', plugin_dir_url(__FILE__));

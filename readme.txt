@@ -1,14 +1,14 @@
-=== Vachr Appointments - Online Booking System ===
+=== Vachr Appointments - Free Appointment Booking with PayPal & Stripe ===
 Contributors: chuckumi
-Tags: appointment booking, booking system, appointments, reservations, calendar
+Tags: appointment booking, booking calendar, scheduling, salon, doctor
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Online appointment booking system for doctors, salons and service professionals. Staff calendars, payments, reservations and waiting list.
+Free appointment booking, no Pro version: unlimited providers, PayPal, Stripe & Mollie, bank QR payments, waiting list, invoices, reception desk.
 
 == Description ==
 
@@ -18,11 +18,30 @@ https://www.youtube.com/watch?v=cpkkTJ2zPtQ
 
 Whether you work on your own or run a small team, Vachr Appointments helps cut down on booking calls and message exchanges. Set each provider's availability, let clients book from your site, accept online or offline payments, and use the waiting list to offer newly freed appointments to interested customers.
 
+= Everything is free =
+
+Many booking plugins give you a basic free version and put staff, online payments or reminders behind a paid upgrade. Vachr Appointments has no Pro version, no add-ons to buy and no license key:
+
+* **No limits** on providers, services or bookings.
+* **No commission and no monthly fee.** Online payments go straight to your own PayPal, Stripe or Mollie account; bank transfers and cash cost nothing.
+* **No external booking service and no sign-up.** Bookings and customer records stay in your WordPress database.
+
+= Why salons, practices and therapists choose it =
+
+* **Fewer empty slots after cancellations:** the waiting list offers the freed time to other customers automatically.
+* **Running late?** Set the delay on the reception desk and the customers who are coming are told the expected start by email, on their reservation page and on a waiting-room screen.
+* **A reception desk for staff without WordPress accounts:** a password-protected page with the day, week and month calendar and one-click walk-in booking.
+* **Chair rental and shared practices:** every provider can have their own bank account and PayPal, Stripe or Mollie account, so each one is paid directly.
+* **Get paid by bank transfer without checking statements:** QR payment codes and automatic matching of bank notification emails to reservations.
+* **Receipts and proforma invoices** with your numbering, tax details and document language.
+* **Ready for European businesses:** 13 translations, multiple currencies, consent handling and Czech, Slovak, Swiss and SEPA payment QR codes.
+
 == External services ==
 
 This plugin connects to external services only when the site owner enables and configures the related feature.
 
 * **Stripe:** When a customer chooses Stripe for an online payment, the site sends Stripe the reservation description and ID, amount, currency, customer email address, and return URLs to create a hosted checkout session. The plugin also asks Stripe for the payment status when processing its webhook. Stripe's [Services Agreement](https://stripe.com/legal/ssa) and [Privacy Policy](https://stripe.com/privacy) apply.
+* **PayPal:** When a customer chooses PayPal, the site sends PayPal the reservation description and ID, amount, currency, the site name and return and cancel URLs to create an order, and captures that order when the customer returns. The site obtains an access token from PayPal with the client ID and secret configured by the site owner. PayPal's [User Agreement](https://www.paypal.com/webapps/mpp/ua/useragreement-full) and [Privacy Statement](https://www.paypal.com/webapps/mpp/ua/privacy-full) apply.
 * **Mollie:** When a customer chooses Mollie, the site sends Mollie the reservation description and ID, amount, currency, and redirect and webhook URLs to create a payment. The plugin retrieves that payment's status from Mollie when processing its webhook. Mollie's [User Agreement](https://www.mollie.com/legal/user-agreement) and [Privacy Statement](https://www.mollie.com/legal/privacy) apply.
 * **IMAP mailbox:** If the site owner enables email payment import, the site connects to the IMAP server configured by the owner to read bank notification messages and match them to reservations. Mailbox credentials and message contents are sent only to that configured mail server; parsed message contents are not stored by the plugin.
 
@@ -33,13 +52,14 @@ This plugin connects to external services only when the site owner enables and c
 * Services with their own duration and price; optional overtime surcharge per started 30-minute block.
 * Restrict the form to a provider or service and override language or currency with shortcode attributes.
 * Hovering a provider icon on the time slots shows a card with an enlarged photo and full name.
-* Staff widget `[vachr_appointment_staff]` for booking on behalf of customers, without CAPTCHA or online payment.
+* Reception desk `[vachr_appointment_desk]`: day, week and month calendar with a date picker, reservations, one-click walk-in booking, deleting unpaid and cancelling paid reservations, usable behind a password-protected page. Staff can also cancel a day or a range of days (for example when the provider is ill) and notify the customers.
+* Delays: when a provider runs late, the booking form warns visitors, the customer's reservation page shows the expected later start, and the waiting room shortcode `[vachr_appointment_status provider="1"]` shows the delay and the expected start of the remaining times of the day (no personal data, refreshes itself).
 
 **Payments**
 
-* Stripe and Mollie online payments with webhook verification.
+* PayPal, Stripe and Mollie online payments (Stripe and Mollie checkout shows the methods enabled in your account, such as cards, Apple Pay, Google Pay or iDEAL), verified with the gateway before a reservation is marked paid.
 * Bank transfer with a bank account per currency and payment instructions in every content language; QR payment codes for Czech (SPAYD), Slovak (PAY by square), Swiss (QR-bill) and other SEPA (EPC) accounts.
-* Own payment details for every provider, for example a salon where providers rent a chair: separate bank accounts (QR codes and payment instructions follow the provider) and separate Stripe or Mollie keys, so each provider is paid directly. Providers without their own details use the site-wide ones.
+* Own payment details for every provider, for example a salon where providers rent a chair: separate bank accounts (QR codes and payment instructions follow the provider) and separate PayPal, Stripe or Mollie keys, so each provider is paid directly. Providers without their own details use the site-wide ones.
 * Cash payments.
 * Email payment import: match bank notification emails from an IMAP inbox to reservations by number, amount and currency, with a parser profile per bank.
 
@@ -82,6 +102,10 @@ This plugin connects to external services only when the site owner enables and c
 
 == Frequently Asked Questions ==
 
+= Is it really free? Is there a Pro version? =
+
+Yes, it is free. There is no Pro version, no paid add-on and no limit on providers, services or bookings. All features described here are included. You only pay the usual fees of PayPal, Stripe or Mollie if you use them.
+
 = How do I show the booking form? =
 
 Add the shortcode `[vachr_appointment_form]` to a page. To restrict it, use for example `[vachr_appointment_form provider="1" service="2" language="cs" currency="CZK"]`.
@@ -90,7 +114,19 @@ The Vachr Appointments block supports selecting multiple services and providers.
 
 = Can staff book for customers? =
 
-Yes. Put `[vachr_appointment_staff]` on a page. It is shown only to administrators and users with the Appointment staff role.
+Yes. Use the reception desk `[vachr_appointment_desk]` described below.
+
+= How do I set up the reception desk for walk-in customers? =
+
+1. Create a page and add `[vachr_appointment_desk provider="1"]` (use the provider's ID; leave `provider` out to show all providers).
+2. In the page settings set Visibility to Password protected and choose a password.
+3. Staff open the page, enter the password and see today's reservations with all details (service, customer, phone, note). Switch between Day, Week and Month, or pick any date. Clicking a free time books it; name, phone and note are optional and no email is sent. Open a reservation to delete it (unpaid) or cancel it (paid).
+
+No WordPress login is needed. Create one page and password per provider if every provider should see only their own calendar. Administrators and Appointment staff can use the page while logged in, even without a password.
+
+= How do customers in the waiting room see a delay? =
+
+Add `[vachr_appointment_status provider="1"]` to a page (it also works on a password-protected page). It shows whether the provider is on time or how many minutes late, and the booked and expected start of the remaining times of today. Attributes: `upcoming="0"` hides the table, `refresh="60"` sets the automatic refresh in seconds (0 = off), `language="cs"` sets the language. The delay itself is set on the reception desk.
 
 = Can customers see their reservation online? =
 
@@ -98,7 +134,7 @@ Yes. The confirmation email links to a private reservation page with the appoint
 
 = Which payment methods are supported? =
 
-Stripe, Mollie, bank transfer, cash and automatic matching of bank notification emails.
+PayPal, Stripe, Mollie, bank transfer with QR codes, cash and automatic matching of bank notification emails.
 
 == Screenshots ==
 
@@ -114,6 +150,38 @@ Stripe, Mollie, bank transfer, cash and automatic matching of bank notification 
 10. Configure currencies, provider approval and custom booking fields.
 
 == Changelog ==
+
+= 1.2.0 =
+* New: PayPal online payments (Orders API v2) next to Stripe and Mollie. Enter the client ID and secret under Bookings -> Settings -> Payments; a sandbox mode is available for testing.
+* Providers can use their own PayPal account under "Own card payments", so the money goes directly to them.
+* The reservation is confirmed when the customer returns from PayPal and the payment is captured.
+
+= 1.1.5 =
+* Reception desk: find an existing customer by name, email or phone while booking, or enter an email (optional) and choose whether a confirmation email is sent to the customer.
+* Delay notice on the customer's reservation page: if a provider is running late today and the reservation is pushed back, the page shows the expected later start.
+* Delay notice in the booking form: when a provider has a delay today, visitors see a warning above the calendar.
+* New waiting room shortcode `[vachr_appointment_status provider="1"]` showing today's delay and the expected start of the remaining times, without personal data. It refreshes itself (`refresh` seconds, `upcoming="0"` hides the table, `language` sets the language).
+* Reception desk: the date shown as "today" follows the current view, and a restore page link and form action were corrected.
+* New translations of the new texts in every bundled language.
+
+= 1.1.4 =
+* Reception desk: new "Cancel day" button. It cancels all open reservations of a provider for today (default) or a range of days, for example when the provider falls ill. An optional explanation is added to the email that is sent to the customers by default (each in their own language). Paid reservations are cancelled too and are not refunded automatically.
+* Cancelling a day also closes the calendar for those days, so nothing can be booked and the waiting list sends no offers while the days are closed.
+* The closed days are listed in the same dialog and can be reopened there, without going to the administration.
+* When reopening, customers can be asked to confirm their cancelled reservation (on by default, 24 hours by default). The time is held for them and they get an email with a confirmation link. Reservations not confirmed in time are cancelled for good and the freed times go to the waiting list. Without this option the reservations are cancelled for good immediately.
+* New reservation status "Awaiting customer confirmation", shown on the reception desk, in the reservations admin and on the customer's reservation page.
+* New translations of all new texts in every bundled language.
+* The database schema is updated (two new columns of the reservations table).
+
+= 1.1.3 =
+* The reception desk has a Day (default, reservations listed one under another), Week and Month view and a date picker to jump to any date.
+* The reception desk can delete unpaid reservations and cancel paid ones (a cancelled paid reservation is not refunded automatically).
+* Provider delay on the reception desk: enter the delay in minutes (or use a quick button), and the next minutes of the calendar are blocked for new bookings. Customers whose reservation is really pushed back (until a free gap absorbs the delay) can be notified by email; choose how many of them (all by default) or only adjust the calendar without sending email.
+* Removed the `[vachr_appointment_staff]` shortcode, block and widget: the reception desk does the same job. Use `[vachr_appointment_desk]` instead.
+
+= 1.1.2 =
+* New reception desk shortcode `[vachr_appointment_desk]`: a week calendar of a provider with all reservations (service, customer, phone, note) and one-click walk-in booking without a name or email. Works behind a password-protected page, so staff need no WordPress login. A provider sees only the calendar named in the shortcode.
+* The reception desk is also available as a Gutenberg block, and the booking form and reception desk as Elementor widgets.
 
 = 1.1.1 =
 * Fixed saving a provider after using "Bulk change" for overtime with a date in the past (or with older overtime values): the browser silently blocked the form and nothing was saved.
@@ -192,6 +260,21 @@ Stripe, Mollie, bank transfer, cash and automatic matching of bank notification 
 * Optional overtime surcharge per currency and per started 30-minute block.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+New: PayPal as an online payment gateway next to Stripe and Mollie. No database changes.
+
+= 1.1.5 =
+New: delay notices on the booking form and the customer's reservation page, a waiting room shortcode `[vachr_appointment_status]`, and customer search on the reception desk. No database changes.
+
+= 1.1.4 =
+New: cancel a day or a range of days on the reception desk (for example when the provider is ill), with an email to the customers, and reopen the days with the option to let customers confirm their cancelled reservation. The database gets two new columns on update.
+
+= 1.1.3 =
+New: day, week and month view and delay notifications on the reception desk; delete or cancel reservations there. The staff booking shortcode `[vachr_appointment_staff]` was removed: use `[vachr_appointment_desk]`. The database gets a new table on update.
+
+= 1.1.2 =
+New: reception desk calendar with quick walk-in booking, usable behind a password-protected page. Nothing changes until you add the shortcode.
 
 = 1.1.1 =
 Fixes a provider that could not be saved after a bulk overtime change with a past date.

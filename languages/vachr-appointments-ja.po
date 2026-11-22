@@ -1625,7 +1625,9 @@ msgstr "これは時間外勤務の予定です。プロバイダーはリクエ
 
 #. Machine translation; review by a native speaker.
 #: includes/appointments/frontend.php:42
-msgid "This overtime appointment has a surcharge of %s and needs provider approval before confirmation."
+msgid ""
+"This overtime appointment has a surcharge of %s and needs provider approval "
+"before confirmation."
 msgstr "この時間外予約には%sの追加料金がかかり、確定前に担当者の承認が必要です。"
 
 #: includes/appointments/admin.php:64
@@ -2044,7 +2046,9 @@ msgstr "国を選択"
 
 #. Machine translation; review by a native speaker.
 #: includes/appointments/frontend.php:77
-msgid "This time is booked. Select it to join the waiting list. If it becomes available, we will email you a link to confirm the reservation."
+msgid ""
+"This time is booked. Select it to join the waiting list. If it becomes "
+"available, we will email you a link to confirm the reservation."
 msgstr "この時間は予約済みです。選択するとキャンセル待ちに登録され、空きが出た場合に予約確認用のリンクをメールでお送りします。"
 
 #. Machine translation; review by a native speaker.
@@ -2456,6 +2460,7 @@ msgstr "国は必須です"
 #: assets/appointments-block.js:126
 msgid "Language is required"
 msgstr "言語は必須です"
+
 #. Machine translation; review by a native speaker.
 #: includes/appointments/admin.php:789
 msgid "Paid overtime booking mode"
@@ -2478,7 +2483,9 @@ msgstr "予約前の未予約残業時間を請求"
 
 #. Machine translation; review by a native speaker.
 #: includes/appointments/admin.php:793
-msgid "In the unfilled-time mode, add the surcharge for each unfilled 30-minute overtime block before the appointment."
+msgid ""
+"In the unfilled-time mode, add the surcharge for each unfilled 30-minute "
+"overtime block before the appointment."
 msgstr "未予約時間モードでは、予約前の未予約残業時間について、30分単位（端数切り上げ）で追加料金を加算します。"
 
 #. Machine translation; review by a native speaker.
@@ -2493,62 +2500,73 @@ msgstr "最も早い時間から埋めるモードで使用します。初期値
 
 #: includes/appointments/payments
 msgid "Default bank parser"
-msgstr ""
+msgstr "既定の銀行パーサー"
 
 #: includes/appointments/payments
 msgid "Add a bank profile before testing the parser."
-msgstr ""
+msgstr "パーサーをテストする前に、銀行プロファイルを追加してください。"
 
 #: includes/appointments/payments
 msgid "Bank profile %d"
-msgstr ""
+msgstr "銀行プロファイル %d"
 
 #: includes/appointments/payments
 msgid "Profile name"
-msgstr ""
+msgstr "プロファイル名"
 
 #: includes/appointments/payments
 msgid "Allowed sender emails or domains, one per line"
-msgstr ""
+msgstr "許可する送信元メールアドレスまたはドメイン（1行に1つ）"
 
 #: includes/appointments/payments
 msgid "Reference templates"
-msgstr ""
+msgstr "参照テンプレート"
 
 #: includes/appointments/payments
-msgid "One pattern per line with delimiters. Capture the values as (?<reference>...), (?<amount>...) and (?<currency>...). Amounts such as 1 234,50 and 1,234.50 and symbols such as €89.00 are recognised automatically."
+msgid ""
+"One pattern per line with delimiters. Capture the values as "
+"(?<reference>...), (?<amount>...) and (?<currency>...). Amounts such as 1 "
+"234,50 and 1,234.50 and symbols such as €89.00 are recognised automatically."
 msgstr ""
 
 #: includes/appointments/payments
 msgid "Bank parser profiles"
-msgstr ""
+msgstr "銀行パーサープロファイル"
 
 #: includes/appointments/payments
-msgid "Create one profile per bank. The sender address selects the profile, which has its own reference, amount and currency patterns. Automatic imports need at least one profile with an allowed sender."
+msgid ""
+"Create one profile per bank. The sender address selects the profile, which "
+"has its own reference, amount and currency patterns. Automatic imports need "
+"at least one profile with an allowed sender."
 msgstr ""
 
 #: includes/appointments/payments
 msgid "Add bank profile"
-msgstr ""
+msgstr "銀行プロファイルを追加"
 
 #: includes/appointments/payments
 msgid "Bank profile"
-msgstr ""
+msgstr "銀行プロファイル"
 
 #: includes/appointments/payments
-msgid "Add a bank profile with an allowed sender address or domain before importing payments."
+msgid ""
+"Add a bank profile with an allowed sender address or domain before importing"
+" payments."
 msgstr ""
 
 #: includes/appointments/payments
 msgid "Sender matches more than one bank profile."
+msgstr "送信元が複数の銀行プロファイルに一致しています。"
+
+#: includes/appointments/payments
+msgid ""
+"Payment amount or currency is missing or does not exactly match the "
+"appointment."
 msgstr ""
 
 #: includes/appointments/payments
-msgid "Payment amount or currency is missing or does not exactly match the appointment."
-msgstr ""
-
-#: includes/appointments/payments
-msgid "The IBAN %s has an invalid check digit. No QR code will be shown for it."
+msgid ""
+"The IBAN %s has an invalid check digit. No QR code will be shown for it."
 msgstr ""
 
 #: includes/appointments/payments
@@ -2573,39 +2591,48 @@ msgstr "支払い参照番号"
 
 #: includes/appointments/payments
 msgid "Bank account"
-msgstr ""
+msgstr "銀行口座"
 
 #: includes/appointments/payments
 msgid "All"
-msgstr ""
+msgstr "すべて"
 
 #: includes/appointments/payments
 msgid "IBAN / account number"
-msgstr ""
+msgstr "IBAN／口座番号"
 
 #: includes/appointments/payments
 msgid "Bank transfer instructions by language"
-msgstr ""
+msgstr "言語別の銀行振込案内"
 
 #: includes/appointments/payments
-msgid "Shown to the customer after choosing a bank transfer. Leave all texts empty to generate the instructions from the account. Placeholders: {holder} {iban} {account_number} {bic} {amount} {currency} {reference}."
+msgid ""
+"Shown to the customer after choosing a bank transfer. Leave all texts empty "
+"to generate the instructions from the account. Placeholders: {holder} {iban}"
+" {account_number} {bic} {amount} {currency} {reference}."
 msgstr ""
 
 #: includes/appointments/payments
 msgid "Default text (languages without their own text)"
-msgstr ""
+msgstr "既定のテキスト（独自のテキストがない言語用）"
 
 #: includes/appointments/payments
 msgid "Bank accounts"
-msgstr ""
+msgstr "銀行口座"
 
 #: includes/appointments/payments
-msgid "Add one account per currency. An account without a currency is used for every currency that has no account of its own. The QR code format follows the country of the IBAN and the currency: CZ (Czech QR payment), SK + EUR (PAY by square), CH/LI + CHF or EUR (Swiss QR-bill) and other SEPA countries + EUR (EPC QR). The Swiss QR-bill also needs the supplier address on the Invoicing tab."
+msgid ""
+"Add one account per currency. An account without a currency is used for "
+"every currency that has no account of its own. The QR code format follows "
+"the country of the IBAN and the currency: CZ (Czech QR payment), SK + EUR "
+"(PAY by square), CH/LI + CHF or EUR (Swiss QR-bill) and other SEPA countries"
+" + EUR (EPC QR). The Swiss QR-bill also needs the supplier address on the "
+"Invoicing tab."
 msgstr ""
 
 #: includes/appointments/payments
 msgid "Add bank account"
-msgstr ""
+msgstr "銀行口座を追加"
 
 #: includes/appointments/booking.php
 msgid "Reservation awaiting confirmation: %s"
@@ -2616,7 +2643,9 @@ msgid "Thank you for your reservation request."
 msgstr "ご予約のリクエストありがとうございます。"
 
 #: includes/appointments/booking.php
-msgid "Your reservation is waiting for the provider to confirm or decline it. We will email you as soon as they decide."
+msgid ""
+"Your reservation is waiting for the provider to confirm or decline it. We "
+"will email you as soon as they decide."
 msgstr "ご予約は、提供者による承認または拒否を待っています。決定次第、メールでお知らせします。"
 
 #: includes/appointments/booking.php
@@ -2671,7 +2700,9 @@ msgstr "お客様情報"
 msgid "Book appointment"
 msgstr "予約する"
 
-msgid "Pick a ready-made look or set the colors yourself. The preview updates immediately; nothing is published until you save."
+msgid ""
+"Pick a ready-made look or set the colors yourself. The preview updates "
+"immediately; nothing is published until you save."
 msgstr "用意されたデザインを選ぶか、色を自分で設定してください。プレビューはすぐに更新されます。保存するまで何も公開されません。"
 
 msgid "Calendar day"
@@ -2758,7 +2789,9 @@ msgstr "開始の何時間前までにキャンセル（時間）"
 msgid "Cancelled by the customer"
 msgstr "お客様によりキャンセル済み"
 
-msgid "Cancelling frees the time. Refunds and fees are not moved automatically: you get an email with the amount to refund or to collect."
+msgid ""
+"Cancelling frees the time. Refunds and fees are not moved automatically: you"
+" get an email with the amount to refund or to collect."
 msgstr "キャンセルすると枠が空きます。返金や料金は自動処理されません。返金または請求する金額をメールでお知らせします。"
 
 msgid "Customer cancellation"
@@ -2776,13 +2809,17 @@ msgstr "お客様から請求する料金：%s"
 msgid "If you cancel now:"
 msgstr "今キャンセルした場合："
 
-msgid "It is no longer possible to cancel this reservation online. Please contact us."
+msgid ""
+"It is no longer possible to cancel this reservation online. Please contact "
+"us."
 msgstr "この予約はオンラインでキャンセルできなくなりました。お問い合わせください。"
 
 msgid "Later"
 msgstr "それ以降"
 
-msgid "Lets customers cancel a reservation themselves from their reservation page. The longer before the appointment they cancel, the lower the fee can be."
+msgid ""
+"Lets customers cancel a reservation themselves from their reservation page. "
+"The longer before the appointment they cancel, the lower the fee can be."
 msgstr "お客様が予約ページから自分で予約をキャンセルできるようにします。予約日より早くキャンセルするほど、料金を低くできます。"
 
 msgid "No cancellation fee applies."
@@ -2797,13 +2834,17 @@ msgstr "お客様への返金：%s"
 msgid "Reservation #%d cancelled"
 msgstr "予約 #%d がキャンセルされました"
 
-msgid "Reservation %d was cancelled by the customer, but a payment arrived afterwards. Please refund it, less any cancellation fee."
+msgid ""
+"Reservation %d was cancelled by the customer, but a payment arrived "
+"afterwards. Please refund it, less any cancellation fee."
 msgstr "予約 %d はお客様によりキャンセルされましたが、その後入金がありました。キャンセル料がある場合は差し引いて返金してください。"
 
 msgid "Shorter notice"
 msgstr "直前のキャンセル"
 
-msgid "Still allow cancelling with shorter notice than the lowest level, for a fee of"
+msgid ""
+"Still allow cancelling with shorter notice than the lowest level, for a fee "
+"of"
 msgstr "最も低いレベルより直前でもキャンセルを許可し、料金を次の割合とする："
 
 msgid "The customer cancelled reservation #%1$d (%2$s, %3$s)."
@@ -2812,8 +2853,12 @@ msgstr "お客様が予約 #%1$d（%2$s、%3$s）をキャンセルしました�
 msgid "The full amount paid will be refunded."
 msgstr "お支払い済みの全額が返金されます。"
 
-msgid "The level with the longest notice that the customer still meets applies. For example: at least 48 hours before = 0 %, at least 24 hours before = 50 %. Fees are a share of the reservation total."
-msgstr "お客様が満たしている最も早い期限のレベルが適用されます。例：48時間前まで＝0％、24時間前まで＝50％。料金は予約合計金額に対する割合です。"
+msgid ""
+"The level with the longest notice that the customer still meets applies. For"
+" example: at least 48 hours before = 0 %, at least 24 hours before = 50 %. "
+"Fees are a share of the reservation total."
+msgstr ""
+"お客様が満たしている最も早い期限のレベルが適用されます。例：48時間前まで＝0％、24時間前まで＝50％。料金は予約合計金額に対する割合です。"
 
 msgid "The payment is not refunded."
 msgstr "お支払いは返金されません。"
@@ -2830,8 +2875,12 @@ msgstr "この予約はキャンセルされました。"
 msgid "We will contact you about paying the fee."
 msgstr "料金のお支払いについてご連絡します。"
 
-msgid "When this is off, customers cannot cancel online once the shortest notice has passed and have to contact you. Customers can never cancel after the appointment has started."
-msgstr "オフにすると、最も短い期限を過ぎた後はオンラインでキャンセルできず、お問い合わせが必要になります。予約時間が始まった後は、いつでもキャンセルできません。"
+msgid ""
+"When this is off, customers cannot cancel online once the shortest notice "
+"has passed and have to contact you. Customers can never cancel after the "
+"appointment has started."
+msgstr ""
+"オフにすると、最も短い期限を過ぎた後はオンラインでキャンセルできず、お問い合わせが必要になります。予約時間が始まった後は、いつでもキャンセルできません。"
 
 msgid "Yes, cancel the reservation"
 msgstr "はい、予約をキャンセルする"
@@ -2859,17 +2908,552 @@ msgid "Own bank accounts"
 msgstr "専用の銀行口座"
 
 #: includes/appointments/admin
-msgid "Leave empty to use the bank accounts from Bookings -> Settings -> Payments. When this provider has an account of their own, bank transfers, QR codes and payment instructions use only the accounts listed here (one per currency; a row without a currency covers every other currency)."
-msgstr "空欄の場合は、予約 -> 設定 -> 支払い の銀行口座が使用されます。このスタッフに専用口座がある場合、銀行振込、QRコード、支払い案内にはここに登録した口座のみが使用されます（通貨ごとに1件。通貨を指定しない行はその他すべての通貨に適用されます）。"
+msgid ""
+"Leave empty to use the bank accounts from Bookings -> Settings -> Payments. "
+"When this provider has an account of their own, bank transfers, QR codes and"
+" payment instructions use only the accounts listed here (one per currency; a"
+" row without a currency covers every other currency)."
+msgstr ""
+"空欄の場合は、予約 -> 設定 -> 支払い "
+"の銀行口座が使用されます。このスタッフに専用口座がある場合、銀行振込、QRコード、支払い案内にはここに登録した口座のみが使用されます（通貨ごとに1件。通貨を指定しない行はその他すべての通貨に適用されます）。"
 
 #: includes/appointments/admin
 msgid "Own card payments"
 msgstr "専用のカード決済"
 
 #: includes/appointments/admin
-msgid "Leave empty to use the Stripe or Mollie keys from Bookings -> Settings -> Payments. With keys of their own, online payments for this provider go directly to their Stripe or Mollie account."
-msgstr "空欄の場合は、予約 -> 設定 -> 支払い の Stripe または Mollie キーが使用されます。専用キーを設定すると、このスタッフのオンライン決済は本人の Stripe または Mollie アカウントに直接入金されます。"
+msgid ""
+"Leave empty to use the Stripe or Mollie keys from Bookings -> Settings -> "
+"Payments. With keys of their own, online payments for this provider go "
+"directly to their Stripe or Mollie account."
+msgstr ""
+"空欄の場合は、予約 -> 設定 -> 支払い の Stripe または Mollie "
+"キーが使用されます。専用キーを設定すると、このスタッフのオンライン決済は本人の Stripe または Mollie アカウントに直接入金されます。"
 
 #: includes/appointments/admin
 msgid "Stripe webhook URL for this provider:"
 msgstr "このスタッフ用の Stripe Webhook URL:"
+
+msgid ""
+"Protect this page with a password (Visibility > Password protected) or log "
+"in as appointment staff to use the reception desk."
+msgstr "受付を使うには、このページをパスワードで保護する（公開状態 > パスワード保護）か、予約スタッフとしてログインしてください。"
+
+msgid "You are not allowed to use the reception desk."
+msgstr "受付を利用する権限がありません。"
+
+msgid "Today"
+msgstr "今日"
+
+msgid "Previous week"
+msgstr "前の週"
+
+msgid "Next week"
+msgstr "次の週"
+
+msgid "The calendar could not be loaded. Reload the page."
+msgstr "カレンダーを読み込めませんでした。ページを再読み込みしてください。"
+
+msgid "Free"
+msgstr "空き"
+
+msgid "Click a free time to book it. You do not have to enter a name."
+msgstr "空いている時間をクリックして予約します。名前の入力は不要です。"
+
+msgid "Quick reservation"
+msgstr "クイック予約"
+
+msgid "Name (optional)"
+msgstr "名前（任意）"
+
+msgid "Phone (optional)"
+msgstr "電話番号（任意）"
+
+msgid "Saving…"
+msgstr "保存中…"
+
+msgid "Awaiting approval"
+msgstr "承認待ち"
+
+msgid "Walk-in"
+msgstr "飛び込みのお客様"
+
+msgid "This time was just taken. The calendar was refreshed."
+msgstr "この時間はたった今埋まりました。カレンダーを更新しました。"
+
+msgid "Choose a payment method."
+msgstr "支払い方法を選択してください。"
+
+msgid "The service is not available."
+msgstr "このサービスは利用できません。"
+
+msgid "Appointment staff booking"
+msgstr "スタッフによる予約"
+
+msgid "Appointment reception desk"
+msgstr "予約受付デスク"
+
+msgid ""
+"Shown on the published page only to administrators and Appointment staff."
+msgstr "公開ページでは管理者と予約スタッフにのみ表示されます。"
+
+msgid ""
+"Set the page Visibility to Password protected so staff can use the desk "
+"without a login."
+msgstr "スタッフがログインなしで受付を使えるよう、ページの公開状態を「パスワード保護」に設定してください。"
+
+msgid "Previous day"
+msgstr "前の日"
+
+msgid "Next day"
+msgstr "次の日"
+
+msgid "View"
+msgstr "表示"
+
+msgid "Week"
+msgstr "週"
+
+msgid "Month"
+msgstr "月"
+
+msgid "No working hours on this day."
+msgstr "この日は勤務時間がありません。"
+
+msgid "No reservations yet."
+msgstr "まだ予約はありません。"
+
+msgid "Free times"
+msgstr "空き時間"
+
+msgid "Delete reservation"
+msgstr "予約を削除"
+
+msgid "Delete this unpaid reservation?"
+msgstr "この未払いの予約を削除しますか？"
+
+msgid ""
+"Cancel this paid reservation? The payment is not refunded automatically."
+msgstr "この支払い済みの予約をキャンセルしますか？支払いは自動的には返金されません。"
+
+msgid "reservations"
+msgstr "件の予約"
+
+msgid "A paid reservation cannot be deleted. Cancel it instead."
+msgstr "支払い済みの予約は削除できません。代わりにキャンセルしてください。"
+
+msgid "Only a paid reservation can be cancelled. Delete it instead."
+msgstr "キャンセルできるのは支払い済みの予約のみです。代わりに削除してください。"
+
+msgid "The reservation was not found."
+msgstr "予約が見つかりません。"
+
+msgid "Delay"
+msgstr "遅延"
+
+msgid "Provider delay"
+msgstr "担当者の遅延"
+
+msgid "Delay %d min"
+msgstr "%d分の遅れ"
+
+msgid "Delay in minutes"
+msgstr "遅延（分）"
+
+msgid ""
+"The next minutes of the calendar are blocked for new bookings. Following "
+"reservations that are really pushed back (until a free gap absorbs the "
+"delay) can be notified."
+msgstr "カレンダーの直近の時間は新規予約できなくなります。実際に後ろへずれる後続の予約（空き時間で遅れが吸収されるまで）には通知できます。"
+
+msgid "Notify the next"
+msgstr "次の予約に通知"
+
+msgid "Send an email to the customers"
+msgstr "お客様にメールを送信"
+
+msgid "Set delay"
+msgstr "遅延を設定"
+
+msgid "Clear delay"
+msgstr "遅延を解除"
+
+msgid "Delay %d min set."
+msgstr "%d分の遅延を設定しました。"
+
+msgid "Delay cleared."
+msgstr "遅延を解除しました。"
+
+msgid "Reservations pushed back: %d."
+msgstr "ずれる予約：%d件。"
+
+msgid "Emails sent: %d."
+msgstr "送信したメール：%d件。"
+
+msgid "Without an email: %d."
+msgstr "メールなし：%d件。"
+
+msgid "Delay: your appointment at %s"
+msgstr "遅延のお知らせ：%sのご予約"
+
+msgid "%1$s is running about %2$d minutes late."
+msgstr "%1$sは約%2$d分遅れています。"
+
+msgid ""
+"Your appointment (%1$s) at %2$s will probably start around %3$s. We "
+"apologise for the delay."
+msgstr "%2$sのご予約（%1$s）は、%3$s頃に始まる見込みです。ご迷惑をおかけし申し訳ありません。"
+
+msgid ""
+"Add a bank profile with an allowed sender address or domain before importing"
+" payments."
+msgstr "支払いをインポートする前に、許可された送信元アドレスまたはドメインを持つ銀行プロファイルを追加してください。"
+
+msgid ""
+"Add one account per currency. An account without a currency is used for "
+"every currency that has no account of its own. The QR code format follows "
+"the country of the IBAN and the currency: CZ (Czech QR payment), SK + EUR "
+"(PAY by square), CH/LI + CHF or EUR (Swiss QR-bill) and other SEPA countries"
+" + EUR (EPC QR). The Swiss QR-bill also needs the supplier address on the "
+"Invoicing tab."
+msgstr ""
+"通貨ごとに1つの口座を追加してください。通貨が未設定の口座は、専用の口座がないすべての通貨に使用されます。QRコードの形式はIBANの国と通貨に従います：CZ（チェコQR決済）、SK＋EUR（PAY"
+" by square）、CH/LI＋CHFまたはEUR（スイスQR請求書）、その他のSEPA諸国＋EUR（EPC "
+"QR）。スイスQR請求書には、請求タブの供給者住所も必要です。"
+
+msgid "Archive"
+msgstr "アーカイブ"
+
+msgid "Archive provider"
+msgstr "担当者をアーカイブ"
+
+msgid "Archive this provider?"
+msgstr "この担当者をアーカイブしますか？"
+
+msgid "Archived"
+msgstr "アーカイブ済み"
+
+msgid "Break"
+msgstr "休憩"
+
+msgid "Break from"
+msgstr "休憩開始"
+
+msgid "Break until"
+msgstr "休憩終了"
+
+msgid "Choose a payment method"
+msgstr "支払い方法を選択してください"
+
+msgid "Choose photo"
+msgstr "写真を選択"
+
+msgid "Contact"
+msgstr "連絡先"
+
+msgid "Continue to payment"
+msgstr "支払いに進む"
+
+msgid ""
+"Create one profile per bank. The sender address selects the profile, which "
+"has its own reference, amount and currency patterns. Automatic imports need "
+"at least one profile with an allowed sender."
+msgstr ""
+"銀行ごとに1つのプロファイルを作成してください。送信元アドレスによってプロファイルが選ばれ、各プロファイルには独自の参照番号・金額・通貨のパターンがあります。自動インポートには、許可された送信元を持つプロファイルが少なくとも1つ必要です。"
+
+msgid "Fields shown in the booking form of this service."
+msgstr "このサービスの予約フォームに表示される項目。"
+
+msgid "More actions"
+msgstr "その他の操作"
+
+msgid "No custom fields defined yet. Create them in the appointment settings."
+msgstr "カスタム項目はまだ定義されていません。予約設定で作成してください。"
+
+msgid ""
+"No payment method is available for this reservation. Please contact us."
+msgstr "この予約には利用できる支払い方法がありません。お問い合わせください。"
+
+msgid "No providers found."
+msgstr "担当者が見つかりません。"
+
+msgid "Notify me when any time becomes free"
+msgstr "空き時間ができたら通知する"
+
+msgid ""
+"One pattern per line with delimiters. Capture the values as "
+"(?<reference>...), (?<amount>...) and (?<currency>...). Amounts such as 1 "
+"234,50 and 1,234.50 and symbols such as €89.00 are recognised automatically."
+msgstr ""
+"1行に1つのパターン（区切り文字付き）。値は (?<reference>...)、(?<amount>...)、(?<currency>...) "
+"として取得してください。1 234,50 や 1,234.50 のような金額、€89.00 のような記号は自動的に認識されます。"
+
+msgid "Pay another way"
+msgstr "別の方法で支払う"
+
+msgid ""
+"Payment amount or currency is missing or does not exactly match the "
+"appointment."
+msgstr "支払い金額または通貨がないか、予約と完全には一致しません。"
+
+msgid "Payment card (online)"
+msgstr "クレジットカード（オンライン）"
+
+msgid ""
+"Payment details will be sent to you once the provider confirms your request."
+msgstr "担当者があなたのリクエストを承認すると、支払いの詳細が送信されます。"
+
+msgid ""
+"Payment method updated. Follow the instructions below to complete your "
+"payment."
+msgstr "支払い方法を更新しました。以下の案内に従ってお支払いを完了してください。"
+
+msgid "Payment received on %s. Thank you!"
+msgstr "%sにお支払いを受け取りました。ありがとうございます。"
+
+msgid "Provider activated."
+msgstr "担当者を有効にしました。"
+
+msgid "Provider archived."
+msgstr "担当者をアーカイブしました。"
+
+msgid "Provider deactivated."
+msgstr "担当者を無効にしました。"
+
+msgid "Provider link (optional)"
+msgstr "担当者のリンク（任意）"
+
+msgid "Provider name"
+msgstr "担当者名"
+
+msgid "Provider restored. It is inactive until you set it to active."
+msgstr "担当者を復元しました。有効に設定するまで無効の状態です。"
+
+msgid "Remove this photo?"
+msgstr "この写真を削除しますか？"
+
+msgid "Reservation #%1$d for %2$s on %3$s at %4$s."
+msgstr "予約 #%1$d：%2$s、%3$s %4$s。"
+
+msgid "Restore"
+msgstr "復元"
+
+msgid "Restore provider"
+msgstr "担当者を復元"
+
+msgid "Restore this provider?"
+msgstr "この担当者を復元しますか？"
+
+msgid "Search providers"
+msgstr "担当者を検索"
+
+msgid "Set active"
+msgstr "有効にする"
+
+msgid "Set inactive"
+msgstr "無効にする"
+
+msgid "Shown as a clickable link in the provider card on hover."
+msgstr "ホバー時に担当者カードにクリック可能なリンクとして表示されます。"
+
+msgid ""
+"Shown to the customer after choosing a bank transfer. Leave all texts empty "
+"to generate the instructions from the account. Placeholders: {holder} {iban}"
+" {account_number} {bic} {amount} {currency} {reference}."
+msgstr ""
+"銀行振込を選択した後、お客様に表示されます。すべて空欄にすると、口座から案内が自動生成されます。プレースホルダー：{holder} {iban} "
+"{account_number} {bic} {amount} {currency} {reference}。"
+
+msgid ""
+"Thank you! We are waiting for the payment confirmation; reload this page in "
+"a moment."
+msgstr "ありがとうございます。支払いの確認をお待ちしています。しばらくしてからこのページを再読み込みしてください。"
+
+msgid ""
+"The IBAN %s has an invalid check digit. No QR code will be shown for it."
+msgstr "IBAN %s のチェックディジットが無効です。このIBANにはQRコードは表示されません。"
+
+msgid "There are no free times this month."
+msgstr "今月は空き時間がありません。"
+
+msgid "This reservation page link is invalid."
+msgstr "この予約ページのリンクは無効です。"
+
+msgid "Use this payment method"
+msgstr "この支払い方法を使う"
+
+msgid "Waiting for payment"
+msgstr "支払い待ち"
+
+msgid "Waiting for the provider to confirm"
+msgstr "担当者の承認待ち"
+
+msgid "We could not start the payment. Please try again or contact us."
+msgstr "支払いを開始できませんでした。もう一度お試しいただくか、お問い合わせください。"
+
+msgid ""
+"We will email you a link to confirm the reservation if one of the selected "
+"times becomes free. You can select more taken times in the calendar above."
+msgstr ""
+"選択した時間のいずれかが空いた場合、予約を確認するためのリンクをメールでお送りします。上のカレンダーで、埋まっている時間をさらに選択できます。"
+
+msgid "Your note"
+msgstr "あなたのメモ"
+
+msgid "Your reservation #%d"
+msgstr "あなたの予約 #%d"
+
+msgid "Your reservation page"
+msgstr "あなたの予約ページ"
+
+msgid "Your reservation page (details, payment, receipt): %s"
+msgstr "あなたの予約ページ（詳細、支払い、領収書）：%s"
+
+msgid "Cancel day"
+msgstr "日をキャンセル"
+
+msgid "Cancel reservations"
+msgstr "予約をキャンセル"
+
+msgid ""
+"Cancels all open reservations of this provider for the chosen day or range "
+"of days (e.g. when the provider is ill). Paid reservations are cancelled "
+"too; refunds are not made automatically."
+msgstr ""
+"選択した日または期間について、このスタッフの未完了の予約をすべてキャンセルします（例：体調不良の場合）。支払い済みの予約もキャンセルされ、返金は自動では行われません。"
+
+msgid "Choose a valid date range (at most 90 days)."
+msgstr "有効な日付範囲を選択してください（最大90日）。"
+
+msgid "Explanation for the customers (optional)"
+msgstr "お客様への説明（任意）"
+
+msgid "Please book a new time. We apologise for the inconvenience."
+msgstr "新しいお時間をご予約ください。ご迷惑をおかけして申し訳ございません。"
+
+msgid "Really cancel all open reservations in this period?"
+msgstr "この期間の未完了の予約をすべてキャンセルしてもよろしいですか？"
+
+msgid "Reservations cancelled: %d."
+msgstr "キャンセルした予約：%d件。"
+
+msgid ""
+"We are sorry, your reservation #%1$d (%2$s, %3$s) has been cancelled by the "
+"provider."
+msgstr "申し訳ありません。ご予約 #%1$d（%2$s、%3$s）は提供者によりキャンセルされました。"
+
+msgid ""
+"The calendar is closed for this period, so nothing can be booked and the "
+"waiting list sends nothing. You can reopen it below, under Closed days."
+msgstr "この期間はカレンダーが閉鎖されるため、予約はできず、キャンセル待ちの通知も送信されません。下の「休業日」から再開できます。"
+
+msgid "Closed days"
+msgstr "休業日"
+
+msgid "Reopen"
+msgstr "再開する"
+
+msgid "The calendar was reopened."
+msgstr "カレンダーを再開しました。"
+
+msgid ""
+"Ask the customers to confirm their cancelled reservation (the time is held "
+"for them)"
+msgstr "キャンセルした予約の確認をお客様に依頼する（時間枠は確保されます）"
+
+msgid "Awaiting customer confirmation"
+msgstr "お客様の確認待ち"
+
+msgid "Confirmation requests sent: %d."
+msgstr "送信した確認依頼：%d件。"
+
+msgid ""
+"Good news: the time of your cancelled reservation #%1$d (%2$s, %3$s) is "
+"available again and we are holding it for you."
+msgstr "朗報です。キャンセルされたご予約 #%1$d（%2$s、%3$s）の時間が再び利用可能になり、お客様のために確保しています。"
+
+msgid "Hours to confirm"
+msgstr "確認までの時間（時間）"
+
+msgid ""
+"If you do not confirm, the reservation stays cancelled and the time is "
+"released to other people."
+msgstr "確認いただけない場合、予約はキャンセルのままとなり、時間は他の方に開放されます。"
+
+msgid "If you still want it, please confirm by %s:"
+msgstr "引き続きご希望の場合は、%sまでに確認してください："
+
+msgid "Reservation #%d: please confirm your time"
+msgstr "ご予約 #%d：時間のご確認をお願いします"
+
+msgid "Reservation cancelled"
+msgstr "予約をキャンセルしました"
+
+msgid "Reservation restored"
+msgstr "予約が復元されました"
+
+msgid "The reservation stays cancelled. Thank you for letting us know."
+msgstr "予約はキャンセルのままです。お知らせありがとうございました。"
+
+msgid ""
+"The time for confirming has passed, so the reservation stays cancelled. "
+"Please book a new time."
+msgstr "確認期限が過ぎたため、予約はキャンセルのままです。新しい時間をご予約ください。"
+
+msgid "Waiting for your confirmation"
+msgstr "お客様の確認待ち"
+
+msgid "We are holding this time for you until %s. Do you still want it?"
+msgstr "この時間を%sまで確保しています。引き続きご希望ですか？"
+
+msgid "Yes, keep my reservation"
+msgstr "はい、予約を維持する"
+
+msgid "Your reservation is confirmed again."
+msgstr "ご予約は再び確定しました。"
+
+msgid "Your reservation is confirmed again. See you then!"
+msgstr "ご予約は再び確定しました。お待ちしております！"
+
+msgid "Reopen day"
+msgstr "日を再開"
+
+msgid "Email (optional)"
+msgstr "メールアドレス（任意）"
+
+msgid "Enter a valid email address."
+msgstr "有効なメールアドレスを入力してください。"
+
+msgid "Find a customer (name, email or phone)"
+msgstr "顧客を検索（名前、メールまたは電話）"
+
+msgid "No customer found"
+msgstr "顧客が見つかりません"
+
+msgid "Remove the selected customer"
+msgstr "選択した顧客を外す"
+
+msgid ""
+"%1$s is running about %2$d minutes late today. Times right now are blocked; "
+"a visit today may start later than booked."
+msgstr "%1$s は本日、約%2$d分遅れています。直近の時間帯は予約できません。本日のご来店は予約時刻より遅れて始まる場合があります。"
+
+msgid ""
+"%1$s is running about %2$d minutes late. Your appointment at %3$s will "
+"probably start around %4$s."
+msgstr "%1$s は約%2$d分遅れています。%3$s のご予約は%4$s頃に始まる見込みです。"
+
+msgid "%s is on time today."
+msgstr "%s は本日予定どおりです。"
+
+msgid "Booked time"
+msgstr "予約時間"
+
+msgid "Expected start"
+msgstr "開始予定"
+
+msgid "Choose a valid date and time."
+msgstr "有効な日付と時刻を選択してください。"
+
+msgid "The reservation is paid and the new service has a different price. Cancel it and book again."
+msgstr "この予約は支払い済みで、新しいサービスは料金が異なります。キャンセルして、もう一度予約してください。"

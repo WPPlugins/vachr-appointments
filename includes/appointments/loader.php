@@ -21,13 +21,17 @@ require_once __DIR__ . '/settings.php';
 require_once __DIR__ . '/email-payment-import.php';
 require_once __DIR__ . '/data.php';
 require_once __DIR__ . '/engine.php';
+require_once __DIR__ . '/delay.php';
 require_once __DIR__ . '/booking.php';
 require_once __DIR__ . '/cancellation.php';
 require_once __DIR__ . '/portal.php';
 require_once __DIR__ . '/waitlist.php';
 require_once __DIR__ . '/frontend.php';
 require_once __DIR__ . '/staff.php';
+require_once __DIR__ . '/desk.php';
+require_once __DIR__ . '/waiting-room.php';
 require_once __DIR__ . '/block.php';
+require_once __DIR__ . '/elementor.php';
 require_once __DIR__ . '/page-wizard.php';
 require_once __DIR__ . '/admin.php';
 

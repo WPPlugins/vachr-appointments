@@ -136,6 +136,7 @@ class Vachr_Appointment_Portal {
 			'awaiting_provider' => __('Waiting for the provider to confirm', 'vachr-appointments'),
 			'pending' => __('Waiting for payment', 'vachr-appointments'),
 			'confirmed' => __('Confirmed', 'vachr-appointments'),
+			'restore_pending' => __('Waiting for your confirmation', 'vachr-appointments'),
 			'cancelled' => __('Cancelled', 'vachr-appointments'),
 		];
 		$status_class = $status === 'confirmed' ? 'ok' : ($status === 'cancelled' ? 'bad' : 'warn');
@@ -157,6 +158,14 @@ class Vachr_Appointment_Portal {
 			$fee = (float) $b['cancel_fee'];
 			$outcome = Vachr_Appointment_Cancellation::outcome_text($b, ['fee' => $fee, 'fee_percent' => $total_price > 0 ? round($fee / $total_price * 100, 2) : 0, 'refund' => round($total_price - $fee, 2)]);
 			echo '<p class="notice ok" role="status">' . esc_html(trim(__('This reservation has been cancelled.', 'vachr-appointments') . ' ' . $outcome)) . '</p>';
+		}
+
+		$late = Vachr_Appointment_Delay::late_for($provider, $b);
+		if ($late > 0) {
+			$start = Vachr_Appointment_Util::to_minutes($b['start_time']);
+			$new = ($start + $late) % 1440;
+			/* translators: 1: provider name, 2: delay in minutes, 3: original start time, 4: expected start time */
+			echo '<p class="notice warn" role="status">' . esc_html(sprintf(__('%1$s is running about %2$d minutes late. Your appointment at %3$s will probably start around %4$s.', 'vachr-appointments'), $provider_name, $late, substr($b['start_time'], 0, 5), sprintf('%02d:%02d', intdiv($new, 60), $new % 60))) . '</p>';
 		}
 
 		echo '<section><h2>' . esc_html__('Appointment', 'vachr-appointments') . '</h2><dl>';

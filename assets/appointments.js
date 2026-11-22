@@ -213,6 +213,12 @@
 		function renderCalendar() {
 			calBox.innerHTML = '';
 			calBox.appendChild(el('h4', '', T.pickDay));
+			Object.keys(state.delays || {}).forEach(function (id) {
+				var person = cfg.providers[id];
+				var note = el('p', 'vachr-appointment-delay', T.delayNotice.replace('%1$s', person ? person.name : '').replace('%2$d', state.delays[id]));
+				note.setAttribute('role', 'status');
+				calBox.appendChild(note);
+			});
 			var head = el('div', 'vachr-appointment-cal-head');
 			var prev = el('button', 'vachr-appointment-nav', '‹');
 			prev.type = 'button';
@@ -270,6 +276,7 @@
 		function loadMonth() {
 			var m = state.month.getFullYear() + '-' + String(state.month.getMonth() + 1).padStart(2, '0');
 			state.days = {};
+			state.delays = {};
 			state.daysLoaded = false;
 			renderWait();
 			renderCalendar();
@@ -278,6 +285,7 @@
 				// Ignore an answer for a service or month the visitor already left.
 				if (!state.service || requested !== state.service.id + ':' + state.provider + ':' + state.month.getFullYear() + '-' + String(state.month.getMonth() + 1).padStart(2, '0')) return;
 				state.days = (res.ok && res.body.days) || {};
+				state.delays = (res.ok && res.body.delays) || {};
 				state.daysLoaded = res.ok;
 				renderCalendar();
 				renderWait();
@@ -463,7 +471,7 @@
 
 		function renderWait() {
 			waitBox.innerHTML = '';
-			if (cfg.staff || !state.service || state.service.waitlist !== true || state.provider === null) return;
+			if (!state.service || state.service.waitlist !== true || state.provider === null) return;
 			var w = state.waitlist;
 			// The waiting list stays hidden until the visitor picks a taken time
 			// or the shown month has no free day at all.
@@ -580,13 +588,6 @@
 				if (tm.price > 0) row(T.total, money(tm.price, tm.currency), 'is-total');
 			}
 			form.appendChild(summary);
-			if (cfg.staff && !wl) {
-				buildStaffForm(form, tm);
-				formBox.appendChild(form);
-				formBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-				return;
-			}
-
 			function input(name, label, type, extra) {
 				var wrap = el('label', 'vachr-appointment-field');
 				wrap.appendChild(el('span', '', label));
@@ -832,136 +833,6 @@
 
 			formBox.appendChild(form);
 			formBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-		}
-
-		// Reservation made by staff for a caller: an existing customer found by search, or just a typed name.
-		function buildStaffForm(form, tm) {
-			var S = cfg.staff;
-			var headers = { 'Content-Type': 'application/json', 'X-WP-Nonce': cfg.restNonce };
-
-			var picker = el('label', 'vachr-appointment-field');
-			picker.appendChild(el('span', '', S.customer));
-			var select = el('select');
-			picker.appendChild(select);
-			form.appendChild(picker);
-
-			var manual = el('fieldset', 'vachr-appointment-staff-manual');
-			manual.appendChild(el('legend', '', S.orName));
-			var fields = {};
-			function field(name, label, type, extra) {
-				var wrap = el('label', 'vachr-appointment-field');
-				wrap.appendChild(el('span', '', label));
-				var control = el(type === 'textarea' ? 'textarea' : 'input');
-				if (type !== 'textarea') control.type = type;
-				control.name = name;
-				if (extra) Object.keys(extra).forEach(function (k) { control.setAttribute(k, extra[k]); });
-				wrap.appendChild(control);
-				fields[name] = control;
-				return wrap;
-			}
-			manual.append(
-				field('first_name', T.firstName, 'text', { maxlength: '190', autocomplete: 'off' }),
-				field('last_name', T.lastName, 'text', { maxlength: '190', autocomplete: 'off' }),
-				field('email', T.email, 'email', { maxlength: '190', autocomplete: 'off' }),
-				field('phone', T.phone, 'tel', { maxlength: '64', autocomplete: 'off' })
-			);
-			form.appendChild(manual);
-
-			function toggleManual(hasCustomer) {
-				manual.disabled = hasCustomer;
-				manual.classList.toggle('is-disabled', hasCustomer);
-			}
-			if (typeof window.TomSelect === 'function') {
-				new window.TomSelect(select, {
-					valueField: 'id', labelField: 'label', searchField: [], maxItems: 1, create: false, closeAfterSelect: true,
-					plugins: ['dropdown_input', 'clear_button'], dropdownClass: 'ts-dropdown vachr-appointment-dropdown',
-					score: function () { return function () { return 1; }; },
-					shouldLoad: function (query) { return query.length >= 2; },
-					load: function (query, callback) {
-						var self = this;
-						api('staff/customers?q=' + encodeURIComponent(query), { headers: headers }).then(function (res) {
-							self.clearOptions(function (value) { return value === self.getValue(); });
-							callback((res.ok && res.body.customers) || []);
-						}).catch(function () { callback(); });
-					},
-					render: { no_results: function () { return '<div class="no-results"></div>'; } },
-					onInitialize: function () { if (this.control_input) this.control_input.placeholder = S.search; },
-					onChange: function (value) { toggleManual(!!value); }
-				});
-			} else {
-				select.addEventListener('change', function () { toggleManual(!!select.value); });
-			}
-
-			form.appendChild(field('note', T.note, 'textarea', { maxlength: '2000', rows: '3' }));
-
-			var methodInputs = [];
-			var methods = paymentMethods(tm);
-			if (tm.price > 0 && methods.length) {
-				var pay = el('fieldset', 'vachr-appointment-pay');
-				pay.appendChild(el('legend', '', T.payment));
-				methods.forEach(function (m, i) {
-					var l = el('label', 'vachr-appointment-pay-option');
-					var r = el('input');
-					r.type = 'radio'; r.name = 'payment_method'; r.value = m; r.checked = i === 0;
-					l.appendChild(r);
-					l.appendChild(el('span', '', ' ' + (T.methods[m] || m)));
-					pay.appendChild(l);
-					methodInputs.push(r);
-				});
-				form.appendChild(pay);
-			}
-
-			var notifyLabel = el('label', 'vachr-appointment-consent');
-			var notifyBox = el('input');
-			notifyBox.type = 'checkbox'; notifyBox.checked = true;
-			notifyLabel.append(notifyBox, el('span', '', ' ' + S.notify));
-			form.appendChild(notifyLabel);
-
-			var msg = el('p', 'vachr-appointment-msg');
-			msg.setAttribute('role', 'alert');
-			form.appendChild(msg);
-			var submit = el('button', 'vachr-appointment-submit', T.submit);
-			submit.type = 'submit';
-			form.appendChild(submit);
-
-			form.addEventListener('submit', function (e) {
-				e.preventDefault();
-				msg.textContent = '';
-				var customerId = Number(select.value) || 0;
-				if (!customerId && !fields.first_name.value.trim()) { msg.textContent = S.nameRequired; fields.first_name.focus(); return; }
-				submit.disabled = true;
-				api('staff/book', {
-					method: 'POST',
-					headers: headers,
-					body: JSON.stringify({
-						service_id: state.service.id, provider_id: tm.provider_id, language: cfg.language, currency: tm.currency,
-						date: state.date, start: tm.start, customer_id: customerId,
-						first_name: fields.first_name.value, last_name: fields.last_name.value, email: fields.email.value, phone: fields.phone.value,
-						note: fields.note.value, notify: notifyBox.checked ? 1 : 0,
-						payment_method: (methodInputs.filter(function (r) { return r.checked; })[0] || {}).value || ''
-					})
-				}).then(function (res) {
-					if (res.ok) { showStaffBooked(res.body); return; }
-					msg.textContent = res.body.error === 'name_required' ? S.nameRequired : (T.errors[res.body.error] || T.errors.generic);
-					submit.disabled = false;
-					if (res.body.error === 'slot_taken') pickDay(state.date);
-				}).catch(function () {
-					msg.textContent = T.errors.generic;
-					submit.disabled = false;
-				});
-			});
-		}
-
-		function showStaffBooked(body) {
-			app.innerHTML = '';
-			var ok = el('div', 'vachr-appointment-success');
-			ok.setAttribute('role', 'status');
-			ok.appendChild(el('p', '', cfg.staff.booked + ' #' + body.booking_id));
-			var again = el('button', 'vachr-appointment-submit', cfg.staff.another);
-			again.type = 'button';
-			again.addEventListener('click', function () { app.innerHTML = ''; init(root); });
-			ok.appendChild(again);
-			app.appendChild(ok);
 		}
 
 		function showWaitlistJoined() {

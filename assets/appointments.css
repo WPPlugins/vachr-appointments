@@ -48,6 +48,7 @@
 .vachr-appointment-choice small { opacity: .8; }
 .vachr-appointment-person { display: flex; align-items: center; gap: 8px; }
 .vachr-appointment-person img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.vachr-appointment-delay { margin: 0 0 10px; padding: 10px 14px; border-left: 4px solid #b45309; border-radius: 6px; background: #fffbeb; color: #78350f; }
 .vachr-appointment-cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; text-transform: capitalize; }
 .vachr-appointment-nav { border: var(--vap-bw, 1px) solid var(--vap-border, #c3c4c7); background: var(--vap-surface, #fff); border-radius: var(--vap-radius, 6px); width: 36px; height: 36px; cursor: pointer; font-size: 20px; line-height: 1; }
 .vachr-appointment-nav:disabled { opacity: .4; cursor: default; }
@@ -94,8 +95,6 @@
 .vachr-appointment-bank { margin-bottom: 8px; }
 
 /* Staff booking widget */
-.vachr-appointment-staff-manual { border: var(--vap-bw, 1px) solid var(--vap-border, #c3c4c7); border-radius: var(--vap-radius, 6px); padding: 8px 12px; margin: 0; }
-.vachr-appointment-staff-manual.is-disabled { opacity: .5; }
 
 /* Admin wizard */
 .vachr-appointment-days { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }

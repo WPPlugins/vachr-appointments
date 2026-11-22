@@ -1730,8 +1730,12 @@ msgstr ""
 
 #. Machine translation; review by a native speaker.
 #: includes/appointments/frontend.php:42
-msgid "This overtime appointment has a surcharge of %s and needs provider approval before confirmation."
-msgstr "Za tento termín mimo pracovného času sa účtuje príplatok %s a poskytovateľ ho musí pred potvrdením schváliť."
+msgid ""
+"This overtime appointment has a surcharge of %s and needs provider approval "
+"before confirmation."
+msgstr ""
+"Za tento termín mimo pracovného času sa účtuje príplatok %s a poskytovateľ "
+"ho musí pred potvrdením schváliť."
 
 #: includes/appointments/admin.php:64
 msgid "This time is unavailable."
@@ -2166,8 +2170,12 @@ msgstr "Vyberte krajinu"
 
 #. Machine translation; review by a native speaker.
 #: includes/appointments/frontend.php:77
-msgid "This time is booked. Select it to join the waiting list. If it becomes available, we will email you a link to confirm the reservation."
-msgstr "Tento termín je obsadený. Kliknutím sa zaradíte na čakaciu listinu. Ak sa uvoľní, pošleme vám odkaz na potvrdenie rezervácie."
+msgid ""
+"This time is booked. Select it to join the waiting list. If it becomes "
+"available, we will email you a link to confirm the reservation."
+msgstr ""
+"Tento termín je obsadený. Kliknutím sa zaradíte na čakaciu listinu. Ak sa "
+"uvoľní, pošleme vám odkaz na potvrdenie rezervácie."
 
 #. Machine translation; review by a native speaker.
 #: includes/appointments/frontend.php:78
@@ -2602,6 +2610,7 @@ msgstr "Krajina je požadovaná"
 #: assets/appointments-block.js:126
 msgid "Language is required"
 msgstr "Jazyk je požadovaný"
+
 #. Machine translation; review by a native speaker.
 #: includes/appointments/admin.php:789
 msgid "Paid overtime booking mode"
@@ -2624,8 +2633,12 @@ msgstr "Účtovať neobsadený nadčas pred termínom"
 
 #. Machine translation; review by a native speaker.
 #: includes/appointments/admin.php:793
-msgid "In the unfilled-time mode, add the surcharge for each unfilled 30-minute overtime block before the appointment."
-msgstr "V režime neobsadeného času sa pred termín pripočíta príplatok za každý začatý 30-minútový neobsadený nadčasový úsek."
+msgid ""
+"In the unfilled-time mode, add the surcharge for each unfilled 30-minute "
+"overtime block before the appointment."
+msgstr ""
+"V režime neobsadeného času sa pred termín pripočíta príplatok za každý "
+"začatý 30-minútový neobsadený nadčasový úsek."
 
 #. Machine translation; review by a native speaker.
 #: includes/appointments/admin.php:794
@@ -2635,7 +2648,9 @@ msgstr "Maximálna prestávka medzi platenými nadčasmi (minúty)"
 #. Machine translation; review by a native speaker.
 #: includes/appointments/admin.php:794
 msgid "Used by the earliest-time mode. Default: 30 minutes."
-msgstr "Používa sa pri obsadzovaní od najskoršieho času. Predvolená hodnota: 30 minút."
+msgstr ""
+"Používa sa pri obsadzovaní od najskoršieho času. Predvolená hodnota: 30 "
+"minút."
 
 #: includes/appointments/payments
 msgid "Default bank parser"
@@ -2662,16 +2677,28 @@ msgid "Reference templates"
 msgstr "Šablóny referencie"
 
 #: includes/appointments/payments
-msgid "One pattern per line with delimiters. Capture the values as (?<reference>...), (?<amount>...) and (?<currency>...). Amounts such as 1 234,50 and 1,234.50 and symbols such as €89.00 are recognised automatically."
-msgstr "Jeden vzor na riadok vrátane oddeľovačov. Hodnoty zachyťte ako (?<reference>...), (?<amount>...) a (?<currency>...). Sumy ako 1 234,50 a 1,234.50 aj symboly ako €89.00 sa rozpoznajú automaticky."
+msgid ""
+"One pattern per line with delimiters. Capture the values as "
+"(?<reference>...), (?<amount>...) and (?<currency>...). Amounts such as 1 "
+"234,50 and 1,234.50 and symbols such as €89.00 are recognised automatically."
+msgstr ""
+"Jeden vzor na riadok vrátane oddeľovačov. Hodnoty zachyťte ako "
+"(?<reference>...), (?<amount>...) a (?<currency>...). Sumy ako 1 234,50 a "
+"1,234.50 aj symboly ako €89.00 sa rozpoznajú automaticky."
 
 #: includes/appointments/payments
 msgid "Bank parser profiles"
 msgstr "Profily parsera bánk"
 
 #: includes/appointments/payments
-msgid "Create one profile per bank. The sender address selects the profile, which has its own reference, amount and currency patterns. Automatic imports need at least one profile with an allowed sender."
-msgstr "Vytvorte jeden profil pre každú banku. Profil sa vyberie podľa adresy odosielateľa a má vlastné vzory pre referenciu, sumu a menu. Automatický import vyžaduje aspoň jeden profil s povoleným odosielateľom."
+msgid ""
+"Create one profile per bank. The sender address selects the profile, which "
+"has its own reference, amount and currency patterns. Automatic imports need "
+"at least one profile with an allowed sender."
+msgstr ""
+"Vytvorte jeden profil pre každú banku. Profil sa vyberie podľa adresy "
+"odosielateľa a má vlastné vzory pre referenciu, sumu a menu. Automatický "
+"import vyžaduje aspoň jeden profil s povoleným odosielateľom."
 
 #: includes/appointments/payments
 msgid "Add bank profile"
@@ -2682,19 +2709,26 @@ msgid "Bank profile"
 msgstr "Profil banky"
 
 #: includes/appointments/payments
-msgid "Add a bank profile with an allowed sender address or domain before importing payments."
-msgstr "Pred importom platieb pridajte profil banky s povolenou adresou alebo doménou odosielateľa."
+msgid ""
+"Add a bank profile with an allowed sender address or domain before importing"
+" payments."
+msgstr ""
+"Pred importom platieb pridajte profil banky s povolenou adresou alebo "
+"doménou odosielateľa."
 
 #: includes/appointments/payments
 msgid "Sender matches more than one bank profile."
 msgstr "Odosielateľ zodpovedá viacerým profilom banky."
 
 #: includes/appointments/payments
-msgid "Payment amount or currency is missing or does not exactly match the appointment."
+msgid ""
+"Payment amount or currency is missing or does not exactly match the "
+"appointment."
 msgstr "Suma alebo mena platby chýba alebo presne nezodpovedá termínu."
 
 #: includes/appointments/payments
-msgid "The IBAN %s has an invalid check digit. No QR code will be shown for it."
+msgid ""
+"The IBAN %s has an invalid check digit. No QR code will be shown for it."
 msgstr "IBAN %s má neplatnú kontrolnú číslicu. Pre neho sa nezobrazí QR kód."
 
 #: includes/appointments/payments
@@ -2734,8 +2768,14 @@ msgid "Bank transfer instructions by language"
 msgstr "Pokyny k bankovému prevodu podľa jazyka"
 
 #: includes/appointments/payments
-msgid "Shown to the customer after choosing a bank transfer. Leave all texts empty to generate the instructions from the account. Placeholders: {holder} {iban} {account_number} {bic} {amount} {currency} {reference}."
-msgstr "Zobrazí sa zákazníkovi po výbere bankového prevodu. Ak všetky polia nechajte prázdne, pokyny sa vygenerujú z účtu. Zástupné znaky: {holder} {iban} {account_number} {bic} {amount} {currency} {reference}."
+msgid ""
+"Shown to the customer after choosing a bank transfer. Leave all texts empty "
+"to generate the instructions from the account. Placeholders: {holder} {iban}"
+" {account_number} {bic} {amount} {currency} {reference}."
+msgstr ""
+"Zobrazí sa zákazníkovi po výbere bankového prevodu. Ak všetky polia nechajte"
+" prázdne, pokyny sa vygenerujú z účtu. Zástupné znaky: {holder} {iban} "
+"{account_number} {bic} {amount} {currency} {reference}."
 
 #: includes/appointments/payments
 msgid "Default text (languages without their own text)"
@@ -2746,8 +2786,19 @@ msgid "Bank accounts"
 msgstr "Bankový účet"
 
 #: includes/appointments/payments
-msgid "Add one account per currency. An account without a currency is used for every currency that has no account of its own. The QR code format follows the country of the IBAN and the currency: CZ (Czech QR payment), SK + EUR (PAY by square), CH/LI + CHF or EUR (Swiss QR-bill) and other SEPA countries + EUR (EPC QR). The Swiss QR-bill also needs the supplier address on the Invoicing tab."
-msgstr "Pridajte jeden účet pre každú menu. Účet bez meny sa použije pre každú menu, ktorá nemá vlastný účet. Formát QR kódu sa riadi krajinou IBANu a menou: CZ (české QR platby), SK + EUR (PAY by square), CH/LI + CHF alebo EUR (Swiss QR-bill) a ostatné krajiny SEPA + EUR (EPC QR). Swiss QR-bill navyše vyžaduje adresu dodávateľa na karte Fakturácia."
+msgid ""
+"Add one account per currency. An account without a currency is used for "
+"every currency that has no account of its own. The QR code format follows "
+"the country of the IBAN and the currency: CZ (Czech QR payment), SK + EUR "
+"(PAY by square), CH/LI + CHF or EUR (Swiss QR-bill) and other SEPA countries"
+" + EUR (EPC QR). The Swiss QR-bill also needs the supplier address on the "
+"Invoicing tab."
+msgstr ""
+"Pridajte jeden účet pre každú menu. Účet bez meny sa použije pre každú menu,"
+" ktorá nemá vlastný účet. Formát QR kódu sa riadi krajinou IBANu a menou: CZ"
+" (české QR platby), SK + EUR (PAY by square), CH/LI + CHF alebo EUR (Swiss "
+"QR-bill) a ostatné krajiny SEPA + EUR (EPC QR). Swiss QR-bill navyše "
+"vyžaduje adresu dodávateľa na karte Fakturácia."
 
 #: includes/appointments/payments
 msgid "Add bank account"
@@ -2762,8 +2813,12 @@ msgid "Thank you for your reservation request."
 msgstr "Ďakujeme za vašu žiadosť o rezerváciu."
 
 #: includes/appointments/booking.php
-msgid "Your reservation is waiting for the provider to confirm or decline it. We will email you as soon as they decide."
-msgstr "Vaša rezervácia čaká na potvrdenie alebo zamietnutie poskytovateľom. Hneď ako sa rozhodne, pošleme vám e-mail."
+msgid ""
+"Your reservation is waiting for the provider to confirm or decline it. We "
+"will email you as soon as they decide."
+msgstr ""
+"Vaša rezervácia čaká na potvrdenie alebo zamietnutie poskytovateľom. Hneď "
+"ako sa rozhodne, pošleme vám e-mail."
 
 #: includes/appointments/booking.php
 msgid "Follow the status on your reservation page: %s"
@@ -2817,8 +2872,12 @@ msgstr "Vaše údaje"
 msgid "Book appointment"
 msgstr "Rezervovať termín"
 
-msgid "Pick a ready-made look or set the colors yourself. The preview updates immediately; nothing is published until you save."
-msgstr "Vyberte hotový vzhľad alebo si nastavte farby sami. Náhľad sa mení okamžite; nič sa nezverejní, kým nastavenia neuložíte."
+msgid ""
+"Pick a ready-made look or set the colors yourself. The preview updates "
+"immediately; nothing is published until you save."
+msgstr ""
+"Vyberte hotový vzhľad alebo si nastavte farby sami. Náhľad sa mení okamžite;"
+" nič sa nezverejní, kým nastavenia neuložíte."
 
 msgid "Calendar day"
 msgstr "Deň v kalendári"
@@ -2904,8 +2963,12 @@ msgstr "Zrušené najmenej (hodín pred začiatkom)"
 msgid "Cancelled by the customer"
 msgstr "Zrušené zákazníkom"
 
-msgid "Cancelling frees the time. Refunds and fees are not moved automatically: you get an email with the amount to refund or to collect."
-msgstr "Zrušenie uvoľní termín. Vrátenia platieb a poplatky sa nevykonávajú automaticky: pošleme vám e-mail so sumou na vrátenie alebo vybratie."
+msgid ""
+"Cancelling frees the time. Refunds and fees are not moved automatically: you"
+" get an email with the amount to refund or to collect."
+msgstr ""
+"Zrušenie uvoľní termín. Vrátenia platieb a poplatky sa nevykonávajú "
+"automaticky: pošleme vám e-mail so sumou na vrátenie alebo vybratie."
 
 msgid "Customer cancellation"
 msgstr "Zrušenie rezervácie zákazníkom"
@@ -2922,14 +2985,21 @@ msgstr "Poplatok na vybratie od zákazníka: %s"
 msgid "If you cancel now:"
 msgstr "Ak zrušíte teraz:"
 
-msgid "It is no longer possible to cancel this reservation online. Please contact us."
-msgstr "Túto rezerváciu už nie je možné zrušiť online. Kontaktujte nás, prosím."
+msgid ""
+"It is no longer possible to cancel this reservation online. Please contact "
+"us."
+msgstr ""
+"Túto rezerváciu už nie je možné zrušiť online. Kontaktujte nás, prosím."
 
 msgid "Later"
 msgstr "Neskôr"
 
-msgid "Lets customers cancel a reservation themselves from their reservation page. The longer before the appointment they cancel, the lower the fee can be."
-msgstr "Umožní zákazníkom zrušiť rezerváciu sami na stránke ich rezervácie. Čím skôr pred termínom zrušia, tým nižší môže byť poplatok."
+msgid ""
+"Lets customers cancel a reservation themselves from their reservation page. "
+"The longer before the appointment they cancel, the lower the fee can be."
+msgstr ""
+"Umožní zákazníkom zrušiť rezerváciu sami na stránke ich rezervácie. Čím skôr"
+" pred termínom zrušia, tým nižší môže byť poplatok."
 
 msgid "No cancellation fee applies."
 msgstr "Neplatí žiadny storno poplatok."
@@ -2943,14 +3013,22 @@ msgstr "Vrátenie platby zákazníkovi: %s"
 msgid "Reservation #%d cancelled"
 msgstr "Rezervácia č. %d zrušená"
 
-msgid "Reservation %d was cancelled by the customer, but a payment arrived afterwards. Please refund it, less any cancellation fee."
-msgstr "Rezerváciu %d zrušil zákazník, ale potom prišla platba. Vráťte ju, prosím, po odpočítaní prípadného storno poplatku."
+msgid ""
+"Reservation %d was cancelled by the customer, but a payment arrived "
+"afterwards. Please refund it, less any cancellation fee."
+msgstr ""
+"Rezerváciu %d zrušil zákazník, ale potom prišla platba. Vráťte ju, prosím, "
+"po odpočítaní prípadného storno poplatku."
 
 msgid "Shorter notice"
 msgstr "Kratší predstih"
 
-msgid "Still allow cancelling with shorter notice than the lowest level, for a fee of"
-msgstr "Povoliť zrušenie aj s kratším predstihom, než je najnižšia úroveň, za poplatok"
+msgid ""
+"Still allow cancelling with shorter notice than the lowest level, for a fee "
+"of"
+msgstr ""
+"Povoliť zrušenie aj s kratším predstihom, než je najnižšia úroveň, za "
+"poplatok"
 
 msgid "The customer cancelled reservation #%1$d (%2$s, %3$s)."
 msgstr "Zákazník zrušil rezerváciu č. %1$d (%2$s, %3$s)."
@@ -2958,8 +3036,14 @@ msgstr "Zákazník zrušil rezerváciu č. %1$d (%2$s, %3$s)."
 msgid "The full amount paid will be refunded."
 msgstr "Celá zaplatená suma bude vrátená."
 
-msgid "The level with the longest notice that the customer still meets applies. For example: at least 48 hours before = 0 %, at least 24 hours before = 50 %. Fees are a share of the reservation total."
-msgstr "Platí úroveň s najdlhším predstihom, ktorý zákazník ešte spĺňa. Napríklad: najmenej 48 hodín vopred = 0 %, najmenej 24 hodín vopred = 50 %. Poplatky sú podielom z celkovej ceny rezervácie."
+msgid ""
+"The level with the longest notice that the customer still meets applies. For"
+" example: at least 48 hours before = 0 %, at least 24 hours before = 50 %. "
+"Fees are a share of the reservation total."
+msgstr ""
+"Platí úroveň s najdlhším predstihom, ktorý zákazník ešte spĺňa. Napríklad: "
+"najmenej 48 hodín vopred = 0 %, najmenej 24 hodín vopred = 50 %. Poplatky sú"
+" podielom z celkovej ceny rezervácie."
 
 msgid "The payment is not refunded."
 msgstr "Platba nebude vrátená."
@@ -2976,8 +3060,14 @@ msgstr "Táto rezervácia bola zrušená."
 msgid "We will contact you about paying the fee."
 msgstr "O zaplatení poplatku vás budeme kontaktovať."
 
-msgid "When this is off, customers cannot cancel online once the shortest notice has passed and have to contact you. Customers can never cancel after the appointment has started."
-msgstr "Keď je táto voľba vypnutá, zákazníci nemôžu po uplynutí najkratšieho predstihu zrušiť rezerváciu online a musia vás kontaktovať. Po začiatku termínu zrušiť rezerváciu nikdy nemožno."
+msgid ""
+"When this is off, customers cannot cancel online once the shortest notice "
+"has passed and have to contact you. Customers can never cancel after the "
+"appointment has started."
+msgstr ""
+"Keď je táto voľba vypnutá, zákazníci nemôžu po uplynutí najkratšieho "
+"predstihu zrušiť rezerváciu online a musia vás kontaktovať. Po začiatku "
+"termínu zrušiť rezerváciu nikdy nemožno."
 
 msgid "Yes, cancel the reservation"
 msgstr "Áno, zrušiť rezerváciu"
@@ -3005,17 +3095,545 @@ msgid "Own bank accounts"
 msgstr "Vlastné bankové účty"
 
 #: includes/appointments/admin
-msgid "Leave empty to use the bank accounts from Bookings -> Settings -> Payments. When this provider has an account of their own, bank transfers, QR codes and payment instructions use only the accounts listed here (one per currency; a row without a currency covers every other currency)."
-msgstr "Nechajte prázdne, ak sa majú použiť bankové účty z Rezervácie -> Nastavenia -> Platby. Ak má tento poskytovateľ vlastný účet, bankové prevody, QR kódy a platobné pokyny používajú iba tu uvedené účty (jeden na menu; riadok bez meny platí pre všetky ostatné meny)."
+msgid ""
+"Leave empty to use the bank accounts from Bookings -> Settings -> Payments. "
+"When this provider has an account of their own, bank transfers, QR codes and"
+" payment instructions use only the accounts listed here (one per currency; a"
+" row without a currency covers every other currency)."
+msgstr ""
+"Nechajte prázdne, ak sa majú použiť bankové účty z Rezervácie -> Nastavenia "
+"-> Platby. Ak má tento poskytovateľ vlastný účet, bankové prevody, QR kódy a"
+" platobné pokyny používajú iba tu uvedené účty (jeden na menu; riadok bez "
+"meny platí pre všetky ostatné meny)."
 
 #: includes/appointments/admin
 msgid "Own card payments"
 msgstr "Vlastné platby kartou"
 
 #: includes/appointments/admin
-msgid "Leave empty to use the Stripe or Mollie keys from Bookings -> Settings -> Payments. With keys of their own, online payments for this provider go directly to their Stripe or Mollie account."
-msgstr "Nechajte prázdne, ak sa majú použiť kľúče Stripe alebo Mollie z Rezervácie -> Nastavenia -> Platby. S vlastnými kľúčmi idú online platby tohto poskytovateľa priamo na jeho účet Stripe alebo Mollie."
+msgid ""
+"Leave empty to use the Stripe or Mollie keys from Bookings -> Settings -> "
+"Payments. With keys of their own, online payments for this provider go "
+"directly to their Stripe or Mollie account."
+msgstr ""
+"Nechajte prázdne, ak sa majú použiť kľúče Stripe alebo Mollie z Rezervácie "
+"-> Nastavenia -> Platby. S vlastnými kľúčmi idú online platby tohto "
+"poskytovateľa priamo na jeho účet Stripe alebo Mollie."
 
 #: includes/appointments/admin
 msgid "Stripe webhook URL for this provider:"
 msgstr "Adresa webhooku Stripe pre tohto poskytovateľa:"
+
+msgid ""
+"Protect this page with a password (Visibility > Password protected) or log "
+"in as appointment staff to use the reception desk."
+msgstr ""
+"Chráňte túto stránku heslom (Viditeľnosť > Chránené heslom) alebo sa "
+"prihláste ako personál rezervácií, aby ste mohli používať recepciu."
+
+msgid "You are not allowed to use the reception desk."
+msgstr "Nemáte oprávnenie používať recepciu."
+
+msgid "Today"
+msgstr "Dnes"
+
+msgid "Previous week"
+msgstr "Predchádzajúci týždeň"
+
+msgid "Next week"
+msgstr "Nasledujúci týždeň"
+
+msgid "The calendar could not be loaded. Reload the page."
+msgstr "Kalendár sa nepodarilo načítať. Znova načítajte stránku."
+
+msgid "Free"
+msgstr "Voľné"
+
+msgid "Click a free time to book it. You do not have to enter a name."
+msgstr "Kliknutím na voľný čas ho rezervujete. Meno zadávať nemusíte."
+
+msgid "Quick reservation"
+msgstr "Rýchla rezervácia"
+
+msgid "Name (optional)"
+msgstr "Meno (nepovinné)"
+
+msgid "Phone (optional)"
+msgstr "Telefón (nepovinné)"
+
+msgid "Saving…"
+msgstr "Ukladanie…"
+
+msgid "Awaiting approval"
+msgstr "Čaká na schválenie"
+
+msgid "Walk-in"
+msgstr "Host bez objednania"
+
+msgid "This time was just taken. The calendar was refreshed."
+msgstr "Tento čas bol práve obsadený. Kalendár bol obnovený."
+
+msgid "Choose a payment method."
+msgstr "Vyberte spôsob platby."
+
+msgid "The service is not available."
+msgstr "Služba nie je dostupná."
+
+msgid "Appointment staff booking"
+msgstr "Rezervácia personálom"
+
+msgid "Appointment reception desk"
+msgstr "Recepcia rezervácií"
+
+msgid ""
+"Shown on the published page only to administrators and Appointment staff."
+msgstr ""
+"Na zverejnenej stránke sa zobrazí len administrátorom a personálu "
+"rezervácií."
+
+msgid ""
+"Set the page Visibility to Password protected so staff can use the desk "
+"without a login."
+msgstr ""
+"Nastavte stránke Viditeľnosť: Chránené heslom, aby personál mohol recepciu "
+"používať bez prihlásenia."
+
+msgid "Previous day"
+msgstr "Predchádzajúci deň"
+
+msgid "Next day"
+msgstr "Ďalší deň"
+
+msgid "View"
+msgstr "Zobrazenie"
+
+msgid "Week"
+msgstr "Týždeň"
+
+msgid "Month"
+msgstr "Mesiac"
+
+msgid "No working hours on this day."
+msgstr "V tento deň nie je pracovný čas."
+
+msgid "No reservations yet."
+msgstr "Zatiaľ žiadne rezervácie."
+
+msgid "Free times"
+msgstr "Voľné časy"
+
+msgid "Delete reservation"
+msgstr "Zmazať rezerváciu"
+
+msgid "Delete this unpaid reservation?"
+msgstr "Zmazať túto nezaplatenú rezerváciu?"
+
+msgid ""
+"Cancel this paid reservation? The payment is not refunded automatically."
+msgstr "Stornovať túto zaplatenú rezerváciu? Platba sa automaticky nevracia."
+
+msgid "reservations"
+msgstr "rezervácií"
+
+msgid "A paid reservation cannot be deleted. Cancel it instead."
+msgstr "Zaplatenú rezerváciu nemožno zmazať. Stornujte ju."
+
+msgid "Only a paid reservation can be cancelled. Delete it instead."
+msgstr "Stornovať možno len zaplatenú rezerváciu. Nezaplatenú zmažte."
+
+msgid "The reservation was not found."
+msgstr "Rezervácia nebola nájdená."
+
+msgid "Delay"
+msgstr "Meškanie"
+
+msgid "Provider delay"
+msgstr "Meškanie poskytovateľa"
+
+msgid "Delay %d min"
+msgstr "Meškanie %d min"
+
+msgid "Delay in minutes"
+msgstr "Meškanie v minútach"
+
+msgid ""
+"The next minutes of the calendar are blocked for new bookings. Following "
+"reservations that are really pushed back (until a free gap absorbs the "
+"delay) can be notified."
+msgstr ""
+"Nasledujúce minúty v kalendári sa zablokujú pre nové rezervácie. Nasledujúce"
+" rezervácie, ktoré sa skutočne posunú (kým meškanie nepohltí voľná medzera),"
+" môžete upozorniť."
+
+msgid "Notify the next"
+msgstr "Upozorniť nasledujúcich"
+
+msgid "Send an email to the customers"
+msgstr "Poslať zákazníkom e-mail"
+
+msgid "Set delay"
+msgstr "Nastaviť meškanie"
+
+msgid "Clear delay"
+msgstr "Zrušiť meškanie"
+
+msgid "Delay %d min set."
+msgstr "Meškanie %d min nastavené."
+
+msgid "Delay cleared."
+msgstr "Meškanie zrušené."
+
+msgid "Reservations pushed back: %d."
+msgstr "Posunutých rezervácií: %d."
+
+msgid "Emails sent: %d."
+msgstr "Odoslaných e-mailov: %d."
+
+msgid "Without an email: %d."
+msgstr "Bez e-mailu: %d."
+
+msgid "Delay: your appointment at %s"
+msgstr "Meškanie: vaša rezervácia o %s"
+
+msgid "%1$s is running about %2$d minutes late."
+msgstr "%1$s mešká približne %2$d minút."
+
+msgid ""
+"Your appointment (%1$s) at %2$s will probably start around %3$s. We "
+"apologise for the delay."
+msgstr ""
+"Vaša rezervácia (%1$s) o %2$s sa pravdepodobne začne okolo %3$s. "
+"Ospravedlňujeme sa za meškanie."
+
+msgid "Archive"
+msgstr "Archivovať"
+
+msgid "Archive provider"
+msgstr "Archivovať poskytovateľa"
+
+msgid "Archive this provider?"
+msgstr "Archivovať tohto poskytovateľa?"
+
+msgid "Archived"
+msgstr "Archivované"
+
+msgid "Break"
+msgstr "Prestávka"
+
+msgid "Break from"
+msgstr "Prestávka od"
+
+msgid "Break until"
+msgstr "Prestávka do"
+
+msgid "Choose a payment method"
+msgstr "Vyberte spôsob platby"
+
+msgid "Choose photo"
+msgstr "Vybrať fotografiu"
+
+msgid "Contact"
+msgstr "Kontakt"
+
+msgid "Continue to payment"
+msgstr "Pokračovať k platbe"
+
+msgid "Fields shown in the booking form of this service."
+msgstr "Polia zobrazené v rezervačnom formulári tejto služby."
+
+msgid "More actions"
+msgstr "Ďalšie akcie"
+
+msgid "No custom fields defined yet. Create them in the appointment settings."
+msgstr ""
+"Zatiaľ nie sú definované žiadne vlastné polia. Vytvorte ich v nastaveniach "
+"rezervácií."
+
+msgid ""
+"No payment method is available for this reservation. Please contact us."
+msgstr ""
+"Pre túto rezerváciu nie je k dispozícii žiadny spôsob platby. Kontaktujte "
+"nás."
+
+msgid "No providers found."
+msgstr "Nenašli sa žiadni poskytovatelia."
+
+msgid "Notify me when any time becomes free"
+msgstr "Upozorniť ma, keď sa uvoľní akýkoľvek čas"
+
+msgid "Pay another way"
+msgstr "Zaplatiť inak"
+
+msgid "Payment card (online)"
+msgstr "Platobná karta (online)"
+
+msgid ""
+"Payment details will be sent to you once the provider confirms your request."
+msgstr ""
+"Platobné údaje vám budú zaslané, hneď ako poskytovateľ vašu žiadosť potvrdí."
+
+msgid ""
+"Payment method updated. Follow the instructions below to complete your "
+"payment."
+msgstr "Spôsob platby bol zmenený. Platbu dokončite podľa pokynov nižšie."
+
+msgid "Payment received on %s. Thank you!"
+msgstr "Platba prijatá dňa %s. Ďakujeme!"
+
+msgid "Provider activated."
+msgstr "Poskytovateľ bol aktivovaný."
+
+msgid "Provider archived."
+msgstr "Poskytovateľ bol archivovaný."
+
+msgid "Provider deactivated."
+msgstr "Poskytovateľ bol deaktivovaný."
+
+msgid "Provider link (optional)"
+msgstr "Odkaz poskytovateľa (voliteľné)"
+
+msgid "Provider name"
+msgstr "Meno poskytovateľa"
+
+msgid "Provider restored. It is inactive until you set it to active."
+msgstr ""
+"Poskytovateľ bol obnovený. Je neaktívny, kým ho nenastavíte ako aktívneho."
+
+msgid "Remove this photo?"
+msgstr "Odstrániť túto fotografiu?"
+
+msgid "Reservation #%1$d for %2$s on %3$s at %4$s."
+msgstr "Rezervácia č. %1$d pre %2$s dňa %3$s o %4$s."
+
+msgid "Restore"
+msgstr "Obnoviť"
+
+msgid "Restore provider"
+msgstr "Obnoviť poskytovateľa"
+
+msgid "Restore this provider?"
+msgstr "Obnoviť tohto poskytovateľa?"
+
+msgid "Search providers"
+msgstr "Hľadať poskytovateľov"
+
+msgid "Set active"
+msgstr "Nastaviť ako aktívneho"
+
+msgid "Set inactive"
+msgstr "Nastaviť ako neaktívneho"
+
+msgid "Shown as a clickable link in the provider card on hover."
+msgstr ""
+"Po prejdení myšou sa v karte poskytovateľa zobrazí ako klikateľný odkaz."
+
+msgid ""
+"Thank you! We are waiting for the payment confirmation; reload this page in "
+"a moment."
+msgstr ""
+"Ďakujeme! Čakáme na potvrdenie platby; o chvíľu túto stránku znova "
+"načítajte."
+
+msgid "There are no free times this month."
+msgstr "Tento mesiac nie sú žiadne voľné časy."
+
+msgid "This reservation page link is invalid."
+msgstr "Odkaz na rezervačnú stránku nie je platný."
+
+msgid "Use this payment method"
+msgstr "Použiť tento spôsob platby"
+
+msgid "Waiting for payment"
+msgstr "Čaká sa na platbu"
+
+msgid "Waiting for the provider to confirm"
+msgstr "Čaká sa na potvrdenie poskytovateľa"
+
+msgid "We could not start the payment. Please try again or contact us."
+msgstr "Platbu sa nepodarilo spustiť. Skúste to znova alebo nás kontaktujte."
+
+msgid ""
+"We will email you a link to confirm the reservation if one of the selected "
+"times becomes free. You can select more taken times in the calendar above."
+msgstr ""
+"Ak sa uvoľní niektorý z vybraných časov, pošleme vám e-mailom odkaz na "
+"potvrdenie rezervácie. V kalendári vyššie môžete vybrať ďalšie obsadené "
+"časy."
+
+msgid "Your note"
+msgstr "Vaša poznámka"
+
+msgid "Your reservation #%d"
+msgstr "Vaša rezervácia č. %d"
+
+msgid "Your reservation page"
+msgstr "Vaša rezervačná stránka"
+
+msgid "Your reservation page (details, payment, receipt): %s"
+msgstr "Vaša rezervačná stránka (podrobnosti, platba, doklad): %s"
+
+msgid "Cancel day"
+msgstr "Zrušiť deň"
+
+msgid "Cancel reservations"
+msgstr "Zrušiť rezervácie"
+
+msgid ""
+"Cancels all open reservations of this provider for the chosen day or range "
+"of days (e.g. when the provider is ill). Paid reservations are cancelled "
+"too; refunds are not made automatically."
+msgstr ""
+"Zruší všetky otvorené rezervácie tohto poskytovateľa na zvolený deň alebo "
+"rozsah dní (napr. keď poskytovateľ ochorie). Zrušené sú aj zaplatené "
+"rezervácie; vrátenie peňazí sa nevykonáva automaticky."
+
+msgid "Choose a valid date range (at most 90 days)."
+msgstr "Zvoľte platný rozsah dátumov (najviac 90 dní)."
+
+msgid "Explanation for the customers (optional)"
+msgstr "Vysvetlenie pre zákazníkov (nepovinné)"
+
+msgid "Please book a new time. We apologise for the inconvenience."
+msgstr ""
+"Prosíme, rezervujte si nový termín. Ospravedlňujeme sa za nepríjemnosti."
+
+msgid "Really cancel all open reservations in this period?"
+msgstr "Naozaj zrušiť všetky otvorené rezervácie v tomto období?"
+
+msgid "Reservations cancelled: %d."
+msgstr "Zrušených rezervácií: %d."
+
+msgid ""
+"We are sorry, your reservation #%1$d (%2$s, %3$s) has been cancelled by the "
+"provider."
+msgstr ""
+"Ospravedlňujeme sa, vaša rezervácia č. %1$d (%2$s, %3$s) bola zrušená "
+"poskytovateľom."
+
+msgid ""
+"The calendar is closed for this period, so nothing can be booked and the "
+"waiting list sends nothing. You can reopen it below, under Closed days."
+msgstr ""
+"Kalendár je na toto obdobie uzavretý, takže nemožno nič rezervovať a čakacia"
+" listina nič nerozosiela. Znova ho otvoríte nižšie v časti Uzavreté dni."
+
+msgid "Closed days"
+msgstr "Uzavreté dni"
+
+msgid "Reopen"
+msgstr "Znova otvoriť"
+
+msgid "The calendar was reopened."
+msgstr "Kalendár bol znova otvorený."
+
+msgid ""
+"Ask the customers to confirm their cancelled reservation (the time is held "
+"for them)"
+msgstr ""
+"Požiadať zákazníkov o potvrdenie zrušenej rezervácie (termín sa im drží)"
+
+msgid "Awaiting customer confirmation"
+msgstr "Čaká na potvrdenie zákazníka"
+
+msgid "Confirmation requests sent: %d."
+msgstr "Odoslaných žiadostí o potvrdenie: %d."
+
+msgid ""
+"Good news: the time of your cancelled reservation #%1$d (%2$s, %3$s) is "
+"available again and we are holding it for you."
+msgstr ""
+"Dobrá správa: termín vašej zrušenej rezervácie č. %1$d (%2$s, %3$s) je opäť "
+"voľný a držíme ho pre vás."
+
+msgid "Hours to confirm"
+msgstr "Hodín na potvrdenie"
+
+msgid ""
+"If you do not confirm, the reservation stays cancelled and the time is "
+"released to other people."
+msgstr ""
+"Ak nepotvrdíte, rezervácia ostane zrušená a termín sa uvoľní ostatným."
+
+msgid "If you still want it, please confirm by %s:"
+msgstr "Ak oň stále máte záujem, potvrďte prosím do %s:"
+
+msgid "Reservation #%d: please confirm your time"
+msgstr "Rezervácia č. %d: potvrďte prosím svoj termín"
+
+msgid "Reservation cancelled"
+msgstr "Rezervácia zrušená"
+
+msgid "Reservation restored"
+msgstr "Rezervácia obnovená"
+
+msgid "The reservation stays cancelled. Thank you for letting us know."
+msgstr "Rezervácia ostáva zrušená. Ďakujeme, že ste nám dali vedieť."
+
+msgid ""
+"The time for confirming has passed, so the reservation stays cancelled. "
+"Please book a new time."
+msgstr ""
+"Čas na potvrdenie uplynul, rezervácia preto ostáva zrušená. Rezervujte si "
+"prosím nový termín."
+
+msgid "Waiting for your confirmation"
+msgstr "Čaká na vaše potvrdenie"
+
+msgid "We are holding this time for you until %s. Do you still want it?"
+msgstr "Tento termín pre vás držíme do %s. Máte oň stále záujem?"
+
+msgid "Yes, keep my reservation"
+msgstr "Áno, ponechať moju rezerváciu"
+
+msgid "Your reservation is confirmed again."
+msgstr "Vaša rezervácia je opäť potvrdená."
+
+msgid "Your reservation is confirmed again. See you then!"
+msgstr "Vaša rezervácia je opäť potvrdená. Tešíme sa na vás!"
+
+msgid "Reopen day"
+msgstr "Obnoviť deň"
+
+msgid "Email (optional)"
+msgstr "E-mail (nepovinné)"
+
+msgid "Enter a valid email address."
+msgstr "Zadajte platnú e-mailovú adresu."
+
+msgid "Find a customer (name, email or phone)"
+msgstr "Nájsť zákazníka (meno, e-mail alebo telefón)"
+
+msgid "No customer found"
+msgstr "Nenašiel sa žiadny zákazník"
+
+msgid "Remove the selected customer"
+msgstr "Odobrať vybraného zákazníka"
+
+msgid ""
+"%1$s is running about %2$d minutes late today. Times right now are blocked; "
+"a visit today may start later than booked."
+msgstr ""
+"%1$s má dnes meškanie asi %2$d minút. Najbližšie časy sú zablokované; "
+"návšteva dnes môže začať neskôr, než je objednaná."
+
+msgid ""
+"%1$s is running about %2$d minutes late. Your appointment at %3$s will "
+"probably start around %4$s."
+msgstr ""
+"%1$s má meškanie asi %2$d minút. Vaša rezervácia o %3$s pravdepodobne začne "
+"okolo %4$s."
+
+msgid "%s is on time today."
+msgstr "%s dnes pracuje podľa plánu."
+
+msgid "Booked time"
+msgstr "Objednaný čas"
+
+msgid "Expected start"
+msgstr "Očakávaný začiatok"
+
+msgid "Choose a valid date and time."
+msgstr "Vyberte platný dátum a čas."
+
+msgid "The reservation is paid and the new service has a different price. Cancel it and book again."
+msgstr "Rezervácia je zaplatená a nová služba má inú cenu. Zrušte ju a objednajte znova."

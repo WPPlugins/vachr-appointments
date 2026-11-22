@@ -81,6 +81,9 @@ class Vachr_Appointment_Settings {
 			'vachr_appointment_payment_stripe_secret_key',
 			'vachr_appointment_payment_stripe_webhook_secret',
 			'vachr_appointment_payment_mollie_api_key',
+			'vachr_appointment_payment_paypal_client_id',
+			'vachr_appointment_payment_paypal_client_secret',
+			'vachr_appointment_payment_paypal_sandbox',
 			'vachr_appointment_invoice_prefix',
 			'vachr_appointment_invoice_number_format',
 			'vachr_appointment_invoice_language',
@@ -470,6 +473,11 @@ class Vachr_Appointment_Settings {
 					</td></tr>
 					<tr><th scope="row"><label for="vachr-appointment-mollie-key"><?php esc_html_e('Mollie API key', 'vachr-appointments'); ?></label></th><td><input id="vachr-appointment-mollie-key" type="password" class="regular-text" name="vachr_appointment_payment_mollie_api_key" value="<?php echo esc_attr((string) get_option('vachr_appointment_payment_mollie_api_key', '')); ?>" autocomplete="new-password">
 						<p class="description"><?php echo esc_html(rest_url('vachr-appointments/v1/payment/mollie/webhook')); ?></p>
+					</td></tr>
+					<tr><th scope="row"><label for="vachr-appointment-paypal-client-id"><?php esc_html_e('PayPal client ID', 'vachr-appointments'); ?></label></th><td><input id="vachr-appointment-paypal-client-id" type="text" class="regular-text" name="vachr_appointment_payment_paypal_client_id" value="<?php echo esc_attr((string) get_option('vachr_appointment_payment_paypal_client_id', '')); ?>" autocomplete="off"></td></tr>
+					<tr><th scope="row"><label for="vachr-appointment-paypal-secret"><?php esc_html_e('PayPal client secret', 'vachr-appointments'); ?></label></th><td>
+						<input id="vachr-appointment-paypal-secret" type="password" class="regular-text" name="vachr_appointment_payment_paypal_client_secret" value="<?php echo esc_attr((string) get_option('vachr_appointment_payment_paypal_client_secret', '')); ?>" autocomplete="new-password">
+						<p><input type="hidden" name="vachr_appointment_payment_paypal_sandbox" value="0"><label><input type="checkbox" name="vachr_appointment_payment_paypal_sandbox" value="1" <?php checked((string) get_option('vachr_appointment_payment_paypal_sandbox', '0'), '1'); ?>> <?php esc_html_e('Use PayPal sandbox (testing)', 'vachr-appointments'); ?></label></p>
 					</td></tr>
 					<tr><th scope="row"><?php esc_html_e('Bank accounts', 'vachr-appointments'); ?></th><td>
 						<p class="description"><?php esc_html_e('Add one account per currency. An account without a currency is used for every currency that has no account of its own. The QR code format follows the country of the IBAN and the currency: CZ (Czech QR payment), SK + EUR (PAY by square), CH/LI + CHF or EUR (Swiss QR-bill) and other SEPA countries + EUR (EPC QR). The Swiss QR-bill also needs the supplier address on the Invoicing tab.', 'vachr-appointments'); ?></p>

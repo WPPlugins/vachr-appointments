@@ -1774,8 +1774,12 @@ msgstr ""
 
 #. Machine translation; review by a native speaker.
 #: includes/appointments/frontend.php:42
-msgid "This overtime appointment has a surcharge of %s and needs provider approval before confirmation."
-msgstr "Für diesen Überstundentermin fällt ein Zuschlag von %s an. Vor der Bestätigung muss der Anbieter zustimmen."
+msgid ""
+"This overtime appointment has a surcharge of %s and needs provider approval "
+"before confirmation."
+msgstr ""
+"Für diesen Überstundentermin fällt ein Zuschlag von %s an. Vor der "
+"Bestätigung muss der Anbieter zustimmen."
 
 #: includes/appointments/admin.php:64
 msgid "This time is unavailable."
@@ -2218,8 +2222,12 @@ msgstr "Wählen Sie ein Land"
 
 #. Machine translation; review by a native speaker.
 #: includes/appointments/frontend.php:77
-msgid "This time is booked. Select it to join the waiting list. If it becomes available, we will email you a link to confirm the reservation."
-msgstr "Dieser Termin ist belegt. Klicken Sie hier, um sich auf die Warteliste zu setzen. Wird er frei, senden wir Ihnen einen Link zur Buchungsbestätigung."
+msgid ""
+"This time is booked. Select it to join the waiting list. If it becomes "
+"available, we will email you a link to confirm the reservation."
+msgstr ""
+"Dieser Termin ist belegt. Klicken Sie hier, um sich auf die Warteliste zu "
+"setzen. Wird er frei, senden wir Ihnen einen Link zur Buchungsbestätigung."
 
 #. Machine translation; review by a native speaker.
 #: includes/appointments/frontend.php:78
@@ -2663,6 +2671,7 @@ msgstr "Land ist erforderlich"
 #: assets/appointments-block.js:126
 msgid "Language is required"
 msgstr "Sprache ist erforderlich"
+
 #. Machine translation; review by a native speaker.
 #: includes/appointments/admin.php:789
 msgid "Paid overtime booking mode"
@@ -2685,8 +2694,12 @@ msgstr "Nicht belegte Überstunden vor dem Termin berechnen"
 
 #. Machine translation; review by a native speaker.
 #: includes/appointments/admin.php:793
-msgid "In the unfilled-time mode, add the surcharge for each unfilled 30-minute overtime block before the appointment."
-msgstr "Im Modus für nicht belegte Zeiten wird für jeden begonnenen, nicht belegten Überstundenblock von 30 Minuten vor dem Termin ein Zuschlag berechnet."
+msgid ""
+"In the unfilled-time mode, add the surcharge for each unfilled 30-minute "
+"overtime block before the appointment."
+msgstr ""
+"Im Modus für nicht belegte Zeiten wird für jeden begonnenen, nicht belegten "
+"Überstundenblock von 30 Minuten vor dem Termin ein Zuschlag berechnet."
 
 #. Machine translation; review by a native speaker.
 #: includes/appointments/admin.php:794
@@ -2696,66 +2709,79 @@ msgstr "Maximale Lücke zwischen bezahlten Überstunden (Minuten)"
 #. Machine translation; review by a native speaker.
 #: includes/appointments/admin.php:794
 msgid "Used by the earliest-time mode. Default: 30 minutes."
-msgstr "Wird im Modus zum Füllen ab dem frühesten Zeitpunkt verwendet. Standard: 30 Minuten."
+msgstr ""
+"Wird im Modus zum Füllen ab dem frühesten Zeitpunkt verwendet. Standard: 30 "
+"Minuten."
 
 #: includes/appointments/payments
 msgid "Default bank parser"
-msgstr ""
+msgstr "Standard-Bank-Parser"
 
 #: includes/appointments/payments
 msgid "Add a bank profile before testing the parser."
-msgstr ""
+msgstr "Legen Sie ein Bankprofil an, bevor Sie den Parser testen."
 
 #: includes/appointments/payments
 msgid "Bank profile %d"
-msgstr ""
+msgstr "Bankprofil %d"
 
 #: includes/appointments/payments
 msgid "Profile name"
-msgstr ""
+msgstr "Profilname"
 
 #: includes/appointments/payments
 msgid "Allowed sender emails or domains, one per line"
-msgstr ""
+msgstr "Erlaubte Absender-E-Mails oder Domains, eine pro Zeile"
 
 #: includes/appointments/payments
 msgid "Reference templates"
-msgstr ""
+msgstr "Referenzvorlagen"
 
 #: includes/appointments/payments
-msgid "One pattern per line with delimiters. Capture the values as (?<reference>...), (?<amount>...) and (?<currency>...). Amounts such as 1 234,50 and 1,234.50 and symbols such as €89.00 are recognised automatically."
+msgid ""
+"One pattern per line with delimiters. Capture the values as "
+"(?<reference>...), (?<amount>...) and (?<currency>...). Amounts such as 1 "
+"234,50 and 1,234.50 and symbols such as €89.00 are recognised automatically."
 msgstr ""
 
 #: includes/appointments/payments
 msgid "Bank parser profiles"
-msgstr ""
+msgstr "Bank-Parser-Profile"
 
 #: includes/appointments/payments
-msgid "Create one profile per bank. The sender address selects the profile, which has its own reference, amount and currency patterns. Automatic imports need at least one profile with an allowed sender."
+msgid ""
+"Create one profile per bank. The sender address selects the profile, which "
+"has its own reference, amount and currency patterns. Automatic imports need "
+"at least one profile with an allowed sender."
 msgstr ""
 
 #: includes/appointments/payments
 msgid "Add bank profile"
-msgstr ""
+msgstr "Bankprofil hinzufügen"
 
 #: includes/appointments/payments
 msgid "Bank profile"
-msgstr ""
+msgstr "Bankprofil"
 
 #: includes/appointments/payments
-msgid "Add a bank profile with an allowed sender address or domain before importing payments."
+msgid ""
+"Add a bank profile with an allowed sender address or domain before importing"
+" payments."
 msgstr ""
 
 #: includes/appointments/payments
 msgid "Sender matches more than one bank profile."
+msgstr "Der Absender passt zu mehr als einem Bankprofil."
+
+#: includes/appointments/payments
+msgid ""
+"Payment amount or currency is missing or does not exactly match the "
+"appointment."
 msgstr ""
 
 #: includes/appointments/payments
-msgid "Payment amount or currency is missing or does not exactly match the appointment."
-msgstr ""
-
-#: includes/appointments/payments
-msgid "The IBAN %s has an invalid check digit. No QR code will be shown for it."
+msgid ""
+"The IBAN %s has an invalid check digit. No QR code will be shown for it."
 msgstr ""
 
 #: includes/appointments/payments
@@ -2780,39 +2806,48 @@ msgstr "Verwendungszweck / Referenz"
 
 #: includes/appointments/payments
 msgid "Bank account"
-msgstr ""
+msgstr "Bankkonto"
 
 #: includes/appointments/payments
 msgid "All"
-msgstr ""
+msgstr "Alle"
 
 #: includes/appointments/payments
 msgid "IBAN / account number"
-msgstr ""
+msgstr "IBAN / Kontonummer"
 
 #: includes/appointments/payments
 msgid "Bank transfer instructions by language"
-msgstr ""
+msgstr "Anweisungen zur Banküberweisung nach Sprache"
 
 #: includes/appointments/payments
-msgid "Shown to the customer after choosing a bank transfer. Leave all texts empty to generate the instructions from the account. Placeholders: {holder} {iban} {account_number} {bic} {amount} {currency} {reference}."
+msgid ""
+"Shown to the customer after choosing a bank transfer. Leave all texts empty "
+"to generate the instructions from the account. Placeholders: {holder} {iban}"
+" {account_number} {bic} {amount} {currency} {reference}."
 msgstr ""
 
 #: includes/appointments/payments
 msgid "Default text (languages without their own text)"
-msgstr ""
+msgstr "Standardtext (Sprachen ohne eigenen Text)"
 
 #: includes/appointments/payments
 msgid "Bank accounts"
-msgstr ""
+msgstr "Bankkonten"
 
 #: includes/appointments/payments
-msgid "Add one account per currency. An account without a currency is used for every currency that has no account of its own. The QR code format follows the country of the IBAN and the currency: CZ (Czech QR payment), SK + EUR (PAY by square), CH/LI + CHF or EUR (Swiss QR-bill) and other SEPA countries + EUR (EPC QR). The Swiss QR-bill also needs the supplier address on the Invoicing tab."
+msgid ""
+"Add one account per currency. An account without a currency is used for "
+"every currency that has no account of its own. The QR code format follows "
+"the country of the IBAN and the currency: CZ (Czech QR payment), SK + EUR "
+"(PAY by square), CH/LI + CHF or EUR (Swiss QR-bill) and other SEPA countries"
+" + EUR (EPC QR). The Swiss QR-bill also needs the supplier address on the "
+"Invoicing tab."
 msgstr ""
 
 #: includes/appointments/payments
 msgid "Add bank account"
-msgstr ""
+msgstr "Bankkonto hinzufügen"
 
 #: includes/appointments/booking.php
 msgid "Reservation awaiting confirmation: %s"
@@ -2823,8 +2858,12 @@ msgid "Thank you for your reservation request."
 msgstr "Vielen Dank für Ihre Reservierungsanfrage."
 
 #: includes/appointments/booking.php
-msgid "Your reservation is waiting for the provider to confirm or decline it. We will email you as soon as they decide."
-msgstr "Ihre Reservierung wartet darauf, vom Anbieter bestätigt oder abgelehnt zu werden. Sobald er entschieden hat, senden wir Ihnen eine E-Mail."
+msgid ""
+"Your reservation is waiting for the provider to confirm or decline it. We "
+"will email you as soon as they decide."
+msgstr ""
+"Ihre Reservierung wartet darauf, vom Anbieter bestätigt oder abgelehnt zu "
+"werden. Sobald er entschieden hat, senden wir Ihnen eine E-Mail."
 
 #: includes/appointments/booking.php
 msgid "Follow the status on your reservation page: %s"
@@ -2878,8 +2917,13 @@ msgstr "Ihre Angaben"
 msgid "Book appointment"
 msgstr "Termin buchen"
 
-msgid "Pick a ready-made look or set the colors yourself. The preview updates immediately; nothing is published until you save."
-msgstr "Wählen Sie ein fertiges Design oder stellen Sie die Farben selbst ein. Die Vorschau aktualisiert sich sofort; nichts wird veröffentlicht, bis Sie speichern."
+msgid ""
+"Pick a ready-made look or set the colors yourself. The preview updates "
+"immediately; nothing is published until you save."
+msgstr ""
+"Wählen Sie ein fertiges Design oder stellen Sie die Farben selbst ein. Die "
+"Vorschau aktualisiert sich sofort; nichts wird veröffentlicht, bis Sie "
+"speichern."
 
 msgid "Calendar day"
 msgstr "Kalendertag"
@@ -2965,8 +3009,13 @@ msgstr "Storniert mindestens (Stunden vor Beginn)"
 msgid "Cancelled by the customer"
 msgstr "Vom Kunden storniert"
 
-msgid "Cancelling frees the time. Refunds and fees are not moved automatically: you get an email with the amount to refund or to collect."
-msgstr "Eine Stornierung gibt den Termin wieder frei. Rückerstattungen und Gebühren werden nicht automatisch abgewickelt: Sie erhalten eine E-Mail mit dem zu erstattenden oder einzuziehenden Betrag."
+msgid ""
+"Cancelling frees the time. Refunds and fees are not moved automatically: you"
+" get an email with the amount to refund or to collect."
+msgstr ""
+"Eine Stornierung gibt den Termin wieder frei. Rückerstattungen und Gebühren "
+"werden nicht automatisch abgewickelt: Sie erhalten eine E-Mail mit dem zu "
+"erstattenden oder einzuziehenden Betrag."
 
 msgid "Customer cancellation"
 msgstr "Stornierung durch Kunden"
@@ -2983,14 +3032,23 @@ msgstr "Vom Kunden einzuziehende Gebühr: %s"
 msgid "If you cancel now:"
 msgstr "Wenn Sie jetzt stornieren:"
 
-msgid "It is no longer possible to cancel this reservation online. Please contact us."
-msgstr "Diese Reservierung kann online nicht mehr storniert werden. Bitte kontaktieren Sie uns."
+msgid ""
+"It is no longer possible to cancel this reservation online. Please contact "
+"us."
+msgstr ""
+"Diese Reservierung kann online nicht mehr storniert werden. Bitte "
+"kontaktieren Sie uns."
 
 msgid "Later"
 msgstr "Später"
 
-msgid "Lets customers cancel a reservation themselves from their reservation page. The longer before the appointment they cancel, the lower the fee can be."
-msgstr "Kunden können eine Reservierung selbst auf ihrer Reservierungsseite stornieren. Je früher vor dem Termin storniert wird, desto niedriger kann die Gebühr sein."
+msgid ""
+"Lets customers cancel a reservation themselves from their reservation page. "
+"The longer before the appointment they cancel, the lower the fee can be."
+msgstr ""
+"Kunden können eine Reservierung selbst auf ihrer Reservierungsseite "
+"stornieren. Je früher vor dem Termin storniert wird, desto niedriger kann "
+"die Gebühr sein."
 
 msgid "No cancellation fee applies."
 msgstr "Es fällt keine Stornogebühr an."
@@ -3004,14 +3062,23 @@ msgstr "Erstattung an den Kunden: %s"
 msgid "Reservation #%d cancelled"
 msgstr "Reservierung #%d storniert"
 
-msgid "Reservation %d was cancelled by the customer, but a payment arrived afterwards. Please refund it, less any cancellation fee."
-msgstr "Reservierung %d wurde vom Kunden storniert, danach ist jedoch eine Zahlung eingegangen. Bitte erstatten Sie sie, abzüglich einer eventuellen Stornogebühr."
+msgid ""
+"Reservation %d was cancelled by the customer, but a payment arrived "
+"afterwards. Please refund it, less any cancellation fee."
+msgstr ""
+"Reservierung %d wurde vom Kunden storniert, danach ist jedoch eine Zahlung "
+"eingegangen. Bitte erstatten Sie sie, abzüglich einer eventuellen "
+"Stornogebühr."
 
 msgid "Shorter notice"
 msgstr "Kürzere Frist"
 
-msgid "Still allow cancelling with shorter notice than the lowest level, for a fee of"
-msgstr "Stornierung auch bei kürzerer Frist als die niedrigste Stufe erlauben, gegen eine Gebühr von"
+msgid ""
+"Still allow cancelling with shorter notice than the lowest level, for a fee "
+"of"
+msgstr ""
+"Stornierung auch bei kürzerer Frist als die niedrigste Stufe erlauben, gegen"
+" eine Gebühr von"
 
 msgid "The customer cancelled reservation #%1$d (%2$s, %3$s)."
 msgstr "Der Kunde hat Reservierung #%1$d (%2$s, %3$s) storniert."
@@ -3019,8 +3086,14 @@ msgstr "Der Kunde hat Reservierung #%1$d (%2$s, %3$s) storniert."
 msgid "The full amount paid will be refunded."
 msgstr "Der gesamte gezahlte Betrag wird erstattet."
 
-msgid "The level with the longest notice that the customer still meets applies. For example: at least 48 hours before = 0 %, at least 24 hours before = 50 %. Fees are a share of the reservation total."
-msgstr "Es gilt die Stufe mit der längsten Frist, die der Kunde noch einhält. Beispiel: mindestens 48 Stunden vorher = 0 %, mindestens 24 Stunden vorher = 50 %. Die Gebühren sind ein Anteil am Gesamtbetrag der Reservierung."
+msgid ""
+"The level with the longest notice that the customer still meets applies. For"
+" example: at least 48 hours before = 0 %, at least 24 hours before = 50 %. "
+"Fees are a share of the reservation total."
+msgstr ""
+"Es gilt die Stufe mit der längsten Frist, die der Kunde noch einhält. "
+"Beispiel: mindestens 48 Stunden vorher = 0 %, mindestens 24 Stunden vorher ="
+" 50 %. Die Gebühren sind ein Anteil am Gesamtbetrag der Reservierung."
 
 msgid "The payment is not refunded."
 msgstr "Die Zahlung wird nicht erstattet."
@@ -3029,7 +3102,9 @@ msgid "The remaining %s will be refunded."
 msgstr "Die restlichen %s werden erstattet."
 
 msgid "The reservation could not be cancelled online. Please contact us."
-msgstr "Die Reservierung konnte online nicht storniert werden. Bitte kontaktieren Sie uns."
+msgstr ""
+"Die Reservierung konnte online nicht storniert werden. Bitte kontaktieren "
+"Sie uns."
 
 msgid "This reservation has been cancelled."
 msgstr "Diese Reservierung wurde storniert."
@@ -3037,8 +3112,14 @@ msgstr "Diese Reservierung wurde storniert."
 msgid "We will contact you about paying the fee."
 msgstr "Wir melden uns bei Ihnen wegen der Zahlung der Gebühr."
 
-msgid "When this is off, customers cannot cancel online once the shortest notice has passed and have to contact you. Customers can never cancel after the appointment has started."
-msgstr "Ist dies deaktiviert, können Kunden nach Ablauf der kürzesten Frist nicht mehr online stornieren und müssen Sie kontaktieren. Nach Beginn des Termins ist eine Stornierung nie möglich."
+msgid ""
+"When this is off, customers cannot cancel online once the shortest notice "
+"has passed and have to contact you. Customers can never cancel after the "
+"appointment has started."
+msgstr ""
+"Ist dies deaktiviert, können Kunden nach Ablauf der kürzesten Frist nicht "
+"mehr online stornieren und müssen Sie kontaktieren. Nach Beginn des Termins "
+"ist eine Stornierung nie möglich."
 
 msgid "Yes, cancel the reservation"
 msgstr "Ja, Reservierung stornieren"
@@ -3066,17 +3147,627 @@ msgid "Own bank accounts"
 msgstr "Eigene Bankkonten"
 
 #: includes/appointments/admin
-msgid "Leave empty to use the bank accounts from Bookings -> Settings -> Payments. When this provider has an account of their own, bank transfers, QR codes and payment instructions use only the accounts listed here (one per currency; a row without a currency covers every other currency)."
-msgstr "Leer lassen, um die Bankkonten unter Buchungen -> Einstellungen -> Zahlungen zu verwenden. Hat dieser Anbieter ein eigenes Konto, verwenden Banküberweisungen, QR-Codes und Zahlungshinweise nur die hier aufgeführten Konten (eines pro Währung; eine Zeile ohne Währung gilt für alle anderen Währungen)."
+msgid ""
+"Leave empty to use the bank accounts from Bookings -> Settings -> Payments. "
+"When this provider has an account of their own, bank transfers, QR codes and"
+" payment instructions use only the accounts listed here (one per currency; a"
+" row without a currency covers every other currency)."
+msgstr ""
+"Leer lassen, um die Bankkonten unter Buchungen -> Einstellungen -> Zahlungen"
+" zu verwenden. Hat dieser Anbieter ein eigenes Konto, verwenden "
+"Banküberweisungen, QR-Codes und Zahlungshinweise nur die hier aufgeführten "
+"Konten (eines pro Währung; eine Zeile ohne Währung gilt für alle anderen "
+"Währungen)."
 
 #: includes/appointments/admin
 msgid "Own card payments"
 msgstr "Eigene Kartenzahlungen"
 
 #: includes/appointments/admin
-msgid "Leave empty to use the Stripe or Mollie keys from Bookings -> Settings -> Payments. With keys of their own, online payments for this provider go directly to their Stripe or Mollie account."
-msgstr "Leer lassen, um die Stripe- oder Mollie-Schlüssel unter Buchungen -> Einstellungen -> Zahlungen zu verwenden. Mit eigenen Schlüsseln gehen Online-Zahlungen für diesen Anbieter direkt an dessen Stripe- oder Mollie-Konto."
+msgid ""
+"Leave empty to use the Stripe or Mollie keys from Bookings -> Settings -> "
+"Payments. With keys of their own, online payments for this provider go "
+"directly to their Stripe or Mollie account."
+msgstr ""
+"Leer lassen, um die Stripe- oder Mollie-Schlüssel unter Buchungen -> "
+"Einstellungen -> Zahlungen zu verwenden. Mit eigenen Schlüsseln gehen "
+"Online-Zahlungen für diesen Anbieter direkt an dessen Stripe- oder Mollie-"
+"Konto."
 
 #: includes/appointments/admin
 msgid "Stripe webhook URL for this provider:"
 msgstr "Stripe-Webhook-URL für diesen Anbieter:"
+
+msgid ""
+"Protect this page with a password (Visibility > Password protected) or log "
+"in as appointment staff to use the reception desk."
+msgstr ""
+"Schützen Sie diese Seite mit einem Passwort (Sichtbarkeit > "
+"Passwortgeschützt) oder melden Sie sich als Terminpersonal an, um den "
+"Empfang zu nutzen."
+
+msgid "You are not allowed to use the reception desk."
+msgstr "Sie dürfen den Empfang nicht nutzen."
+
+msgid "Today"
+msgstr "Heute"
+
+msgid "Previous week"
+msgstr "Vorherige Woche"
+
+msgid "Next week"
+msgstr "Nächste Woche"
+
+msgid "The calendar could not be loaded. Reload the page."
+msgstr "Der Kalender konnte nicht geladen werden. Laden Sie die Seite neu."
+
+msgid "Free"
+msgstr "Frei"
+
+msgid "Click a free time to book it. You do not have to enter a name."
+msgstr ""
+"Klicken Sie auf eine freie Zeit, um sie zu buchen. Ein Name ist nicht nötig."
+
+msgid "Quick reservation"
+msgstr "Schnellreservierung"
+
+msgid "Name (optional)"
+msgstr "Name (optional)"
+
+msgid "Phone (optional)"
+msgstr "Telefon (optional)"
+
+msgid "Saving…"
+msgstr "Wird gespeichert…"
+
+msgid "Awaiting approval"
+msgstr "Wartet auf Bestätigung"
+
+msgid "Walk-in"
+msgstr "Laufkundschaft"
+
+msgid "This time was just taken. The calendar was refreshed."
+msgstr "Diese Zeit wurde gerade vergeben. Der Kalender wurde aktualisiert."
+
+msgid "Choose a payment method."
+msgstr "Wählen Sie eine Zahlungsart."
+
+msgid "The service is not available."
+msgstr "Die Leistung ist nicht verfügbar."
+
+msgid "Appointment staff booking"
+msgstr "Buchung durch Personal"
+
+msgid "Appointment reception desk"
+msgstr "Terminempfang"
+
+msgid ""
+"Shown on the published page only to administrators and Appointment staff."
+msgstr ""
+"Wird auf der veröffentlichten Seite nur Administratoren und Terminpersonal "
+"angezeigt."
+
+msgid ""
+"Set the page Visibility to Password protected so staff can use the desk "
+"without a login."
+msgstr ""
+"Setzen Sie die Sichtbarkeit der Seite auf Passwortgeschützt, damit das "
+"Personal den Empfang ohne Anmeldung nutzen kann."
+
+msgid "Previous day"
+msgstr "Vorheriger Tag"
+
+msgid "Next day"
+msgstr "Nächster Tag"
+
+msgid "View"
+msgstr "Ansicht"
+
+msgid "Week"
+msgstr "Woche"
+
+msgid "Month"
+msgstr "Monat"
+
+msgid "No working hours on this day."
+msgstr "An diesem Tag gibt es keine Arbeitszeiten."
+
+msgid "No reservations yet."
+msgstr "Noch keine Reservierungen."
+
+msgid "Free times"
+msgstr "Freie Zeiten"
+
+msgid "Delete reservation"
+msgstr "Reservierung löschen"
+
+msgid "Delete this unpaid reservation?"
+msgstr "Diese unbezahlte Reservierung löschen?"
+
+msgid ""
+"Cancel this paid reservation? The payment is not refunded automatically."
+msgstr ""
+"Diese bezahlte Reservierung stornieren? Die Zahlung wird nicht automatisch "
+"erstattet."
+
+msgid "reservations"
+msgstr "Reservierungen"
+
+msgid "A paid reservation cannot be deleted. Cancel it instead."
+msgstr ""
+"Eine bezahlte Reservierung kann nicht gelöscht werden. Stornieren Sie sie "
+"stattdessen."
+
+msgid "Only a paid reservation can be cancelled. Delete it instead."
+msgstr ""
+"Nur eine bezahlte Reservierung kann storniert werden. Löschen Sie sie "
+"stattdessen."
+
+msgid "The reservation was not found."
+msgstr "Die Reservierung wurde nicht gefunden."
+
+msgid "Delay"
+msgstr "Verspätung"
+
+msgid "Provider delay"
+msgstr "Verspätung des Anbieters"
+
+msgid "Delay %d min"
+msgstr "Verspätung %d Min."
+
+msgid "Delay in minutes"
+msgstr "Verspätung in Minuten"
+
+msgid ""
+"The next minutes of the calendar are blocked for new bookings. Following "
+"reservations that are really pushed back (until a free gap absorbs the "
+"delay) can be notified."
+msgstr ""
+"Die nächsten Minuten im Kalender werden für neue Buchungen gesperrt. "
+"Folgende Reservierungen, die tatsächlich nach hinten rutschen (bis eine "
+"freie Lücke die Verspätung auffängt), können benachrichtigt werden."
+
+msgid "Notify the next"
+msgstr "Die nächsten benachrichtigen"
+
+msgid "Send an email to the customers"
+msgstr "E-Mail an die Kunden senden"
+
+msgid "Set delay"
+msgstr "Verspätung festlegen"
+
+msgid "Clear delay"
+msgstr "Verspätung aufheben"
+
+msgid "Delay %d min set."
+msgstr "Verspätung von %d Min. festgelegt."
+
+msgid "Delay cleared."
+msgstr "Verspätung aufgehoben."
+
+msgid "Reservations pushed back: %d."
+msgstr "Verschobene Reservierungen: %d."
+
+msgid "Emails sent: %d."
+msgstr "Gesendete E-Mails: %d."
+
+msgid "Without an email: %d."
+msgstr "Ohne E-Mail: %d."
+
+msgid "Delay: your appointment at %s"
+msgstr "Verspätung: Ihr Termin um %s"
+
+msgid "%1$s is running about %2$d minutes late."
+msgstr "%1$s hat etwa %2$d Minuten Verspätung."
+
+msgid ""
+"Your appointment (%1$s) at %2$s will probably start around %3$s. We "
+"apologise for the delay."
+msgstr ""
+"Ihr Termin (%1$s) um %2$s beginnt voraussichtlich gegen %3$s. Wir bitten um "
+"Entschuldigung."
+
+msgid ""
+"Add a bank profile with an allowed sender address or domain before importing"
+" payments."
+msgstr ""
+"Legen Sie ein Bankprofil mit einer erlaubten Absenderadresse oder Domain an,"
+" bevor Sie Zahlungen importieren."
+
+msgid ""
+"Add one account per currency. An account without a currency is used for "
+"every currency that has no account of its own. The QR code format follows "
+"the country of the IBAN and the currency: CZ (Czech QR payment), SK + EUR "
+"(PAY by square), CH/LI + CHF or EUR (Swiss QR-bill) and other SEPA countries"
+" + EUR (EPC QR). The Swiss QR-bill also needs the supplier address on the "
+"Invoicing tab."
+msgstr ""
+"Fügen Sie ein Konto pro Währung hinzu. Ein Konto ohne Währung wird für jede "
+"Währung verwendet, die kein eigenes Konto hat. Das Format des QR-Codes "
+"richtet sich nach dem Land der IBAN und der Währung: CZ (tschechische QR-"
+"Zahlung), SK + EUR (PAY by square), CH/LI + CHF oder EUR (Swiss QR-Rechnung)"
+" und andere SEPA-Länder + EUR (EPC-QR). Die Swiss QR-Rechnung benötigt "
+"außerdem die Lieferantenadresse im Tab Rechnungsstellung."
+
+msgid "Archive"
+msgstr "Archivieren"
+
+msgid "Archive provider"
+msgstr "Anbieter archivieren"
+
+msgid "Archive this provider?"
+msgstr "Diesen Anbieter archivieren?"
+
+msgid "Archived"
+msgstr "Archiviert"
+
+msgid "Break"
+msgstr "Pause"
+
+msgid "Break from"
+msgstr "Pause von"
+
+msgid "Break until"
+msgstr "Pause bis"
+
+msgid "Choose a payment method"
+msgstr "Zahlungsart wählen"
+
+msgid "Choose photo"
+msgstr "Foto auswählen"
+
+msgid "Contact"
+msgstr "Kontakt"
+
+msgid "Continue to payment"
+msgstr "Weiter zur Zahlung"
+
+msgid ""
+"Create one profile per bank. The sender address selects the profile, which "
+"has its own reference, amount and currency patterns. Automatic imports need "
+"at least one profile with an allowed sender."
+msgstr ""
+"Legen Sie pro Bank ein Profil an. Die Absenderadresse wählt das Profil aus, "
+"das eigene Muster für Referenz, Betrag und Währung hat. Automatische Importe"
+" benötigen mindestens ein Profil mit erlaubtem Absender."
+
+msgid "Fields shown in the booking form of this service."
+msgstr "Felder, die im Buchungsformular dieser Leistung angezeigt werden."
+
+msgid "More actions"
+msgstr "Weitere Aktionen"
+
+msgid "No custom fields defined yet. Create them in the appointment settings."
+msgstr ""
+"Noch keine eigenen Felder definiert. Legen Sie sie in den "
+"Termineinstellungen an."
+
+msgid ""
+"No payment method is available for this reservation. Please contact us."
+msgstr ""
+"Für diese Reservierung ist keine Zahlungsart verfügbar. Bitte kontaktieren "
+"Sie uns."
+
+msgid "No providers found."
+msgstr "Keine Anbieter gefunden."
+
+msgid "Notify me when any time becomes free"
+msgstr "Benachrichtigen Sie mich, sobald eine Zeit frei wird"
+
+msgid ""
+"One pattern per line with delimiters. Capture the values as "
+"(?<reference>...), (?<amount>...) and (?<currency>...). Amounts such as 1 "
+"234,50 and 1,234.50 and symbols such as €89.00 are recognised automatically."
+msgstr ""
+"Ein Muster pro Zeile mit Begrenzern. Erfassen Sie die Werte als "
+"(?<reference>...), (?<amount>...) und (?<currency>...). Beträge wie 1 234,50"
+" und 1,234.50 sowie Symbole wie €89.00 werden automatisch erkannt."
+
+msgid "Pay another way"
+msgstr "Anders bezahlen"
+
+msgid ""
+"Payment amount or currency is missing or does not exactly match the "
+"appointment."
+msgstr ""
+"Zahlungsbetrag oder Währung fehlt oder stimmt nicht genau mit dem Termin "
+"überein."
+
+msgid "Payment card (online)"
+msgstr "Zahlungskarte (online)"
+
+msgid ""
+"Payment details will be sent to you once the provider confirms your request."
+msgstr ""
+"Die Zahlungsdaten werden Ihnen zugesendet, sobald der Anbieter Ihre Anfrage "
+"bestätigt hat."
+
+msgid ""
+"Payment method updated. Follow the instructions below to complete your "
+"payment."
+msgstr ""
+"Zahlungsart aktualisiert. Befolgen Sie die Anweisungen unten, um Ihre "
+"Zahlung abzuschließen."
+
+msgid "Payment received on %s. Thank you!"
+msgstr "Zahlung am %s erhalten. Vielen Dank!"
+
+msgid "Provider activated."
+msgstr "Anbieter aktiviert."
+
+msgid "Provider archived."
+msgstr "Anbieter archiviert."
+
+msgid "Provider deactivated."
+msgstr "Anbieter deaktiviert."
+
+msgid "Provider link (optional)"
+msgstr "Link des Anbieters (optional)"
+
+msgid "Provider name"
+msgstr "Name des Anbieters"
+
+msgid "Provider restored. It is inactive until you set it to active."
+msgstr ""
+"Anbieter wiederhergestellt. Er ist inaktiv, bis Sie ihn auf aktiv setzen."
+
+msgid "Remove this photo?"
+msgstr "Dieses Foto entfernen?"
+
+msgid "Reservation #%1$d for %2$s on %3$s at %4$s."
+msgstr "Reservierung #%1$d für %2$s am %3$s um %4$s."
+
+msgid "Restore"
+msgstr "Wiederherstellen"
+
+msgid "Restore provider"
+msgstr "Anbieter wiederherstellen"
+
+msgid "Restore this provider?"
+msgstr "Diesen Anbieter wiederherstellen?"
+
+msgid "Search providers"
+msgstr "Anbieter suchen"
+
+msgid "Set active"
+msgstr "Aktivieren"
+
+msgid "Set inactive"
+msgstr "Deaktivieren"
+
+msgid "Shown as a clickable link in the provider card on hover."
+msgstr ""
+"Wird beim Darüberfahren als anklickbarer Link in der Anbieterkarte "
+"angezeigt."
+
+msgid ""
+"Shown to the customer after choosing a bank transfer. Leave all texts empty "
+"to generate the instructions from the account. Placeholders: {holder} {iban}"
+" {account_number} {bic} {amount} {currency} {reference}."
+msgstr ""
+"Wird dem Kunden nach der Wahl der Banküberweisung angezeigt. Lassen Sie alle"
+" Texte leer, um die Anweisungen aus dem Konto zu erzeugen. Platzhalter: "
+"{holder} {iban} {account_number} {bic} {amount} {currency} {reference}."
+
+msgid ""
+"Thank you! We are waiting for the payment confirmation; reload this page in "
+"a moment."
+msgstr ""
+"Vielen Dank! Wir warten auf die Zahlungsbestätigung; laden Sie diese Seite "
+"in einem Moment neu."
+
+msgid ""
+"The IBAN %s has an invalid check digit. No QR code will be shown for it."
+msgstr ""
+"Die IBAN %s hat eine ungültige Prüfziffer. Für sie wird kein QR-Code "
+"angezeigt."
+
+msgid "There are no free times this month."
+msgstr "In diesem Monat gibt es keine freien Zeiten."
+
+msgid "This reservation page link is invalid."
+msgstr "Dieser Link zur Reservierungsseite ist ungültig."
+
+msgid "Use this payment method"
+msgstr "Diese Zahlungsart verwenden"
+
+msgid "Waiting for payment"
+msgstr "Warten auf Zahlung"
+
+msgid "Waiting for the provider to confirm"
+msgstr "Warten auf Bestätigung des Anbieters"
+
+msgid "We could not start the payment. Please try again or contact us."
+msgstr ""
+"Die Zahlung konnte nicht gestartet werden. Bitte versuchen Sie es erneut "
+"oder kontaktieren Sie uns."
+
+msgid ""
+"We will email you a link to confirm the reservation if one of the selected "
+"times becomes free. You can select more taken times in the calendar above."
+msgstr ""
+"Wir senden Ihnen per E-Mail einen Link zur Bestätigung der Reservierung, "
+"wenn eine der gewählten Zeiten frei wird. Im Kalender oben können Sie "
+"weitere belegte Zeiten auswählen."
+
+msgid "Your note"
+msgstr "Ihre Notiz"
+
+msgid "Your reservation #%d"
+msgstr "Ihre Reservierung #%d"
+
+msgid "Your reservation page"
+msgstr "Ihre Reservierungsseite"
+
+msgid "Your reservation page (details, payment, receipt): %s"
+msgstr "Ihre Reservierungsseite (Details, Zahlung, Beleg): %s"
+
+msgid "Cancel day"
+msgstr "Tag stornieren"
+
+msgid "Cancel reservations"
+msgstr "Reservierungen stornieren"
+
+msgid ""
+"Cancels all open reservations of this provider for the chosen day or range "
+"of days (e.g. when the provider is ill). Paid reservations are cancelled "
+"too; refunds are not made automatically."
+msgstr ""
+"Storniert alle offenen Reservierungen dieses Anbieters für den gewählten Tag"
+" oder Zeitraum (z. B. bei Krankheit des Anbieters). Bezahlte Reservierungen "
+"werden ebenfalls storniert; Rückerstattungen erfolgen nicht automatisch."
+
+msgid "Choose a valid date range (at most 90 days)."
+msgstr "Wählen Sie einen gültigen Zeitraum (höchstens 90 Tage)."
+
+msgid "Explanation for the customers (optional)"
+msgstr "Erklärung für die Kunden (optional)"
+
+msgid "Please book a new time. We apologise for the inconvenience."
+msgstr ""
+"Bitte buchen Sie einen neuen Termin. Wir entschuldigen uns für die "
+"Unannehmlichkeiten."
+
+msgid "Really cancel all open reservations in this period?"
+msgstr "Alle offenen Reservierungen in diesem Zeitraum wirklich stornieren?"
+
+msgid "Reservations cancelled: %d."
+msgstr "Stornierte Reservierungen: %d."
+
+msgid ""
+"We are sorry, your reservation #%1$d (%2$s, %3$s) has been cancelled by the "
+"provider."
+msgstr ""
+"Es tut uns leid, Ihre Reservierung Nr. %1$d (%2$s, %3$s) wurde vom Anbieter "
+"storniert."
+
+msgid ""
+"The calendar is closed for this period, so nothing can be booked and the "
+"waiting list sends nothing. You can reopen it below, under Closed days."
+msgstr ""
+"Der Kalender ist für diesen Zeitraum geschlossen: Es kann nichts gebucht "
+"werden und die Warteliste versendet nichts. Unten unter „Gesperrte Tage“ "
+"können Sie ihn wieder öffnen."
+
+msgid "Closed days"
+msgstr "Gesperrte Tage"
+
+msgid "Reopen"
+msgstr "Wieder öffnen"
+
+msgid "The calendar was reopened."
+msgstr "Der Kalender wurde wieder geöffnet."
+
+msgid ""
+"Ask the customers to confirm their cancelled reservation (the time is held "
+"for them)"
+msgstr ""
+"Kunden bitten, ihre stornierte Reservierung zu bestätigen (der Termin wird "
+"für sie gehalten)"
+
+msgid "Awaiting customer confirmation"
+msgstr "Wartet auf Bestätigung des Kunden"
+
+msgid "Confirmation requests sent: %d."
+msgstr "Gesendete Bestätigungsanfragen: %d."
+
+msgid ""
+"Good news: the time of your cancelled reservation #%1$d (%2$s, %3$s) is "
+"available again and we are holding it for you."
+msgstr ""
+"Gute Nachrichten: Der Termin Ihrer stornierten Reservierung Nr. %1$d (%2$s, "
+"%3$s) ist wieder frei und wir halten ihn für Sie."
+
+msgid "Hours to confirm"
+msgstr "Stunden zur Bestätigung"
+
+msgid ""
+"If you do not confirm, the reservation stays cancelled and the time is "
+"released to other people."
+msgstr ""
+"Wenn Sie nicht bestätigen, bleibt die Reservierung storniert und der Termin "
+"wird für andere freigegeben."
+
+msgid "If you still want it, please confirm by %s:"
+msgstr "Wenn Sie ihn weiterhin möchten, bestätigen Sie bitte bis %s:"
+
+msgid "Reservation #%d: please confirm your time"
+msgstr "Reservierung Nr. %d: Bitte bestätigen Sie Ihren Termin"
+
+msgid "Reservation cancelled"
+msgstr "Reservierung storniert"
+
+msgid "Reservation restored"
+msgstr "Reservierung wiederhergestellt"
+
+msgid "The reservation stays cancelled. Thank you for letting us know."
+msgstr "Die Reservierung bleibt storniert. Danke für Ihre Rückmeldung."
+
+msgid ""
+"The time for confirming has passed, so the reservation stays cancelled. "
+"Please book a new time."
+msgstr ""
+"Die Frist zur Bestätigung ist abgelaufen, die Reservierung bleibt daher "
+"storniert. Bitte buchen Sie einen neuen Termin."
+
+msgid "Waiting for your confirmation"
+msgstr "Wartet auf Ihre Bestätigung"
+
+msgid "We are holding this time for you until %s. Do you still want it?"
+msgstr "Wir halten diesen Termin bis %s für Sie. Möchten Sie ihn weiterhin?"
+
+msgid "Yes, keep my reservation"
+msgstr "Ja, Reservierung behalten"
+
+msgid "Your reservation is confirmed again."
+msgstr "Ihre Reservierung ist wieder bestätigt."
+
+msgid "Your reservation is confirmed again. See you then!"
+msgstr "Ihre Reservierung ist wieder bestätigt. Bis bald!"
+
+msgid "Reopen day"
+msgstr "Tag wieder öffnen"
+
+msgid "Email (optional)"
+msgstr "E-Mail (optional)"
+
+msgid "Enter a valid email address."
+msgstr "Geben Sie eine gültige E-Mail-Adresse ein."
+
+msgid "Find a customer (name, email or phone)"
+msgstr "Kunden suchen (Name, E-Mail oder Telefon)"
+
+msgid "No customer found"
+msgstr "Kein Kunde gefunden"
+
+msgid "Remove the selected customer"
+msgstr "Ausgewählten Kunden entfernen"
+
+msgid ""
+"%1$s is running about %2$d minutes late today. Times right now are blocked; "
+"a visit today may start later than booked."
+msgstr ""
+"%1$s hat heute etwa %2$d Minuten Verspätung. Die nächsten Zeiten sind "
+"gesperrt; ein Besuch heute kann später beginnen als gebucht."
+
+msgid ""
+"%1$s is running about %2$d minutes late. Your appointment at %3$s will "
+"probably start around %4$s."
+msgstr ""
+"%1$s hat etwa %2$d Minuten Verspätung. Ihr Termin um %3$s beginnt "
+"voraussichtlich gegen %4$s."
+
+msgid "%s is on time today."
+msgstr "%s liegt heute im Zeitplan."
+
+msgid "Booked time"
+msgstr "Gebuchte Zeit"
+
+msgid "Expected start"
+msgstr "Voraussichtlicher Beginn"
+
+msgid "Choose a valid date and time."
+msgstr "Wählen Sie ein gültiges Datum und eine gültige Uhrzeit."
+
+msgid "The reservation is paid and the new service has a different price. Cancel it and book again."
+msgstr "Die Reservierung ist bezahlt und die neue Leistung hat einen anderen Preis. Stornieren Sie sie und buchen Sie neu."

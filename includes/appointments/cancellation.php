@@ -9,6 +9,13 @@ if (!defined('ABSPATH')) exit;
 
 class Vachr_Appointment_Cancellation {
 	const OPTION = 'vachr_appointment_cancellation';
+	const RESTORE_ACTION = 'vachr_appointment_restore';
+
+	public static function init() {
+		add_action('admin_post_' . self::RESTORE_ACTION, [__CLASS__, 'handle_restore']);
+		add_action('admin_post_nopriv_' . self::RESTORE_ACTION, [__CLASS__, 'handle_restore']);
+		add_action(Vachr_Appointment_Waitlist::CRON_HOOK, [__CLASS__, 'expire_restores'], 5);
+	}
 
 	public static function defaults() {
 		return ['enabled' => 0, 'tiers' => [['hours' => 48, 'fee' => 0], ['hours' => 24, 'fee' => 50]], 'late_allowed' => 0, 'late_fee' => 100];
@@ -90,6 +97,215 @@ class Vachr_Appointment_Cancellation {
 		Vachr_Appointment_Waitlist::reservation_freed($b);
 		self::notify($b, $quote);
 		return $quote;
+	}
+
+	/**
+	 * Provider-side cancellation of every open reservation of a provider between two dates (e.g. the provider is ill).
+	 * Today only the reservations that have not ended yet are touched. No fee is charged. The days are also added to the
+	 * provider's closed dates, so nothing can be booked and the waiting list offers nothing (it only offers free times
+	 * that day_starts() reports). The previous status is kept in restore_status so reopen() can offer the time back. $message is an optional explanation added to the customer email.
+	 * Returns ['cancelled', 'emailed', 'no_email'].
+	 */
+	public static function cancel_range(array $provider, $from, $to, $message, $send) {
+		global $wpdb;
+		$t = Vachr_Appointment_DB::tables();
+		$now = new DateTimeImmutable('now', wp_timezone());
+		$rows = $wpdb->get_results($wpdb->prepare(
+			"SELECT * FROM {$t['reservations']} WHERE provider_id = %d AND appt_date BETWEEN %s AND %s AND status IN ('awaiting_provider', 'pending', 'confirmed')
+			 AND NOT (status = 'pending' AND payment_method = 'online' AND created_at < (NOW() - INTERVAL %d SECOND)) ORDER BY appt_date, start_time, id",
+			(int) $provider['id'], $from, $to, Vachr_Appointment_Engine::HOLD_SECONDS
+		), ARRAY_A) ?: [];
+		$result = ['cancelled' => 0, 'emailed' => 0, 'no_email' => 0];
+		// Close the calendar first so nobody can book (or be offered) the freed times while we cancel.
+		$line = $from === $to ? $from : $from . '..' . $to;
+		$closed = preg_split('/\R/', (string) $provider['closed_dates'], -1, PREG_SPLIT_NO_EMPTY);
+		if (!in_array($line, array_map('trim', $closed), true)) {
+			$closed[] = $line;
+			$wpdb->update($t['providers'], ['closed_dates' => implode("\n", $closed)], ['id' => (int) $provider['id']]);
+		}
+		foreach ($rows as $b) {
+			if ($b['appt_date'] === $now->format('Y-m-d') && Vachr_Appointment_Util::to_minutes($b['end_time']) <= (int) $now->format('G') * 60 + (int) $now->format('i')) continue;
+			$updated = $wpdb->query($wpdb->prepare(
+				"UPDATE {$t['reservations']} SET restore_status = status, status = 'cancelled', approval_token_hash = NULL, cancelled_at = %s, cancel_fee = 0 WHERE id = %d AND status IN ('awaiting_provider', 'pending', 'confirmed')",
+				current_time('mysql'), (int) $b['id']
+			));
+			if (!$updated) continue;
+			$result['cancelled']++;
+			if (!is_email($b['customer_email'])) { $result['no_email']++; continue; }
+			if (!$send) continue;
+			[$subject, $body] = Vachr_Appointment_Util::in_language($b['language'], static function () use ($b, $message) {
+				$when = wp_date(get_option('date_format'), strtotime($b['appt_date'])) . ' ' . substr($b['start_time'], 0, 5);
+				$lines = [
+					/* translators: 1: reservation number, 2: service name, 3: appointment date and time */
+					sprintf(__('We are sorry, your reservation #%1$d (%2$s, %3$s) has been cancelled by the provider.', 'vachr-appointments'), $b['id'], $b['service_name'], $when),
+				];
+				if ($message !== '') $lines[] = $message;
+				if ($b['payment_status'] === 'paid' && (float) $b['total_price'] > 0) $lines[] = __('The full amount paid will be refunded.', 'vachr-appointments');
+				$lines[] = __('Please book a new time. We apologise for the inconvenience.', 'vachr-appointments');
+				/* translators: %d: reservation number */
+				return [sprintf(__('Reservation #%d cancelled', 'vachr-appointments'), $b['id']), implode("\n\n", $lines)];
+			});
+			if (wp_mail($b['customer_email'], $subject, $body)) $result['emailed']++;
+		}
+		return $result;
+	}
+
+	/** Whole-day closures of a provider that have not ended yet: [['line' => stored line, 'from' => ymd, 'to' => ymd], ...]. Part-day lines are left out. */
+	public static function closed_ranges(array $provider) {
+		$today = (new DateTimeImmutable('now', wp_timezone()))->format('Y-m-d');
+		$out = [];
+		foreach (preg_split('/\R/', (string) $provider['closed_dates'], -1, PREG_SPLIT_NO_EMPTY) as $line) {
+			$line = trim($line);
+			if (!preg_match('/^(\d{4}-\d{2}-\d{2})(?:\s*(?:\.\.|–|—)\s*(\d{4}-\d{2}-\d{2}))?$/u', $line, $m)) continue;
+			$to = $m[2] ?? $m[1];
+			if ($to >= $today) $out[] = ['line' => $line, 'from' => $m[1], 'to' => $to];
+		}
+		return $out;
+	}
+
+	/**
+	 * Removes one stored whole-day closure line from the provider's closed dates (reopens the calendar). Returns false when the
+	 * line was not found, otherwise ['offered', 'no_email', 'released'].
+	 *
+	 * Reservations the provider cancelled in that period are either offered back ($hours > 0: status restore_pending, the time
+	 * stays held and the customer gets a link to confirm until the deadline) or released for good. Times that are released (and,
+	 * later, offers that expire) go to the waiting list. Reservations that cannot be offered back (no email, already started,
+	 * unpaid online payment, awaiting approval, time taken meanwhile) are released at once.
+	 */
+	public static function reopen(array $provider, $line, $hours = 0) {
+		global $wpdb;
+		$t = Vachr_Appointment_DB::tables();
+		$lines = preg_split('/\R/', (string) $provider['closed_dates'], -1, PREG_SPLIT_NO_EMPTY);
+		$kept = array_values(array_filter($lines, static function ($l) use ($line) { return trim($l) !== $line; }));
+		if (count($kept) === count($lines)) return false;
+		$wpdb->update($t['providers'], ['closed_dates' => implode("\n", $kept)], ['id' => (int) $provider['id']]);
+
+		$result = ['offered' => 0, 'no_email' => 0, 'released' => 0];
+		if (!preg_match('/^(\d{4}-\d{2}-\d{2})(?:\s*(?:\.\.|–|—)\s*(\d{4}-\d{2}-\d{2}))?$/u', $line, $m)) return $result;
+		$from = $m[1];
+		$to = $m[2] ?? $m[1];
+		$hours = max(0, min(720, (int) $hours));
+		$tz = wp_timezone();
+		$now = new DateTimeImmutable('now', $tz);
+		$expires = $now->modify('+' . $hours . ' hours')->format('Y-m-d H:i:s');
+		$rows = $wpdb->get_results($wpdb->prepare(
+			"SELECT * FROM {$t['reservations']} WHERE provider_id = %d AND appt_date BETWEEN %s AND %s AND status = 'cancelled' AND restore_status IS NOT NULL ORDER BY appt_date, start_time, id",
+			(int) $provider['id'], $from, $to
+		), ARRAY_A) ?: [];
+		$release_days = [];
+		foreach ($rows as $b) {
+			$start = Vachr_Appointment_Util::to_minutes($b['start_time']);
+			$end = Vachr_Appointment_Util::to_minutes($b['end_time']) + (int) $b['buffer_minutes'];
+			$offerable = $hours > 0 && in_array($b['restore_status'], ['pending', 'confirmed'], true)
+				&& !($b['restore_status'] === 'pending' && $b['payment_method'] === 'online')
+				&& is_email($b['customer_email'])
+				&& new DateTimeImmutable($b['appt_date'] . ' ' . $b['start_time'], $tz) > $now;
+			if ($offerable) {
+				foreach (Vachr_Appointment_Engine::busy((int) $provider['id'], $b['appt_date'], $b['appt_date'], (int) $b['id'])[$b['appt_date']] ?? [] as [$bs, $be]) {
+					if ($start < $be && $bs < $end) { $offerable = false; break; }
+				}
+			}
+			if ($offerable) {
+				$held = $wpdb->query($wpdb->prepare(
+					"UPDATE {$t['reservations']} SET status = 'restore_pending', restore_expires_at = %s WHERE id = %d AND status = 'cancelled' AND restore_status IS NOT NULL",
+					$expires, (int) $b['id']
+				));
+				if ($held) {
+					$result['offered']++;
+					self::send_restore_offer($b, $expires);
+					continue;
+				}
+			}
+			if (!is_email($b['customer_email'])) $result['no_email']++;
+			$wpdb->update($t['reservations'], ['restore_status' => null, 'restore_expires_at' => null], ['id' => (int) $b['id']]);
+			$result['released']++;
+			$release_days[$b['appt_date']] = true;
+		}
+		foreach (array_keys($release_days) as $day) Vachr_Appointment_Waitlist::process_day((int) $provider['id'], $day);
+		return $result;
+	}
+
+	/** Signed key of the "restore my reservation" link. */
+	private static function restore_key($id) {
+		return hash_hmac('sha256', 'appt-restore-' . (int) $id, wp_salt('auth'));
+	}
+
+	private static function send_restore_offer(array $b, $expires) {
+		$url = add_query_arg(['action' => self::RESTORE_ACTION, 'id' => (int) $b['id'], 'key' => self::restore_key($b['id'])], admin_url('admin-post.php'));
+		[$subject, $body] = Vachr_Appointment_Util::in_language($b['language'], static function () use ($b, $expires, $url) {
+			$when = wp_date(get_option('date_format'), strtotime($b['appt_date'])) . ' ' . substr($b['start_time'], 0, 5);
+			$until = wp_date(get_option('date_format') . ' ' . get_option('time_format'), strtotime($expires));
+			return [
+				/* translators: %d: reservation number */
+				sprintf(__('Reservation #%d: please confirm your time', 'vachr-appointments'), $b['id']),
+				implode("\n\n", [
+					/* translators: 1: reservation number, 2: service name, 3: appointment date and time */
+					sprintf(__('Good news: the time of your cancelled reservation #%1$d (%2$s, %3$s) is available again and we are holding it for you.', 'vachr-appointments'), $b['id'], $b['service_name'], $when),
+					/* translators: %s: date and time */
+					sprintf(__('If you still want it, please confirm by %s:', 'vachr-appointments'), $until),
+					$url,
+					__('If you do not confirm, the reservation stays cancelled and the time is released to other people.', 'vachr-appointments'),
+				]),
+			];
+		});
+		wp_mail($b['customer_email'], $subject, $body);
+	}
+
+	private static function restore_page($title, $html, $status = 200) {
+		wp_die('<div style="max-width:620px;margin:40px auto;font:16px/1.5 sans-serif"><h1>' . esc_html($title) . '</h1>' . $html . '</div>', esc_html($title), ['response' => absint($status)]);  // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- every part of $html is escaped where it is built.
+	}
+
+	/** Confirmation page of the link in the offer email: GET shows the question, POST confirms or declines. */
+	public static function handle_restore() {
+		global $wpdb;
+		$t = Vachr_Appointment_DB::tables();
+		$is_post = strtoupper(sanitize_text_field(wp_unslash($_SERVER['REQUEST_METHOD'] ?? 'GET'))) === 'POST';
+		$input = $is_post ? wp_unslash($_POST) : wp_unslash($_GET); // phpcs:ignore WordPress.Security.NonceVerification -- authorised by the signed link key.
+		$id = absint($input['id'] ?? 0);
+		$key = sanitize_text_field($input['key'] ?? '');
+		$b = ($id && hash_equals(self::restore_key($id), $key)) ? $wpdb->get_row($wpdb->prepare("SELECT * FROM {$t['reservations']} WHERE id = %d", $id), ARRAY_A) : null; // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		if (!$b) wp_die(esc_html__('This link is invalid.', 'vachr-appointments'), 403);
+		Vachr_Appointment_Util::in_language($b['language'], static function () use ($b, $id, $key, $is_post, $input, $wpdb, $t) {
+			$gone = static function () {
+				self::restore_page(__('Sorry, this time is no longer available', 'vachr-appointments'), '<p>' . esc_html__('The time for confirming has passed, so the reservation stays cancelled. Please book a new time.', 'vachr-appointments') . '</p>');
+			};
+			if (in_array($b['status'], ['pending', 'confirmed'], true)) {
+				self::restore_page(__('Reservation restored', 'vachr-appointments'), '<p>' . esc_html__('Your reservation is confirmed again.', 'vachr-appointments') . '</p>');
+			}
+			if ($b['status'] !== 'restore_pending' || $b['restore_expires_at'] <= current_time('mysql')) $gone();
+			$decision = sanitize_key($input['decision'] ?? '');
+			if ($is_post && $decision === 'decline') {
+				$wpdb->query($wpdb->prepare("UPDATE {$t['reservations']} SET status = 'cancelled', restore_status = NULL, restore_expires_at = NULL WHERE id = %d AND status = 'restore_pending'", $id)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				Vachr_Appointment_Waitlist::reservation_freed($b);
+				self::restore_page(__('Reservation cancelled', 'vachr-appointments'), '<p>' . esc_html__('The reservation stays cancelled. Thank you for letting us know.', 'vachr-appointments') . '</p>');
+			}
+			if ($is_post && $decision === 'confirm') {
+				$ok = $wpdb->query($wpdb->prepare("UPDATE {$t['reservations']} SET status = restore_status, restore_status = NULL, restore_expires_at = NULL, cancelled_at = NULL WHERE id = %d AND status = 'restore_pending' AND restore_expires_at > %s", $id, current_time('mysql'))); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				if (!$ok) $gone();
+				self::restore_page(__('Reservation restored', 'vachr-appointments'), '<p>' . esc_html__('Your reservation is confirmed again. See you then!', 'vachr-appointments') . '</p><p><a href="' . esc_url(Vachr_Appointment_Portal::url($id)) . '">' . esc_html__('Your reservation page', 'vachr-appointments') . '</a></p>');
+			}
+			$when = wp_date(get_option('date_format'), strtotime($b['appt_date'])) . ' ' . substr($b['start_time'], 0, 5) . '–' . substr($b['end_time'], 0, 5);
+			$until = wp_date(get_option('date_format') . ' ' . get_option('time_format'), strtotime($b['restore_expires_at']));
+			$html = '<p>' . esc_html($b['service_name']) . '<br><strong>' . esc_html($when) . '</strong></p>';
+			/* translators: %s: date and time */
+			$html .= '<p>' . esc_html(sprintf(__('We are holding this time for you until %s. Do you still want it?', 'vachr-appointments'), $until)) . '</p>';
+			$html .= '<form method="post" action="' . esc_url(admin_url('admin-post.php?action=' . self::RESTORE_ACTION)) . '"><input type="hidden" name="action" value="' . esc_attr(self::RESTORE_ACTION) . '"><input type="hidden" name="id" value="' . (int) $id . '"><input type="hidden" name="key" value="' . esc_attr($key) . '">';
+			$html .= '<button type="submit" name="decision" value="confirm" style="padding:10px 18px">' . esc_html__('Yes, keep my reservation', 'vachr-appointments') . '</button> ';
+			$html .= '<button type="submit" name="decision" value="decline" style="padding:10px 18px">' . esc_html__('No, thanks', 'vachr-appointments') . '</button></form>';
+			self::restore_page(__('Confirm your reservation', 'vachr-appointments'), $html);
+		});
+		exit;
+	}
+
+	/** Cron: offers that were not confirmed in time are cancelled for good and the freed times go to the waiting list. */
+	public static function expire_restores() {
+		global $wpdb;
+		$t = Vachr_Appointment_DB::tables();
+		$rows = $wpdb->get_results($wpdb->prepare("SELECT * FROM {$t['reservations']} WHERE status = 'restore_pending' AND restore_expires_at <= %s", current_time('mysql')), ARRAY_A) ?: []; // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		foreach ($rows as $b) {
+			$done = $wpdb->query($wpdb->prepare("UPDATE {$t['reservations']} SET status = 'cancelled', restore_status = NULL, restore_expires_at = NULL WHERE id = %d AND status = 'restore_pending'", (int) $b['id'])); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			if ($done) Vachr_Appointment_Waitlist::reservation_freed($b);
+		}
 	}
 
 	/** Text describing the money side of a cancellation, in the active plugin language. */
@@ -187,3 +403,4 @@ class Vachr_Appointment_Cancellation {
 		<?php
 	}
 }
+add_action('init', ['Vachr_Appointment_Cancellation', 'init']);

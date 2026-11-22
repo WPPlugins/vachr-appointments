@@ -134,11 +134,17 @@ class Vachr_Appointment_Util {
 			$mollie = trim((string) ($own['mollie_api_key'] ?? ''));
 			if ($stripe !== '') return ['type' => 'stripe', 'key' => $stripe, 'webhook_secret' => trim((string) ($own['stripe_webhook_secret'] ?? '')), 'own' => true];
 			if ($mollie !== '') return ['type' => 'mollie', 'key' => $mollie, 'webhook_secret' => '', 'own' => true];
+			$paypal_id = trim((string) ($own['paypal_client_id'] ?? ''));
+			$paypal_secret = trim((string) ($own['paypal_client_secret'] ?? ''));
+			if ($paypal_id !== '' && $paypal_secret !== '') return ['type' => 'paypal', 'key' => $paypal_secret, 'client_id' => $paypal_id, 'sandbox' => !empty($own['paypal_sandbox']), 'webhook_secret' => '', 'own' => true];
 		}
 		$stripe = trim((string) get_option('vachr_appointment_payment_stripe_secret_key', ''));
 		if ($stripe !== '') return ['type' => 'stripe', 'key' => $stripe, 'webhook_secret' => (string) get_option('vachr_appointment_payment_stripe_webhook_secret', ''), 'own' => false];
 		$mollie = trim((string) get_option('vachr_appointment_payment_mollie_api_key', ''));
 		if ($mollie !== '') return ['type' => 'mollie', 'key' => $mollie, 'webhook_secret' => '', 'own' => false];
+		$paypal_id = trim((string) get_option('vachr_appointment_payment_paypal_client_id', ''));
+		$paypal_secret = trim((string) get_option('vachr_appointment_payment_paypal_client_secret', ''));
+		if ($paypal_id !== '' && $paypal_secret !== '') return ['type' => 'paypal', 'key' => $paypal_secret, 'client_id' => $paypal_id, 'sandbox' => (string) get_option('vachr_appointment_payment_paypal_sandbox', '0') === '1', 'webhook_secret' => '', 'own' => false];
 		return [];
 	}
 

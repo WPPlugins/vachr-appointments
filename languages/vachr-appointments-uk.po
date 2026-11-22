@@ -1741,8 +1741,12 @@ msgstr ""
 
 #. Machine translation; review by a native speaker.
 #: includes/appointments/frontend.php:42
-msgid "This overtime appointment has a surcharge of %s and needs provider approval before confirmation."
-msgstr "За запис на час поза графіком стягується доплата %s, і перед підтвердженням потрібне схвалення фахівця."
+msgid ""
+"This overtime appointment has a surcharge of %s and needs provider approval "
+"before confirmation."
+msgstr ""
+"За запис на час поза графіком стягується доплата %s, і перед підтвердженням "
+"потрібне схвалення фахівця."
 
 #: includes/appointments/admin.php:64
 msgid "This time is unavailable."
@@ -2176,8 +2180,12 @@ msgstr "Оберіть країну"
 
 #. Machine translation; review by a native speaker.
 #: includes/appointments/frontend.php:77
-msgid "This time is booked. Select it to join the waiting list. If it becomes available, we will email you a link to confirm the reservation."
-msgstr "Цей час зайнятий. Виберіть його, щоб приєднатися до списку очікування. Якщо він звільниться, ми надішлемо вам посилання для підтвердження запису."
+msgid ""
+"This time is booked. Select it to join the waiting list. If it becomes "
+"available, we will email you a link to confirm the reservation."
+msgstr ""
+"Цей час зайнятий. Виберіть його, щоб приєднатися до списку очікування. Якщо "
+"він звільниться, ми надішлемо вам посилання для підтвердження запису."
 
 #. Machine translation; review by a native speaker.
 #: includes/appointments/frontend.php:78
@@ -2615,6 +2623,7 @@ msgstr "Країна обов'язкова"
 #: assets/appointments-block.js:126
 msgid "Language is required"
 msgstr "Мова обов'язкова"
+
 #. Machine translation; review by a native speaker.
 #: includes/appointments/admin.php:789
 msgid "Paid overtime booking mode"
@@ -2637,8 +2646,12 @@ msgstr "Стягувати плату за вільні понаднормові
 
 #. Machine translation; review by a native speaker.
 #: includes/appointments/admin.php:793
-msgid "In the unfilled-time mode, add the surcharge for each unfilled 30-minute overtime block before the appointment."
-msgstr "У режимі вільного часу до оплати додається сума за кожен розпочатий 30-хвилинний незайнятий інтервал понаднормових годин до запису."
+msgid ""
+"In the unfilled-time mode, add the surcharge for each unfilled 30-minute "
+"overtime block before the appointment."
+msgstr ""
+"У режимі вільного часу до оплати додається сума за кожен розпочатий "
+"30-хвилинний незайнятий інтервал понаднормових годин до запису."
 
 #. Machine translation; review by a native speaker.
 #: includes/appointments/admin.php:794
@@ -2648,66 +2661,78 @@ msgstr "Максимальна перерва між платними понад
 #. Machine translation; review by a native speaker.
 #: includes/appointments/admin.php:794
 msgid "Used by the earliest-time mode. Default: 30 minutes."
-msgstr "Використовується в режимі заповнення з найранішого часу. Типово: 30 хвилин."
+msgstr ""
+"Використовується в режимі заповнення з найранішого часу. Типово: 30 хвилин."
 
 #: includes/appointments/payments
 msgid "Default bank parser"
-msgstr ""
+msgstr "Банківський парсер за замовчуванням"
 
 #: includes/appointments/payments
 msgid "Add a bank profile before testing the parser."
-msgstr ""
+msgstr "Додайте профіль банку перед перевіркою парсера."
 
 #: includes/appointments/payments
 msgid "Bank profile %d"
-msgstr ""
+msgstr "Профіль банку %d"
 
 #: includes/appointments/payments
 msgid "Profile name"
-msgstr ""
+msgstr "Назва профілю"
 
 #: includes/appointments/payments
 msgid "Allowed sender emails or domains, one per line"
-msgstr ""
+msgstr "Дозволені e-mail або домени відправників, по одному в рядку"
 
 #: includes/appointments/payments
 msgid "Reference templates"
-msgstr ""
+msgstr "Шаблони референсу"
 
 #: includes/appointments/payments
-msgid "One pattern per line with delimiters. Capture the values as (?<reference>...), (?<amount>...) and (?<currency>...). Amounts such as 1 234,50 and 1,234.50 and symbols such as €89.00 are recognised automatically."
+msgid ""
+"One pattern per line with delimiters. Capture the values as "
+"(?<reference>...), (?<amount>...) and (?<currency>...). Amounts such as 1 "
+"234,50 and 1,234.50 and symbols such as €89.00 are recognised automatically."
 msgstr ""
 
 #: includes/appointments/payments
 msgid "Bank parser profiles"
-msgstr ""
+msgstr "Профілі банківського парсера"
 
 #: includes/appointments/payments
-msgid "Create one profile per bank. The sender address selects the profile, which has its own reference, amount and currency patterns. Automatic imports need at least one profile with an allowed sender."
+msgid ""
+"Create one profile per bank. The sender address selects the profile, which "
+"has its own reference, amount and currency patterns. Automatic imports need "
+"at least one profile with an allowed sender."
 msgstr ""
 
 #: includes/appointments/payments
 msgid "Add bank profile"
-msgstr ""
+msgstr "Додати профіль банку"
 
 #: includes/appointments/payments
 msgid "Bank profile"
-msgstr ""
+msgstr "Профіль банку"
 
 #: includes/appointments/payments
-msgid "Add a bank profile with an allowed sender address or domain before importing payments."
+msgid ""
+"Add a bank profile with an allowed sender address or domain before importing"
+" payments."
 msgstr ""
 
 #: includes/appointments/payments
 msgid "Sender matches more than one bank profile."
+msgstr "Відправник відповідає більш ніж одному профілю банку."
+
+#: includes/appointments/payments
+msgid ""
+"Payment amount or currency is missing or does not exactly match the "
+"appointment."
 msgstr ""
 
 #: includes/appointments/payments
-msgid "Payment amount or currency is missing or does not exactly match the appointment."
-msgstr ""
-
-#: includes/appointments/payments
-msgid "The IBAN %s has an invalid check digit. No QR code will be shown for it."
+msgid ""
+"The IBAN %s has an invalid check digit. No QR code will be shown for it."
 msgstr ""
 
 #: includes/appointments/payments
@@ -2732,39 +2757,48 @@ msgstr "Призначення платежу / референс"
 
 #: includes/appointments/payments
 msgid "Bank account"
-msgstr ""
+msgstr "Банківський рахунок"
 
 #: includes/appointments/payments
 msgid "All"
-msgstr ""
+msgstr "Усі"
 
 #: includes/appointments/payments
 msgid "IBAN / account number"
-msgstr ""
+msgstr "IBAN / номер рахунку"
 
 #: includes/appointments/payments
 msgid "Bank transfer instructions by language"
-msgstr ""
+msgstr "Інструкції щодо банківського переказу за мовами"
 
 #: includes/appointments/payments
-msgid "Shown to the customer after choosing a bank transfer. Leave all texts empty to generate the instructions from the account. Placeholders: {holder} {iban} {account_number} {bic} {amount} {currency} {reference}."
+msgid ""
+"Shown to the customer after choosing a bank transfer. Leave all texts empty "
+"to generate the instructions from the account. Placeholders: {holder} {iban}"
+" {account_number} {bic} {amount} {currency} {reference}."
 msgstr ""
 
 #: includes/appointments/payments
 msgid "Default text (languages without their own text)"
-msgstr ""
+msgstr "Текст за замовчуванням (для мов без власного тексту)"
 
 #: includes/appointments/payments
 msgid "Bank accounts"
-msgstr ""
+msgstr "Банківські рахунки"
 
 #: includes/appointments/payments
-msgid "Add one account per currency. An account without a currency is used for every currency that has no account of its own. The QR code format follows the country of the IBAN and the currency: CZ (Czech QR payment), SK + EUR (PAY by square), CH/LI + CHF or EUR (Swiss QR-bill) and other SEPA countries + EUR (EPC QR). The Swiss QR-bill also needs the supplier address on the Invoicing tab."
+msgid ""
+"Add one account per currency. An account without a currency is used for "
+"every currency that has no account of its own. The QR code format follows "
+"the country of the IBAN and the currency: CZ (Czech QR payment), SK + EUR "
+"(PAY by square), CH/LI + CHF or EUR (Swiss QR-bill) and other SEPA countries"
+" + EUR (EPC QR). The Swiss QR-bill also needs the supplier address on the "
+"Invoicing tab."
 msgstr ""
 
 #: includes/appointments/payments
 msgid "Add bank account"
-msgstr ""
+msgstr "Додати банківський рахунок"
 
 #: includes/appointments/booking.php
 msgid "Reservation awaiting confirmation: %s"
@@ -2775,8 +2809,12 @@ msgid "Thank you for your reservation request."
 msgstr "Дякуємо за ваш запит на бронювання."
 
 #: includes/appointments/booking.php
-msgid "Your reservation is waiting for the provider to confirm or decline it. We will email you as soon as they decide."
-msgstr "Ваше бронювання очікує підтвердження або відхилення виконавцем. Щойно він ухвалить рішення, ми надішлемо вам лист."
+msgid ""
+"Your reservation is waiting for the provider to confirm or decline it. We "
+"will email you as soon as they decide."
+msgstr ""
+"Ваше бронювання очікує підтвердження або відхилення виконавцем. Щойно він "
+"ухвалить рішення, ми надішлемо вам лист."
 
 #: includes/appointments/booking.php
 msgid "Follow the status on your reservation page: %s"
@@ -2830,8 +2868,12 @@ msgstr "Ваші дані"
 msgid "Book appointment"
 msgstr "Записатися"
 
-msgid "Pick a ready-made look or set the colors yourself. The preview updates immediately; nothing is published until you save."
-msgstr "Виберіть готовий стиль або налаштуйте кольори самостійно. Попередній перегляд оновлюється одразу; нічого не публікується, доки ви не збережете."
+msgid ""
+"Pick a ready-made look or set the colors yourself. The preview updates "
+"immediately; nothing is published until you save."
+msgstr ""
+"Виберіть готовий стиль або налаштуйте кольори самостійно. Попередній "
+"перегляд оновлюється одразу; нічого не публікується, доки ви не збережете."
 
 msgid "Calendar day"
 msgstr "День календаря"
@@ -2917,8 +2959,12 @@ msgstr "Скасовано щонайменше (годин до початку)
 msgid "Cancelled by the customer"
 msgstr "Скасовано клієнтом"
 
-msgid "Cancelling frees the time. Refunds and fees are not moved automatically: you get an email with the amount to refund or to collect."
-msgstr "Скасування звільняє час. Повернення коштів і штрафи не проводяться автоматично: ви отримаєте лист із сумою до повернення або до стягнення."
+msgid ""
+"Cancelling frees the time. Refunds and fees are not moved automatically: you"
+" get an email with the amount to refund or to collect."
+msgstr ""
+"Скасування звільняє час. Повернення коштів і штрафи не проводяться "
+"автоматично: ви отримаєте лист із сумою до повернення або до стягнення."
 
 msgid "Customer cancellation"
 msgstr "Скасування клієнтом"
@@ -2935,14 +2981,21 @@ msgstr "Штраф до стягнення з клієнта: %s"
 msgid "If you cancel now:"
 msgstr "Якщо ви скасуєте зараз:"
 
-msgid "It is no longer possible to cancel this reservation online. Please contact us."
-msgstr "Скасувати це бронювання онлайн уже не можна. Будь ласка, зв'яжіться з нами."
+msgid ""
+"It is no longer possible to cancel this reservation online. Please contact "
+"us."
+msgstr ""
+"Скасувати це бронювання онлайн уже не можна. Будь ласка, зв'яжіться з нами."
 
 msgid "Later"
 msgstr "Пізніше"
 
-msgid "Lets customers cancel a reservation themselves from their reservation page. The longer before the appointment they cancel, the lower the fee can be."
-msgstr "Дозволяє клієнтам самостійно скасовувати бронювання на сторінці бронювання. Чим раніше до візиту вони скасовують, тим нижчим може бути штраф."
+msgid ""
+"Lets customers cancel a reservation themselves from their reservation page. "
+"The longer before the appointment they cancel, the lower the fee can be."
+msgstr ""
+"Дозволяє клієнтам самостійно скасовувати бронювання на сторінці бронювання. "
+"Чим раніше до візиту вони скасовують, тим нижчим може бути штраф."
 
 msgid "No cancellation fee applies."
 msgstr "Штраф за скасування не стягується."
@@ -2956,14 +3009,21 @@ msgstr "Повернення клієнту: %s"
 msgid "Reservation #%d cancelled"
 msgstr "Бронювання № %d скасовано"
 
-msgid "Reservation %d was cancelled by the customer, but a payment arrived afterwards. Please refund it, less any cancellation fee."
-msgstr "Бронювання %d було скасоване клієнтом, але згодом надійшов платіж. Поверніть його за вирахуванням можливого штрафу за скасування."
+msgid ""
+"Reservation %d was cancelled by the customer, but a payment arrived "
+"afterwards. Please refund it, less any cancellation fee."
+msgstr ""
+"Бронювання %d було скасоване клієнтом, але згодом надійшов платіж. Поверніть"
+" його за вирахуванням можливого штрафу за скасування."
 
 msgid "Shorter notice"
 msgstr "Коротший строк"
 
-msgid "Still allow cancelling with shorter notice than the lowest level, for a fee of"
-msgstr "Дозволити скасування і з коротшим строком, ніж найнижчий рівень, зі штрафом"
+msgid ""
+"Still allow cancelling with shorter notice than the lowest level, for a fee "
+"of"
+msgstr ""
+"Дозволити скасування і з коротшим строком, ніж найнижчий рівень, зі штрафом"
 
 msgid "The customer cancelled reservation #%1$d (%2$s, %3$s)."
 msgstr "Клієнт скасував бронювання № %1$d (%2$s, %3$s)."
@@ -2971,8 +3031,14 @@ msgstr "Клієнт скасував бронювання № %1$d (%2$s, %3$s)
 msgid "The full amount paid will be refunded."
 msgstr "Усю сплачену суму буде повернено."
 
-msgid "The level with the longest notice that the customer still meets applies. For example: at least 48 hours before = 0 %, at least 24 hours before = 50 %. Fees are a share of the reservation total."
-msgstr "Застосовується рівень із найдовшим строком, який клієнт ще дотримується. Наприклад: щонайменше за 48 годин = 0 %, щонайменше за 24 години = 50 %. Штрафи — це частка від загальної суми бронювання."
+msgid ""
+"The level with the longest notice that the customer still meets applies. For"
+" example: at least 48 hours before = 0 %, at least 24 hours before = 50 %. "
+"Fees are a share of the reservation total."
+msgstr ""
+"Застосовується рівень із найдовшим строком, який клієнт ще дотримується. "
+"Наприклад: щонайменше за 48 годин = 0 %, щонайменше за 24 години = 50 %. "
+"Штрафи — це частка від загальної суми бронювання."
 
 msgid "The payment is not refunded."
 msgstr "Платіж не повертається."
@@ -2981,7 +3047,8 @@ msgid "The remaining %s will be refunded."
 msgstr "Решту суми %s буде повернено."
 
 msgid "The reservation could not be cancelled online. Please contact us."
-msgstr "Не вдалося скасувати бронювання онлайн. Будь ласка, зв'яжіться з нами."
+msgstr ""
+"Не вдалося скасувати бронювання онлайн. Будь ласка, зв'яжіться з нами."
 
 msgid "This reservation has been cancelled."
 msgstr "Це бронювання скасовано."
@@ -2989,8 +3056,14 @@ msgstr "Це бронювання скасовано."
 msgid "We will contact you about paying the fee."
 msgstr "Ми зв'яжемося з вами щодо сплати штрафу."
 
-msgid "When this is off, customers cannot cancel online once the shortest notice has passed and have to contact you. Customers can never cancel after the appointment has started."
-msgstr "Якщо вимкнено, клієнти не можуть скасувати бронювання онлайн після спливу найкоротшого строку й мають зв'язатися з вами. Після початку візиту скасувати не можна ніколи."
+msgid ""
+"When this is off, customers cannot cancel online once the shortest notice "
+"has passed and have to contact you. Customers can never cancel after the "
+"appointment has started."
+msgstr ""
+"Якщо вимкнено, клієнти не можуть скасувати бронювання онлайн після спливу "
+"найкоротшого строку й мають зв'язатися з вами. Після початку візиту "
+"скасувати не можна ніколи."
 
 msgid "Yes, cancel the reservation"
 msgstr "Так, скасувати бронювання"
@@ -3018,17 +3091,604 @@ msgid "Own bank accounts"
 msgstr "Власні банківські рахунки"
 
 #: includes/appointments/admin
-msgid "Leave empty to use the bank accounts from Bookings -> Settings -> Payments. When this provider has an account of their own, bank transfers, QR codes and payment instructions use only the accounts listed here (one per currency; a row without a currency covers every other currency)."
-msgstr "Залиште порожнім, щоб використовувати банківські рахунки з Бронювання -> Налаштування -> Платежі. Якщо цей спеціаліст має власний рахунок, банківські перекази, QR-коди та платіжні інструкції використовують лише вказані тут рахунки (по одному на валюту; рядок без валюти діє для всіх інших валют)."
+msgid ""
+"Leave empty to use the bank accounts from Bookings -> Settings -> Payments. "
+"When this provider has an account of their own, bank transfers, QR codes and"
+" payment instructions use only the accounts listed here (one per currency; a"
+" row without a currency covers every other currency)."
+msgstr ""
+"Залиште порожнім, щоб використовувати банківські рахунки з Бронювання -> "
+"Налаштування -> Платежі. Якщо цей спеціаліст має власний рахунок, банківські"
+" перекази, QR-коди та платіжні інструкції використовують лише вказані тут "
+"рахунки (по одному на валюту; рядок без валюти діє для всіх інших валют)."
 
 #: includes/appointments/admin
 msgid "Own card payments"
 msgstr "Власні оплати карткою"
 
 #: includes/appointments/admin
-msgid "Leave empty to use the Stripe or Mollie keys from Bookings -> Settings -> Payments. With keys of their own, online payments for this provider go directly to their Stripe or Mollie account."
-msgstr "Залиште порожнім, щоб використовувати ключі Stripe або Mollie з Бронювання -> Налаштування -> Платежі. З власними ключами онлайн-платежі цього спеціаліста надходять безпосередньо на його акаунт Stripe або Mollie."
+msgid ""
+"Leave empty to use the Stripe or Mollie keys from Bookings -> Settings -> "
+"Payments. With keys of their own, online payments for this provider go "
+"directly to their Stripe or Mollie account."
+msgstr ""
+"Залиште порожнім, щоб використовувати ключі Stripe або Mollie з Бронювання "
+"-> Налаштування -> Платежі. З власними ключами онлайн-платежі цього "
+"спеціаліста надходять безпосередньо на його акаунт Stripe або Mollie."
 
 #: includes/appointments/admin
 msgid "Stripe webhook URL for this provider:"
 msgstr "URL вебхука Stripe для цього спеціаліста:"
+
+msgid ""
+"Protect this page with a password (Visibility > Password protected) or log "
+"in as appointment staff to use the reception desk."
+msgstr ""
+"Захистіть цю сторінку паролем (Видимість > Захищено паролем) або увійдіть як"
+" працівник запису, щоб користуватися стійкою реєстрації."
+
+msgid "You are not allowed to use the reception desk."
+msgstr "У вас немає прав користуватися стійкою реєстрації."
+
+msgid "Today"
+msgstr "Сьогодні"
+
+msgid "Previous week"
+msgstr "Попередній тиждень"
+
+msgid "Next week"
+msgstr "Наступний тиждень"
+
+msgid "The calendar could not be loaded. Reload the page."
+msgstr "Не вдалося завантажити календар. Перезавантажте сторінку."
+
+msgid "Free"
+msgstr "Вільно"
+
+msgid "Click a free time to book it. You do not have to enter a name."
+msgstr "Натисніть на вільний час, щоб записати. Ім'я вводити не потрібно."
+
+msgid "Quick reservation"
+msgstr "Швидкий запис"
+
+msgid "Name (optional)"
+msgstr "Ім'я (необов'язково)"
+
+msgid "Phone (optional)"
+msgstr "Телефон (необов'язково)"
+
+msgid "Saving…"
+msgstr "Збереження…"
+
+msgid "Awaiting approval"
+msgstr "Очікує підтвердження"
+
+msgid "Walk-in"
+msgstr "Клієнт без запису"
+
+msgid "This time was just taken. The calendar was refreshed."
+msgstr "Цей час щойно зайняли. Календар оновлено."
+
+msgid "Choose a payment method."
+msgstr "Виберіть спосіб оплати."
+
+msgid "The service is not available."
+msgstr "Послуга недоступна."
+
+msgid "Appointment staff booking"
+msgstr "Запис працівником"
+
+msgid "Appointment reception desk"
+msgstr "Стійка реєстрації записів"
+
+msgid ""
+"Shown on the published page only to administrators and Appointment staff."
+msgstr ""
+"На опублікованій сторінці відображається лише адміністраторам і працівникам "
+"запису."
+
+msgid ""
+"Set the page Visibility to Password protected so staff can use the desk "
+"without a login."
+msgstr ""
+"Встановіть для сторінки видимість Захищено паролем, щоб працівники могли "
+"користуватися стійкою без входу."
+
+msgid "Previous day"
+msgstr "Попередній день"
+
+msgid "Next day"
+msgstr "Наступний день"
+
+msgid "View"
+msgstr "Вигляд"
+
+msgid "Week"
+msgstr "Тиждень"
+
+msgid "Month"
+msgstr "Місяць"
+
+msgid "No working hours on this day."
+msgstr "У цей день немає робочих годин."
+
+msgid "No reservations yet."
+msgstr "Бронювань поки немає."
+
+msgid "Free times"
+msgstr "Вільний час"
+
+msgid "Delete reservation"
+msgstr "Видалити бронювання"
+
+msgid "Delete this unpaid reservation?"
+msgstr "Видалити це неоплачене бронювання?"
+
+msgid ""
+"Cancel this paid reservation? The payment is not refunded automatically."
+msgstr "Скасувати це оплачене бронювання? Платіж автоматично не повертається."
+
+msgid "reservations"
+msgstr "бронювань"
+
+msgid "A paid reservation cannot be deleted. Cancel it instead."
+msgstr "Оплачене бронювання не можна видалити. Скасуйте його."
+
+msgid "Only a paid reservation can be cancelled. Delete it instead."
+msgstr "Скасувати можна лише оплачене бронювання. Неоплачене видаліть."
+
+msgid "The reservation was not found."
+msgstr "Бронювання не знайдено."
+
+msgid "Delay"
+msgstr "Затримка"
+
+msgid "Provider delay"
+msgstr "Затримка фахівця"
+
+msgid "Delay %d min"
+msgstr "Затримка %d хв"
+
+msgid "Delay in minutes"
+msgstr "Затримка в хвилинах"
+
+msgid ""
+"The next minutes of the calendar are blocked for new bookings. Following "
+"reservations that are really pushed back (until a free gap absorbs the "
+"delay) can be notified."
+msgstr ""
+"Найближчі хвилини в календарі блокуються для нових записів. Можна сповістити"
+" наступних клієнтів, чий час справді зсувається (поки вільний проміжок не "
+"поглине затримку)."
+
+msgid "Notify the next"
+msgstr "Сповістити наступних"
+
+msgid "Send an email to the customers"
+msgstr "Надіслати клієнтам листа"
+
+msgid "Set delay"
+msgstr "Встановити затримку"
+
+msgid "Clear delay"
+msgstr "Зняти затримку"
+
+msgid "Delay %d min set."
+msgstr "Затримку %d хв встановлено."
+
+msgid "Delay cleared."
+msgstr "Затримку знято."
+
+msgid "Reservations pushed back: %d."
+msgstr "Зсунутих записів: %d."
+
+msgid "Emails sent: %d."
+msgstr "Надіслано листів: %d."
+
+msgid "Without an email: %d."
+msgstr "Без e-mail: %d."
+
+msgid "Delay: your appointment at %s"
+msgstr "Затримка: ваш запис на %s"
+
+msgid "%1$s is running about %2$d minutes late."
+msgstr "%1$s затримується приблизно на %2$d хв."
+
+msgid ""
+"Your appointment (%1$s) at %2$s will probably start around %3$s. We "
+"apologise for the delay."
+msgstr ""
+"Ваш запис (%1$s) на %2$s, імовірно, почнеться близько %3$s. Перепрошуємо за "
+"затримку."
+
+msgid ""
+"Add a bank profile with an allowed sender address or domain before importing"
+" payments."
+msgstr ""
+"Додайте профіль банку з дозволеною адресою або доменом відправника перед "
+"імпортом платежів."
+
+msgid ""
+"Add one account per currency. An account without a currency is used for "
+"every currency that has no account of its own. The QR code format follows "
+"the country of the IBAN and the currency: CZ (Czech QR payment), SK + EUR "
+"(PAY by square), CH/LI + CHF or EUR (Swiss QR-bill) and other SEPA countries"
+" + EUR (EPC QR). The Swiss QR-bill also needs the supplier address on the "
+"Invoicing tab."
+msgstr ""
+"Додайте по одному рахунку на валюту. Рахунок без валюти використовується для"
+" кожної валюти, яка не має власного рахунку. Формат QR-коду залежить від "
+"країни IBAN та валюти: CZ (чеський QR-платіж), SK + EUR (PAY by square), "
+"CH/LI + CHF або EUR (швейцарський QR-рахунок) та інші країни SEPA + EUR (EPC"
+" QR). Для швейцарського QR-рахунку також потрібна адреса постачальника на "
+"вкладці «Виставлення рахунків»."
+
+msgid "Archive"
+msgstr "Архівувати"
+
+msgid "Archive provider"
+msgstr "Архівувати фахівця"
+
+msgid "Archive this provider?"
+msgstr "Архівувати цього фахівця?"
+
+msgid "Archived"
+msgstr "В архіві"
+
+msgid "Break"
+msgstr "Перерва"
+
+msgid "Break from"
+msgstr "Перерва з"
+
+msgid "Break until"
+msgstr "Перерва до"
+
+msgid "Choose a payment method"
+msgstr "Оберіть спосіб оплати"
+
+msgid "Choose photo"
+msgstr "Обрати фото"
+
+msgid "Contact"
+msgstr "Контакт"
+
+msgid "Continue to payment"
+msgstr "Перейти до оплати"
+
+msgid ""
+"Create one profile per bank. The sender address selects the profile, which "
+"has its own reference, amount and currency patterns. Automatic imports need "
+"at least one profile with an allowed sender."
+msgstr ""
+"Створіть по одному профілю на банк. Адреса відправника обирає профіль, який "
+"має власні шаблони референсу, суми та валюти. Для автоматичного імпорту "
+"потрібен принаймні один профіль із дозволеним відправником."
+
+msgid "Fields shown in the booking form of this service."
+msgstr "Поля, що відображаються у формі бронювання цієї послуги."
+
+msgid "More actions"
+msgstr "Інші дії"
+
+msgid "No custom fields defined yet. Create them in the appointment settings."
+msgstr ""
+"Користувацькі поля ще не визначені. Створіть їх у налаштуваннях записів."
+
+msgid ""
+"No payment method is available for this reservation. Please contact us."
+msgstr ""
+"Для цього бронювання немає доступного способу оплати. Будь ласка, зв'яжіться"
+" з нами."
+
+msgid "No providers found."
+msgstr "Фахівців не знайдено."
+
+msgid "Notify me when any time becomes free"
+msgstr "Повідомте мене, коли звільниться будь-який час"
+
+msgid ""
+"One pattern per line with delimiters. Capture the values as "
+"(?<reference>...), (?<amount>...) and (?<currency>...). Amounts such as 1 "
+"234,50 and 1,234.50 and symbols such as €89.00 are recognised automatically."
+msgstr ""
+"По одному шаблону в рядку з роздільниками. Захоплюйте значення як "
+"(?<reference>...), (?<amount>...) і (?<currency>...). Суми на кшталт 1 "
+"234,50 та 1,234.50 і символи на кшталт €89.00 розпізнаються автоматично."
+
+msgid "Pay another way"
+msgstr "Оплатити іншим способом"
+
+msgid ""
+"Payment amount or currency is missing or does not exactly match the "
+"appointment."
+msgstr "Сума або валюта платежу відсутня чи не збігається точно із записом."
+
+msgid "Payment card (online)"
+msgstr "Платіжна картка (онлайн)"
+
+msgid ""
+"Payment details will be sent to you once the provider confirms your request."
+msgstr ""
+"Платіжні реквізити буде надіслано вам, коли фахівець підтвердить вашу "
+"заявку."
+
+msgid ""
+"Payment method updated. Follow the instructions below to complete your "
+"payment."
+msgstr ""
+"Спосіб оплати оновлено. Дотримуйтесь інструкцій нижче, щоб завершити оплату."
+
+msgid "Payment received on %s. Thank you!"
+msgstr "Платіж отримано %s. Дякуємо!"
+
+msgid "Provider activated."
+msgstr "Фахівця активовано."
+
+msgid "Provider archived."
+msgstr "Фахівця архівовано."
+
+msgid "Provider deactivated."
+msgstr "Фахівця деактивовано."
+
+msgid "Provider link (optional)"
+msgstr "Посилання фахівця (необов'язково)"
+
+msgid "Provider name"
+msgstr "Ім'я фахівця"
+
+msgid "Provider restored. It is inactive until you set it to active."
+msgstr "Фахівця відновлено. Він неактивний, доки ви не зробите його активним."
+
+msgid "Remove this photo?"
+msgstr "Видалити це фото?"
+
+msgid "Reservation #%1$d for %2$s on %3$s at %4$s."
+msgstr "Бронювання №%1$d для %2$s на %3$s о %4$s."
+
+msgid "Restore"
+msgstr "Відновити"
+
+msgid "Restore provider"
+msgstr "Відновити фахівця"
+
+msgid "Restore this provider?"
+msgstr "Відновити цього фахівця?"
+
+msgid "Search providers"
+msgstr "Пошук фахівців"
+
+msgid "Set active"
+msgstr "Зробити активним"
+
+msgid "Set inactive"
+msgstr "Зробити неактивним"
+
+msgid "Shown as a clickable link in the provider card on hover."
+msgstr ""
+"Показується як посилання, яке можна натиснути, на картці фахівця під час "
+"наведення."
+
+msgid ""
+"Shown to the customer after choosing a bank transfer. Leave all texts empty "
+"to generate the instructions from the account. Placeholders: {holder} {iban}"
+" {account_number} {bic} {amount} {currency} {reference}."
+msgstr ""
+"Показується клієнту після вибору банківського переказу. Залиште всі тексти "
+"порожніми, щоб сформувати інструкції з рахунку. Підстановки: {holder} {iban}"
+" {account_number} {bic} {amount} {currency} {reference}."
+
+msgid ""
+"Thank you! We are waiting for the payment confirmation; reload this page in "
+"a moment."
+msgstr ""
+"Дякуємо! Ми очікуємо підтвердження платежу; оновіть цю сторінку за мить."
+
+msgid ""
+"The IBAN %s has an invalid check digit. No QR code will be shown for it."
+msgstr ""
+"IBAN %s має недійсну контрольну цифру. QR-код для нього не буде показано."
+
+msgid "There are no free times this month."
+msgstr "У цьому місяці немає вільного часу."
+
+msgid "This reservation page link is invalid."
+msgstr "Це посилання на сторінку бронювання недійсне."
+
+msgid "Use this payment method"
+msgstr "Використати цей спосіб оплати"
+
+msgid "Waiting for payment"
+msgstr "Очікування оплати"
+
+msgid "Waiting for the provider to confirm"
+msgstr "Очікування підтвердження фахівцем"
+
+msgid "We could not start the payment. Please try again or contact us."
+msgstr "Не вдалося розпочати оплату. Спробуйте ще раз або зв'яжіться з нами."
+
+msgid ""
+"We will email you a link to confirm the reservation if one of the selected "
+"times becomes free. You can select more taken times in the calendar above."
+msgstr ""
+"Ми надішлемо вам e-mail із посиланням для підтвердження бронювання, якщо "
+"звільниться один із вибраних часів. У календарі вище можна вибрати інші "
+"зайняті часи."
+
+msgid "Your note"
+msgstr "Ваша нотатка"
+
+msgid "Your reservation #%d"
+msgstr "Ваше бронювання №%d"
+
+msgid "Your reservation page"
+msgstr "Ваша сторінка бронювання"
+
+msgid "Your reservation page (details, payment, receipt): %s"
+msgstr "Ваша сторінка бронювання (деталі, оплата, квитанція): %s"
+
+msgid "Cancel day"
+msgstr "Скасувати день"
+
+msgid "Cancel reservations"
+msgstr "Скасувати бронювання"
+
+msgid ""
+"Cancels all open reservations of this provider for the chosen day or range "
+"of days (e.g. when the provider is ill). Paid reservations are cancelled "
+"too; refunds are not made automatically."
+msgstr ""
+"Скасовує всі відкриті бронювання цього фахівця на вибраний день або період "
+"(наприклад, у разі хвороби). Оплачені бронювання також скасовуються; "
+"повернення коштів автоматично не здійснюється."
+
+msgid "Choose a valid date range (at most 90 days)."
+msgstr "Виберіть коректний період (не більше 90 днів)."
+
+msgid "Explanation for the customers (optional)"
+msgstr "Пояснення для клієнтів (необов’язково)"
+
+msgid "Please book a new time. We apologise for the inconvenience."
+msgstr "Будь ласка, забронюйте новий час. Перепрошуємо за незручності."
+
+msgid "Really cancel all open reservations in this period?"
+msgstr "Справді скасувати всі відкриті бронювання за цей період?"
+
+msgid "Reservations cancelled: %d."
+msgstr "Скасовано бронювань: %d."
+
+msgid ""
+"We are sorry, your reservation #%1$d (%2$s, %3$s) has been cancelled by the "
+"provider."
+msgstr "На жаль, ваше бронювання № %1$d (%2$s, %3$s) було скасовано фахівцем."
+
+msgid ""
+"The calendar is closed for this period, so nothing can be booked and the "
+"waiting list sends nothing. You can reopen it below, under Closed days."
+msgstr ""
+"Календар закрито на цей період: нічого не можна забронювати, а список "
+"очікування нічого не розсилає. Відкрити його знову можна нижче, у розділі "
+"«Закриті дні»."
+
+msgid "Closed days"
+msgstr "Закриті дні"
+
+msgid "Reopen"
+msgstr "Відкрити знову"
+
+msgid "The calendar was reopened."
+msgstr "Календар знову відкрито."
+
+msgid ""
+"Ask the customers to confirm their cancelled reservation (the time is held "
+"for them)"
+msgstr ""
+"Попросити клієнтів підтвердити скасоване бронювання (час утримується за "
+"ними)"
+
+msgid "Awaiting customer confirmation"
+msgstr "Очікує підтвердження клієнта"
+
+msgid "Confirmation requests sent: %d."
+msgstr "Надіслано запитів на підтвердження: %d."
+
+msgid ""
+"Good news: the time of your cancelled reservation #%1$d (%2$s, %3$s) is "
+"available again and we are holding it for you."
+msgstr ""
+"Гарна новина: час вашого скасованого бронювання № %1$d (%2$s, %3$s) знову "
+"вільний, і ми утримуємо його для вас."
+
+msgid "Hours to confirm"
+msgstr "Годин на підтвердження"
+
+msgid ""
+"If you do not confirm, the reservation stays cancelled and the time is "
+"released to other people."
+msgstr ""
+"Якщо ви не підтвердите, бронювання залишиться скасованим, а час звільниться "
+"для інших."
+
+msgid "If you still want it, please confirm by %s:"
+msgstr "Якщо воно вам усе ще потрібне, підтвердьте до %s:"
+
+msgid "Reservation #%d: please confirm your time"
+msgstr "Бронювання № %d: підтвердіть ваш час"
+
+msgid "Reservation cancelled"
+msgstr "Бронювання скасовано"
+
+msgid "Reservation restored"
+msgstr "Бронювання відновлено"
+
+msgid "The reservation stays cancelled. Thank you for letting us know."
+msgstr "Бронювання залишається скасованим. Дякуємо, що повідомили."
+
+msgid ""
+"The time for confirming has passed, so the reservation stays cancelled. "
+"Please book a new time."
+msgstr ""
+"Час на підтвердження минув, тому бронювання залишається скасованим. Будь "
+"ласка, забронюйте новий час."
+
+msgid "Waiting for your confirmation"
+msgstr "Очікує вашого підтвердження"
+
+msgid "We are holding this time for you until %s. Do you still want it?"
+msgstr "Ми утримуємо цей час для вас до %s. Він вам усе ще потрібен?"
+
+msgid "Yes, keep my reservation"
+msgstr "Так, залишити моє бронювання"
+
+msgid "Your reservation is confirmed again."
+msgstr "Ваше бронювання знову підтверджено."
+
+msgid "Your reservation is confirmed again. See you then!"
+msgstr "Ваше бронювання знову підтверджено. До зустрічі!"
+
+msgid "Reopen day"
+msgstr "Відкрити день знову"
+
+msgid "Email (optional)"
+msgstr "Ел. пошта (необов’язково)"
+
+msgid "Enter a valid email address."
+msgstr "Введіть дійсну адресу електронної пошти."
+
+msgid "Find a customer (name, email or phone)"
+msgstr "Знайти клієнта (ім’я, пошта або телефон)"
+
+msgid "No customer found"
+msgstr "Клієнта не знайдено"
+
+msgid "Remove the selected customer"
+msgstr "Прибрати вибраного клієнта"
+
+msgid ""
+"%1$s is running about %2$d minutes late today. Times right now are blocked; "
+"a visit today may start later than booked."
+msgstr ""
+"У спеціаліста %1$s сьогодні затримка близько %2$d хв. Найближчі години "
+"заблоковані; візит сьогодні може початися пізніше за записаний час."
+
+msgid ""
+"%1$s is running about %2$d minutes late. Your appointment at %3$s will "
+"probably start around %4$s."
+msgstr ""
+"У спеціаліста %1$s затримка близько %2$d хв. Ваш запис на %3$s, імовірно, "
+"почнеться близько %4$s."
+
+msgid "%s is on time today."
+msgstr "%s сьогодні працює за розкладом."
+
+msgid "Booked time"
+msgstr "Записаний час"
+
+msgid "Expected start"
+msgstr "Очікуваний початок"
+
+msgid "Choose a valid date and time."
+msgstr "Виберіть дійсну дату й час."
+
+msgid "The reservation is paid and the new service has a different price. Cancel it and book again."
+msgstr "Бронювання оплачене, а нова послуга має іншу ціну. Скасуйте його та забронюйте знову."

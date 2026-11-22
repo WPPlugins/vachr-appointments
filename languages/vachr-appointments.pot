@@ -1615,7 +1615,9 @@ msgstr ""
 
 #. Machine translation; review by a native speaker.
 #: includes/appointments/frontend.php:42
-msgid "This overtime appointment has a surcharge of %s and needs provider approval before confirmation."
+msgid ""
+"This overtime appointment has a surcharge of %s and needs provider approval "
+"before confirmation."
 msgstr ""
 
 #: includes/appointments/admin.php:64
@@ -1991,7 +1993,9 @@ msgid "Choose a country"
 msgstr ""
 
 #: includes/appointments/frontend.php:77
-msgid "This time is booked. Select it to join the waiting list. If it becomes available, we will email you a link to confirm the reservation."
+msgid ""
+"This time is booked. Select it to join the waiting list. If it becomes "
+"available, we will email you a link to confirm the reservation."
 msgstr ""
 
 #: includes/appointments/frontend.php:78
@@ -2329,31 +2333,27 @@ msgstr ""
 msgid "Paid overtime booking mode"
 msgstr ""
 
-
 #: includes/appointments/admin.php:790
 msgid "Standard: charge only for the appointment"
 msgstr ""
-
 
 #: includes/appointments/admin.php:790
 msgid "Fill overtime from the earliest time"
 msgstr ""
 
-
 #: includes/appointments/admin.php:790
 msgid "Charge for unfilled overtime before the appointment"
 msgstr ""
 
-
 #: includes/appointments/admin.php:793
-msgid "In the unfilled-time mode, add the surcharge for each unfilled 30-minute overtime block before the appointment."
+msgid ""
+"In the unfilled-time mode, add the surcharge for each unfilled 30-minute "
+"overtime block before the appointment."
 msgstr ""
-
 
 #: includes/appointments/admin.php:794
 msgid "Maximum gap between paid overtime appointments (minutes)"
 msgstr ""
-
 
 #: includes/appointments/admin.php:794
 msgid "Used by the earliest-time mode. Default: 30 minutes."
@@ -2384,7 +2384,10 @@ msgid "Reference templates"
 msgstr ""
 
 #: includes/appointments/payments
-msgid "One pattern per line with delimiters. Capture the values as (?<reference>...), (?<amount>...) and (?<currency>...). Amounts such as 1 234,50 and 1,234.50 and symbols such as €89.00 are recognised automatically."
+msgid ""
+"One pattern per line with delimiters. Capture the values as "
+"(?<reference>...), (?<amount>...) and (?<currency>...). Amounts such as 1 "
+"234,50 and 1,234.50 and symbols such as €89.00 are recognised automatically."
 msgstr ""
 
 #: includes/appointments/payments
@@ -2392,7 +2395,10 @@ msgid "Bank parser profiles"
 msgstr ""
 
 #: includes/appointments/payments
-msgid "Create one profile per bank. The sender address selects the profile, which has its own reference, amount and currency patterns. Automatic imports need at least one profile with an allowed sender."
+msgid ""
+"Create one profile per bank. The sender address selects the profile, which "
+"has its own reference, amount and currency patterns. Automatic imports need "
+"at least one profile with an allowed sender."
 msgstr ""
 
 #: includes/appointments/payments
@@ -2404,7 +2410,9 @@ msgid "Bank profile"
 msgstr ""
 
 #: includes/appointments/payments
-msgid "Add a bank profile with an allowed sender address or domain before importing payments."
+msgid ""
+"Add a bank profile with an allowed sender address or domain before importing"
+" payments."
 msgstr ""
 
 #: includes/appointments/payments
@@ -2412,11 +2420,14 @@ msgid "Sender matches more than one bank profile."
 msgstr ""
 
 #: includes/appointments/payments
-msgid "Payment amount or currency is missing or does not exactly match the appointment."
+msgid ""
+"Payment amount or currency is missing or does not exactly match the "
+"appointment."
 msgstr ""
 
 #: includes/appointments/payments
-msgid "The IBAN %s has an invalid check digit. No QR code will be shown for it."
+msgid ""
+"The IBAN %s has an invalid check digit. No QR code will be shown for it."
 msgstr ""
 
 #: includes/appointments/payments
@@ -2456,7 +2467,10 @@ msgid "Bank transfer instructions by language"
 msgstr ""
 
 #: includes/appointments/payments
-msgid "Shown to the customer after choosing a bank transfer. Leave all texts empty to generate the instructions from the account. Placeholders: {holder} {iban} {account_number} {bic} {amount} {currency} {reference}."
+msgid ""
+"Shown to the customer after choosing a bank transfer. Leave all texts empty "
+"to generate the instructions from the account. Placeholders: {holder} {iban}"
+" {account_number} {bic} {amount} {currency} {reference}."
 msgstr ""
 
 #: includes/appointments/payments
@@ -2468,7 +2482,13 @@ msgid "Bank accounts"
 msgstr ""
 
 #: includes/appointments/payments
-msgid "Add one account per currency. An account without a currency is used for every currency that has no account of its own. The QR code format follows the country of the IBAN and the currency: CZ (Czech QR payment), SK + EUR (PAY by square), CH/LI + CHF or EUR (Swiss QR-bill) and other SEPA countries + EUR (EPC QR). The Swiss QR-bill also needs the supplier address on the Invoicing tab."
+msgid ""
+"Add one account per currency. An account without a currency is used for "
+"every currency that has no account of its own. The QR code format follows "
+"the country of the IBAN and the currency: CZ (Czech QR payment), SK + EUR "
+"(PAY by square), CH/LI + CHF or EUR (Swiss QR-bill) and other SEPA countries"
+" + EUR (EPC QR). The Swiss QR-bill also needs the supplier address on the "
+"Invoicing tab."
 msgstr ""
 
 #: includes/appointments/payments
@@ -2484,7 +2504,9 @@ msgid "Thank you for your reservation request."
 msgstr ""
 
 #: includes/appointments/booking.php
-msgid "Your reservation is waiting for the provider to confirm or decline it. We will email you as soon as they decide."
+msgid ""
+"Your reservation is waiting for the provider to confirm or decline it. We "
+"will email you as soon as they decide."
 msgstr ""
 
 #: includes/appointments/booking.php
@@ -2539,7 +2561,9 @@ msgstr ""
 msgid "Book appointment"
 msgstr ""
 
-msgid "Pick a ready-made look or set the colors yourself. The preview updates immediately; nothing is published until you save."
+msgid ""
+"Pick a ready-made look or set the colors yourself. The preview updates "
+"immediately; nothing is published until you save."
 msgstr ""
 
 msgid "Calendar day"
@@ -2598,7 +2622,11 @@ msgid "Own bank accounts"
 msgstr ""
 
 #: includes/appointments/admin
-msgid "Leave empty to use the bank accounts from Bookings -> Settings -> Payments. When this provider has an account of their own, bank transfers, QR codes and payment instructions use only the accounts listed here (one per currency; a row without a currency covers every other currency)."
+msgid ""
+"Leave empty to use the bank accounts from Bookings -> Settings -> Payments. "
+"When this provider has an account of their own, bank transfers, QR codes and"
+" payment instructions use only the accounts listed here (one per currency; a"
+" row without a currency covers every other currency)."
 msgstr ""
 
 #: includes/appointments/admin
@@ -2606,9 +2634,256 @@ msgid "Own card payments"
 msgstr ""
 
 #: includes/appointments/admin
-msgid "Leave empty to use the Stripe or Mollie keys from Bookings -> Settings -> Payments. With keys of their own, online payments for this provider go directly to their Stripe or Mollie account."
+msgid ""
+"Leave empty to use the Stripe or Mollie keys from Bookings -> Settings -> "
+"Payments. With keys of their own, online payments for this provider go "
+"directly to their Stripe or Mollie account."
 msgstr ""
 
 #: includes/appointments/admin
 msgid "Stripe webhook URL for this provider:"
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid ""
+"Protect this page with a password (Visibility > Password protected) or log "
+"in as appointment staff to use the reception desk."
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "You are not allowed to use the reception desk."
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "Today"
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "Previous week"
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "Next week"
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "The calendar could not be loaded. Reload the page."
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "Free"
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "Click a free time to book it. You do not have to enter a name."
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "Quick reservation"
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "Name (optional)"
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "Phone (optional)"
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "Saving…"
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "Awaiting approval"
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "Walk-in"
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "This time was just taken. The calendar was refreshed."
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "Choose a payment method."
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "The service is not available."
+msgstr ""
+
+msgid "Appointment staff booking"
+msgstr ""
+
+msgid "Appointment reception desk"
+msgstr ""
+
+msgid ""
+"Shown on the published page only to administrators and Appointment staff."
+msgstr ""
+
+msgid ""
+"Set the page Visibility to Password protected so staff can use the desk "
+"without a login."
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "Previous day"
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "Next day"
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "View"
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "Week"
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "Month"
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "No working hours on this day."
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "No reservations yet."
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "Free times"
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "Delete reservation"
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "Delete this unpaid reservation?"
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid ""
+"Cancel this paid reservation? The payment is not refunded automatically."
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "reservations"
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "A paid reservation cannot be deleted. Cancel it instead."
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "Only a paid reservation can be cancelled. Delete it instead."
+msgstr ""
+
+#: includes/appointments/desk.php
+msgid "The reservation was not found."
+msgstr ""
+
+#: includes/appointments/delay.php
+msgid "Delay"
+msgstr ""
+
+#: includes/appointments/delay.php
+msgid "Provider delay"
+msgstr ""
+
+#: includes/appointments/delay.php
+msgid "Delay %d min"
+msgstr ""
+
+#: includes/appointments/delay.php
+msgid "Delay in minutes"
+msgstr ""
+
+#: includes/appointments/delay.php
+msgid ""
+"The next minutes of the calendar are blocked for new bookings. Following "
+"reservations that are really pushed back (until a free gap absorbs the "
+"delay) can be notified."
+msgstr ""
+
+#: includes/appointments/delay.php
+msgid "Notify the next"
+msgstr ""
+
+#: includes/appointments/delay.php
+msgid "Send an email to the customers"
+msgstr ""
+
+#: includes/appointments/delay.php
+msgid "Set delay"
+msgstr ""
+
+#: includes/appointments/delay.php
+msgid "Clear delay"
+msgstr ""
+
+#: includes/appointments/delay.php
+msgid "Delay %d min set."
+msgstr ""
+
+#: includes/appointments/delay.php
+msgid "Delay cleared."
+msgstr ""
+
+#: includes/appointments/delay.php
+msgid "Reservations pushed back: %d."
+msgstr ""
+
+#: includes/appointments/delay.php
+msgid "Emails sent: %d."
+msgstr ""
+
+#: includes/appointments/delay.php
+msgid "Without an email: %d."
+msgstr ""
+
+#: includes/appointments/delay.php
+msgid "Delay: your appointment at %s"
+msgstr ""
+
+#: includes/appointments/delay.php
+msgid "%1$s is running about %2$d minutes late."
+msgstr ""
+
+#: includes/appointments/delay.php
+msgid ""
+"Your appointment (%1$s) at %2$s will probably start around %3$s. We "
+"apologise for the delay."
+msgstr ""
+
+msgid ""
+"%1$s is running about %2$d minutes late today. Times right now are blocked; "
+"a visit today may start later than booked."
+msgstr ""
+
+msgid ""
+"%1$s is running about %2$d minutes late. Your appointment at %3$s will "
+"probably start around %4$s."
+msgstr ""
+
+msgid "%s is on time today."
+msgstr ""
+
+msgid "Booked time"
+msgstr ""
+
+msgid "Expected start"
+msgstr ""
+
+msgid "Choose a valid date and time."
+msgstr ""
+
+msgid "The reservation is paid and the new service has a different price. Cancel it and book again."
 msgstr ""

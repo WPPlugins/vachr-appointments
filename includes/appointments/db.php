@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) exit;
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.SchemaChange, PluginCheck.Security.DirectDB.UnescapedDBParameter
 class Vachr_Appointment_DB {
 	const SCHEMA_OPTION = 'vachr_appointment_schema';
-	const SCHEMA_VERSION = '24';
+	const SCHEMA_VERSION = '26';
 
 	public static function tables() {
 		global $wpdb;
@@ -33,6 +33,7 @@ class Vachr_Appointment_DB {
 			'waitlist' => $p . 'vachr_appointment_waitlist',
 			'waitlist_slots' => $p . 'vachr_appointment_waitlist_slots',
 			'waitlist_offers' => $p . 'vachr_appointment_waitlist_offers',
+			'delays' => $p . 'vachr_appointment_delays',
 		];
 	}
 
@@ -212,6 +213,8 @@ class Vachr_Appointment_DB {
 			overbooked TINYINT(1) NOT NULL DEFAULT 0,
 			cancelled_at DATETIME NULL,
 			cancel_fee DECIMAL(10,2) NOT NULL DEFAULT 0,
+			restore_status VARCHAR(20) NULL,
+			restore_expires_at DATETIME NULL,
 			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 			updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 			PRIMARY KEY  (id),
@@ -220,7 +223,8 @@ class Vachr_Appointment_DB {
 			KEY customer_id (customer_id),
 			KEY status (status),
 			KEY customer_email (customer_email),
-			KEY appt_date (appt_date)
+			KEY appt_date (appt_date),
+			KEY restore_expires_at (restore_expires_at)
 		) $charset;";
 
 		$sql[] = "CREATE TABLE {$t['email_payment_messages']} (
@@ -296,6 +300,18 @@ class Vachr_Appointment_DB {
 			UNIQUE KEY entry_slot (waitlist_id, provider_id, appt_date, start_time),
 			KEY slot (provider_id, appt_date, start_time, status),
 			KEY status_expires (status, expires_at)
+		) $charset;";
+
+		// A provider's delay of a day: the next "minutes" from minute-of-day "from_minute" are blocked (see delay.php).
+		$sql[] = "CREATE TABLE {$t['delays']} (
+			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			provider_id BIGINT UNSIGNED NOT NULL,
+			appt_date DATE NOT NULL,
+			from_minute SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+			minutes SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+			PRIMARY KEY  (id),
+			KEY provider_day (provider_id, appt_date)
 		) $charset;";
 
 		foreach ($sql as $q) {

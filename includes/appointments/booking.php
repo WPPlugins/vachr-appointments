@@ -19,6 +19,7 @@ class Vachr_Appointment_Booking {
 		add_action('admin_post_vachr_appointment_provider_decision', [__CLASS__, 'handle_provider_decision']);
 		add_action('admin_post_nopriv_vachr_appointment_provider_decision', [__CLASS__, 'handle_provider_decision']);
 		add_action('rest_api_init', [__CLASS__, 'register_payment_routes']);
+		add_action('template_redirect', [__CLASS__, 'handle_paypal_return']);
 	}
 
 	private static function t() {
@@ -200,7 +201,13 @@ class Vachr_Appointment_Booking {
 			}
 			if ($exists) $days[$ymd] = ['status' => $free ? 'available' : 'full', 'overtime' => $overtime];
 		}
-		return self::no_cache(new WP_REST_Response(['days' => (object) $days], 200));
+		// Providers running late today, so the form can warn visitors who want to come right away.
+		$delays = [];
+		foreach ($offers as [$provider]) {
+			$delay = Vachr_Appointment_Delay::current($provider['id']);
+			if ($delay) $delays[(string) $provider['id']] = $delay['minutes'];
+		}
+		return self::no_cache(new WP_REST_Response(['days' => (object) $days, 'delays' => (object) $delays], 200));
 	}
 
 	/** Free start times of one day. With "anyone" each time is offered by the first provider who has it free. */
@@ -428,7 +435,7 @@ class Vachr_Appointment_Booking {
 			if ((int) $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 5)', $lock)) !== 1) return $fail('busy', 503);
 			try {
 				$busy = Vachr_Appointment_Engine::busy($provider['id'], $date, $date)[$date] ?? [];
-				if (!in_array($start_min, Vachr_Appointment_Engine::day_starts($provider, $offer, $date, $busy), true)) continue;
+				if (!in_array($start_min, Vachr_Appointment_Engine::day_starts($provider, $offer, $date, $busy, true, !empty($contact['immediate'])), true)) continue;
 				$is_overtime = Vachr_Appointment_Engine::is_overtime_start($provider, $date, $start_min, (int) $offer['duration']);
 				$overtime_fee = $is_overtime ? Vachr_Appointment_Data::overtime_surcharge($provider, $offer, $currency, $date, $start_min, $busy) : 0;
 				$total = round($base_total + $overtime_fee, 2);
@@ -588,7 +595,91 @@ class Vachr_Appointment_Booking {
 			$url = $body['_links']['checkout']['href'] ?? '';
 			return $url !== '' ? ['id' => (string) ($body['id'] ?? ''), 'url' => esc_url_raw($url)] : [];
 		}
+		if ($provider === 'paypal') {
+			$token = self::paypal_token($gateway);
+			if ($token === '') return [];
+			$response = wp_remote_post(self::paypal_base($gateway) . '/v2/checkout/orders', [
+				'timeout' => 20,
+				'headers' => ['Authorization' => 'Bearer ' . $token, 'Content-Type' => 'application/json', 'PayPal-Request-Id' => 'appt-' . $id . '-' . wp_generate_uuid4()],
+				'body' => wp_json_encode([
+					'intent' => 'CAPTURE',
+					'purchase_units' => [[
+						'reference_id' => (string) $id,
+						'custom_id' => (string) $id,
+						'description' => function_exists('mb_substr') ? mb_substr($title, 0, 127) : substr($title, 0, 127),
+						'amount' => ['currency_code' => strtoupper($currency), 'value' => number_format($total, 2, '.', '')],
+					]],
+					'payment_source' => ['paypal' => ['experience_context' => [
+						'return_url' => add_query_arg('vachr_appointment_paypal', 'return', $success),
+						'cancel_url' => $cancel,
+						'user_action' => 'PAY_NOW',
+						'shipping_preference' => 'NO_SHIPPING',
+						'brand_name' => function_exists('mb_substr') ? mb_substr(wp_specialchars_decode(get_bloginfo('name'), ENT_QUOTES), 0, 127) : substr(get_bloginfo('name'), 0, 127),
+					]]],
+				]),
+			]);
+			$body = is_wp_error($response) ? [] : (json_decode((string) wp_remote_retrieve_body($response), true) ?: []);
+			foreach ((array) ($body['links'] ?? []) as $link) {
+				if (in_array($link['rel'] ?? '', ['payer-action', 'approve'], true) && !empty($link['href'])) {
+					return ['id' => (string) ($body['id'] ?? ''), 'url' => esc_url_raw($link['href'])];
+				}
+			}
+			return [];
+		}
 		return [];
+	}
+
+	private static function paypal_base(array $gateway) {
+		return !empty($gateway['sandbox']) ? 'https://api-m.sandbox.paypal.com' : 'https://api-m.paypal.com';
+	}
+
+	/** OAuth access token for the PayPal REST API, or '' on failure. */
+	private static function paypal_token(array $gateway) {
+		$response = wp_remote_post(self::paypal_base($gateway) . '/v1/oauth2/token', [
+			'timeout' => 20,
+			'headers' => ['Authorization' => 'Basic ' . base64_encode($gateway['client_id'] . ':' . $gateway['key']), 'Accept' => 'application/json'],
+			'body' => ['grant_type' => 'client_credentials'],
+		]);
+		if (is_wp_error($response)) return '';
+		$body = json_decode((string) wp_remote_retrieve_body($response), true);
+		return is_array($body) ? (string) ($body['access_token'] ?? '') : '';
+	}
+
+	/**
+	 * The customer returns from PayPal after approving the payment: capture the order and settle the reservation.
+	 * The order ID PayPal appends as "token" must be the one stored with the reservation when the checkout was created.
+	 */
+	public static function handle_paypal_return() {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Return from PayPal; the order ID is verified against the reservation.
+		if (!isset($_GET['vachr_appointment_paypal'], $_GET['token'], $_GET['appt_booking'])) return;
+		$booking_id = absint(wp_unslash($_GET['appt_booking']));
+		$order_id = sanitize_text_field(wp_unslash($_GET['token']));
+		// phpcs:enable
+		$b = $booking_id ? self::reservation($booking_id) : null;
+		if ($b && $order_id !== '' && hash_equals((string) $b['payment_ref'], $order_id) && in_array($b['payment_status'], ['pending', 'unpaid'], true)) {
+			$gateway = Vachr_Appointment_Util::online_gateway((int) $b['provider_id']);
+			if ($gateway && $gateway['type'] === 'paypal') {
+				$token = self::paypal_token($gateway);
+				if ($token !== '') {
+					$headers = ['Authorization' => 'Bearer ' . $token, 'Content-Type' => 'application/json', 'PayPal-Request-Id' => 'appt-capture-' . $booking_id . '-' . $order_id];
+					$response = wp_remote_post(self::paypal_base($gateway) . '/v2/checkout/orders/' . rawurlencode($order_id) . '/capture', ['timeout' => 25, 'headers' => $headers, 'body' => '{}']);
+					$order = is_wp_error($response) ? [] : (json_decode((string) wp_remote_retrieve_body($response), true) ?: []);
+					if (($order['status'] ?? '') !== 'COMPLETED') {
+						// Already captured (page reload, retry): read the order instead.
+						$response = wp_remote_get(self::paypal_base($gateway) . '/v2/checkout/orders/' . rawurlencode($order_id), ['timeout' => 15, 'headers' => $headers]);
+						$order = is_wp_error($response) ? [] : (json_decode((string) wp_remote_retrieve_body($response), true) ?: []);
+					}
+					$unit = $order['purchase_units'][0] ?? [];
+					$capture = $unit['payments']['captures'][0] ?? [];
+					if (($order['status'] ?? '') === 'COMPLETED' && ($capture['status'] ?? '') === 'COMPLETED' && (string) ($unit['custom_id'] ?? $unit['reference_id'] ?? '') === (string) $booking_id) {
+						$amount = $capture['amount']['value'] ?? null;
+						do_action('vachr_appointment_payment_event', $booking_id, 'paid', is_numeric($amount) ? (float) $amount : null, strtoupper(sanitize_text_field((string) ($capture['amount']['currency_code'] ?? ''))), sanitize_text_field((string) ($capture['id'] ?? $order_id)));
+					}
+				}
+			}
+		}
+		wp_safe_redirect(remove_query_arg(['vachr_appointment_paypal', 'token', 'PayerID']));
+		exit;
 	}
 
 	/** New hosted checkout for a reservation that is still unpaid (customer page). Returns ['id' => ..., 'url' => ...] or [] on failure. */
@@ -624,7 +715,7 @@ class Vachr_Appointment_Booking {
 			$start = Vachr_Appointment_Util::to_minutes($b['start_time']);
 			$end = Vachr_Appointment_Util::to_minutes($b['end_time']) + (int) $b['buffer_minutes'];
 			$overbooked = false;
-			foreach (Vachr_Appointment_Engine::busy($b['provider_id'], $b['appt_date'], $b['appt_date'], $b['id'])[$b['appt_date']] ?? [] as [$bs, $be]) {
+			foreach (Vachr_Appointment_Engine::busy($b['provider_id'], $b['appt_date'], $b['appt_date'], $b['id'], false)[$b['appt_date']] ?? [] as [$bs, $be]) {
 				if ($start < $be && $bs < $end) { $overbooked = true; break; }
 			}
 			if ($overbooked) {

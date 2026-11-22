@@ -1756,8 +1756,12 @@ msgstr ""
 
 #. Machine translation; review by a native speaker.
 #: includes/appointments/frontend.php:42
-msgid "This overtime appointment has a surcharge of %s and needs provider approval before confirmation."
-msgstr "Voor deze afspraak buiten werktijd geldt een toeslag van %s. De aanbieder moet de afspraak goedkeuren voordat deze wordt bevestigd."
+msgid ""
+"This overtime appointment has a surcharge of %s and needs provider approval "
+"before confirmation."
+msgstr ""
+"Voor deze afspraak buiten werktijd geldt een toeslag van %s. De aanbieder "
+"moet de afspraak goedkeuren voordat deze wordt bevestigd."
 
 #: includes/appointments/admin.php:64
 msgid "This time is unavailable."
@@ -2193,8 +2197,12 @@ msgstr "Kies een land"
 
 #. Machine translation; review by a native speaker.
 #: includes/appointments/frontend.php:77
-msgid "This time is booked. Select it to join the waiting list. If it becomes available, we will email you a link to confirm the reservation."
-msgstr "Dit tijdstip is bezet. Selecteer het om je aan te melden voor de wachtlijst. Komt het vrij, dan mailen we je een link om de afspraak te bevestigen."
+msgid ""
+"This time is booked. Select it to join the waiting list. If it becomes "
+"available, we will email you a link to confirm the reservation."
+msgstr ""
+"Dit tijdstip is bezet. Selecteer het om je aan te melden voor de wachtlijst."
+" Komt het vrij, dan mailen we je een link om de afspraak te bevestigen."
 
 #. Machine translation; review by a native speaker.
 #: includes/appointments/frontend.php:78
@@ -2631,6 +2639,7 @@ msgstr "Land is verplicht"
 #: assets/appointments-block.js:126
 msgid "Language is required"
 msgstr "Taal is verplicht"
+
 #. Machine translation; review by a native speaker.
 #: includes/appointments/admin.php:789
 msgid "Paid overtime booking mode"
@@ -2653,8 +2662,12 @@ msgstr "Niet-bezet overwerk vóór de afspraak in rekening brengen"
 
 #. Machine translation; review by a native speaker.
 #: includes/appointments/admin.php:793
-msgid "In the unfilled-time mode, add the surcharge for each unfilled 30-minute overtime block before the appointment."
-msgstr "In de modus voor niet-bezette tijd wordt voor elk begonnen, niet-bezet blok overwerk van 30 minuten vóór de afspraak een toeslag toegevoegd."
+msgid ""
+"In the unfilled-time mode, add the surcharge for each unfilled 30-minute "
+"overtime block before the appointment."
+msgstr ""
+"In de modus voor niet-bezette tijd wordt voor elk begonnen, niet-bezet blok "
+"overwerk van 30 minuten vóór de afspraak een toeslag toegevoegd."
 
 #. Machine translation; review by a native speaker.
 #: includes/appointments/admin.php:794
@@ -2664,66 +2677,79 @@ msgstr "Maximale tussenruimte tussen betaalde overwerkafspraken (minuten)"
 #. Machine translation; review by a native speaker.
 #: includes/appointments/admin.php:794
 msgid "Used by the earliest-time mode. Default: 30 minutes."
-msgstr "Gebruikt in de modus die vanaf het vroegste tijdstip vult. Standaard: 30 minuten."
+msgstr ""
+"Gebruikt in de modus die vanaf het vroegste tijdstip vult. Standaard: 30 "
+"minuten."
 
 #: includes/appointments/payments
 msgid "Default bank parser"
-msgstr ""
+msgstr "Standaard bankparser"
 
 #: includes/appointments/payments
 msgid "Add a bank profile before testing the parser."
-msgstr ""
+msgstr "Voeg een bankprofiel toe voordat u de parser test."
 
 #: includes/appointments/payments
 msgid "Bank profile %d"
-msgstr ""
+msgstr "Bankprofiel %d"
 
 #: includes/appointments/payments
 msgid "Profile name"
-msgstr ""
+msgstr "Profielnaam"
 
 #: includes/appointments/payments
 msgid "Allowed sender emails or domains, one per line"
-msgstr ""
+msgstr "Toegestane afzender-e-mails of domeinen, één per regel"
 
 #: includes/appointments/payments
 msgid "Reference templates"
-msgstr ""
+msgstr "Referentiesjablonen"
 
 #: includes/appointments/payments
-msgid "One pattern per line with delimiters. Capture the values as (?<reference>...), (?<amount>...) and (?<currency>...). Amounts such as 1 234,50 and 1,234.50 and symbols such as €89.00 are recognised automatically."
+msgid ""
+"One pattern per line with delimiters. Capture the values as "
+"(?<reference>...), (?<amount>...) and (?<currency>...). Amounts such as 1 "
+"234,50 and 1,234.50 and symbols such as €89.00 are recognised automatically."
 msgstr ""
 
 #: includes/appointments/payments
 msgid "Bank parser profiles"
-msgstr ""
+msgstr "Bankparserprofielen"
 
 #: includes/appointments/payments
-msgid "Create one profile per bank. The sender address selects the profile, which has its own reference, amount and currency patterns. Automatic imports need at least one profile with an allowed sender."
+msgid ""
+"Create one profile per bank. The sender address selects the profile, which "
+"has its own reference, amount and currency patterns. Automatic imports need "
+"at least one profile with an allowed sender."
 msgstr ""
 
 #: includes/appointments/payments
 msgid "Add bank profile"
-msgstr ""
+msgstr "Bankprofiel toevoegen"
 
 #: includes/appointments/payments
 msgid "Bank profile"
-msgstr ""
+msgstr "Bankprofiel"
 
 #: includes/appointments/payments
-msgid "Add a bank profile with an allowed sender address or domain before importing payments."
+msgid ""
+"Add a bank profile with an allowed sender address or domain before importing"
+" payments."
 msgstr ""
 
 #: includes/appointments/payments
 msgid "Sender matches more than one bank profile."
+msgstr "De afzender komt overeen met meer dan één bankprofiel."
+
+#: includes/appointments/payments
+msgid ""
+"Payment amount or currency is missing or does not exactly match the "
+"appointment."
 msgstr ""
 
 #: includes/appointments/payments
-msgid "Payment amount or currency is missing or does not exactly match the appointment."
-msgstr ""
-
-#: includes/appointments/payments
-msgid "The IBAN %s has an invalid check digit. No QR code will be shown for it."
+msgid ""
+"The IBAN %s has an invalid check digit. No QR code will be shown for it."
 msgstr ""
 
 #: includes/appointments/payments
@@ -2748,39 +2774,48 @@ msgstr "Betalingskenmerk"
 
 #: includes/appointments/payments
 msgid "Bank account"
-msgstr ""
+msgstr "Bankrekening"
 
 #: includes/appointments/payments
 msgid "All"
-msgstr ""
+msgstr "Alle"
 
 #: includes/appointments/payments
 msgid "IBAN / account number"
-msgstr ""
+msgstr "IBAN / rekeningnummer"
 
 #: includes/appointments/payments
 msgid "Bank transfer instructions by language"
-msgstr ""
+msgstr "Instructies voor bankoverschrijving per taal"
 
 #: includes/appointments/payments
-msgid "Shown to the customer after choosing a bank transfer. Leave all texts empty to generate the instructions from the account. Placeholders: {holder} {iban} {account_number} {bic} {amount} {currency} {reference}."
+msgid ""
+"Shown to the customer after choosing a bank transfer. Leave all texts empty "
+"to generate the instructions from the account. Placeholders: {holder} {iban}"
+" {account_number} {bic} {amount} {currency} {reference}."
 msgstr ""
 
 #: includes/appointments/payments
 msgid "Default text (languages without their own text)"
-msgstr ""
+msgstr "Standaardtekst (talen zonder eigen tekst)"
 
 #: includes/appointments/payments
 msgid "Bank accounts"
-msgstr ""
+msgstr "Bankrekeningen"
 
 #: includes/appointments/payments
-msgid "Add one account per currency. An account without a currency is used for every currency that has no account of its own. The QR code format follows the country of the IBAN and the currency: CZ (Czech QR payment), SK + EUR (PAY by square), CH/LI + CHF or EUR (Swiss QR-bill) and other SEPA countries + EUR (EPC QR). The Swiss QR-bill also needs the supplier address on the Invoicing tab."
+msgid ""
+"Add one account per currency. An account without a currency is used for "
+"every currency that has no account of its own. The QR code format follows "
+"the country of the IBAN and the currency: CZ (Czech QR payment), SK + EUR "
+"(PAY by square), CH/LI + CHF or EUR (Swiss QR-bill) and other SEPA countries"
+" + EUR (EPC QR). The Swiss QR-bill also needs the supplier address on the "
+"Invoicing tab."
 msgstr ""
 
 #: includes/appointments/payments
 msgid "Add bank account"
-msgstr ""
+msgstr "Bankrekening toevoegen"
 
 #: includes/appointments/booking.php
 msgid "Reservation awaiting confirmation: %s"
@@ -2791,8 +2826,12 @@ msgid "Thank you for your reservation request."
 msgstr "Bedankt voor uw reserveringsaanvraag."
 
 #: includes/appointments/booking.php
-msgid "Your reservation is waiting for the provider to confirm or decline it. We will email you as soon as they decide."
-msgstr "Uw reservering wacht tot de aanbieder deze bevestigt of afwijst. Zodra die heeft beslist, sturen wij u een e-mail."
+msgid ""
+"Your reservation is waiting for the provider to confirm or decline it. We "
+"will email you as soon as they decide."
+msgstr ""
+"Uw reservering wacht tot de aanbieder deze bevestigt of afwijst. Zodra die "
+"heeft beslist, sturen wij u een e-mail."
 
 #: includes/appointments/booking.php
 msgid "Follow the status on your reservation page: %s"
@@ -2846,8 +2885,12 @@ msgstr "Uw gegevens"
 msgid "Book appointment"
 msgstr "Afspraak boeken"
 
-msgid "Pick a ready-made look or set the colors yourself. The preview updates immediately; nothing is published until you save."
-msgstr "Kies een kant-en-klare stijl of stel de kleuren zelf in. Het voorbeeld wordt direct bijgewerkt; er wordt niets gepubliceerd totdat u opslaat."
+msgid ""
+"Pick a ready-made look or set the colors yourself. The preview updates "
+"immediately; nothing is published until you save."
+msgstr ""
+"Kies een kant-en-klare stijl of stel de kleuren zelf in. Het voorbeeld wordt"
+" direct bijgewerkt; er wordt niets gepubliceerd totdat u opslaat."
 
 msgid "Calendar day"
 msgstr "Kalenderdag"
@@ -2933,8 +2976,13 @@ msgstr "Minimaal (uren vóór aanvang) geannuleerd"
 msgid "Cancelled by the customer"
 msgstr "Geannuleerd door de klant"
 
-msgid "Cancelling frees the time. Refunds and fees are not moved automatically: you get an email with the amount to refund or to collect."
-msgstr "Annuleren maakt de tijd weer vrij. Terugbetalingen en kosten worden niet automatisch verwerkt: u krijgt een e-mail met het terug te betalen of te innen bedrag."
+msgid ""
+"Cancelling frees the time. Refunds and fees are not moved automatically: you"
+" get an email with the amount to refund or to collect."
+msgstr ""
+"Annuleren maakt de tijd weer vrij. Terugbetalingen en kosten worden niet "
+"automatisch verwerkt: u krijgt een e-mail met het terug te betalen of te "
+"innen bedrag."
 
 msgid "Customer cancellation"
 msgstr "Annulering door klant"
@@ -2951,14 +2999,22 @@ msgstr "Te innen kosten van de klant: %s"
 msgid "If you cancel now:"
 msgstr "Als u nu annuleert:"
 
-msgid "It is no longer possible to cancel this reservation online. Please contact us."
-msgstr "Deze reservering kan niet meer online worden geannuleerd. Neem contact met ons op."
+msgid ""
+"It is no longer possible to cancel this reservation online. Please contact "
+"us."
+msgstr ""
+"Deze reservering kan niet meer online worden geannuleerd. Neem contact met "
+"ons op."
 
 msgid "Later"
 msgstr "Later"
 
-msgid "Lets customers cancel a reservation themselves from their reservation page. The longer before the appointment they cancel, the lower the fee can be."
-msgstr "Laat klanten een reservering zelf annuleren via hun reserveringspagina. Hoe eerder vóór de afspraak ze annuleren, hoe lager de kosten kunnen zijn."
+msgid ""
+"Lets customers cancel a reservation themselves from their reservation page. "
+"The longer before the appointment they cancel, the lower the fee can be."
+msgstr ""
+"Laat klanten een reservering zelf annuleren via hun reserveringspagina. Hoe "
+"eerder vóór de afspraak ze annuleren, hoe lager de kosten kunnen zijn."
 
 msgid "No cancellation fee applies."
 msgstr "Er zijn geen annuleringskosten van toepassing."
@@ -2972,14 +3028,22 @@ msgstr "Terugbetaling aan de klant: %s"
 msgid "Reservation #%d cancelled"
 msgstr "Reservering #%d geannuleerd"
 
-msgid "Reservation %d was cancelled by the customer, but a payment arrived afterwards. Please refund it, less any cancellation fee."
-msgstr "Reservering %d is door de klant geannuleerd, maar daarna is er een betaling binnengekomen. Betaal deze terug, minus eventuele annuleringskosten."
+msgid ""
+"Reservation %d was cancelled by the customer, but a payment arrived "
+"afterwards. Please refund it, less any cancellation fee."
+msgstr ""
+"Reservering %d is door de klant geannuleerd, maar daarna is er een betaling "
+"binnengekomen. Betaal deze terug, minus eventuele annuleringskosten."
 
 msgid "Shorter notice"
 msgstr "Kortere termijn"
 
-msgid "Still allow cancelling with shorter notice than the lowest level, for a fee of"
-msgstr "Annuleren ook toestaan met een kortere termijn dan het laagste niveau, tegen kosten van"
+msgid ""
+"Still allow cancelling with shorter notice than the lowest level, for a fee "
+"of"
+msgstr ""
+"Annuleren ook toestaan met een kortere termijn dan het laagste niveau, tegen"
+" kosten van"
 
 msgid "The customer cancelled reservation #%1$d (%2$s, %3$s)."
 msgstr "De klant heeft reservering #%1$d (%2$s, %3$s) geannuleerd."
@@ -2987,8 +3051,14 @@ msgstr "De klant heeft reservering #%1$d (%2$s, %3$s) geannuleerd."
 msgid "The full amount paid will be refunded."
 msgstr "Het volledige betaalde bedrag wordt terugbetaald."
 
-msgid "The level with the longest notice that the customer still meets applies. For example: at least 48 hours before = 0 %, at least 24 hours before = 50 %. Fees are a share of the reservation total."
-msgstr "Het niveau met de langste termijn waaraan de klant nog voldoet, is van toepassing. Bijvoorbeeld: minimaal 48 uur vooraf = 0 %, minimaal 24 uur vooraf = 50 %. De kosten zijn een deel van het reserveringstotaal."
+msgid ""
+"The level with the longest notice that the customer still meets applies. For"
+" example: at least 48 hours before = 0 %, at least 24 hours before = 50 %. "
+"Fees are a share of the reservation total."
+msgstr ""
+"Het niveau met de langste termijn waaraan de klant nog voldoet, is van "
+"toepassing. Bijvoorbeeld: minimaal 48 uur vooraf = 0 %, minimaal 24 uur "
+"vooraf = 50 %. De kosten zijn een deel van het reserveringstotaal."
 
 msgid "The payment is not refunded."
 msgstr "De betaling wordt niet terugbetaald."
@@ -2997,7 +3067,8 @@ msgid "The remaining %s will be refunded."
 msgstr "De resterende %s wordt terugbetaald."
 
 msgid "The reservation could not be cancelled online. Please contact us."
-msgstr "De reservering kon niet online worden geannuleerd. Neem contact met ons op."
+msgstr ""
+"De reservering kon niet online worden geannuleerd. Neem contact met ons op."
 
 msgid "This reservation has been cancelled."
 msgstr "Deze reservering is geannuleerd."
@@ -3005,8 +3076,14 @@ msgstr "Deze reservering is geannuleerd."
 msgid "We will contact you about paying the fee."
 msgstr "We nemen contact met u op over de betaling van de kosten."
 
-msgid "When this is off, customers cannot cancel online once the shortest notice has passed and have to contact you. Customers can never cancel after the appointment has started."
-msgstr "Als dit is uitgeschakeld, kunnen klanten niet meer online annuleren zodra de kortste termijn is verstreken en moeten ze contact met u opnemen. Na aanvang van de afspraak kan nooit meer worden geannuleerd."
+msgid ""
+"When this is off, customers cannot cancel online once the shortest notice "
+"has passed and have to contact you. Customers can never cancel after the "
+"appointment has started."
+msgstr ""
+"Als dit is uitgeschakeld, kunnen klanten niet meer online annuleren zodra de"
+" kortste termijn is verstreken en moeten ze contact met u opnemen. Na "
+"aanvang van de afspraak kan nooit meer worden geannuleerd."
 
 msgid "Yes, cancel the reservation"
 msgstr "Ja, reservering annuleren"
@@ -3034,17 +3111,620 @@ msgid "Own bank accounts"
 msgstr "Eigen bankrekeningen"
 
 #: includes/appointments/admin
-msgid "Leave empty to use the bank accounts from Bookings -> Settings -> Payments. When this provider has an account of their own, bank transfers, QR codes and payment instructions use only the accounts listed here (one per currency; a row without a currency covers every other currency)."
-msgstr "Laat leeg om de bankrekeningen uit Boekingen -> Instellingen -> Betalingen te gebruiken. Heeft deze aanbieder een eigen rekening, dan gebruiken bankoverschrijvingen, QR-codes en betaalinstructies alleen de hier vermelde rekeningen (één per valuta; een rij zonder valuta geldt voor alle andere valuta)."
+msgid ""
+"Leave empty to use the bank accounts from Bookings -> Settings -> Payments. "
+"When this provider has an account of their own, bank transfers, QR codes and"
+" payment instructions use only the accounts listed here (one per currency; a"
+" row without a currency covers every other currency)."
+msgstr ""
+"Laat leeg om de bankrekeningen uit Boekingen -> Instellingen -> Betalingen "
+"te gebruiken. Heeft deze aanbieder een eigen rekening, dan gebruiken "
+"bankoverschrijvingen, QR-codes en betaalinstructies alleen de hier vermelde "
+"rekeningen (één per valuta; een rij zonder valuta geldt voor alle andere "
+"valuta)."
 
 #: includes/appointments/admin
 msgid "Own card payments"
 msgstr "Eigen kaartbetalingen"
 
 #: includes/appointments/admin
-msgid "Leave empty to use the Stripe or Mollie keys from Bookings -> Settings -> Payments. With keys of their own, online payments for this provider go directly to their Stripe or Mollie account."
-msgstr "Laat leeg om de Stripe- of Mollie-sleutels uit Boekingen -> Instellingen -> Betalingen te gebruiken. Met eigen sleutels gaan online betalingen voor deze aanbieder rechtstreeks naar diens Stripe- of Mollie-account."
+msgid ""
+"Leave empty to use the Stripe or Mollie keys from Bookings -> Settings -> "
+"Payments. With keys of their own, online payments for this provider go "
+"directly to their Stripe or Mollie account."
+msgstr ""
+"Laat leeg om de Stripe- of Mollie-sleutels uit Boekingen -> Instellingen -> "
+"Betalingen te gebruiken. Met eigen sleutels gaan online betalingen voor deze"
+" aanbieder rechtstreeks naar diens Stripe- of Mollie-account."
 
 #: includes/appointments/admin
 msgid "Stripe webhook URL for this provider:"
 msgstr "Stripe-webhook-URL voor deze aanbieder:"
+
+msgid ""
+"Protect this page with a password (Visibility > Password protected) or log "
+"in as appointment staff to use the reception desk."
+msgstr ""
+"Beveilig deze pagina met een wachtwoord (Zichtbaarheid > Beveiligd met "
+"wachtwoord) of log in als afsprakenmedewerker om de receptie te gebruiken."
+
+msgid "You are not allowed to use the reception desk."
+msgstr "U mag de receptie niet gebruiken."
+
+msgid "Today"
+msgstr "Vandaag"
+
+msgid "Previous week"
+msgstr "Vorige week"
+
+msgid "Next week"
+msgstr "Volgende week"
+
+msgid "The calendar could not be loaded. Reload the page."
+msgstr "De agenda kon niet worden geladen. Laad de pagina opnieuw."
+
+msgid "Free"
+msgstr "Vrij"
+
+msgid "Click a free time to book it. You do not have to enter a name."
+msgstr ""
+"Klik op een vrij tijdstip om het te boeken. U hoeft geen naam in te vullen."
+
+msgid "Quick reservation"
+msgstr "Snelle reservering"
+
+msgid "Name (optional)"
+msgstr "Naam (optioneel)"
+
+msgid "Phone (optional)"
+msgstr "Telefoon (optioneel)"
+
+msgid "Saving…"
+msgstr "Opslaan…"
+
+msgid "Awaiting approval"
+msgstr "Wacht op goedkeuring"
+
+msgid "Walk-in"
+msgstr "Inloopklant"
+
+msgid "This time was just taken. The calendar was refreshed."
+msgstr "Dit tijdstip is net bezet. De agenda is vernieuwd."
+
+msgid "Choose a payment method."
+msgstr "Kies een betaalmethode."
+
+msgid "The service is not available."
+msgstr "De dienst is niet beschikbaar."
+
+msgid "Appointment staff booking"
+msgstr "Reservering door medewerkers"
+
+msgid "Appointment reception desk"
+msgstr "Afsprakenreceptie"
+
+msgid ""
+"Shown on the published page only to administrators and Appointment staff."
+msgstr ""
+"Op de gepubliceerde pagina alleen zichtbaar voor beheerders en "
+"afsprakenmedewerkers."
+
+msgid ""
+"Set the page Visibility to Password protected so staff can use the desk "
+"without a login."
+msgstr ""
+"Zet de zichtbaarheid van de pagina op Beveiligd met wachtwoord zodat "
+"medewerkers de receptie zonder inloggen kunnen gebruiken."
+
+msgid "Previous day"
+msgstr "Vorige dag"
+
+msgid "Next day"
+msgstr "Volgende dag"
+
+msgid "View"
+msgstr "Weergave"
+
+msgid "Week"
+msgstr "Week"
+
+msgid "Month"
+msgstr "Maand"
+
+msgid "No working hours on this day."
+msgstr "Geen werktijden op deze dag."
+
+msgid "No reservations yet."
+msgstr "Nog geen reserveringen."
+
+msgid "Free times"
+msgstr "Vrije tijden"
+
+msgid "Delete reservation"
+msgstr "Reservering verwijderen"
+
+msgid "Delete this unpaid reservation?"
+msgstr "Deze onbetaalde reservering verwijderen?"
+
+msgid ""
+"Cancel this paid reservation? The payment is not refunded automatically."
+msgstr ""
+"Deze betaalde reservering annuleren? De betaling wordt niet automatisch "
+"terugbetaald."
+
+msgid "reservations"
+msgstr "reserveringen"
+
+msgid "A paid reservation cannot be deleted. Cancel it instead."
+msgstr ""
+"Een betaalde reservering kan niet worden verwijderd. Annuleer deze in plaats"
+" daarvan."
+
+msgid "Only a paid reservation can be cancelled. Delete it instead."
+msgstr ""
+"Alleen een betaalde reservering kan worden geannuleerd. Verwijder deze in "
+"plaats daarvan."
+
+msgid "The reservation was not found."
+msgstr "De reservering is niet gevonden."
+
+msgid "Delay"
+msgstr "Vertraging"
+
+msgid "Provider delay"
+msgstr "Vertraging van de aanbieder"
+
+msgid "Delay %d min"
+msgstr "Vertraging %d min"
+
+msgid "Delay in minutes"
+msgstr "Vertraging in minuten"
+
+msgid ""
+"The next minutes of the calendar are blocked for new bookings. Following "
+"reservations that are really pushed back (until a free gap absorbs the "
+"delay) can be notified."
+msgstr ""
+"De eerstvolgende minuten van de agenda worden geblokkeerd voor nieuwe "
+"boekingen. Volgende reserveringen die echt opschuiven (tot een vrije ruimte "
+"de vertraging opvangt) kunnen worden gewaarschuwd."
+
+msgid "Notify the next"
+msgstr "Waarschuw de volgende"
+
+msgid "Send an email to the customers"
+msgstr "E-mail naar de klanten sturen"
+
+msgid "Set delay"
+msgstr "Vertraging instellen"
+
+msgid "Clear delay"
+msgstr "Vertraging wissen"
+
+msgid "Delay %d min set."
+msgstr "Vertraging van %d min ingesteld."
+
+msgid "Delay cleared."
+msgstr "Vertraging gewist."
+
+msgid "Reservations pushed back: %d."
+msgstr "Opgeschoven reserveringen: %d."
+
+msgid "Emails sent: %d."
+msgstr "Verzonden e-mails: %d."
+
+msgid "Without an email: %d."
+msgstr "Zonder e-mail: %d."
+
+msgid "Delay: your appointment at %s"
+msgstr "Vertraging: uw afspraak om %s"
+
+msgid "%1$s is running about %2$d minutes late."
+msgstr "%1$s loopt ongeveer %2$d minuten achter."
+
+msgid ""
+"Your appointment (%1$s) at %2$s will probably start around %3$s. We "
+"apologise for the delay."
+msgstr ""
+"Uw afspraak (%1$s) om %2$s begint waarschijnlijk rond %3$s. Onze excuses "
+"voor de vertraging."
+
+msgid ""
+"Add a bank profile with an allowed sender address or domain before importing"
+" payments."
+msgstr ""
+"Voeg een bankprofiel met een toegestaan afzenderadres of domein toe voordat "
+"u betalingen importeert."
+
+msgid ""
+"Add one account per currency. An account without a currency is used for "
+"every currency that has no account of its own. The QR code format follows "
+"the country of the IBAN and the currency: CZ (Czech QR payment), SK + EUR "
+"(PAY by square), CH/LI + CHF or EUR (Swiss QR-bill) and other SEPA countries"
+" + EUR (EPC QR). The Swiss QR-bill also needs the supplier address on the "
+"Invoicing tab."
+msgstr ""
+"Voeg één rekening per valuta toe. Een rekening zonder valuta wordt gebruikt "
+"voor elke valuta die geen eigen rekening heeft. Het formaat van de QR-code "
+"volgt het land van de IBAN en de valuta: CZ (Tsjechische QR-betaling), SK + "
+"EUR (PAY by square), CH/LI + CHF of EUR (Zwitserse QR-factuur) en andere "
+"SEPA-landen + EUR (EPC QR). De Zwitserse QR-factuur heeft ook het adres van "
+"de leverancier nodig op het tabblad Facturatie."
+
+msgid "Archive"
+msgstr "Archiveren"
+
+msgid "Archive provider"
+msgstr "Aanbieder archiveren"
+
+msgid "Archive this provider?"
+msgstr "Deze aanbieder archiveren?"
+
+msgid "Archived"
+msgstr "Gearchiveerd"
+
+msgid "Break"
+msgstr "Pauze"
+
+msgid "Break from"
+msgstr "Pauze van"
+
+msgid "Break until"
+msgstr "Pauze tot"
+
+msgid "Choose a payment method"
+msgstr "Kies een betaalmethode"
+
+msgid "Choose photo"
+msgstr "Foto kiezen"
+
+msgid "Contact"
+msgstr "Contact"
+
+msgid "Continue to payment"
+msgstr "Doorgaan naar betaling"
+
+msgid ""
+"Create one profile per bank. The sender address selects the profile, which "
+"has its own reference, amount and currency patterns. Automatic imports need "
+"at least one profile with an allowed sender."
+msgstr ""
+"Maak één profiel per bank. Het afzenderadres selecteert het profiel, dat "
+"eigen patronen heeft voor referentie, bedrag en valuta. Automatische imports"
+" hebben minstens één profiel met een toegestane afzender nodig."
+
+msgid "Fields shown in the booking form of this service."
+msgstr "Velden die in het boekingsformulier van deze dienst worden getoond."
+
+msgid "More actions"
+msgstr "Meer acties"
+
+msgid "No custom fields defined yet. Create them in the appointment settings."
+msgstr ""
+"Nog geen eigen velden gedefinieerd. Maak ze aan in de afspraakinstellingen."
+
+msgid ""
+"No payment method is available for this reservation. Please contact us."
+msgstr ""
+"Er is geen betaalmethode beschikbaar voor deze reservering. Neem contact met"
+" ons op."
+
+msgid "No providers found."
+msgstr "Geen aanbieders gevonden."
+
+msgid "Notify me when any time becomes free"
+msgstr "Waarschuw mij als er een tijd vrijkomt"
+
+msgid ""
+"One pattern per line with delimiters. Capture the values as "
+"(?<reference>...), (?<amount>...) and (?<currency>...). Amounts such as 1 "
+"234,50 and 1,234.50 and symbols such as €89.00 are recognised automatically."
+msgstr ""
+"Eén patroon per regel met scheidingstekens. Leg de waarden vast als "
+"(?<reference>...), (?<amount>...) en (?<currency>...). Bedragen zoals 1 "
+"234,50 en 1,234.50 en symbolen zoals €89.00 worden automatisch herkend."
+
+msgid "Pay another way"
+msgstr "Op een andere manier betalen"
+
+msgid ""
+"Payment amount or currency is missing or does not exactly match the "
+"appointment."
+msgstr ""
+"Het betaalbedrag of de valuta ontbreekt of komt niet exact overeen met de "
+"afspraak."
+
+msgid "Payment card (online)"
+msgstr "Betaalkaart (online)"
+
+msgid ""
+"Payment details will be sent to you once the provider confirms your request."
+msgstr ""
+"De betaalgegevens worden naar u verstuurd zodra de aanbieder uw aanvraag "
+"bevestigt."
+
+msgid ""
+"Payment method updated. Follow the instructions below to complete your "
+"payment."
+msgstr ""
+"Betaalmethode bijgewerkt. Volg de onderstaande instructies om uw betaling te"
+" voltooien."
+
+msgid "Payment received on %s. Thank you!"
+msgstr "Betaling ontvangen op %s. Bedankt!"
+
+msgid "Provider activated."
+msgstr "Aanbieder geactiveerd."
+
+msgid "Provider archived."
+msgstr "Aanbieder gearchiveerd."
+
+msgid "Provider deactivated."
+msgstr "Aanbieder gedeactiveerd."
+
+msgid "Provider link (optional)"
+msgstr "Link van de aanbieder (optioneel)"
+
+msgid "Provider name"
+msgstr "Naam van de aanbieder"
+
+msgid "Provider restored. It is inactive until you set it to active."
+msgstr "Aanbieder hersteld. Deze is inactief totdat u hem op actief zet."
+
+msgid "Remove this photo?"
+msgstr "Deze foto verwijderen?"
+
+msgid "Reservation #%1$d for %2$s on %3$s at %4$s."
+msgstr "Reservering #%1$d voor %2$s op %3$s om %4$s."
+
+msgid "Restore"
+msgstr "Herstellen"
+
+msgid "Restore provider"
+msgstr "Aanbieder herstellen"
+
+msgid "Restore this provider?"
+msgstr "Deze aanbieder herstellen?"
+
+msgid "Search providers"
+msgstr "Aanbieders zoeken"
+
+msgid "Set active"
+msgstr "Op actief zetten"
+
+msgid "Set inactive"
+msgstr "Op inactief zetten"
+
+msgid "Shown as a clickable link in the provider card on hover."
+msgstr ""
+"Wordt bij aanwijzen getoond als klikbare link op de kaart van de aanbieder."
+
+msgid ""
+"Shown to the customer after choosing a bank transfer. Leave all texts empty "
+"to generate the instructions from the account. Placeholders: {holder} {iban}"
+" {account_number} {bic} {amount} {currency} {reference}."
+msgstr ""
+"Wordt aan de klant getoond na het kiezen van bankoverschrijving. Laat alle "
+"teksten leeg om de instructies uit de rekening te genereren. Plaatshouders: "
+"{holder} {iban} {account_number} {bic} {amount} {currency} {reference}."
+
+msgid ""
+"Thank you! We are waiting for the payment confirmation; reload this page in "
+"a moment."
+msgstr ""
+"Bedankt! We wachten op de betalingsbevestiging; laad deze pagina over een "
+"moment opnieuw."
+
+msgid ""
+"The IBAN %s has an invalid check digit. No QR code will be shown for it."
+msgstr ""
+"De IBAN %s heeft een ongeldig controlecijfer. Hiervoor wordt geen QR-code "
+"getoond."
+
+msgid "There are no free times this month."
+msgstr "Er zijn deze maand geen vrije tijden."
+
+msgid "This reservation page link is invalid."
+msgstr "Deze link naar de reserveringspagina is ongeldig."
+
+msgid "Use this payment method"
+msgstr "Deze betaalmethode gebruiken"
+
+msgid "Waiting for payment"
+msgstr "Wachten op betaling"
+
+msgid "Waiting for the provider to confirm"
+msgstr "Wachten op bevestiging van de aanbieder"
+
+msgid "We could not start the payment. Please try again or contact us."
+msgstr ""
+"De betaling kon niet worden gestart. Probeer het opnieuw of neem contact met"
+" ons op."
+
+msgid ""
+"We will email you a link to confirm the reservation if one of the selected "
+"times becomes free. You can select more taken times in the calendar above."
+msgstr ""
+"We e-mailen u een link om de reservering te bevestigen als een van de "
+"gekozen tijden vrijkomt. U kunt in de kalender hierboven meer bezette tijden"
+" selecteren."
+
+msgid "Your note"
+msgstr "Uw notitie"
+
+msgid "Your reservation #%d"
+msgstr "Uw reservering #%d"
+
+msgid "Your reservation page"
+msgstr "Uw reserveringspagina"
+
+msgid "Your reservation page (details, payment, receipt): %s"
+msgstr "Uw reserveringspagina (details, betaling, bon): %s"
+
+msgid "Cancel day"
+msgstr "Dag annuleren"
+
+msgid "Cancel reservations"
+msgstr "Reserveringen annuleren"
+
+msgid ""
+"Cancels all open reservations of this provider for the chosen day or range "
+"of days (e.g. when the provider is ill). Paid reservations are cancelled "
+"too; refunds are not made automatically."
+msgstr ""
+"Annuleert alle openstaande reserveringen van deze aanbieder voor de gekozen "
+"dag of periode (bijv. bij ziekte). Betaalde reserveringen worden ook "
+"geannuleerd; terugbetalingen gebeuren niet automatisch."
+
+msgid "Choose a valid date range (at most 90 days)."
+msgstr "Kies een geldige periode (maximaal 90 dagen)."
+
+msgid "Explanation for the customers (optional)"
+msgstr "Toelichting voor de klanten (optioneel)"
+
+msgid "Please book a new time. We apologise for the inconvenience."
+msgstr "Boek alstublieft een nieuw tijdstip. Onze excuses voor het ongemak."
+
+msgid "Really cancel all open reservations in this period?"
+msgstr "Alle openstaande reserveringen in deze periode echt annuleren?"
+
+msgid "Reservations cancelled: %d."
+msgstr "Geannuleerde reserveringen: %d."
+
+msgid ""
+"We are sorry, your reservation #%1$d (%2$s, %3$s) has been cancelled by the "
+"provider."
+msgstr ""
+"Het spijt ons, uw reservering nr. %1$d (%2$s, %3$s) is door de aanbieder "
+"geannuleerd."
+
+msgid ""
+"The calendar is closed for this period, so nothing can be booked and the "
+"waiting list sends nothing. You can reopen it below, under Closed days."
+msgstr ""
+"De agenda is voor deze periode gesloten: er kan niets worden geboekt en de "
+"wachtlijst verstuurt niets. U kunt hem hieronder heropenen, onder Gesloten "
+"dagen."
+
+msgid "Closed days"
+msgstr "Gesloten dagen"
+
+msgid "Reopen"
+msgstr "Heropenen"
+
+msgid "The calendar was reopened."
+msgstr "De agenda is heropend."
+
+msgid ""
+"Ask the customers to confirm their cancelled reservation (the time is held "
+"for them)"
+msgstr ""
+"Klanten vragen hun geannuleerde reservering te bevestigen (het tijdstip "
+"wordt voor hen vastgehouden)"
+
+msgid "Awaiting customer confirmation"
+msgstr "Wacht op bevestiging van de klant"
+
+msgid "Confirmation requests sent: %d."
+msgstr "Verzonden bevestigingsverzoeken: %d."
+
+msgid ""
+"Good news: the time of your cancelled reservation #%1$d (%2$s, %3$s) is "
+"available again and we are holding it for you."
+msgstr ""
+"Goed nieuws: het tijdstip van uw geannuleerde reservering nr. %1$d (%2$s, "
+"%3$s) is weer beschikbaar en we houden het voor u vast."
+
+msgid "Hours to confirm"
+msgstr "Uren om te bevestigen"
+
+msgid ""
+"If you do not confirm, the reservation stays cancelled and the time is "
+"released to other people."
+msgstr ""
+"Als u niet bevestigt, blijft de reservering geannuleerd en komt het tijdstip"
+" vrij voor anderen."
+
+msgid "If you still want it, please confirm by %s:"
+msgstr "Wilt u het nog steeds, bevestig dan vóór %s:"
+
+msgid "Reservation #%d: please confirm your time"
+msgstr "Reservering nr. %d: bevestig uw tijdstip"
+
+msgid "Reservation cancelled"
+msgstr "Reservering geannuleerd"
+
+msgid "Reservation restored"
+msgstr "Reservering hersteld"
+
+msgid "The reservation stays cancelled. Thank you for letting us know."
+msgstr "De reservering blijft geannuleerd. Bedankt dat u het ons liet weten."
+
+msgid ""
+"The time for confirming has passed, so the reservation stays cancelled. "
+"Please book a new time."
+msgstr ""
+"De bevestigingstermijn is verstreken, de reservering blijft daarom "
+"geannuleerd. Boek alstublieft een nieuw tijdstip."
+
+msgid "Waiting for your confirmation"
+msgstr "Wacht op uw bevestiging"
+
+msgid "We are holding this time for you until %s. Do you still want it?"
+msgstr "We houden dit tijdstip voor u vast tot %s. Wilt u het nog steeds?"
+
+msgid "Yes, keep my reservation"
+msgstr "Ja, mijn reservering behouden"
+
+msgid "Your reservation is confirmed again."
+msgstr "Uw reservering is weer bevestigd."
+
+msgid "Your reservation is confirmed again. See you then!"
+msgstr "Uw reservering is weer bevestigd. Tot dan!"
+
+msgid "Reopen day"
+msgstr "Dag heropenen"
+
+msgid "Email (optional)"
+msgstr "E-mail (optioneel)"
+
+msgid "Enter a valid email address."
+msgstr "Voer een geldig e-mailadres in."
+
+msgid "Find a customer (name, email or phone)"
+msgstr "Klant zoeken (naam, e-mail of telefoon)"
+
+msgid "No customer found"
+msgstr "Geen klant gevonden"
+
+msgid "Remove the selected customer"
+msgstr "Geselecteerde klant verwijderen"
+
+msgid ""
+"%1$s is running about %2$d minutes late today. Times right now are blocked; "
+"a visit today may start later than booked."
+msgstr ""
+"%1$s loopt vandaag ongeveer %2$d minuten uit. De eerstvolgende tijden zijn "
+"geblokkeerd; een bezoek vandaag kan later beginnen dan geboekt."
+
+msgid ""
+"%1$s is running about %2$d minutes late. Your appointment at %3$s will "
+"probably start around %4$s."
+msgstr ""
+"%1$s loopt ongeveer %2$d minuten uit. Uw afspraak om %3$s begint "
+"waarschijnlijk rond %4$s."
+
+msgid "%s is on time today."
+msgstr "%s ligt vandaag op schema."
+
+msgid "Booked time"
+msgstr "Geboekte tijd"
+
+msgid "Expected start"
+msgstr "Verwachte start"
+
+msgid "Choose a valid date and time."
+msgstr "Kies een geldige datum en tijd."
+
+msgid "The reservation is paid and the new service has a different price. Cancel it and book again."
+msgstr "De reservering is betaald en de nieuwe dienst heeft een andere prijs. Annuleer de reservering en boek opnieuw."

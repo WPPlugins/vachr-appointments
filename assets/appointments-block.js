@@ -170,4 +170,66 @@
 		},
 		save: function () { return null; }
 	});
+	// Staff widgets: provider/service/language/currency only; the widget itself runs on the published page.
+	var registerSimple = function (name, title, description, icon, hint) {
+		registerBlockType(name, {
+			apiVersion: 2,
+			title: title,
+			description: description,
+			category: 'widgets',
+			icon: icon,
+			attributes: {
+				providerIds: { type: 'array', items: { type: 'number' }, default: [] },
+				serviceIds: { type: 'array', items: { type: 'number' }, default: [] },
+				language: { type: 'string', default: '' },
+				currency: { type: 'string', default: '' }
+			},
+			supports: { align: ['wide', 'full'], html: false },
+			edit: function (props) {
+				var attributes = props.attributes;
+				var setAttributes = props.setAttributes;
+				var blockProps = useBlockProps({ className: 'vachr-appointment-block-preview' });
+				var providerIds = selectedIds(attributes.providerIds, 0);
+				var serviceIds = selectedIds(attributes.serviceIds, 0);
+				var languageOptions = [{ value: '', label: __('Use site language', 'vachr-appointments') }].concat((config.languages || []).map(function (language) {
+					return { value: language, label: language.toUpperCase() };
+				}));
+				var currencyOptions = [{ value: '', label: __('Automatic', 'vachr-appointments') }].concat((config.currencies || []).map(function (currency) {
+					return { value: currency, label: currency };
+				}));
+				var serviceAvailable = function (id, ids) {
+					var allowed = (config.serviceProviders || {})[id] || [];
+					return !ids.length || ids.some(function (providerId) { return allowed.indexOf(providerId) !== -1; });
+				};
+				var controls = function () {
+					return el('div', { className: 'vap-block-editor-controls' },
+						multiField(__('Provider', 'vachr-appointments'), providerIds, choices(config.providers, __('All providers', 'vachr-appointments')), function (ids) {
+							setAttributes({ providerIds: ids, serviceIds: serviceIds.filter(function (id) { return serviceAvailable(id, ids); }) });
+						}),
+						multiField(__('Service', 'vachr-appointments'), serviceIds, choices((config.services || []).filter(function (item) { return serviceAvailable(item.value, providerIds); }), __('All services', 'vachr-appointments')), function (ids) { setAttributes({ serviceIds: ids }); }),
+						field(__('Language', 'vachr-appointments'), attributes.language || '', languageOptions, function (value) { setAttributes({ language: value }); }),
+						field(__('Currency', 'vachr-appointments'), attributes.currency || '', currencyOptions, function (value) { setAttributes({ currency: value }); })
+					);
+				};
+				return el(wp.element.Fragment, {},
+					el(InspectorControls, {}, el(PanelBody, { title: title, initialOpen: true }, controls())),
+					el('div', blockProps,
+						el(Placeholder, { icon: icon, label: title },
+							controls(),
+							el('p', {}, hint)
+						)
+					)
+				);
+			},
+			save: function () { return null; }
+		});
+	};
+
+	registerSimple(
+		'vachr-appointments/reception-desk',
+		__('Appointment reception desk', 'vachr-appointments'),
+		__('Day, week and month calendar with reservations and one-click walk-in booking. Protect the page with a password.', 'vachr-appointments'),
+		'calendar',
+		__('Set the page Visibility to Password protected so staff can use the desk without a login.', 'vachr-appointments')
+	);
 })(window.wp);

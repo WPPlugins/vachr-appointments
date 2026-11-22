@@ -37,6 +37,8 @@ class Vachr_Appointment_Frontend {
 			'occupiedTime' => __('Booked', 'vachr-appointments'),
 			'breakTime' => __('Break', 'vachr-appointments'),
 			'pickDay' => __('3. Choose a day', 'vachr-appointments'),
+			/* translators: 1: provider name, 2: delay in minutes */
+			'delayNotice' => __('%1$s is running about %2$d minutes late today. Times right now are blocked; a visit today may start later than booked.', 'vachr-appointments'),
 			'overtimeDay' => __('Overtime times are available on this day', 'vachr-appointments'),
 			'overtime' => __('Overtime', 'vachr-appointments'),
 			'overtimeApproval' => __('This is an overtime appointment. The provider must approve your request before it is confirmed.', 'vachr-appointments'),
@@ -129,32 +131,16 @@ class Vachr_Appointment_Frontend {
 
 	public static function shortcode($atts) {
 		$atts = shortcode_atts(self::defaults(), $atts, 'vachr_appointment_form');
-		return self::render($atts, false);
+		return self::render($atts);
 	}
 
 	private static function defaults() {
 		return ['provider' => 0, 'service' => 0, 'language' => '', 'currency' => '', 'provider_choice' => '1', 'providers_on_times' => '0', 'show_country' => '0', 'show_street' => '0', 'show_language' => '0', 'require_phone' => '0', 'require_country' => '0', 'require_street' => '0', 'require_language' => '0'];
 	}
 
-	/** Strings of the staff booking form (phone reservations). */
-	private static function staff_strings() {
-		return [
-			'title' => __('Reserve for a customer', 'vachr-appointments'),
-			'customer' => __('Customer', 'vachr-appointments'),
-			'search' => __('Search customer by name, email or phone…', 'vachr-appointments'),
-			'noMatch' => __('No customer found – fill in the name below.', 'vachr-appointments'),
-			'orName' => __('Or just a name (the contact can be completed or linked to a customer later)', 'vachr-appointments'),
-			'notify' => __('Send a confirmation email to the customer', 'vachr-appointments'),
-			'booked' => __('The reservation was saved.', 'vachr-appointments'),
-			'another' => __('Make another reservation', 'vachr-appointments'),
-			'nameRequired' => __('Choose a customer or fill in a name.', 'vachr-appointments'),
-		];
-	}
-
-	/** Render the booking app. $staff = true is the widget for logged-in staff (see Vachr_Appointment_Staff). */
-	public static function render($atts, $staff = false) {
+	/** Render the booking app. */
+	public static function render($atts) {
 		$atts = wp_parse_args($atts, self::defaults());
-		if ($staff) $atts = array_merge($atts, ['provider_choice' => '1', 'providers_on_times' => '1']);
 		$language = Vachr_Appointment_Util::lang_code($atts['language']) ?: Vachr_Appointment_Util::lang_code(determine_locale());
 		$provider_filter = Vachr_Appointment_Util::record_ids($atts['provider']);
 		$service_filter = Vachr_Appointment_Util::record_ids($atts['service']);
@@ -228,11 +214,6 @@ class Vachr_Appointment_Frontend {
 			'customFields' => Vachr_Appointment_Settings::booking_custom_fields_for_language($language),
 			'i18n' => Vachr_Appointment_Util::in_language($language, static function () { return self::strings(); }),
 		];
-		if ($staff) {
-			$payload['restNonce'] = wp_create_nonce('wp_rest');
-			$payload['staff'] = Vachr_Appointment_Util::in_language($language, static function () { return self::staff_strings(); });
-			$payload['methods'] = (object) array_map(static function ($list) { return array_values(array_diff($list, ['online'])); }, $methods);
-		}
 		return '<div class="vachr-appointment" style="' . esc_attr(Vachr_Appointment_Settings::appearance_style()) . '" data-config="' . esc_attr(wp_json_encode($payload)) . '"><div class="vachr-appointment-app"></div></div>';
 	}
 }

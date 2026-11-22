@@ -38,6 +38,7 @@ It suits doctors and private practices, hairdressers, barbers, massage therapist
 
 - **Booking:** public form (`[vachr_appointment_form]`) and block; per-provider calendars, working hours and services; overtime surcharge; provider hover cards with photo, link and phone.
 - **Staff widget:** `[vachr_appointment_staff]` to book on behalf of customers.
+- **Reception desk:** `[vachr_appointment_desk]` week calendar with existing reservations and one-click walk-in booking; works behind a password-protected page.
 - **Payments:** Stripe, Mollie, bank transfer (an account per currency, QR codes for CZ, SK, CH/LI and SEPA IBANs), cash and IMAP email payment matching.
 - **Customers:** records linked by email, searchable directory, contact cards, notes, history, archiving and typed custom fields that can be assigned per service.
 - **Waiting list:** customers wait for taken or any times and confirm freed slots by email.
@@ -148,3 +149,32 @@ Put this shortcode on a page that staff can open while logged in:
 It works like the public form (optional `provider`, `service`, `language`, `currency`), but is shown only to administrators and users with the **Appointment staff** role (capability `vachr_appointment_staff`; filter `vachr_appointment_staff_can` overrides the check). There is no CAPTCHA, consent or provider approval, and online payment is not offered. The caller is either found by searching existing customers, or entered as just a name: such a reservation has no customer record. Later, open Reservations -> Edit and either link it to a customer by search or add an email, which creates the customer.
 
 The public REST API is under `/wp-json/vachr-appointments/v1/`. Reservation data is stored in this plugin's own `vachr_appointment_*` tables and options. WordPress's configured database prefix (for example `wp_`) is placed before these names.
+
+
+### Reception desk
+
+```
+[vachr_appointment_desk provider="3" service="2"]
+```
+
+A week calendar of the provider with every reservation (name, service, phone, note) and all free times. Click a free time and save: name, phone and note are optional (an empty name is stored as "Walk-in"), no email is sent and the time may start right now (minimum notice is ignored). Several providers in `provider` give a provider switcher. The calendar refreshes every minute.
+
+**Cancel day.** The "Cancel day" button cancels all open reservations of the provider for today (default) or a range of days of up to 90 days, e.g. when the provider is ill. An optional explanation is added to the email sent to the customers (on by default, in each customer's language). Paid reservations are cancelled as well but not refunded automatically. The days are added to the provider's closed days, so nothing can be booked and the waiting list sends nothing while they are closed.
+
+**Reopening.** The same dialog lists the closed days with a "Reopen" button. When reopening, customers can be asked to confirm their cancelled reservation (on by default, 24 hours by default): the time is held for them and they get a confirmation link. After the deadline the unconfirmed reservations are cancelled for good and the freed times go to the waiting list. Reservations that cannot be offered back (no email, already started, awaiting approval or online payment, time taken meanwhile) are released immediately.
+
+Access: administrators / Appointment staff, **or anybody who unlocked a password-protected page** holding the shortcode (page Visibility -> Password protected), so staff need no WordPress account. The page hands the browser a token valid 12 hours, limited to the providers/services of the shortcode and invalidated when the page password changes. Everyone who knows the page password sees the customers' names and phones in the calendar. An unprotected page shows the calendar only to logged-in staff.
+
+**Step by step**
+
+1. Create a page for the reception, for example "Reception - Anna".
+2. Add the shortcode `[vachr_appointment_desk provider="1"]` (the provider ID is in Appointments -> Providers). Without `provider` all providers are shown with a switcher.
+3. Set the page Visibility to **Password protected** and choose a password. Give it to the people who work with this calendar.
+4. Open the page, enter the password. The calendar shows the current week: coloured blocks are reservations (service, customer, phone), free times light up when you hover over them.
+5. Click a free time, optionally fill in a name, phone and note, and press Reserve. Click a reservation to see its details.
+
+To keep each provider's calendar private, make one page with its own password per provider. Tips: the service selector above the calendar sets the length of the time offered; a time that is already taken cannot be double-booked, the calendar is refreshed and tells you.
+
+**Block editor and Elementor**
+
+Every shortcode is also available without typing it: the Gutenberg blocks *Vachr Appointments* (booking form), *Appointment staff booking* and *Appointment reception desk*, and the same three widgets in Elementor (search for "Appointment"). Choose providers and services in the sidebar. In the Elementor editor a placeholder is shown instead of the live widget.

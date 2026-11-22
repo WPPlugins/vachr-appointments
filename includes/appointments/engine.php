@@ -23,8 +23,9 @@ class Vachr_Appointment_Engine {
 	/**
 	 * Occupied intervals of a provider per date: [ymd => [[start, end_with_buffer], ...]] in minutes.
 	 * Cancelled reservations and expired online payment holds are ignored.
+	 * A provider's delay of today is added as a blocked interval unless $with_delay is false.
 	 */
-	public static function busy($provider_id, $from, $to, $exclude_id = 0) {
+	public static function busy($provider_id, $from, $to, $exclude_id = 0, $with_delay = true) {
 		global $wpdb;
 		$t = Vachr_Appointment_DB::tables();
 		$rows = $wpdb->get_results($wpdb->prepare(
@@ -36,6 +37,12 @@ class Vachr_Appointment_Engine {
 		$out = [];
 		foreach ($rows as $r) {
 			$out[$r['appt_date']][] = [Vachr_Appointment_Util::to_minutes($r['start_time']), Vachr_Appointment_Util::to_minutes($r['end_time']) + (int) $r['buffer_minutes']];
+		}
+		// A delay of the provider blocks the next minutes of today for new bookings.
+		if ($with_delay) {
+			foreach (Vachr_Appointment_Delay::blocks($provider_id, $from, $to) as $ymd => $blocks) {
+				foreach ($blocks as $block) $out[$ymd][] = $block;
+			}
 		}
 		return $out;
 	}
@@ -65,7 +72,7 @@ class Vachr_Appointment_Engine {
 	 * Bookable start times (minutes from midnight) of a provider on a day for an offer.
 	 * $busy is the provider's occupied intervals of that day; pass [] and $apply_fill = false to list every possible start.
 	 */
-	public static function day_starts(array $provider, array $offer, $ymd, array $busy, $apply_fill = true) {
+	public static function day_starts(array $provider, array $offer, $ymd, array $busy, $apply_fill = true, $ignore_notice = false) {
 		$day = Vachr_Appointment_Util::valid_date($ymd);
 		if (!$day) return [];
 		$tz = wp_timezone();
@@ -110,7 +117,7 @@ class Vachr_Appointment_Engine {
 			foreach ($off as [$a, $b]) {
 				if ($s < $b && $a < $e) continue 2;
 			}
-			if ($day->modify('+' . $s . ' minutes') <= $earliest) continue;
+			if (!$ignore_notice && $day->modify('+' . $s . ' minutes') <= $earliest) continue;
 			foreach ($busy as [$bs, $be]) {
 				if ($s < $be && $bs < $s + $block) continue 2;
 			}

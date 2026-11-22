@@ -196,7 +196,7 @@ class Vachr_Appointment_Admin {
 			'bank_accounts' => wp_json_encode(Vachr_Appointment_Payment_QR::sanitize_accounts($p['bank_accounts'] ?? [])),
 			'online_payment' => wp_json_encode(array_filter(array_map(static function ($key) use ($p) {
 				return trim(sanitize_text_field((string) ($p['online_payment'][$key] ?? '')));
-			}, array_combine($keys = ['stripe_secret_key', 'stripe_webhook_secret', 'mollie_api_key'], $keys)), 'strlen')),
+			}, array_combine($keys = ['stripe_secret_key', 'stripe_webhook_secret', 'mollie_api_key', 'paypal_client_id', 'paypal_client_secret', 'paypal_sandbox'], $keys)), 'strlen')),
 			'i18n' => Vachr_Appointment_Util::i18n_from_input($p['tr'] ?? [], ['name', 'bio']),
 		];
 		if ($row['name'] === '') $row['name'] = __('Untitled provider', 'vachr-appointments');
@@ -511,7 +511,7 @@ class Vachr_Appointment_Admin {
 		if ((int) $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 5)', $lock)) !== 1) self::redirect(self::BOOKINGS_PAGE, [], 'edit_error');
 		$updated = false;
 		try {
-			$busy = Vachr_Appointment_Engine::busy($provider_id, $date, $date, $id)[$date] ?? [];
+			$busy = Vachr_Appointment_Engine::busy($provider_id, $date, $date, $id, false)[$date] ?? [];
 			$minute = Vachr_Appointment_Util::to_minutes($start);
 			$same_slot = (int) $booking['provider_id'] === $provider_id && $booking['appt_date'] === $date && substr($booking['start_time'], 0, 5) === $start;
 			if ($same_slot || in_array($minute, Vachr_Appointment_Engine::day_starts($provider, $offer, $date, $busy), true)) {
@@ -966,7 +966,7 @@ class Vachr_Appointment_Admin {
 			return '<tr><th scope="row"><label>' . esc_html($label) . '</label></th><td><input type="password" class="regular-text" name="online_payment[' . esc_attr($key) . ']" value="' . esc_attr((string) ($online[$key] ?? '')) . '" autocomplete="new-password"></td></tr>';
 		};
 		echo '<h4>' . esc_html__('Own card payments', 'vachr-appointments') . '</h4><p class="description">' . esc_html__('Leave empty to use the Stripe or Mollie keys from Bookings -> Settings -> Payments. With keys of their own, online payments for this provider go directly to their Stripe or Mollie account.', 'vachr-appointments') . '</p>';
-		echo '<table class="form-table" role="presentation">' . $gateway_field('stripe_secret_key', __('Stripe secret key', 'vachr-appointments')) . $gateway_field('stripe_webhook_secret', __('Stripe webhook signing secret', 'vachr-appointments')) . $gateway_field('mollie_api_key', __('Mollie API key', 'vachr-appointments')) . '</table>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts.
+		echo '<table class="form-table" role="presentation">' . $gateway_field('stripe_secret_key', __('Stripe secret key', 'vachr-appointments')) . $gateway_field('stripe_webhook_secret', __('Stripe webhook signing secret', 'vachr-appointments')) . $gateway_field('mollie_api_key', __('Mollie API key', 'vachr-appointments')) . $gateway_field('paypal_client_id', __('PayPal client ID', 'vachr-appointments')) . $gateway_field('paypal_client_secret', __('PayPal client secret', 'vachr-appointments')) . '<tr><th scope="row"></th><td><label><input type="checkbox" name="online_payment[paypal_sandbox]" value="1"' . checked(!empty($online['paypal_sandbox']), true, false) . '> ' . esc_html__('Use PayPal sandbox (testing)', 'vachr-appointments') . '</label></td></tr></table>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts.
 		if ($p['id']) echo '<p class="description">' . esc_html__('Stripe webhook URL for this provider:', 'vachr-appointments') . ' <code>' . esc_html(Vachr_Appointment_Booking::webhook_url('stripe', (int) $p['id'])) . '</code></p>';
 		echo '</section>';
 
@@ -1078,7 +1078,7 @@ class Vachr_Appointment_Admin {
 		echo '</select><select name="service_id"><option value="0">' . esc_html__('All services', 'vachr-appointments') . '</option>';
 		foreach (Vachr_Appointment_Data::services(false) as $sv) echo '<option value="' . (int) $sv['id'] . '"' . selected($service_id, (int) $sv['id'], false) . '>' . esc_html($sv['name']) . '</option>';
 		echo '</select><select name="status"><option value="">' . esc_html__('Any status', 'vachr-appointments') . '</option>';
-		$status_labels = ['awaiting_provider' => __('Awaiting provider approval', 'vachr-appointments'), 'pending' => __('Pending payment', 'vachr-appointments'), 'confirmed' => __('Confirmed', 'vachr-appointments'), 'cancelled' => __('Cancelled', 'vachr-appointments')];
+		$status_labels = ['awaiting_provider' => __('Awaiting provider approval', 'vachr-appointments'), 'pending' => __('Pending payment', 'vachr-appointments'), 'confirmed' => __('Confirmed', 'vachr-appointments'), 'restore_pending' => __('Awaiting customer confirmation', 'vachr-appointments'), 'cancelled' => __('Cancelled', 'vachr-appointments')];
 		foreach ($status_labels as $st => $label) echo '<option value="' . esc_attr($st) . '"' . selected($status, $st, false) . '>' . esc_html($label) . '</option>';
 		echo '</select><select name="payment_status"><option value="">' . esc_html__('Any payment', 'vachr-appointments') . '</option>';
 		foreach (['none', 'unpaid', 'pending', 'partial', 'paid', 'failed'] as $st) echo '<option value="' . esc_attr($st) . '"' . selected($payment, $st, false) . '>' . esc_html($st) . '</option>';
@@ -1089,7 +1089,7 @@ class Vachr_Appointment_Admin {
 		$where = ['1=1'];
 		if ($provider_id) $where[] = $wpdb->prepare('b.provider_id = %d', $provider_id);
 		if ($service_id) $where[] = $wpdb->prepare('b.service_id = %d', $service_id);
-		if (in_array($status, ['awaiting_provider', 'pending', 'confirmed', 'cancelled'], true)) $where[] = $wpdb->prepare('b.status = %s', $status);
+		if (in_array($status, ['awaiting_provider', 'pending', 'confirmed', 'restore_pending', 'cancelled'], true)) $where[] = $wpdb->prepare('b.status = %s', $status);
 		if ($payment !== '') $where[] = $wpdb->prepare('b.payment_status = %s', $payment);
 		if ($from !== '') $where[] = $wpdb->prepare('b.appt_date >= %s', $from);
 		if ($to !== '') $where[] = $wpdb->prepare('b.appt_date <= %s', $to);

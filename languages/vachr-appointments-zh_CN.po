@@ -1615,7 +1615,9 @@ msgstr "这是一个加班预约。提供商必须在确认您的请求之前批
 
 #. Machine translation; review by a native speaker.
 #: includes/appointments/frontend.php:42
-msgid "This overtime appointment has a surcharge of %s and needs provider approval before confirmation."
+msgid ""
+"This overtime appointment has a surcharge of %s and needs provider approval "
+"before confirmation."
 msgstr "此加班时段需额外支付%s，并须经服务提供者批准后才能确认。"
 
 #: includes/appointments/admin.php:64
@@ -2030,7 +2032,9 @@ msgstr "选择一个国家"
 
 #. Machine translation; review by a native speaker.
 #: includes/appointments/frontend.php:77
-msgid "This time is booked. Select it to join the waiting list. If it becomes available, we will email you a link to confirm the reservation."
+msgid ""
+"This time is booked. Select it to join the waiting list. If it becomes "
+"available, we will email you a link to confirm the reservation."
 msgstr "该时段已预约。选择后即可加入候补名单；如果时段空出，我们会发送预约确认链接给您。"
 
 #. Machine translation; review by a native speaker.
@@ -2439,6 +2443,7 @@ msgstr "国家为必填项"
 #: assets/appointments-block.js:126
 msgid "Language is required"
 msgstr "语言为必填项"
+
 #. Machine translation; review by a native speaker.
 #: includes/appointments/admin.php:789
 msgid "Paid overtime booking mode"
@@ -2461,7 +2466,9 @@ msgstr "收取预约前未占用加班时段的费用"
 
 #. Machine translation; review by a native speaker.
 #: includes/appointments/admin.php:793
-msgid "In the unfilled-time mode, add the surcharge for each unfilled 30-minute overtime block before the appointment."
+msgid ""
+"In the unfilled-time mode, add the surcharge for each unfilled 30-minute "
+"overtime block before the appointment."
 msgstr "在未占用时段模式下，预约前每个已开始且未占用的 30 分钟加班时段都会增加一笔费用。"
 
 #. Machine translation; review by a native speaker.
@@ -2476,62 +2483,73 @@ msgstr "用于从最早时段开始安排的模式。默认值：30 分钟。"
 
 #: includes/appointments/payments
 msgid "Default bank parser"
-msgstr ""
+msgstr "默认银行解析器"
 
 #: includes/appointments/payments
 msgid "Add a bank profile before testing the parser."
-msgstr ""
+msgstr "测试解析器之前，请先添加银行配置。"
 
 #: includes/appointments/payments
 msgid "Bank profile %d"
-msgstr ""
+msgstr "银行配置 %d"
 
 #: includes/appointments/payments
 msgid "Profile name"
-msgstr ""
+msgstr "配置名称"
 
 #: includes/appointments/payments
 msgid "Allowed sender emails or domains, one per line"
-msgstr ""
+msgstr "允许的发件邮箱或域名，每行一个"
 
 #: includes/appointments/payments
 msgid "Reference templates"
-msgstr ""
+msgstr "参考号模板"
 
 #: includes/appointments/payments
-msgid "One pattern per line with delimiters. Capture the values as (?<reference>...), (?<amount>...) and (?<currency>...). Amounts such as 1 234,50 and 1,234.50 and symbols such as €89.00 are recognised automatically."
+msgid ""
+"One pattern per line with delimiters. Capture the values as "
+"(?<reference>...), (?<amount>...) and (?<currency>...). Amounts such as 1 "
+"234,50 and 1,234.50 and symbols such as €89.00 are recognised automatically."
 msgstr ""
 
 #: includes/appointments/payments
 msgid "Bank parser profiles"
-msgstr ""
+msgstr "银行解析器配置"
 
 #: includes/appointments/payments
-msgid "Create one profile per bank. The sender address selects the profile, which has its own reference, amount and currency patterns. Automatic imports need at least one profile with an allowed sender."
+msgid ""
+"Create one profile per bank. The sender address selects the profile, which "
+"has its own reference, amount and currency patterns. Automatic imports need "
+"at least one profile with an allowed sender."
 msgstr ""
 
 #: includes/appointments/payments
 msgid "Add bank profile"
-msgstr ""
+msgstr "添加银行配置"
 
 #: includes/appointments/payments
 msgid "Bank profile"
-msgstr ""
+msgstr "银行配置"
 
 #: includes/appointments/payments
-msgid "Add a bank profile with an allowed sender address or domain before importing payments."
+msgid ""
+"Add a bank profile with an allowed sender address or domain before importing"
+" payments."
 msgstr ""
 
 #: includes/appointments/payments
 msgid "Sender matches more than one bank profile."
+msgstr "发件人匹配多个银行配置。"
+
+#: includes/appointments/payments
+msgid ""
+"Payment amount or currency is missing or does not exactly match the "
+"appointment."
 msgstr ""
 
 #: includes/appointments/payments
-msgid "Payment amount or currency is missing or does not exactly match the appointment."
-msgstr ""
-
-#: includes/appointments/payments
-msgid "The IBAN %s has an invalid check digit. No QR code will be shown for it."
+msgid ""
+"The IBAN %s has an invalid check digit. No QR code will be shown for it."
 msgstr ""
 
 #: includes/appointments/payments
@@ -2556,39 +2574,48 @@ msgstr "付款参考号"
 
 #: includes/appointments/payments
 msgid "Bank account"
-msgstr ""
+msgstr "银行账户"
 
 #: includes/appointments/payments
 msgid "All"
-msgstr ""
+msgstr "全部"
 
 #: includes/appointments/payments
 msgid "IBAN / account number"
-msgstr ""
+msgstr "IBAN / 账号"
 
 #: includes/appointments/payments
 msgid "Bank transfer instructions by language"
-msgstr ""
+msgstr "按语言设置的银行转账说明"
 
 #: includes/appointments/payments
-msgid "Shown to the customer after choosing a bank transfer. Leave all texts empty to generate the instructions from the account. Placeholders: {holder} {iban} {account_number} {bic} {amount} {currency} {reference}."
+msgid ""
+"Shown to the customer after choosing a bank transfer. Leave all texts empty "
+"to generate the instructions from the account. Placeholders: {holder} {iban}"
+" {account_number} {bic} {amount} {currency} {reference}."
 msgstr ""
 
 #: includes/appointments/payments
 msgid "Default text (languages without their own text)"
-msgstr ""
+msgstr "默认文本（用于没有自有文本的语言）"
 
 #: includes/appointments/payments
 msgid "Bank accounts"
-msgstr ""
+msgstr "银行账户"
 
 #: includes/appointments/payments
-msgid "Add one account per currency. An account without a currency is used for every currency that has no account of its own. The QR code format follows the country of the IBAN and the currency: CZ (Czech QR payment), SK + EUR (PAY by square), CH/LI + CHF or EUR (Swiss QR-bill) and other SEPA countries + EUR (EPC QR). The Swiss QR-bill also needs the supplier address on the Invoicing tab."
+msgid ""
+"Add one account per currency. An account without a currency is used for "
+"every currency that has no account of its own. The QR code format follows "
+"the country of the IBAN and the currency: CZ (Czech QR payment), SK + EUR "
+"(PAY by square), CH/LI + CHF or EUR (Swiss QR-bill) and other SEPA countries"
+" + EUR (EPC QR). The Swiss QR-bill also needs the supplier address on the "
+"Invoicing tab."
 msgstr ""
 
 #: includes/appointments/payments
 msgid "Add bank account"
-msgstr ""
+msgstr "添加银行账户"
 
 #: includes/appointments/booking.php
 msgid "Reservation awaiting confirmation: %s"
@@ -2599,7 +2626,9 @@ msgid "Thank you for your reservation request."
 msgstr "感谢您提交预约请求。"
 
 #: includes/appointments/booking.php
-msgid "Your reservation is waiting for the provider to confirm or decline it. We will email you as soon as they decide."
+msgid ""
+"Your reservation is waiting for the provider to confirm or decline it. We "
+"will email you as soon as they decide."
 msgstr "您的预约正在等待服务提供者确认或拒绝。一旦有决定，我们会通过电子邮件通知您。"
 
 #: includes/appointments/booking.php
@@ -2654,7 +2683,9 @@ msgstr "您的信息"
 msgid "Book appointment"
 msgstr "预约"
 
-msgid "Pick a ready-made look or set the colors yourself. The preview updates immediately; nothing is published until you save."
+msgid ""
+"Pick a ready-made look or set the colors yourself. The preview updates "
+"immediately; nothing is published until you save."
 msgstr "选择现成的外观，或自行设置颜色。预览会立即更新；保存之前不会发布任何内容。"
 
 msgid "Calendar day"
@@ -2741,7 +2772,9 @@ msgstr "至少提前（开始前的小时数）取消"
 msgid "Cancelled by the customer"
 msgstr "客户已取消"
 
-msgid "Cancelling frees the time. Refunds and fees are not moved automatically: you get an email with the amount to refund or to collect."
+msgid ""
+"Cancelling frees the time. Refunds and fees are not moved automatically: you"
+" get an email with the amount to refund or to collect."
 msgstr "取消后时段会被释放。退款和费用不会自动处理：您会收到一封邮件，注明需退还或收取的金额。"
 
 msgid "Customer cancellation"
@@ -2759,13 +2792,17 @@ msgstr "需向客户收取的费用：%s"
 msgid "If you cancel now:"
 msgstr "如果您现在取消："
 
-msgid "It is no longer possible to cancel this reservation online. Please contact us."
+msgid ""
+"It is no longer possible to cancel this reservation online. Please contact "
+"us."
 msgstr "此预约已无法在线取消。请联系我们。"
 
 msgid "Later"
 msgstr "更晚"
 
-msgid "Lets customers cancel a reservation themselves from their reservation page. The longer before the appointment they cancel, the lower the fee can be."
+msgid ""
+"Lets customers cancel a reservation themselves from their reservation page. "
+"The longer before the appointment they cancel, the lower the fee can be."
 msgstr "允许客户在其预约页面自行取消预约。越早在预约时间之前取消，费用可以越低。"
 
 msgid "No cancellation fee applies."
@@ -2780,13 +2817,17 @@ msgstr "退还给客户：%s"
 msgid "Reservation #%d cancelled"
 msgstr "预约 #%d 已取消"
 
-msgid "Reservation %d was cancelled by the customer, but a payment arrived afterwards. Please refund it, less any cancellation fee."
+msgid ""
+"Reservation %d was cancelled by the customer, but a payment arrived "
+"afterwards. Please refund it, less any cancellation fee."
 msgstr "预约 %d 已被客户取消，但随后收到了付款。请退款，如有取消费用请先扣除。"
 
 msgid "Shorter notice"
 msgstr "较短的提前时间"
 
-msgid "Still allow cancelling with shorter notice than the lowest level, for a fee of"
+msgid ""
+"Still allow cancelling with shorter notice than the lowest level, for a fee "
+"of"
 msgstr "即使提前时间短于最低档位，也允许取消，费用为"
 
 msgid "The customer cancelled reservation #%1$d (%2$s, %3$s)."
@@ -2795,8 +2836,12 @@ msgstr "客户取消了预约 #%1$d（%2$s，%3$s）。"
 msgid "The full amount paid will be refunded."
 msgstr "将退还已支付的全部金额。"
 
-msgid "The level with the longest notice that the customer still meets applies. For example: at least 48 hours before = 0 %, at least 24 hours before = 50 %. Fees are a share of the reservation total."
-msgstr "适用客户仍满足的、提前时间最长的档位。例如：至少提前 48 小时 = 0 %，至少提前 24 小时 = 50 %。费用按预约总价的比例计算。"
+msgid ""
+"The level with the longest notice that the customer still meets applies. For"
+" example: at least 48 hours before = 0 %, at least 24 hours before = 50 %. "
+"Fees are a share of the reservation total."
+msgstr ""
+"适用客户仍满足的、提前时间最长的档位。例如：至少提前 48 小时 = 0 %，至少提前 24 小时 = 50 %。费用按预约总价的比例计算。"
 
 msgid "The payment is not refunded."
 msgstr "付款不予退还。"
@@ -2813,7 +2858,10 @@ msgstr "此预约已被取消。"
 msgid "We will contact you about paying the fee."
 msgstr "我们会就费用的支付与您联系。"
 
-msgid "When this is off, customers cannot cancel online once the shortest notice has passed and have to contact you. Customers can never cancel after the appointment has started."
+msgid ""
+"When this is off, customers cannot cancel online once the shortest notice "
+"has passed and have to contact you. Customers can never cancel after the "
+"appointment has started."
 msgstr "关闭后，一旦超过最短提前时间，客户将无法在线取消，需要联系您。预约开始后始终无法取消。"
 
 msgid "Yes, cancel the reservation"
@@ -2842,17 +2890,549 @@ msgid "Own bank accounts"
 msgstr "专属银行账户"
 
 #: includes/appointments/admin
-msgid "Leave empty to use the bank accounts from Bookings -> Settings -> Payments. When this provider has an account of their own, bank transfers, QR codes and payment instructions use only the accounts listed here (one per currency; a row without a currency covers every other currency)."
-msgstr "留空则使用 预订 -> 设置 -> 付款 中的银行账户。如果该服务提供者有自己的账户，银行转账、二维码和付款说明将仅使用此处列出的账户（每种货币一个；未指定货币的行适用于所有其他货币）。"
+msgid ""
+"Leave empty to use the bank accounts from Bookings -> Settings -> Payments. "
+"When this provider has an account of their own, bank transfers, QR codes and"
+" payment instructions use only the accounts listed here (one per currency; a"
+" row without a currency covers every other currency)."
+msgstr ""
+"留空则使用 预订 -> 设置 -> 付款 "
+"中的银行账户。如果该服务提供者有自己的账户，银行转账、二维码和付款说明将仅使用此处列出的账户（每种货币一个；未指定货币的行适用于所有其他货币）。"
 
 #: includes/appointments/admin
 msgid "Own card payments"
 msgstr "专属银行卡支付"
 
 #: includes/appointments/admin
-msgid "Leave empty to use the Stripe or Mollie keys from Bookings -> Settings -> Payments. With keys of their own, online payments for this provider go directly to their Stripe or Mollie account."
-msgstr "留空则使用 预订 -> 设置 -> 付款 中的 Stripe 或 Mollie 密钥。设置专属密钥后，该服务提供者的在线付款将直接进入其自己的 Stripe 或 Mollie 账户。"
+msgid ""
+"Leave empty to use the Stripe or Mollie keys from Bookings -> Settings -> "
+"Payments. With keys of their own, online payments for this provider go "
+"directly to their Stripe or Mollie account."
+msgstr ""
+"留空则使用 预订 -> 设置 -> 付款 中的 Stripe 或 Mollie 密钥。设置专属密钥后，该服务提供者的在线付款将直接进入其自己的 "
+"Stripe 或 Mollie 账户。"
 
 #: includes/appointments/admin
 msgid "Stripe webhook URL for this provider:"
 msgstr "该服务提供者的 Stripe Webhook 地址："
+
+msgid ""
+"Protect this page with a password (Visibility > Password protected) or log "
+"in as appointment staff to use the reception desk."
+msgstr "请使用密码保护此页面（可见性 > 密码保护），或以预约工作人员身份登录，以使用前台。"
+
+msgid "You are not allowed to use the reception desk."
+msgstr "您无权使用前台。"
+
+msgid "Today"
+msgstr "今天"
+
+msgid "Previous week"
+msgstr "上一周"
+
+msgid "Next week"
+msgstr "下一周"
+
+msgid "The calendar could not be loaded. Reload the page."
+msgstr "无法加载日历。请刷新页面。"
+
+msgid "Free"
+msgstr "空闲"
+
+msgid "Click a free time to book it. You do not have to enter a name."
+msgstr "点击空闲时间即可预约，无需填写姓名。"
+
+msgid "Quick reservation"
+msgstr "快速预约"
+
+msgid "Name (optional)"
+msgstr "姓名（可选）"
+
+msgid "Phone (optional)"
+msgstr "电话（可选）"
+
+msgid "Saving…"
+msgstr "正在保存…"
+
+msgid "Awaiting approval"
+msgstr "等待批准"
+
+msgid "Walk-in"
+msgstr "临时到店客户"
+
+msgid "This time was just taken. The calendar was refreshed."
+msgstr "该时间刚刚被占用，日历已刷新。"
+
+msgid "Choose a payment method."
+msgstr "请选择付款方式。"
+
+msgid "The service is not available."
+msgstr "该服务不可用。"
+
+msgid "Appointment staff booking"
+msgstr "员工代客预约"
+
+msgid "Appointment reception desk"
+msgstr "预约前台"
+
+msgid ""
+"Shown on the published page only to administrators and Appointment staff."
+msgstr "在已发布的页面上仅对管理员和预约工作人员显示。"
+
+msgid ""
+"Set the page Visibility to Password protected so staff can use the desk "
+"without a login."
+msgstr "将页面可见性设为密码保护，员工即可无需登录使用前台。"
+
+msgid "Previous day"
+msgstr "前一天"
+
+msgid "Next day"
+msgstr "后一天"
+
+msgid "View"
+msgstr "视图"
+
+msgid "Week"
+msgstr "周"
+
+msgid "Month"
+msgstr "月"
+
+msgid "No working hours on this day."
+msgstr "当天没有工作时间。"
+
+msgid "No reservations yet."
+msgstr "暂无预约。"
+
+msgid "Free times"
+msgstr "空闲时间"
+
+msgid "Delete reservation"
+msgstr "删除预约"
+
+msgid "Delete this unpaid reservation?"
+msgstr "删除这个未付款的预约？"
+
+msgid ""
+"Cancel this paid reservation? The payment is not refunded automatically."
+msgstr "取消这个已付款的预约？款项不会自动退还。"
+
+msgid "reservations"
+msgstr "个预约"
+
+msgid "A paid reservation cannot be deleted. Cancel it instead."
+msgstr "已付款的预约无法删除，请改为取消。"
+
+msgid "Only a paid reservation can be cancelled. Delete it instead."
+msgstr "只能取消已付款的预约，未付款的请删除。"
+
+msgid "The reservation was not found."
+msgstr "未找到该预约。"
+
+msgid "Delay"
+msgstr "延误"
+
+msgid "Provider delay"
+msgstr "服务人员延误"
+
+msgid "Delay %d min"
+msgstr "延误 %d 分钟"
+
+msgid "Delay in minutes"
+msgstr "延误分钟数"
+
+msgid ""
+"The next minutes of the calendar are blocked for new bookings. Following "
+"reservations that are really pushed back (until a free gap absorbs the "
+"delay) can be notified."
+msgstr "日历中接下来的几分钟将无法再被新预约。对于确实被推后的后续预约（直到空档吸收延误为止），可以发送通知。"
+
+msgid "Notify the next"
+msgstr "通知接下来的"
+
+msgid "Send an email to the customers"
+msgstr "给客户发送邮件"
+
+msgid "Set delay"
+msgstr "设置延误"
+
+msgid "Clear delay"
+msgstr "清除延误"
+
+msgid "Delay %d min set."
+msgstr "已设置延误 %d 分钟。"
+
+msgid "Delay cleared."
+msgstr "延误已清除。"
+
+msgid "Reservations pushed back: %d."
+msgstr "被推后的预约：%d。"
+
+msgid "Emails sent: %d."
+msgstr "已发送邮件：%d。"
+
+msgid "Without an email: %d."
+msgstr "没有邮箱：%d。"
+
+msgid "Delay: your appointment at %s"
+msgstr "延误通知：您 %s 的预约"
+
+msgid "%1$s is running about %2$d minutes late."
+msgstr "%1$s 大约延误 %2$d 分钟。"
+
+msgid ""
+"Your appointment (%1$s) at %2$s will probably start around %3$s. We "
+"apologise for the delay."
+msgstr "您在 %2$s 的预约（%1$s）预计将在 %3$s 左右开始。对此延误我们深表歉意。"
+
+msgid ""
+"Add a bank profile with an allowed sender address or domain before importing"
+" payments."
+msgstr "导入付款之前，请先添加带有允许发件地址或域名的银行配置。"
+
+msgid ""
+"Add one account per currency. An account without a currency is used for "
+"every currency that has no account of its own. The QR code format follows "
+"the country of the IBAN and the currency: CZ (Czech QR payment), SK + EUR "
+"(PAY by square), CH/LI + CHF or EUR (Swiss QR-bill) and other SEPA countries"
+" + EUR (EPC QR). The Swiss QR-bill also needs the supplier address on the "
+"Invoicing tab."
+msgstr ""
+"每种货币添加一个账户。未指定货币的账户将用于所有没有专属账户的货币。二维码格式取决于 IBAN 所属国家和货币：CZ（捷克二维码支付）、SK + "
+"EUR（PAY by square）、CH/LI + CHF 或 EUR（瑞士二维码账单）以及其他 SEPA 国家 + EUR（EPC "
+"二维码）。瑞士二维码账单还需要在“开票”选项卡中填写供应商地址。"
+
+msgid "Archive"
+msgstr "归档"
+
+msgid "Archive provider"
+msgstr "归档服务人员"
+
+msgid "Archive this provider?"
+msgstr "归档此服务人员？"
+
+msgid "Archived"
+msgstr "已归档"
+
+msgid "Break"
+msgstr "休息"
+
+msgid "Break from"
+msgstr "休息开始"
+
+msgid "Break until"
+msgstr "休息结束"
+
+msgid "Choose a payment method"
+msgstr "请选择付款方式"
+
+msgid "Choose photo"
+msgstr "选择照片"
+
+msgid "Contact"
+msgstr "联系方式"
+
+msgid "Continue to payment"
+msgstr "继续付款"
+
+msgid ""
+"Create one profile per bank. The sender address selects the profile, which "
+"has its own reference, amount and currency patterns. Automatic imports need "
+"at least one profile with an allowed sender."
+msgstr "每家银行创建一个配置。发件地址决定使用哪个配置，每个配置有各自的参考号、金额和货币匹配规则。自动导入至少需要一个带有允许发件人的配置。"
+
+msgid "Fields shown in the booking form of this service."
+msgstr "此服务的预约表单中显示的字段。"
+
+msgid "More actions"
+msgstr "更多操作"
+
+msgid "No custom fields defined yet. Create them in the appointment settings."
+msgstr "尚未定义自定义字段。请在预约设置中创建。"
+
+msgid ""
+"No payment method is available for this reservation. Please contact us."
+msgstr "此预约没有可用的付款方式。请联系我们。"
+
+msgid "No providers found."
+msgstr "未找到服务人员。"
+
+msgid "Notify me when any time becomes free"
+msgstr "有空闲时间时通知我"
+
+msgid ""
+"One pattern per line with delimiters. Capture the values as "
+"(?<reference>...), (?<amount>...) and (?<currency>...). Amounts such as 1 "
+"234,50 and 1,234.50 and symbols such as €89.00 are recognised automatically."
+msgstr ""
+"每行一个模式（带分隔符）。请将值捕获为 (?<reference>...)、(?<amount>...) 和 (?<currency>...)。诸如 1"
+" 234,50 和 1,234.50 的金额以及诸如 €89.00 的符号会被自动识别。"
+
+msgid "Pay another way"
+msgstr "使用其他方式付款"
+
+msgid ""
+"Payment amount or currency is missing or does not exactly match the "
+"appointment."
+msgstr "付款金额或货币缺失，或与预约不完全一致。"
+
+msgid "Payment card (online)"
+msgstr "银行卡（在线）"
+
+msgid ""
+"Payment details will be sent to you once the provider confirms your request."
+msgstr "服务人员确认您的请求后，将向您发送付款详情。"
+
+msgid ""
+"Payment method updated. Follow the instructions below to complete your "
+"payment."
+msgstr "付款方式已更新。请按照下面的说明完成付款。"
+
+msgid "Payment received on %s. Thank you!"
+msgstr "已于 %s 收到付款。谢谢！"
+
+msgid "Provider activated."
+msgstr "服务人员已启用。"
+
+msgid "Provider archived."
+msgstr "服务人员已归档。"
+
+msgid "Provider deactivated."
+msgstr "服务人员已停用。"
+
+msgid "Provider link (optional)"
+msgstr "服务人员链接（可选）"
+
+msgid "Provider name"
+msgstr "服务人员姓名"
+
+msgid "Provider restored. It is inactive until you set it to active."
+msgstr "服务人员已恢复。在您将其设为启用之前，它处于停用状态。"
+
+msgid "Remove this photo?"
+msgstr "删除这张照片？"
+
+msgid "Reservation #%1$d for %2$s on %3$s at %4$s."
+msgstr "预约 #%1$d：%2$s，%3$s %4$s。"
+
+msgid "Restore"
+msgstr "恢复"
+
+msgid "Restore provider"
+msgstr "恢复服务人员"
+
+msgid "Restore this provider?"
+msgstr "恢复此服务人员？"
+
+msgid "Search providers"
+msgstr "搜索服务人员"
+
+msgid "Set active"
+msgstr "设为启用"
+
+msgid "Set inactive"
+msgstr "设为停用"
+
+msgid "Shown as a clickable link in the provider card on hover."
+msgstr "鼠标悬停时在服务人员卡片上显示为可点击的链接。"
+
+msgid ""
+"Shown to the customer after choosing a bank transfer. Leave all texts empty "
+"to generate the instructions from the account. Placeholders: {holder} {iban}"
+" {account_number} {bic} {amount} {currency} {reference}."
+msgstr ""
+"客户选择银行转账后显示。将所有文本留空，则根据账户自动生成说明。占位符：{holder} {iban} {account_number} {bic} "
+"{amount} {currency} {reference}。"
+
+msgid ""
+"Thank you! We are waiting for the payment confirmation; reload this page in "
+"a moment."
+msgstr "谢谢！我们正在等待付款确认；请稍后刷新此页面。"
+
+msgid ""
+"The IBAN %s has an invalid check digit. No QR code will be shown for it."
+msgstr "IBAN %s 的校验位无效。将不会为其显示二维码。"
+
+msgid "There are no free times this month."
+msgstr "本月没有空闲时间。"
+
+msgid "This reservation page link is invalid."
+msgstr "此预约页面链接无效。"
+
+msgid "Use this payment method"
+msgstr "使用此付款方式"
+
+msgid "Waiting for payment"
+msgstr "等待付款"
+
+msgid "Waiting for the provider to confirm"
+msgstr "等待服务人员确认"
+
+msgid "We could not start the payment. Please try again or contact us."
+msgstr "无法开始付款。请重试或联系我们。"
+
+msgid ""
+"We will email you a link to confirm the reservation if one of the selected "
+"times becomes free. You can select more taken times in the calendar above."
+msgstr "如果所选时间之一空出，我们会通过邮件发送确认预约的链接。您可以在上方日历中选择更多已被占用的时间。"
+
+msgid "Your note"
+msgstr "您的备注"
+
+msgid "Your reservation #%d"
+msgstr "您的预约 #%d"
+
+msgid "Your reservation page"
+msgstr "您的预约页面"
+
+msgid "Your reservation page (details, payment, receipt): %s"
+msgstr "您的预约页面（详情、付款、收据）：%s"
+
+msgid "Cancel day"
+msgstr "取消当天"
+
+msgid "Cancel reservations"
+msgstr "取消预约"
+
+msgid ""
+"Cancels all open reservations of this provider for the chosen day or range "
+"of days (e.g. when the provider is ill). Paid reservations are cancelled "
+"too; refunds are not made automatically."
+msgstr "取消该服务人员在所选日期或日期范围内的所有未完成预约（例如服务人员生病时）。已付款的预约也会被取消；退款不会自动办理。"
+
+msgid "Choose a valid date range (at most 90 days)."
+msgstr "请选择有效的日期范围（最多 90 天）。"
+
+msgid "Explanation for the customers (optional)"
+msgstr "给客户的说明（可选）"
+
+msgid "Please book a new time. We apologise for the inconvenience."
+msgstr "请重新预订时间。对由此带来的不便深表歉意。"
+
+msgid "Really cancel all open reservations in this period?"
+msgstr "确定要取消此期间的所有未完成预约吗？"
+
+msgid "Reservations cancelled: %d."
+msgstr "已取消的预约：%d。"
+
+msgid ""
+"We are sorry, your reservation #%1$d (%2$s, %3$s) has been cancelled by the "
+"provider."
+msgstr "很抱歉，您的预约 #%1$d（%2$s，%3$s）已被服务提供方取消。"
+
+msgid ""
+"The calendar is closed for this period, so nothing can be booked and the "
+"waiting list sends nothing. You can reopen it below, under Closed days."
+msgstr "该时间段的日历已关闭，因此无法预订，候补名单也不会发送任何通知。您可以在下方的“关闭的日期”中重新开放。"
+
+msgid "Closed days"
+msgstr "关闭的日期"
+
+msgid "Reopen"
+msgstr "重新开放"
+
+msgid "The calendar was reopened."
+msgstr "日历已重新开放。"
+
+msgid ""
+"Ask the customers to confirm their cancelled reservation (the time is held "
+"for them)"
+msgstr "请客户确认已取消的预约（时间会为其保留）"
+
+msgid "Awaiting customer confirmation"
+msgstr "等待客户确认"
+
+msgid "Confirmation requests sent: %d."
+msgstr "已发送的确认请求：%d。"
+
+msgid ""
+"Good news: the time of your cancelled reservation #%1$d (%2$s, %3$s) is "
+"available again and we are holding it for you."
+msgstr "好消息：您已取消的预约 #%1$d（%2$s，%3$s）的时间重新可用，我们正在为您保留。"
+
+msgid "Hours to confirm"
+msgstr "确认时限（小时）"
+
+msgid ""
+"If you do not confirm, the reservation stays cancelled and the time is "
+"released to other people."
+msgstr "如果您不确认，预约将保持取消状态，时间将释放给其他人。"
+
+msgid "If you still want it, please confirm by %s:"
+msgstr "如果您仍需要，请在 %s 前确认："
+
+msgid "Reservation #%d: please confirm your time"
+msgstr "预约 #%d：请确认您的时间"
+
+msgid "Reservation cancelled"
+msgstr "预约已取消"
+
+msgid "Reservation restored"
+msgstr "预约已恢复"
+
+msgid "The reservation stays cancelled. Thank you for letting us know."
+msgstr "预约保持取消状态。感谢您告知我们。"
+
+msgid ""
+"The time for confirming has passed, so the reservation stays cancelled. "
+"Please book a new time."
+msgstr "确认时间已过，预约因此保持取消状态。请重新预订时间。"
+
+msgid "Waiting for your confirmation"
+msgstr "等待您的确认"
+
+msgid "We are holding this time for you until %s. Do you still want it?"
+msgstr "我们为您保留此时间至 %s。您仍然需要吗？"
+
+msgid "Yes, keep my reservation"
+msgstr "是的，保留我的预约"
+
+msgid "Your reservation is confirmed again."
+msgstr "您的预约已重新确认。"
+
+msgid "Your reservation is confirmed again. See you then!"
+msgstr "您的预约已重新确认。到时见！"
+
+msgid "Reopen day"
+msgstr "重新开放当天"
+
+msgid "Email (optional)"
+msgstr "电子邮件（可选）"
+
+msgid "Enter a valid email address."
+msgstr "请输入有效的电子邮件地址。"
+
+msgid "Find a customer (name, email or phone)"
+msgstr "查找客户（姓名、邮箱或电话）"
+
+msgid "No customer found"
+msgstr "未找到客户"
+
+msgid "Remove the selected customer"
+msgstr "移除所选客户"
+
+msgid ""
+"%1$s is running about %2$d minutes late today. Times right now are blocked; "
+"a visit today may start later than booked."
+msgstr "%1$s 今天延误约 %2$d 分钟。最近的时段已被锁定；今天的到访可能晚于预约时间开始。"
+
+msgid ""
+"%1$s is running about %2$d minutes late. Your appointment at %3$s will "
+"probably start around %4$s."
+msgstr "%1$s 延误约 %2$d 分钟。您 %3$s 的预约预计将在 %4$s 左右开始。"
+
+msgid "%s is on time today."
+msgstr "%s 今天按时。"
+
+msgid "Booked time"
+msgstr "预约时间"
+
+msgid "Expected start"
+msgstr "预计开始"
+
+msgid "Choose a valid date and time."
+msgstr "请选择有效的日期和时间。"
+
+msgid "The reservation is paid and the new service has a different price. Cancel it and book again."
+msgstr "该预订已付款，而新服务的价格不同。请取消后重新预订。"
