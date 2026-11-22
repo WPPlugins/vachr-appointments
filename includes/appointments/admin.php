@@ -860,6 +860,15 @@ class Vachr_Appointment_Admin {
 		echo '<div class="vap-field"><label><strong>' . esc_html__('Minimum notice (hours)', 'vachr-appointments') . '</strong></label>' . $num('min_notice_hours', $p['min_notice_hours']) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '<div class="vap-field"><label><strong>' . esc_html__('Book at most this many days ahead (0 = no limit)', 'vachr-appointments') . '</strong></label>' . $num('max_advance_days', $p['max_advance_days']) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '</div><div class="vap-field"><label><input type="checkbox" name="require_confirmation" value="1"' . checked($p['require_confirmation'], 1, false) . ' /> <strong>' . esc_html__('Require my approval for every reservation', 'vachr-appointments') . '</strong></label><span class="description">' . esc_html__('The customer will receive a confirmation only after you approve the request by email.', 'vachr-appointments') . '</span></div>';
+		echo '<h4>' . esc_html__('Calendar feed (Google Calendar, Apple, Outlook)', 'vachr-appointments') . '</h4>';
+		if ($p['id']) {
+			$feed_url = Vachr_Appointment_ICS::feed_url((int) $p['id']);
+			$regenerate_url = wp_nonce_url(admin_url('admin-post.php?action=' . Vachr_Appointment_ICS::REGENERATE_ACTION . '&provider_id=' . (int) $p['id']), Vachr_Appointment_ICS::REGENERATE_ACTION . '_' . (int) $p['id']);
+			echo '<div class="vap-field"><input type="text" class="widefat code" readonly value="' . esc_attr($feed_url) . '" onfocus="this.select()" /><span class="description">' . esc_html__('Subscribe to this private address in the provider\'s calendar (in Google Calendar: Other calendars → From URL). It lists the pending and confirmed reservations of this provider. Google refreshes subscribed calendars only every several hours, so it is an overview, not a live mirror. Anyone with the address can read the reservations, so do not share it.', 'vachr-appointments') . '</span></div>';
+			echo '<p><a class="button" href="' . esc_url($regenerate_url) . '" onclick="return confirm(' . esc_attr(wp_json_encode(__('Create a new address? The current one will stop working and calendars using it must be re-subscribed.', 'vachr-appointments'))) . ');">' . esc_html__('Create a new address', 'vachr-appointments') . '</a></p>';
+		} else {
+			echo '<p class="description">' . esc_html__('Save the provider first to get the calendar address.', 'vachr-appointments') . '</p>';
+		}
 		echo '</section>';
 
 		// Step 3: working hours and days off.

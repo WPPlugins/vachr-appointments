@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) exit;
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.SchemaChange, PluginCheck.Security.DirectDB.UnescapedDBParameter
 class Vachr_Appointment_DB {
 	const SCHEMA_OPTION = 'vachr_appointment_schema';
-	const SCHEMA_VERSION = '26';
+	const SCHEMA_VERSION = '27';
 
 	public static function tables() {
 		global $wpdb;
@@ -34,6 +34,7 @@ class Vachr_Appointment_DB {
 			'waitlist_slots' => $p . 'vachr_appointment_waitlist_slots',
 			'waitlist_offers' => $p . 'vachr_appointment_waitlist_offers',
 			'delays' => $p . 'vachr_appointment_delays',
+				'external_busy' => $p . 'vachr_appointment_external_busy',
 		];
 	}
 
@@ -76,6 +77,7 @@ class Vachr_Appointment_DB {
 			bank_accounts LONGTEXT NULL,
 			online_payment LONGTEXT NULL,
 			i18n LONGTEXT NULL,
+			ics_token CHAR(32) NOT NULL DEFAULT '',
 			sort_order INT NOT NULL DEFAULT 0,
 			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 			updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -312,6 +314,22 @@ class Vachr_Appointment_DB {
 			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 			PRIMARY KEY  (id),
 			KEY provider_day (provider_id, appt_date)
+		) $charset;";
+
+		// Time of a provider blocked by an event of an external calendar (Google Calendar, iCal import). Times are minutes from midnight.
+		// source identifies the feed, uid the event inside it, so a re-import can replace exactly its own rows.
+		$sql[] = "CREATE TABLE {$t['external_busy']} (
+			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			provider_id BIGINT UNSIGNED NOT NULL,
+			source VARCHAR(20) NOT NULL DEFAULT 'ical',
+			uid VARCHAR(190) NOT NULL DEFAULT '',
+			appt_date DATE NOT NULL,
+			start_minute SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+			end_minute SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+			PRIMARY KEY  (id),
+			KEY provider_day (provider_id, appt_date),
+			KEY source_uid (provider_id, source, uid)
 		) $charset;";
 
 		foreach ($sql as $q) {

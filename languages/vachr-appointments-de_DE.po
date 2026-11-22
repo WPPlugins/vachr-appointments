@@ -3771,3 +3771,39 @@ msgstr "Wählen Sie ein gültiges Datum und eine gültige Uhrzeit."
 
 msgid "The reservation is paid and the new service has a different price. Cancel it and book again."
 msgstr "Die Reservierung ist bezahlt und die neue Leistung hat einen anderen Preis. Stornieren Sie sie und buchen Sie neu."
+
+msgid "Add to Google Calendar: %s"
+msgstr "Zu Google Kalender hinzufügen: %s"
+
+msgid "Calendar feed (Google Calendar, Apple, Outlook)"
+msgstr "Kalender-Feed (Google Kalender, Apple, Outlook)"
+
+msgid "Create a new address"
+msgstr "Neue Adresse erstellen"
+
+msgid "Create a new address? The current one will stop working and calendars using it must be re-subscribed."
+msgstr "Neue Adresse erstellen? Die aktuelle funktioniert dann nicht mehr, und Kalender, die sie verwenden, müssen neu abonniert werden."
+
+msgid "PayPal client ID"
+msgstr "PayPal-Client-ID"
+
+msgid "PayPal client secret"
+msgstr "PayPal-Client-Secret"
+
+msgid "Reservation #%d"
+msgstr "Reservierung Nr. %d"
+
+msgid "Save the provider first to get the calendar address."
+msgstr "Speichern Sie zuerst den Anbieter, um die Kalenderadresse zu erhalten."
+
+msgid "Set the provider attribute, e.g. [vachr_appointment_status provider=\"1\"]."
+msgstr "Legen Sie das Attribut provider fest, z. B. [vachr_appointment_status provider=\"1\"]."
+
+msgid "Subscribe to this private address in the provider's calendar (in Google Calendar: Other calendars → From URL). It lists the pending and confirmed reservations of this provider. Google refreshes subscribed calendars only every several hours, so it is an overview, not a live mirror. Anyone with the address can read the reservations, so do not share it."
+msgstr "Abonnieren Sie diese private Adresse im Kalender des Anbieters (in Google Kalender: Weitere Kalender → Über URL). Sie enthält die ausstehenden und bestätigten Reservierungen dieses Anbieters. Google aktualisiert abonnierte Kalender nur alle paar Stunden, es ist also eine Übersicht und keine Live-Spiegelung. Jeder, der die Adresse kennt, kann die Reservierungen lesen, geben Sie sie daher nicht weiter."
+
+msgid "Use PayPal sandbox (testing)"
+msgstr "PayPal-Sandbox verwenden (Test)"
+
+msgid "You are not allowed to do this."
+msgstr "Sie sind für diese Aktion nicht berechtigt."

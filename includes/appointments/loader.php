@@ -22,6 +22,7 @@ require_once __DIR__ . '/email-payment-import.php';
 require_once __DIR__ . '/data.php';
 require_once __DIR__ . '/engine.php';
 require_once __DIR__ . '/delay.php';
+require_once __DIR__ . '/ics.php';
 require_once __DIR__ . '/booking.php';
 require_once __DIR__ . '/cancellation.php';
 require_once __DIR__ . '/portal.php';

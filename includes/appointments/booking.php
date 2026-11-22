@@ -804,7 +804,16 @@ class Vachr_Appointment_Booking {
 				$build($b['language']),
 			];
 		});
-		if ($notify_customer && is_email($b['customer_email'])) wp_mail($b['customer_email'], $subject, $greeting . "\n\n" . $body);
+		if ($notify_customer && is_email($b['customer_email'])) {
+			$google_link = Vachr_Appointment_ICS::google_link($b, $provider, Vachr_Appointment_Util::text($provider, $b['language']));
+			if ($google_link !== '') {
+				$body .= "\n\n" . Vachr_Appointment_Util::in_language($b['language'], static function () use ($google_link) {
+					/* translators: %s: URL that adds the appointment to Google Calendar */
+					return sprintf(__('Add to Google Calendar: %s', 'vachr-appointments'), $google_link);
+				});
+			}
+			wp_mail($b['customer_email'], $subject, $greeting . "\n\n" . $body);
+		}
 
 		// The site owner and the provider get the message in the site language.
 		$admin_body = $build('') . "\n\n" . trim($b['customer_name'] . ' ' . $b['customer_lastname']) . "\n" . $b['customer_email'] . "\n" . $b['customer_phone'] . "\n" . $b['note'];

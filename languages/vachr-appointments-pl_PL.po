@@ -3710,3 +3710,39 @@ msgstr "Wybierz prawidłową datę i godzinę."
 
 msgid "The reservation is paid and the new service has a different price. Cancel it and book again."
 msgstr "Rezerwacja jest opłacona, a nowa usługa ma inną cenę. Anuluj ją i zarezerwuj ponownie."
+
+msgid "Add to Google Calendar: %s"
+msgstr "Dodaj do Kalendarza Google: %s"
+
+msgid "Calendar feed (Google Calendar, Apple, Outlook)"
+msgstr "Kanał kalendarza (Kalendarz Google, Apple, Outlook)"
+
+msgid "Create a new address"
+msgstr "Utwórz nowy adres"
+
+msgid "Create a new address? The current one will stop working and calendars using it must be re-subscribed."
+msgstr "Utworzyć nowy adres? Obecny przestanie działać, a kalendarze, które go używają, trzeba będzie ponownie zasubskrybować."
+
+msgid "PayPal client ID"
+msgstr "Identyfikator klienta PayPal"
+
+msgid "PayPal client secret"
+msgstr "Klucz tajny klienta PayPal"
+
+msgid "Reservation #%d"
+msgstr "Rezerwacja nr %d"
+
+msgid "Save the provider first to get the calendar address."
+msgstr "Najpierw zapisz specjalistę, aby uzyskać adres kalendarza."
+
+msgid "Set the provider attribute, e.g. [vachr_appointment_status provider=\"1\"]."
+msgstr "Ustaw atrybut provider, np. [vachr_appointment_status provider=\"1\"]."
+
+msgid "Subscribe to this private address in the provider's calendar (in Google Calendar: Other calendars → From URL). It lists the pending and confirmed reservations of this provider. Google refreshes subscribed calendars only every several hours, so it is an overview, not a live mirror. Anyone with the address can read the reservations, so do not share it."
+msgstr "Zasubskrybuj ten prywatny adres w kalendarzu specjalisty (w Kalendarzu Google: Inne kalendarze → Z adresu URL). Zawiera oczekujące i potwierdzone rezerwacje tego specjalisty. Google odświeża subskrybowane kalendarze tylko co kilka godzin, więc jest to przegląd, a nie podgląd na żywo. Każdy, kto zna ten adres, może czytać rezerwacje, dlatego nie udostępniaj go."
+
+msgid "Use PayPal sandbox (testing)"
+msgstr "Użyj piaskownicy PayPal (testy)"
+
+msgid "You are not allowed to do this."
+msgstr "Nie masz uprawnień do wykonania tej czynności."

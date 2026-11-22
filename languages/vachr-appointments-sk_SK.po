@@ -3637,3 +3637,39 @@ msgstr "Vyberte platný dátum a čas."
 
 msgid "The reservation is paid and the new service has a different price. Cancel it and book again."
 msgstr "Rezervácia je zaplatená a nová služba má inú cenu. Zrušte ju a objednajte znova."
+
+msgid "Add to Google Calendar: %s"
+msgstr "Pridať do Kalendára Google: %s"
+
+msgid "Calendar feed (Google Calendar, Apple, Outlook)"
+msgstr "Kalendárový kanál (Kalendár Google, Apple, Outlook)"
+
+msgid "Create a new address"
+msgstr "Vytvoriť novú adresu"
+
+msgid "Create a new address? The current one will stop working and calendars using it must be re-subscribed."
+msgstr "Vytvoriť novú adresu? Aktuálna prestane fungovať a kalendáre, ktoré ju používajú, bude potrebné znova prihlásiť na odber."
+
+msgid "PayPal client ID"
+msgstr "PayPal Client ID"
+
+msgid "PayPal client secret"
+msgstr "PayPal Client Secret"
+
+msgid "Reservation #%d"
+msgstr "Rezervácia č. %d"
+
+msgid "Save the provider first to get the calendar address."
+msgstr "Najprv poskytovateľa uložte, aby ste získali adresu kalendára."
+
+msgid "Set the provider attribute, e.g. [vachr_appointment_status provider=\"1\"]."
+msgstr "Nastavte atribút provider, napr. [vachr_appointment_status provider=\"1\"]."
+
+msgid "Subscribe to this private address in the provider's calendar (in Google Calendar: Other calendars → From URL). It lists the pending and confirmed reservations of this provider. Google refreshes subscribed calendars only every several hours, so it is an overview, not a live mirror. Anyone with the address can read the reservations, so do not share it."
+msgstr "Túto súkromnú adresu prihláste na odber v kalendári poskytovateľa (v Kalendári Google: Ďalšie kalendáre → Z adresy URL). Obsahuje čakajúce a potvrdené rezervácie tohto poskytovateľa. Google prihlásené kalendáre obnovuje len raz za niekoľko hodín, takže ide o prehľad, nie o živé zrkadlo. Ktokoľvek s touto adresou môže rezervácie čítať, preto ju nezdieľajte."
+
+msgid "Use PayPal sandbox (testing)"
+msgstr "Použiť PayPal sandbox (testovanie)"
+
+msgid "You are not allowed to do this."
+msgstr "Na túto akciu nemáte oprávnenie."

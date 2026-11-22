@@ -3457,3 +3457,39 @@ msgstr "有効な日付と時刻を選択してください。"
 
 msgid "The reservation is paid and the new service has a different price. Cancel it and book again."
 msgstr "この予約は支払い済みで、新しいサービスは料金が異なります。キャンセルして、もう一度予約してください。"
+
+msgid "Add to Google Calendar: %s"
+msgstr "Google カレンダーに追加: %s"
+
+msgid "Calendar feed (Google Calendar, Apple, Outlook)"
+msgstr "カレンダーフィード（Google カレンダー、Apple、Outlook）"
+
+msgid "Create a new address"
+msgstr "新しいアドレスを作成"
+
+msgid "Create a new address? The current one will stop working and calendars using it must be re-subscribed."
+msgstr "新しいアドレスを作成しますか？現在のアドレスは使えなくなり、それを使用しているカレンダーは再度登録する必要があります。"
+
+msgid "PayPal client ID"
+msgstr "PayPal クライアント ID"
+
+msgid "PayPal client secret"
+msgstr "PayPal クライアントシークレット"
+
+msgid "Reservation #%d"
+msgstr "予約番号 %d"
+
+msgid "Save the provider first to get the calendar address."
+msgstr "カレンダーのアドレスを取得するには、まずサービス提供者を保存してください。"
+
+msgid "Set the provider attribute, e.g. [vachr_appointment_status provider=\"1\"]."
+msgstr "provider 属性を指定してください（例: [vachr_appointment_status provider=\"1\"]）。"
+
+msgid "Subscribe to this private address in the provider's calendar (in Google Calendar: Other calendars → From URL). It lists the pending and confirmed reservations of this provider. Google refreshes subscribed calendars only every several hours, so it is an overview, not a live mirror. Anyone with the address can read the reservations, so do not share it."
+msgstr "この非公開アドレスを、サービス提供者のカレンダーで購読してください（Google カレンダー: 他のカレンダー → URL で追加）。この提供者の保留中と確定済みの予約が表示されます。Google は購読中のカレンダーを数時間ごとにしか更新しないため、リアルタイムではなく概要の確認用です。アドレスを知っている人は誰でも予約を閲覧できるため、共有しないでください。"
+
+msgid "Use PayPal sandbox (testing)"
+msgstr "PayPal サンドボックスを使用（テスト）"
+
+msgid "You are not allowed to do this."
+msgstr "この操作を実行する権限がありません。"

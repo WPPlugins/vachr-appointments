@@ -2887,3 +2887,423 @@ msgstr ""
 
 msgid "The reservation is paid and the new service has a different price. Cancel it and book again."
 msgstr ""
+
+msgid "Add fee level"
+msgstr ""
+
+msgid "Add to Google Calendar: %s"
+msgstr ""
+
+msgid "Allow customers to cancel their reservation"
+msgstr ""
+
+msgid "Archive"
+msgstr ""
+
+msgid "Archive provider"
+msgstr ""
+
+msgid "Archive this provider?"
+msgstr ""
+
+msgid "Archived"
+msgstr ""
+
+msgid "Ask the customers to confirm their cancelled reservation (the time is held for them)"
+msgstr ""
+
+msgid "Awaiting customer confirmation"
+msgstr ""
+
+msgid "Break"
+msgstr ""
+
+msgid "Break from"
+msgstr ""
+
+msgid "Break until"
+msgstr ""
+
+msgid "Calendar feed (Google Calendar, Apple, Outlook)"
+msgstr ""
+
+msgid "Cancel day"
+msgstr ""
+
+msgid "Cancel reservation"
+msgstr ""
+
+msgid "Cancel reservations"
+msgstr ""
+
+msgid "Cancel this reservation"
+msgstr ""
+
+msgid "Cancellation"
+msgstr ""
+
+msgid "Cancellation fee (% of the total)"
+msgstr ""
+
+msgid "Cancellation fee: %1$s (%2$s %% of the total)."
+msgstr ""
+
+msgid "Cancellation fees:"
+msgstr ""
+
+msgid "Cancelled at least %d h before the start"
+msgstr ""
+
+msgid "Cancelled at least (hours before the start)"
+msgstr ""
+
+msgid "Cancelled by the customer"
+msgstr ""
+
+msgid "Cancelling frees the time. Refunds and fees are not moved automatically: you get an email with the amount to refund or to collect."
+msgstr ""
+
+msgid "Cancels all open reservations of this provider for the chosen day or range of days (e.g. when the provider is ill). Paid reservations are cancelled too; refunds are not made automatically."
+msgstr ""
+
+msgid "Choose a payment method"
+msgstr ""
+
+msgid "Choose a valid date range (at most 90 days)."
+msgstr ""
+
+msgid "Choose photo"
+msgstr ""
+
+msgid "Closed days"
+msgstr ""
+
+msgid "Confirmation requests sent: %d."
+msgstr ""
+
+msgid "Contact"
+msgstr ""
+
+msgid "Continue to payment"
+msgstr ""
+
+msgid "Create a new address"
+msgstr ""
+
+msgid "Create a new address? The current one will stop working and calendars using it must be re-subscribed."
+msgstr ""
+
+msgid "Customer cancellation"
+msgstr ""
+
+msgid "Customer cancelled reservation #%d"
+msgstr ""
+
+msgid "Email (optional)"
+msgstr ""
+
+msgid "Enter a valid email address."
+msgstr ""
+
+msgid "Explanation for the customers (optional)"
+msgstr ""
+
+msgid "Fee levels"
+msgstr ""
+
+msgid "Fee to collect from the customer: %s"
+msgstr ""
+
+msgid "Fields shown in the booking form of this service."
+msgstr ""
+
+msgid "Find a customer (name, email or phone)"
+msgstr ""
+
+msgid "Good news: the time of your cancelled reservation #%1$d (%2$s, %3$s) is available again and we are holding it for you."
+msgstr ""
+
+msgid "Hours to confirm"
+msgstr ""
+
+msgid "If you cancel now:"
+msgstr ""
+
+msgid "If you do not confirm, the reservation stays cancelled and the time is released to other people."
+msgstr ""
+
+msgid "If you still want it, please confirm by %s:"
+msgstr ""
+
+msgid "It is no longer possible to cancel this reservation online. Please contact us."
+msgstr ""
+
+msgid "Later"
+msgstr ""
+
+msgid "Lets customers cancel a reservation themselves from their reservation page. The longer before the appointment they cancel, the lower the fee can be."
+msgstr ""
+
+msgid "More actions"
+msgstr ""
+
+msgid "No cancellation fee applies."
+msgstr ""
+
+msgid "No custom fields defined yet. Create them in the appointment settings."
+msgstr ""
+
+msgid "No customer found"
+msgstr ""
+
+msgid "No payment method is available for this reservation. Please contact us."
+msgstr ""
+
+msgid "No providers found."
+msgstr ""
+
+msgid "Notify me when any time becomes free"
+msgstr ""
+
+msgid "Pay another way"
+msgstr ""
+
+msgid "PayPal client ID"
+msgstr ""
+
+msgid "PayPal client secret"
+msgstr ""
+
+msgid "Payment card (online)"
+msgstr ""
+
+msgid "Payment details will be sent to you once the provider confirms your request."
+msgstr ""
+
+msgid "Payment for a cancelled reservation: #%d"
+msgstr ""
+
+msgid "Payment method updated. Follow the instructions below to complete your payment."
+msgstr ""
+
+msgid "Payment received on %s. Thank you!"
+msgstr ""
+
+msgid "Please book a new time. We apologise for the inconvenience."
+msgstr ""
+
+msgid "Provider activated."
+msgstr ""
+
+msgid "Provider archived."
+msgstr ""
+
+msgid "Provider deactivated."
+msgstr ""
+
+msgid "Provider link (optional)"
+msgstr ""
+
+msgid "Provider name"
+msgstr ""
+
+msgid "Provider restored. It is inactive until you set it to active."
+msgstr ""
+
+msgid "Really cancel all open reservations in this period?"
+msgstr ""
+
+msgid "Refund to the customer: %s"
+msgstr ""
+
+msgid "Remove the selected customer"
+msgstr ""
+
+msgid "Remove this photo?"
+msgstr ""
+
+msgid "Reopen"
+msgstr ""
+
+msgid "Reopen day"
+msgstr ""
+
+msgid "Reservation #%1$d for %2$s on %3$s at %4$s."
+msgstr ""
+
+msgid "Reservation #%d"
+msgstr ""
+
+msgid "Reservation #%d cancelled"
+msgstr ""
+
+msgid "Reservation #%d: please confirm your time"
+msgstr ""
+
+msgid "Reservation %d was cancelled by the customer, but a payment arrived afterwards. Please refund it, less any cancellation fee."
+msgstr ""
+
+msgid "Reservation cancelled"
+msgstr ""
+
+msgid "Reservation restored"
+msgstr ""
+
+msgid "Reservations cancelled: %d."
+msgstr ""
+
+msgid "Restore"
+msgstr ""
+
+msgid "Restore provider"
+msgstr ""
+
+msgid "Restore this provider?"
+msgstr ""
+
+msgid "Save the provider first to get the calendar address."
+msgstr ""
+
+msgid "Search providers"
+msgstr ""
+
+msgid "Set active"
+msgstr ""
+
+msgid "Set inactive"
+msgstr ""
+
+msgid "Set the provider attribute, e.g. [vachr_appointment_status provider=\"1\"]."
+msgstr ""
+
+msgid "Shorter notice"
+msgstr ""
+
+msgid "Shown as a clickable link in the provider card on hover."
+msgstr ""
+
+msgid "Still allow cancelling with shorter notice than the lowest level, for a fee of"
+msgstr ""
+
+msgid "Subscribe to this private address in the provider's calendar (in Google Calendar: Other calendars → From URL). It lists the pending and confirmed reservations of this provider. Google refreshes subscribed calendars only every several hours, so it is an overview, not a live mirror. Anyone with the address can read the reservations, so do not share it."
+msgstr ""
+
+msgid "Thank you! We are waiting for the payment confirmation; reload this page in a moment."
+msgstr ""
+
+msgid "The calendar is closed for this period, so nothing can be booked and the waiting list sends nothing. You can reopen it below, under Closed days."
+msgstr ""
+
+msgid "The calendar was reopened."
+msgstr ""
+
+msgid "The customer cancelled reservation #%1$d (%2$s, %3$s)."
+msgstr ""
+
+msgid "The full amount paid will be refunded."
+msgstr ""
+
+msgid "The level with the longest notice that the customer still meets applies. For example: at least 48 hours before = 0 %, at least 24 hours before = 50 %. Fees are a share of the reservation total."
+msgstr ""
+
+msgid "The payment is not refunded."
+msgstr ""
+
+msgid "The remaining %s will be refunded."
+msgstr ""
+
+msgid "The reservation could not be cancelled online. Please contact us."
+msgstr ""
+
+msgid "The reservation stays cancelled. Thank you for letting us know."
+msgstr ""
+
+msgid "The time for confirming has passed, so the reservation stays cancelled. Please book a new time."
+msgstr ""
+
+msgid "There are no free times this month."
+msgstr ""
+
+msgid "This reservation has been cancelled."
+msgstr ""
+
+msgid "This reservation page link is invalid."
+msgstr ""
+
+msgid "Use PayPal sandbox (testing)"
+msgstr ""
+
+msgid "Use this payment method"
+msgstr ""
+
+msgid "Waiting for payment"
+msgstr ""
+
+msgid "Waiting for the provider to confirm"
+msgstr ""
+
+msgid "Waiting for your confirmation"
+msgstr ""
+
+msgid "We are holding this time for you until %s. Do you still want it?"
+msgstr ""
+
+msgid "We are sorry, your reservation #%1$d (%2$s, %3$s) has been cancelled by the provider."
+msgstr ""
+
+msgid "We could not start the payment. Please try again or contact us."
+msgstr ""
+
+msgid "We will contact you about paying the fee."
+msgstr ""
+
+msgid "We will email you a link to confirm the reservation if one of the selected times becomes free. You can select more taken times in the calendar above."
+msgstr ""
+
+msgid "When this is off, customers cannot cancel online once the shortest notice has passed and have to contact you. Customers can never cancel after the appointment has started."
+msgstr ""
+
+msgid "Yes, cancel the reservation"
+msgstr ""
+
+msgid "Yes, keep my reservation"
+msgstr ""
+
+msgid "You are not allowed to do this."
+msgstr ""
+
+msgid "Your note"
+msgstr ""
+
+msgid "Your reservation #%1$d (%2$s, %3$s) has been cancelled."
+msgstr ""
+
+msgid "Your reservation #%d"
+msgstr ""
+
+msgid "Your reservation is confirmed again."
+msgstr ""
+
+msgid "Your reservation is confirmed again. See you then!"
+msgstr ""
+
+msgid "Your reservation page"
+msgstr ""
+
+msgid "Your reservation page (details, cancellation): %s"
+msgstr ""
+
+msgid "Your reservation page (details, payment, receipt): %s"
+msgstr ""
+
+msgid "fee"
+msgstr ""
+
+msgid "full refund due"
+msgstr ""
+
+msgid "no fee"
+msgstr ""
+
+msgid "refund"
+msgstr ""

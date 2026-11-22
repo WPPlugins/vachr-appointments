@@ -44,6 +44,12 @@ class Vachr_Appointment_Engine {
 				foreach ($blocks as $block) $out[$ymd][] = $block;
 			}
 		}
+		// Events imported from an external calendar block the provider as well.
+		if ($with_delay) {
+			foreach (Vachr_Appointment_ICS::external_blocks($provider_id, $from, $to) as $ymd => $blocks) {
+				foreach ($blocks as $block) $out[$ymd][] = $block;
+			}
+		}
 		return $out;
 	}
 

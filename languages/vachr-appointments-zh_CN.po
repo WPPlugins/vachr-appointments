@@ -3436,3 +3436,39 @@ msgstr "请选择有效的日期和时间。"
 
 msgid "The reservation is paid and the new service has a different price. Cancel it and book again."
 msgstr "该预订已付款，而新服务的价格不同。请取消后重新预订。"
+
+msgid "Add to Google Calendar: %s"
+msgstr "添加到 Google 日历：%s"
+
+msgid "Calendar feed (Google Calendar, Apple, Outlook)"
+msgstr "日历订阅源（Google 日历、Apple、Outlook）"
+
+msgid "Create a new address"
+msgstr "创建新地址"
+
+msgid "Create a new address? The current one will stop working and calendars using it must be re-subscribed."
+msgstr "创建新地址？当前地址将失效，使用它的日历需要重新订阅。"
+
+msgid "PayPal client ID"
+msgstr "PayPal 客户端 ID"
+
+msgid "PayPal client secret"
+msgstr "PayPal 客户端密钥"
+
+msgid "Reservation #%d"
+msgstr "预约编号 %d"
+
+msgid "Save the provider first to get the calendar address."
+msgstr "请先保存服务提供者，以获取日历地址。"
+
+msgid "Set the provider attribute, e.g. [vachr_appointment_status provider=\"1\"]."
+msgstr "请设置 provider 属性，例如 [vachr_appointment_status provider=\"1\"]。"
+
+msgid "Subscribe to this private address in the provider's calendar (in Google Calendar: Other calendars → From URL). It lists the pending and confirmed reservations of this provider. Google refreshes subscribed calendars only every several hours, so it is an overview, not a live mirror. Anyone with the address can read the reservations, so do not share it."
+msgstr "请在服务提供者的日历中订阅此私有地址（在 Google 日历中：其他日历 → 通过网址添加）。它列出该提供者待处理和已确认的预约。Google 仅每隔几个小时刷新一次已订阅的日历，因此它只是概览，而不是实时镜像。任何人获得该地址都能查看预约，请勿分享。"
+
+msgid "Use PayPal sandbox (testing)"
+msgstr "使用 PayPal 沙盒（测试）"
+
+msgid "You are not allowed to do this."
+msgstr "您无权执行此操作。"

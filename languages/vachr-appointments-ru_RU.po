@@ -3716,3 +3716,39 @@ msgstr "Выберите корректную дату и время."
 
 msgid "The reservation is paid and the new service has a different price. Cancel it and book again."
 msgstr "Бронирование оплачено, а у новой услуги другая цена. Отмените его и забронируйте заново."
+
+msgid "Add to Google Calendar: %s"
+msgstr "Добавить в Google Календарь: %s"
+
+msgid "Calendar feed (Google Calendar, Apple, Outlook)"
+msgstr "Лента календаря (Google Календарь, Apple, Outlook)"
+
+msgid "Create a new address"
+msgstr "Создать новый адрес"
+
+msgid "Create a new address? The current one will stop working and calendars using it must be re-subscribed."
+msgstr "Создать новый адрес? Текущий перестанет работать, а календари, которые его используют, нужно будет подписать заново."
+
+msgid "PayPal client ID"
+msgstr "Идентификатор клиента PayPal"
+
+msgid "PayPal client secret"
+msgstr "Секрет клиента PayPal"
+
+msgid "Reservation #%d"
+msgstr "Бронирование № %d"
+
+msgid "Save the provider first to get the calendar address."
+msgstr "Сначала сохраните специалиста, чтобы получить адрес календаря."
+
+msgid "Set the provider attribute, e.g. [vachr_appointment_status provider=\"1\"]."
+msgstr "Укажите атрибут provider, например [vachr_appointment_status provider=\"1\"]."
+
+msgid "Subscribe to this private address in the provider's calendar (in Google Calendar: Other calendars → From URL). It lists the pending and confirmed reservations of this provider. Google refreshes subscribed calendars only every several hours, so it is an overview, not a live mirror. Anyone with the address can read the reservations, so do not share it."
+msgstr "Подпишитесь на этот приватный адрес в календаре специалиста (в Google Календаре: Другие календари → По URL). В нём перечислены ожидающие и подтверждённые бронирования этого специалиста. Google обновляет календари, на которые оформлена подписка, только раз в несколько часов, поэтому это обзор, а не зеркало в реальном времени. Любой, у кого есть этот адрес, может прочитать бронирования, поэтому не делитесь им."
+
+msgid "Use PayPal sandbox (testing)"
+msgstr "Использовать песочницу PayPal (тестирование)"
+
+msgid "You are not allowed to do this."
+msgstr "У вас нет прав на это действие."

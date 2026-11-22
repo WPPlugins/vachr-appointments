@@ -3620,3 +3620,39 @@ msgstr "Vyberte platné datum a čas."
 
 msgid "The reservation is paid and the new service has a different price. Cancel it and book again."
 msgstr "Rezervace je zaplacená a nová služba má jinou cenu. Zrušte ji a objednejte znovu."
+
+msgid "Add to Google Calendar: %s"
+msgstr "Přidat do Kalendáře Google: %s"
+
+msgid "Calendar feed (Google Calendar, Apple, Outlook)"
+msgstr "Kalendářový kanál (Kalendář Google, Apple, Outlook)"
+
+msgid "Create a new address"
+msgstr "Vytvořit novou adresu"
+
+msgid "Create a new address? The current one will stop working and calendars using it must be re-subscribed."
+msgstr "Vytvořit novou adresu? Současná přestane fungovat a kalendáře, které ji používají, bude nutné znovu přihlásit k odběru."
+
+msgid "PayPal client ID"
+msgstr "PayPal Client ID"
+
+msgid "PayPal client secret"
+msgstr "PayPal Client Secret"
+
+msgid "Reservation #%d"
+msgstr "Rezervace č. %d"
+
+msgid "Save the provider first to get the calendar address."
+msgstr "Nejprve poskytovatele uložte, abyste získali adresu kalendáře."
+
+msgid "Set the provider attribute, e.g. [vachr_appointment_status provider=\"1\"]."
+msgstr "Nastavte atribut provider, např. [vachr_appointment_status provider=\"1\"]."
+
+msgid "Subscribe to this private address in the provider's calendar (in Google Calendar: Other calendars → From URL). It lists the pending and confirmed reservations of this provider. Google refreshes subscribed calendars only every several hours, so it is an overview, not a live mirror. Anyone with the address can read the reservations, so do not share it."
+msgstr "Tuto soukromou adresu přihlaste k odběru v kalendáři poskytovatele (v Kalendáři Google: Další kalendáře → Z adresy URL). Obsahuje kečekající a potvrzené rezervace tohoto poskytovatele. Google přihlášené kalendáře obnovuje jen jednou za několik hodin, takže jde o přehled, ne o živé zrcadlo. Kdokoli s touto adresou může rezervace číst, proto ji nesdílejte."
+
+msgid "Use PayPal sandbox (testing)"
+msgstr "Použít PayPal sandbox (testování)"
+
+msgid "You are not allowed to do this."
+msgstr "K této akci nemáte oprávnění."

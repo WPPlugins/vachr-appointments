@@ -4,7 +4,7 @@ Tags: appointment booking, booking calendar, scheduling, salon, doctor
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,6 +31,7 @@ Many booking plugins give you a basic free version and put staff, online payment
 * **Fewer empty slots after cancellations:** the waiting list offers the freed time to other customers automatically.
 * **Running late?** Set the delay on the reception desk and the customers who are coming are told the expected start by email, on their reservation page and on a waiting-room screen.
 * **A reception desk for staff without WordPress accounts:** a password-protected page with the day, week and month calendar and one-click walk-in booking.
+* **Bookings in your own calendar:** every provider gets a private calendar feed for Google Calendar, Apple Calendar or Outlook, and customers get an "Add to Google Calendar" link in their confirmation email.
 * **Chair rental and shared practices:** every provider can have their own bank account and PayPal, Stripe or Mollie account, so each one is paid directly.
 * **Get paid by bank transfer without checking statements:** QR payment codes and automatic matching of bank notification emails to reservations.
 * **Receipts and proforma invoices** with your numbering, tax details and document language.
@@ -43,16 +44,18 @@ This plugin connects to external services only when the site owner enables and c
 * **Stripe:** When a customer chooses Stripe for an online payment, the site sends Stripe the reservation description and ID, amount, currency, customer email address, and return URLs to create a hosted checkout session. The plugin also asks Stripe for the payment status when processing its webhook. Stripe's [Services Agreement](https://stripe.com/legal/ssa) and [Privacy Policy](https://stripe.com/privacy) apply.
 * **PayPal:** When a customer chooses PayPal, the site sends PayPal the reservation description and ID, amount, currency, the site name and return and cancel URLs to create an order, and captures that order when the customer returns. The site obtains an access token from PayPal with the client ID and secret configured by the site owner. PayPal's [User Agreement](https://www.paypal.com/webapps/mpp/ua/useragreement-full) and [Privacy Statement](https://www.paypal.com/webapps/mpp/ua/privacy-full) apply.
 * **Mollie:** When a customer chooses Mollie, the site sends Mollie the reservation description and ID, amount, currency, and redirect and webhook URLs to create a payment. The plugin retrieves that payment's status from Mollie when processing its webhook. Mollie's [User Agreement](https://www.mollie.com/legal/user-agreement) and [Privacy Statement](https://www.mollie.com/legal/privacy) apply.
+* **Google Calendar and other calendar apps:** The plugin does not connect to Google itself. If a provider subscribes to their private calendar feed in Google Calendar, Apple Calendar, Outlook or another calendar app, that service downloads the feed from your site; it contains the provider's reservations with the service, time and the customer's name, phone and email. The "Add to Google Calendar" link in the confirmation email opens Google Calendar with the service, provider name, time and reservation number when the customer clicks it. Google's [Terms of Service](https://policies.google.com/terms) and [Privacy Policy](https://policies.google.com/privacy) apply to Google Calendar.
 * **IMAP mailbox:** If the site owner enables email payment import, the site connects to the IMAP server configured by the owner to read bank notification messages and match them to reservations. Mailbox credentials and message contents are sent only to that configured mail server; parsed message contents are not stored by the plugin.
 
 **Booking**
 
-* Public booking form via the `[vachr_appointment_form]` shortcode or a block.
+* Public booking form via the `[vachr_appointment_form]` shortcode, a block or an Elementor widget. The reception desk is available as an Elementor widget too.
 * Each provider has their own working hours, calendar rules, photo, link and phone number.
 * Services with their own duration and price; optional overtime surcharge per started 30-minute block.
 * Restrict the form to a provider or service and override language or currency with shortcode attributes.
 * Hovering a provider icon on the time slots shows a card with an enlarged photo and full name.
 * Reception desk `[vachr_appointment_desk]`: day, week and month calendar with a date picker, reservations, one-click walk-in booking, deleting unpaid and cancelling paid reservations, usable behind a password-protected page. Staff can also cancel a day or a range of days (for example when the provider is ill) and notify the customers.
+* Calendar feed per provider: subscribe to a private address in Google Calendar, Apple Calendar or Outlook to see pending and confirmed reservations there; the address can be replaced at any time. Confirmation emails include an "Add to Google Calendar" link.
 * Delays: when a provider runs late, the booking form warns visitors, the customer's reservation page shows the expected later start, and the waiting room shortcode `[vachr_appointment_status provider="1"]` shows the delay and the expected start of the remaining times of the day (no personal data, refreshes itself).
 
 **Payments**
@@ -124,6 +127,10 @@ Yes. Use the reception desk `[vachr_appointment_desk]` described below.
 
 No WordPress login is needed. Create one page and password per provider if every provider should see only their own calendar. Administrators and Appointment staff can use the page while logged in, even without a password.
 
+= Does it work with Google Calendar? =
+
+Yes, in one direction. Every provider has a private calendar feed (provider settings -> Calendar rules). Add it in Google Calendar under Other calendars -> From URL, or subscribe to it in Apple Calendar or Outlook, and the provider's reservations appear there. No Google account connection or Google Cloud project is needed. Google refreshes subscribed calendars only every several hours, so use the reception desk for the live schedule. Events in Google Calendar do not block times in the booking form yet.
+
 = How do customers in the waiting room see a delay? =
 
 Add `[vachr_appointment_status provider="1"]` to a page (it also works on a password-protected page). It shows whether the provider is on time or how many minutes late, and the booked and expected start of the remaining times of today. Attributes: `upcoming="0"` hides the table, `refresh="60"` sets the automatic refresh in seconds (0 = off), `language="cs"` sets the language. The delay itself is set on the reception desk.
@@ -150,6 +157,13 @@ PayPal, Stripe, Mollie, bank transfer with QR codes, cash and automatic matching
 10. Configure currencies, provider approval and custom booking fields.
 
 == Changelog ==
+
+= 1.2.1 =
+* New: calendar feed for every provider. Subscribe to the private address (provider settings -> Calendar rules) in Google Calendar (Other calendars -> From URL), Apple Calendar or Outlook to see the provider's pending and confirmed reservations there. No Google account connection or Google Cloud project is needed. Google refreshes subscribed calendars only every several hours.
+* The feed address contains a secret token. "Create a new address" replaces it and the old address stops working.
+* The customer's confirmation email contains an "Add to Google Calendar" link.
+* Preparation for importing events of an external calendar: they can block a provider's time through a new table. The import itself is not available yet.
+* The database schema is updated (a new column of the providers table and a new table).
 
 = 1.2.0 =
 * New: PayPal online payments (Orders API v2) next to Stripe and Mollie. Enter the client ID and secret under Bookings -> Settings -> Payments; a sandbox mode is available for testing.

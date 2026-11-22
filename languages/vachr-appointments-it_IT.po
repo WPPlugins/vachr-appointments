@@ -3748,3 +3748,39 @@ msgstr "Scegli una data e un'ora valide."
 
 msgid "The reservation is paid and the new service has a different price. Cancel it and book again."
 msgstr "La prenotazione è pagata e il nuovo servizio ha un prezzo diverso. Annullala e prenota di nuovo."
+
+msgid "Add to Google Calendar: %s"
+msgstr "Aggiungi a Google Calendar: %s"
+
+msgid "Calendar feed (Google Calendar, Apple, Outlook)"
+msgstr "Feed del calendario (Google Calendar, Apple, Outlook)"
+
+msgid "Create a new address"
+msgstr "Crea un nuovo indirizzo"
+
+msgid "Create a new address? The current one will stop working and calendars using it must be re-subscribed."
+msgstr "Creare un nuovo indirizzo? Quello attuale smetterà di funzionare e i calendari che lo usano dovranno essere sottoscritti di nuovo."
+
+msgid "PayPal client ID"
+msgstr "ID client PayPal"
+
+msgid "PayPal client secret"
+msgstr "Segreto client PayPal"
+
+msgid "Reservation #%d"
+msgstr "Prenotazione n. %d"
+
+msgid "Save the provider first to get the calendar address."
+msgstr "Salva prima il professionista per ottenere l'indirizzo del calendario."
+
+msgid "Set the provider attribute, e.g. [vachr_appointment_status provider=\"1\"]."
+msgstr "Imposta l'attributo provider, ad es. [vachr_appointment_status provider=\"1\"]."
+
+msgid "Subscribe to this private address in the provider's calendar (in Google Calendar: Other calendars → From URL). It lists the pending and confirmed reservations of this provider. Google refreshes subscribed calendars only every several hours, so it is an overview, not a live mirror. Anyone with the address can read the reservations, so do not share it."
+msgstr "Sottoscrivi questo indirizzo privato nel calendario del professionista (in Google Calendar: Altri calendari → Da URL). Contiene le prenotazioni in attesa e confermate di questo professionista. Google aggiorna i calendari sottoscritti solo ogni poche ore, quindi è una panoramica e non uno specchio in tempo reale. Chiunque abbia l'indirizzo può leggere le prenotazioni, quindi non condividerlo."
+
+msgid "Use PayPal sandbox (testing)"
+msgstr "Usa la sandbox di PayPal (test)"
+
+msgid "You are not allowed to do this."
+msgstr "Non hai l'autorizzazione per eseguire questa azione."
