@@ -26,6 +26,12 @@
 .vachr-desk-hour { position: absolute; left: 0; right: 4px; text-align: right; font-size: 11px; color: #50575e; transform: translateY(-1px); }
 .vachr-desk-free { position: absolute; left: 2px; right: 2px; margin: 0; padding: 0 6px; border: 0; border-radius: 3px; background: transparent; text-align: left; cursor: pointer; color: transparent; font: inherit; font-size: 11px; line-height: 1; overflow: hidden; }
 .vachr-desk-free:hover, .vachr-desk-free:focus { background: rgba(34, 113, 177, .16); color: var(--d-accent); outline: 1px solid var(--d-accent); }
+.vachr-desk-free--override, .vachr-desk-free--override:hover, .vachr-desk-free--override:focus { background: #fff3cd; color: #704700; outline: 1px solid #bb7900; }
+.vachr-desk-chip--override, .vachr-desk-chip--override:hover, .vachr-desk-chip--override:focus { background: #fff3cd; border-color: #bb7900; color: #704700; }
+.vachr-desk-moverride { color: #704700; }
+.vachr-desk-override-warning { margin: 12px 0; padding: 10px 12px; border-left: 4px solid #bb7900; background: #fff3cd; color: #543600; }
+.vachr-desk-override-warning[hidden] { display: none; }
+.vachr-desk-override-warning p { margin: 0 0 8px; }
 .vachr-desk-booking { position: absolute; left: 2px; right: 2px; z-index: 2; padding: 2px 6px; border-radius: 4px; background: #dcebf7; border-left: 4px solid var(--d-accent); overflow: hidden; font-size: 12px; line-height: 1.25; }
 .vachr-desk-booking { cursor: pointer; }
 .vachr-desk-booking strong { color: #0a4b78; }
@@ -69,3 +75,67 @@
 .vachr-desk-error:empty { display: none; }
 .vachr-desk-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
 .vachr-desk-results { width: 100%; margin: 4px 0 8px; font: inherit; }
+
+/* Reception desk: readable controls and comfortable touch targets. */
+.vachr-desk, .vachr-desk-overlay { color: #1d2327; font-size: 16px; line-height: 1.5; }
+.vachr-desk *, .vachr-desk-overlay * { box-sizing: border-box; }
+.vachr-desk-bar { gap: 12px; margin-bottom: 16px; }
+.vachr-desk-field { gap: 4px; min-width: 0; font-size: 14px; font-weight: 600; line-height: 1.4; }
+.vachr-desk-field select, .vachr-desk-field input, .vachr-desk-field textarea, .vachr-desk-modal select {
+	min-height: 44px; max-width: 100%; padding: 9px 12px; color: #1d2327; font-size: 16px; font-weight: 400; line-height: 1.4;
+}
+.vachr-desk-field textarea { min-height: 96px; }
+.vachr-desk-field--block { margin: 14px 0; }
+.vachr-desk-btn, .vachr-desk-chip { min-height: 44px; padding: 9px 14px; font-size: 16px; line-height: 1.3; }
+.vachr-desk-btn:focus-visible, .vachr-desk-chip:focus-visible, .vachr-desk-daybooking:focus-visible,
+.vachr-desk-field input:focus-visible, .vachr-desk-field select:focus-visible, .vachr-desk-field textarea:focus-visible {
+	outline: 3px solid var(--d-accent); outline-offset: 2px;
+}
+.vachr-desk-hint { margin-bottom: 12px; font-size: 14px; line-height: 1.5; }
+.vachr-desk-range { font-size: 16px; }
+.vachr-desk-daylist { padding: 16px; gap: 10px; }
+.vachr-desk-daybooking { min-height: 52px; padding: 12px 14px; line-height: 1.4; }
+.vachr-desk-subhead { margin-top: 16px; font-size: 16px; }
+.vachr-desk-chips { gap: 8px; }
+.vachr-desk-check { gap: 10px; margin: 14px 0; line-height: 1.4; }
+.vachr-desk-check input { flex: 0 0 auto; width: 20px; height: 20px; margin: 0; }
+.vachr-desk-modal { max-width: 520px; padding: 24px; font-size: 16px; line-height: 1.5; box-shadow: 0 12px 40px rgba(0, 0, 0, .2); }
+.vachr-desk-modal h3 { margin: 0 0 12px; font-size: 22px; line-height: 1.25; }
+.vachr-desk-modal .vachr-desk-chips { margin: 14px 0; }
+.vachr-desk-what { margin-bottom: 12px; }
+.vachr-desk-actions { flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.vachr-desk-results { min-height: 44px; font-size: 16px; }
+.vachr-desk-visit { margin-top: 20px; padding: 16px; border: 1px solid var(--d-border); border-radius: var(--d-radius); background: #f6f7f7; }
+.vachr-desk-visit h4 { margin: 0 0 8px; font-size: 18px; }
+.vachr-desk-visit .vachr-desk-field select { width: 100%; }
+.vachr-desk-visit-feedback { margin: 8px 0 0; }
+.vachr-desk-visit-feedback:empty { display: none; }
+.vachr-desk-rating { margin: 16px 0; padding: 0; border: 0; min-width: 0; }
+.vachr-desk-rating legend { margin-bottom: 8px; padding: 0; font-size: 14px; font-weight: 600; }
+.vachr-desk-rating-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.vachr-desk-rating-button { flex: 1 1 auto; min-height: 44px; padding: 9px 12px; border: 2px solid #87909a; border-radius: 6px; background: #fff; color: #333; font: inherit; line-height: 1.3; cursor: pointer; }
+.vachr-desk-rating-button.rating-on_time, .vachr-desk-rating-button.rating-excellent, .vachr-desk-rating-button.rating-reliable { border-color: #16803c; color: #12662f; }
+.vachr-desk-rating-button.rating-late, .vachr-desk-rating-button.rating-excused, .vachr-desk-rating-button.rating-normal { border-color: #9c6900; color: #755000; }
+.vachr-desk-rating-button.rating-no_show, .vachr-desk-rating-button.rating-difficult, .vachr-desk-rating-button.rating-unreliable { border-color: #b32d2e; color: #a02223; }
+.vachr-desk-rating-button[aria-pressed="true"] { background: #4b5560; border-color: #4b5560; color: #fff; box-shadow: inset 0 0 0 2px #fff; font-weight: 700; }
+.vachr-desk-rating-button.rating-on_time[aria-pressed="true"], .vachr-desk-rating-button.rating-excellent[aria-pressed="true"], .vachr-desk-rating-button.rating-reliable[aria-pressed="true"] { background: #126b32; border-color: #126b32; }
+.vachr-desk-rating-button.rating-late[aria-pressed="true"], .vachr-desk-rating-button.rating-excused[aria-pressed="true"], .vachr-desk-rating-button.rating-normal[aria-pressed="true"] { background: #795300; border-color: #795300; }
+.vachr-desk-rating-button.rating-no_show[aria-pressed="true"], .vachr-desk-rating-button.rating-difficult[aria-pressed="true"], .vachr-desk-rating-button.rating-unreliable[aria-pressed="true"] { background: #a02223; border-color: #a02223; }
+.vachr-desk-rating-button:focus-visible { outline: 3px solid var(--d-accent); outline-offset: 2px; }
+
+@media (max-width: 600px) {
+	.vachr-desk-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: end; }
+	.vachr-desk-bar > .vachr-desk-field, .vachr-desk-views, .vachr-desk-range { grid-column: 1 / -1; }
+	.vachr-desk-bar > .vachr-desk-field select, .vachr-desk-bar > .vachr-desk-field input { width: 100%; min-width: 0; }
+	.vachr-desk-views { display: flex; }
+	.vachr-desk-views .vachr-desk-btn { flex: 1 1 0; min-width: 0; }
+	.vachr-desk-bar > .vachr-desk-nav:not(.vachr-desk-views) { grid-column: 1 / -1; }
+	.vachr-desk-bar > .vachr-desk-nav:not(.vachr-desk-views) .vachr-desk-btn { flex: 1 1 0; }
+	.vachr-desk-bar > .vachr-desk-btn { width: 100%; height: 100%; }
+	.vachr-desk-range { padding: 4px 0; }
+	.vachr-desk-daylist { padding: 12px; }
+	.vachr-desk-daybooking { gap: 10px; }
+	.vachr-desk-overlay { align-items: flex-end; padding: 8px; }
+	.vachr-desk-modal { max-height: calc(100dvh - 16px); padding: 20px 16px; border-radius: 12px; }
+	.vachr-desk-actions .vachr-desk-btn { flex: 1 1 auto; margin-right: 0; }
+}

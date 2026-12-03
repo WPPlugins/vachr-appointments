@@ -77,13 +77,18 @@ class Vachr_Appointment_Cancellation {
 		}
 		$total = max(0, (float) $b['total_price']);
 		$fee = round($total * $percent / 100, 2);
-		return ['fee_percent' => $percent, 'fee' => $fee, 'refund' => round($total - $fee, 2)];
+		$paid = (float) ($b['deposit_amount'] ?? 0) > 0 ? max(0, (float) $b['amount_paid']) : ($b['payment_status'] === 'paid' ? $total : 0);
+		return ['fee_percent' => $percent, 'fee' => $fee, 'refund' => round(max(0, $paid - $fee), 2)];
 	}
 
 	/** Cancels on behalf of the customer. Returns the quote that was applied, or null when cancelling is not allowed. */
 	public static function cancel(array $b) {
 		global $wpdb;
-		$quote = self::quote($b);
+		$lock = 'vachr_appointment_' . (int) $b['provider_id'];
+		if ((int) $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 5)', $lock)) !== 1) return null;
+		try {
+		$b = Vachr_Appointment_Booking::reservation((int) $b['id']);
+		$quote = $b ? self::quote($b) : null;
 		if (!$quote) return null;
 		$table = Vachr_Appointment_DB::tables()['reservations'];
 		// Only the request that really flips the status goes on, so a double submit cannot notify twice.
@@ -94,6 +99,9 @@ class Vachr_Appointment_Cancellation {
 			(int) $b['id']
 		));
 		if (!$updated) return null;
+		} finally {
+			$wpdb->query($wpdb->prepare('SELECT RELEASE_LOCK(%s)', $lock));
+		}
 		Vachr_Appointment_Waitlist::reservation_freed($b);
 		self::notify($b, $quote);
 		Vachr_Appointment_Webhooks::fire('booking_cancelled', (int) $b['id']);
@@ -113,7 +121,7 @@ class Vachr_Appointment_Cancellation {
 		$now = new DateTimeImmutable('now', wp_timezone());
 		$rows = $wpdb->get_results($wpdb->prepare(
 			"SELECT * FROM {$t['reservations']} WHERE provider_id = %d AND appt_date BETWEEN %s AND %s AND status IN ('awaiting_provider', 'pending', 'confirmed')
-			 AND NOT (status = 'pending' AND payment_method = 'online' AND created_at < (NOW() - INTERVAL %d SECOND)) ORDER BY appt_date, start_time, id",
+			 AND NOT (status = 'pending' AND ((deposit_amount > 0 AND deposit_expires_at IS NOT NULL AND deposit_expires_at <= UTC_TIMESTAMP()) OR (deposit_amount = 0 AND payment_method = 'online' AND created_at < (NOW() - INTERVAL %d SECOND)))) ORDER BY appt_date, start_time, id",
 			(int) $provider['id'], $from, $to, Vachr_Appointment_Engine::HOLD_SECONDS
 		), ARRAY_A) ?: [];
 		$result = ['cancelled' => 0, 'emailed' => 0, 'no_email' => 0];
@@ -142,7 +150,7 @@ class Vachr_Appointment_Cancellation {
 					sprintf(__('We are sorry, your reservation #%1$d (%2$s, %3$s) has been cancelled by the provider.', 'vachr-appointments'), $b['id'], $b['service_name'], $when),
 				];
 				if ($message !== '') $lines[] = $message;
-				if ($b['payment_status'] === 'paid' && (float) $b['total_price'] > 0) $lines[] = __('The full amount paid will be refunded.', 'vachr-appointments');
+				if (($b['payment_status'] === 'paid' || (float) ($b['amount_paid'] ?? 0) > 0) && (float) $b['total_price'] > 0) $lines[] = __('The full amount paid will be refunded.', 'vachr-appointments');
 				$lines[] = __('Please book a new time. We apologise for the inconvenience.', 'vachr-appointments');
 				/* translators: %d: reservation number */
 				return [sprintf(__('Reservation #%d cancelled', 'vachr-appointments'), $b['id']), implode("\n\n", $lines)];
@@ -199,13 +207,16 @@ class Vachr_Appointment_Cancellation {
 			$start = Vachr_Appointment_Util::to_minutes($b['start_time']);
 			$end = Vachr_Appointment_Util::to_minutes($b['end_time']) + (int) $b['buffer_minutes'];
 			$offerable = $hours > 0 && in_array($b['restore_status'], ['pending', 'confirmed'], true)
-				&& !($b['restore_status'] === 'pending' && $b['payment_method'] === 'online')
+				&& !($b['restore_status'] === 'pending' && ($b['payment_method'] === 'online' || (float) ($b['deposit_amount'] ?? 0) > 0))
 				&& is_email($b['customer_email'])
 				&& new DateTimeImmutable($b['appt_date'] . ' ' . $b['start_time'], $tz) > $now;
 			if ($offerable) {
-				foreach (Vachr_Appointment_Engine::busy((int) $provider['id'], $b['appt_date'], $b['appt_date'], (int) $b['id'])[$b['appt_date']] ?? [] as [$bs, $be]) {
+				$busy = Vachr_Appointment_Engine::busy((int) $provider['id'], $b['appt_date'], $b['appt_date'], (int) $b['id'])[$b['appt_date']] ?? [];
+				foreach ($busy as [$bs, $be]) {
 					if ($start < $be && $bs < $end) { $offerable = false; break; }
 				}
+				$service = Vachr_Appointment_Data::get_service((int) $b['service_id']);
+				if ($service && !Vachr_Appointment_Engine::sequence_allowed($provider, ['complexity' => $service['complexity']], $start, $busy)) $offerable = false;
 			}
 			if ($offerable) {
 				$held = $wpdb->query($wpdb->prepare(
@@ -313,7 +324,8 @@ class Vachr_Appointment_Cancellation {
 	/** Text describing the money side of a cancellation, in the active plugin language. */
 	public static function outcome_text(array $b, array $quote) {
 		$money = static function ($v) use ($b) { return number_format_i18n((float) $v, 2) . ' ' . $b['currency']; };
-		$paid = $b['payment_status'] === 'paid';
+		$paid_amount = (float) ($b['deposit_amount'] ?? 0) > 0 ? (float) ($b['amount_paid'] ?? 0) : ($b['payment_status'] === 'paid' ? (float) $b['total_price'] : 0);
+		$paid = $paid_amount > 0;
 		if ((float) $b['total_price'] <= 0) return '';
 		if ($quote['fee'] <= 0) {
 			return $paid ? __('The full amount paid will be refunded.', 'vachr-appointments') : __('No cancellation fee applies.', 'vachr-appointments');
@@ -322,7 +334,9 @@ class Vachr_Appointment_Cancellation {
 		$fee = sprintf(__('Cancellation fee: %1$s (%2$s %% of the total).', 'vachr-appointments'), $money($quote['fee']), number_format_i18n($quote['fee_percent'], 2));
 		if ($paid) {
 			/* translators: %s: refunded amount */
-			return $fee . ' ' . ($quote['refund'] > 0 ? sprintf(__('The remaining %s will be refunded.', 'vachr-appointments'), $money($quote['refund'])) : __('The payment is not refunded.', 'vachr-appointments'));
+			$message = $fee . ' ' . ($quote['refund'] > 0 ? sprintf(__('The remaining %s will be refunded.', 'vachr-appointments'), $money($quote['refund'])) : __('The payment is not refunded.', 'vachr-appointments'));
+			if ($paid_amount < $quote['fee']) $message .= ' ' . __('We will contact you about paying the remaining fee.', 'vachr-appointments');
+			return $message;
 		}
 		return $fee . ' ' . __('We will contact you about paying the fee.', 'vachr-appointments');
 	}
@@ -350,12 +364,13 @@ class Vachr_Appointment_Cancellation {
 		];
 		if ((float) $b['total_price'] > 0) {
 			$lines[] = self::outcome_text($b, $quote);
-			if ($b['payment_status'] === 'paid' && $quote['refund'] > 0) {
+			$paid_amount = (float) ($b['deposit_amount'] ?? 0) > 0 ? (float) ($b['amount_paid'] ?? 0) : ($b['payment_status'] === 'paid' ? (float) $b['total_price'] : 0);
+			if ($quote['refund'] > 0) {
 				/* translators: %s: amount and currency */
 				$lines[] = sprintf(__('Refund to the customer: %s', 'vachr-appointments'), number_format_i18n($quote['refund'], 2) . ' ' . $b['currency']);
-			} elseif ($b['payment_status'] !== 'paid' && $quote['fee'] > 0) {
+			} elseif ($quote['fee'] > $paid_amount) {
 				/* translators: %s: amount and currency */
-				$lines[] = sprintf(__('Fee to collect from the customer: %s', 'vachr-appointments'), number_format_i18n($quote['fee'], 2) . ' ' . $b['currency']);
+				$lines[] = sprintf(__('Fee to collect from the customer: %s', 'vachr-appointments'), number_format_i18n($quote['fee'] - $paid_amount, 2) . ' ' . $b['currency']);
 			}
 		}
 		$lines[] = admin_url('admin.php?page=' . Vachr_Appointment_Admin::BOOKINGS_PAGE);

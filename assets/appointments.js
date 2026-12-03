@@ -24,10 +24,117 @@
 	function init(root) {
 		var cfg = JSON.parse(root.getAttribute('data-config'));
 		var T = cfg.i18n;
+		var allServices = cfg.services;
+		function availableServices(signedIn) {
+			return allServices.filter(function (service) { return signedIn || !service.registeredOnly; }).map(function (service) {
+				return Object.assign({}, service, { offers: service.offers.filter(function (offer) { return signedIn || !offer.registeredOnly; }) });
+			}).filter(function (service) { return service.offers.length > 0; });
+		}
+		cfg.services = availableServices(false);
 		var app = root.querySelector('.vachr-appointment-app');
 		var today = new Date();
 		var state = { service: null, provider: null, month: new Date(today.getFullYear(), today.getMonth(), 1), date: '', time: null, days: {}, times: null, waitlist: { on: false, anytime: false, slots: [] } };
 		var providerChoiceEnabled = cfg.allowProviderChoice !== false;
+		var customer = null;
+		var accountNav = el('div', 'vachr-appointment-account-nav');
+		accountNav.hidden = true;
+		var bookTab = el('button', 'vachr-appointment-account-nav__button', T.customerBook); bookTab.type = 'button';
+		var accountTab = el('button', 'vachr-appointment-account-nav__button', T.customerSignIn); accountTab.type = 'button';
+		accountNav.appendChild(bookTab); accountNav.appendChild(accountTab); app.appendChild(accountNav);
+		var accountBox = el('div', 'vachr-appointment-step vachr-appointment-account');
+		accountBox.hidden = true;
+		app.appendChild(accountBox);
+		var bookingBox = el('div', 'vachr-appointment-booking'); app.appendChild(bookingBox);
+		function showAccount(show) {
+			accountBox.hidden = !show;
+			bookingBox.hidden = show;
+			bookTab.setAttribute('aria-pressed', String(!show));
+			accountTab.setAttribute('aria-pressed', String(show));
+		}
+		bookTab.addEventListener('click', function () { showAccount(false); });
+		accountTab.addEventListener('click', function () { showAccount(true); });
+		showAccount(false);
+		function loadAccount() {
+			api('customer/profile', { cache: 'no-store', credentials: 'same-origin' }).then(function (r) {
+				accountBox.innerHTML = '';
+				if (r.body.enabled === false) { accountNav.hidden = true; customer = null; showAccount(false); return; }
+				accountNav.hidden = false;
+				customer = r.body.signed_in ? r.body.customer : null;
+				refreshServices(!!customer);
+				accountTab.textContent = customer ? T.customerReservations : T.customerSignIn;
+				var existingForm = formBox.querySelector('form');
+				if (customer && existingForm && existingForm.prefillCustomer) existingForm.prefillCustomer(customer);
+				if (!customer) {
+					var panel = el('section', 'vachr-appointment-account__panel');
+					var header = el('div', 'vachr-appointment-account__header');
+					var icon = el('span', 'vachr-appointment-account__icon'); icon.setAttribute('aria-hidden', 'true');
+					icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>';
+					header.appendChild(icon);
+					var heading = el('div', 'vachr-appointment-account__intro');
+					heading.appendChild(el('h3', 'vachr-appointment-account__heading', T.customerSignIn));
+					heading.appendChild(el('p', 'vachr-appointment-account__hint', T.customerCodeSent));
+					header.appendChild(heading); panel.appendChild(header);
+					var form = el('form', 'vachr-appointment-account__form');
+					var row = el('div', 'vachr-appointment-account__row');
+					var label = el('label', 'vachr-appointment-field'); label.appendChild(el('span', '', T.email));
+					var email = el('input'); email.type = 'email'; email.required = true; email.autocomplete = 'email'; label.appendChild(email); row.appendChild(label);
+					var button = el('button', 'vachr-appointment-submit vachr-appointment-account__button', T.customerSendLink); button.type = 'submit'; row.appendChild(button); form.appendChild(row);
+					var status = el('p', 'vachr-appointment-account__status'); status.setAttribute('role', 'status'); status.hidden = true; form.appendChild(status);
+					var pinRow = el('div', 'vachr-appointment-account__row vachr-appointment-account__pin'); pinRow.hidden = true;
+					var pinLabel = el('label', 'vachr-appointment-field'); pinLabel.appendChild(el('span', '', T.customerPin));
+					var pin = el('input'); pin.type = 'text'; pin.inputMode = 'numeric'; pin.autocomplete = 'one-time-code'; pin.pattern = '[0-9]{6}'; pin.maxLength = 6; pinLabel.appendChild(pin); pinRow.appendChild(pinLabel);
+					var pinButton = el('button', 'vachr-appointment-submit vachr-appointment-account__button', T.customerSignIn); pinButton.type = 'button'; pinRow.appendChild(pinButton); form.appendChild(pinRow);
+					var requestedEmail = '';
+					email.addEventListener('input', function () { if (email.value.trim().toLowerCase() !== requestedEmail) pinRow.hidden = true; });
+					pinButton.addEventListener('click', function () {
+						if (!pin.value || !pin.checkValidity()) { status.textContent = T.customerPinInvalid; status.classList.add('is-error'); status.hidden = false; pin.focus(); return; }
+						pinButton.disabled = true; status.hidden = true;
+						api('customer/pin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: requestedEmail, pin: pin.value }) }).then(function (result) {
+							if (result.ok && result.body.ok) { showAccount(false); loadAccount(); return; }
+							status.textContent = T.customerPinInvalid; status.classList.add('is-error'); status.hidden = false;
+						}).catch(function () { status.textContent = T.customerError; status.classList.add('is-error'); status.hidden = false; }).finally(function () { pinButton.disabled = false; });
+					});
+					form.addEventListener('submit', function (event) {
+						event.preventDefault(); button.disabled = true;
+						status.hidden = true;
+						api('customer/request', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email.value, return_url: location.href }) }).then(function (result) {
+							status.textContent = result.ok && result.body.ok ? T.customerCodeSent : (result.body.error === 'rate_limited' ? T.customerRateLimited : T.customerMailUnavailable);
+							if (result.ok && result.body.ok) { requestedEmail = email.value.trim().toLowerCase(); pin.value = ''; pinRow.hidden = false; }
+							status.classList.toggle('is-error', !result.ok || !result.body.ok);
+						}).catch(function () { status.textContent = T.customerError; status.classList.add('is-error'); }).finally(function () { status.hidden = false; button.disabled = false; });
+					});
+					panel.appendChild(form); accountBox.appendChild(panel); return;
+				}
+				var accountPanel = el('section', 'vachr-appointment-account__panel vachr-appointment-account__overview');
+				var accountHeader = el('div', 'vachr-appointment-account__overview-header');
+				var accountIdentity = el('div', 'vachr-appointment-account__identity');
+				accountIdentity.appendChild(el('h3', 'vachr-appointment-account__heading', T.customerReservations));
+				accountIdentity.appendChild(el('p', 'vachr-appointment-account__signed-in', T.customerSignedIn + ' ' + customer.email));
+				accountHeader.appendChild(accountIdentity);
+				var logout = el('button', 'vachr-appointment-account__logout', T.customerLogout); logout.type = 'button';
+				logout.addEventListener('click', function () { api('customer/logout', { method: 'POST', headers: { 'X-Vachr-Customer-Csrf': r.body.csrf } }).then(function (result) { if (result.ok) location.reload(); }).catch(function () {}); });
+				accountHeader.appendChild(logout); accountPanel.appendChild(accountHeader);
+				var list = el('ul', 'vachr-appointment-account__reservations');
+				(r.body.reservations || []).forEach(function (item) {
+					var dateText = item.appt_date;
+					var dateParts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(item.appt_date);
+					if (dateParts) {
+						try { dateText = new Intl.DateTimeFormat(cfg.locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(+dateParts[1], +dateParts[2] - 1, +dateParts[3]))); } catch (e) {}
+					}
+					var li = el('li', 'vachr-appointment-account__reservation');
+					var link = el('a', 'vachr-appointment-account__reservation-link'); link.href = item.url;
+					var content = el('span', 'vachr-appointment-account__reservation-content');
+					content.appendChild(el('strong', 'vachr-appointment-account__reservation-name', item.service_name));
+					content.appendChild(el('span', 'vachr-appointment-account__reservation-date', dateText + ' · ' + item.start_time.slice(0, 5)));
+					link.appendChild(content);
+					var arrow = el('span', 'vachr-appointment-account__reservation-arrow', '→'); arrow.setAttribute('aria-hidden', 'true'); link.appendChild(arrow);
+					li.appendChild(link); list.appendChild(li);
+				});
+				if (!list.children.length) accountPanel.appendChild(el('p', 'vachr-appointment-account__empty', T.customerNoReservations)); else accountPanel.appendChild(list);
+				accountBox.appendChild(accountPanel);
+			}).catch(function () { accountNav.hidden = false; accountBox.textContent = T.customerError; });
+		}
+		loadAccount();
 
 		function money(amount, currency) {
 			try { return new Intl.NumberFormat(cfg.locale, { style: 'currency', currency: currency }).format(amount); }
@@ -47,13 +154,23 @@
 		var timeBox = el('div', 'vachr-appointment-step');
 		var waitBox = el('div', 'vachr-appointment-step');
 		var formBox = el('div', 'vachr-appointment-step');
-		[svcBox, provBox, calBox, timeBox, waitBox, formBox].forEach(function (b) { app.appendChild(b); });
+		[svcBox, provBox, calBox, timeBox, waitBox, formBox].forEach(function (b) { bookingBox.appendChild(b); });
 
 		function resetFrom(step) {
 			if (step <= 1) { state.provider = null; provBox.innerHTML = ''; }
 			if (step <= 2) { state.date = ''; calBox.innerHTML = ''; state.waitlist = { on: false, anytime: false, slots: [] }; waitBox.innerHTML = ''; }
 			if (step <= 3) { state.time = null; state.times = null; timeBox.innerHTML = ''; }
 			formBox.innerHTML = '';
+		}
+
+		function refreshServices(signedIn) {
+			var next = availableServices(signedIn);
+			if (JSON.stringify(next) === JSON.stringify(cfg.services)) return;
+			cfg.services = next;
+			state.service = null;
+			resetFrom(1);
+			renderServices();
+			if (cfg.services.length === 1) pickService(cfg.services[0]);
 		}
 
 		function duration(o) { return o.duration + ' ' + T.minutes; }
@@ -138,6 +255,7 @@
 
 		function renderServices() {
 			svcBox.innerHTML = '';
+			if (!cfg.services.length) { svcBox.appendChild(el('p', '', T.customerNoServices)); return; }
 			svcBox.appendChild(el('h4', '', T.pickService));
 			var list = el('div', 'vachr-appointment-choices');
 			cfg.services.forEach(function (s) {
@@ -679,6 +797,16 @@
 				if (languageChoices.some(function (choice) { return choice[0] === cfg.language; })) languageSelect.value = cfg.language;
 			}
 			if (required.street && fields.street) fields.street.required = true;
+			form.prefillCustomer = function (profile) {
+				['first_name', 'last_name', 'email', 'street'].forEach(function (key) { if (fields[key] && !fields[key].value && profile[key]) fields[key].value = profile[key]; });
+				if (profile.phone && !phoneInput.value) {
+					var matches = phoneCodes.filter(function (item) { return item.prefix && profile.phone.indexOf(item.prefix) === 0; }).sort(function (a, b) { return b.prefix.length - a.prefix.length; });
+					if (matches.length) { prefixSelect.value = matches[0].country_code; if (prefixSelect.tomselect) prefixSelect.tomselect.setValue(matches[0].country_code); phoneInput.value = profile.phone.slice(matches[0].prefix.length); }
+				}
+				if (fields.country && !fields.country.value && profile.country) { if (fields.country.tomselect) fields.country.tomselect.setValue(profile.country); else fields.country.value = profile.country; }
+				if (fields.customer_language && profile.language && fields.customer_language.value === cfg.language) fields.customer_language.value = profile.language;
+			};
+			if (customer) form.prefillCustomer(customer);
 			function fieldValue(name) { return fields[name] ? fields[name].value : ''; }
 			input('note', T.note, 'textarea');
 			(cfg.customFields || []).filter(function (field) {
@@ -759,9 +887,40 @@
 			var msg = el('p', 'vachr-appointment-msg');
 			msg.setAttribute('role', 'alert');
 			form.appendChild(msg);
+			var verifyBox = el('div', 'vachr-appointment-email-verification'); verifyBox.hidden = true;
+			var verifyInfo = el('p', '', T.bookingVerifySent); verifyBox.appendChild(verifyInfo);
+			var verifyLabel = el('label', 'vachr-appointment-field'); verifyLabel.appendChild(el('span', '', T.customerPin));
+			var verifyPin = el('input'); verifyPin.type = 'text'; verifyPin.inputMode = 'numeric'; verifyPin.autocomplete = 'one-time-code'; verifyPin.maxLength = 6; verifyPin.pattern = '[0-9]{6}'; verifyLabel.appendChild(verifyPin); verifyBox.appendChild(verifyLabel);
+			var verifyButton = el('button', 'vachr-appointment-submit', T.bookingVerifyButton); verifyButton.type = 'button'; verifyBox.appendChild(verifyButton);
+			var resendButton = el('button', 'vachr-appointment-email-verification__retry', T.bookingVerifyRetry); resendButton.type = 'button'; verifyBox.appendChild(resendButton);
+			form.appendChild(verifyBox);
+			var verificationChallenge = '', verificationProof = '', verificationEmail = '';
 			var submit = el('button', 'vachr-appointment-submit', wl ? T.waitSubmit : T.submit);
 			submit.type = 'submit';
 			form.appendChild(submit);
+			function requestVerification() {
+				var requestedEmail = fields.email.value.trim().toLowerCase();
+				submit.disabled = true; resendButton.disabled = true; msg.textContent = '';
+				api('appointments/email/request', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: requestedEmail, language: cfg.language, hp: fields.hp.value, captcha: captchaInput.value, captcha_token: captchaToken }) }).then(function (res) {
+					if (res.ok && res.body.ok && fields.email.value.trim().toLowerCase() === requestedEmail) {
+						verificationChallenge = res.body.challenge; verificationProof = ''; verificationEmail = requestedEmail; verifyPin.value = ''; verifyBox.hidden = false; submit.hidden = true; verifyPin.focus();
+					} else {
+						msg.textContent = res.body.error === 'rate_limited' ? T.customerRateLimited : (res.body.error === 'captcha_invalid' ? T.errors.captcha_invalid : T.bookingVerifyError);
+						if (res.body.error === 'captcha_invalid') loadCaptcha();
+					}
+				}).catch(function () { msg.textContent = T.bookingVerifyError; }).finally(function () { submit.disabled = false; resendButton.disabled = false; });
+			}
+			fields.email.addEventListener('input', function () { if (fields.email.value.trim().toLowerCase() !== verificationEmail) { verificationChallenge = ''; verificationProof = ''; verifyBox.hidden = true; submit.hidden = false; } });
+			resendButton.addEventListener('click', requestVerification);
+			verifyPin.addEventListener('keydown', function (event) { if (event.key === 'Enter') { event.preventDefault(); verifyButton.click(); } });
+			verifyButton.addEventListener('click', function () {
+				if (!verificationChallenge || !/^\d{6}$/.test(verifyPin.value)) { msg.textContent = T.customerPinInvalid; return; }
+				verifyButton.disabled = true; msg.textContent = '';
+				api('appointments/email/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ challenge: verificationChallenge, pin: verifyPin.value }) }).then(function (res) {
+					if (!res.ok || !res.body.ok || fields.email.value.trim().toLowerCase() !== verificationEmail) { msg.textContent = T.customerPinInvalid; return; }
+					verificationProof = res.body.proof; verifyBox.hidden = true; submit.hidden = false; form.requestSubmit();
+				}).catch(function () { msg.textContent = T.customerError; }).finally(function () { verifyButton.disabled = false; });
+			});
 
 			form.addEventListener('submit', function (e) {
 				e.preventDefault();
@@ -812,6 +971,7 @@
 						phone: fields.phone.value, phone_prefix: phonePrefix(), street: fieldValue('street'), country: fieldValue('country'), customer_language: fieldValue('customer_language'), note: fields.note.value, consent: consentBox.checked ? 1 : 0,
 						custom_fields: customFieldInputs.map(function (item) { return { key: item.field.key, value: item.field.type === 'checkbox' ? item.control.checked : item.control.value }; }),
 						payment_method: (methodInputs.filter(function (r) { return r.checked; })[0] || {}).value || '',
+						email_verification_proof: verificationProof,
 						hp: fields.hp.value, captcha: captchaInput.value, captcha_token: captchaToken
 					})
 				}).then(function (res) {
@@ -821,6 +981,7 @@
 						return;
 					}
 					if (res.ok) { showSuccess(res.body); return; }
+					if (res.body.error === 'email_verification_required') { verificationProof = ''; requestVerification(); return; }
 					msg.textContent = T.errors[res.body.error] || T.errors.generic;
 					submit.disabled = false;
 					if (res.body.error === 'slot_taken') pickDay(state.date);
@@ -847,7 +1008,17 @@
 			app.innerHTML = '';
 			var ok = el('div', 'vachr-appointment-success');
 			ok.setAttribute('role', 'status');
-			ok.appendChild(el('p', '', body.awaiting_provider_approval ? T.awaitingApproval : T.success));
+			ok.appendChild(el('p', '', body.awaiting_provider_approval ? T.awaitingApproval : (body.deposit_required ? T.depositPending : T.success)));
+			if (body.deposit_required) {
+				ok.appendChild(el('p', '', T.depositAmount + ': ' + body.deposit + ' ' + body.currency));
+				ok.appendChild(el('p', '', T.depositDeadline + ': ' + body.deposit_deadline));
+				if (!body.deposit_email_sent) ok.appendChild(el('p', '', T.depositMailFailed));
+				if (body.portal_url) {
+					var portal = el('a', '', T.depositPortal);
+					portal.href = body.portal_url;
+					ok.appendChild(portal);
+				}
+			}
 			if (body.bank) {
 				ok.appendChild(el('p', '', T.bankIntro));
 				var ins = el('div', 'vachr-appointment-bank');

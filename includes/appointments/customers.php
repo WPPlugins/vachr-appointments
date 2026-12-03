@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) exit;
 class Vachr_Appointment_Customers {
 	/** Find a customer by normalized email or create the customer record. */
 	/** Optional $extra (country, street, language) only overwrites stored values when a non-empty value is given. */
-	public static function find_or_create($first_name, $last_name, $email, $phone = '', array $extra = []) {
+	public static function find_or_create($first_name, $last_name, $email, $phone = '', array $extra = [], $update_existing = true) {
 		global $wpdb;
 		$t = Vachr_Appointment_DB::tables();
 		$email = strtolower(trim(sanitize_email((string) $email)));
@@ -23,28 +23,28 @@ class Vachr_Appointment_Customers {
 		// Phones are stored as "+" and digits only so they can be matched to customers later.
 		$raw_phone = sanitize_text_field((string) $phone);
 		$phone = Vachr_Appointment_Countries::normalize_phone($raw_phone);
-		if ($phone === null) $phone = mb_substr(preg_replace('/[^\d+]/', '', $raw_phone), 0, 64);
+		if ($phone === null) return 0;
+		$country = Vachr_Appointment_Countries::sanitize($extra['country'] ?? '');
+		$street = mb_substr(sanitize_text_field((string) ($extra['street'] ?? '')), 0, 190);
+		$language = Vachr_Appointment_Util::lang_code($extra['language'] ?? '');
 
 		// The unique email key and upsert make concurrent reservations converge on one customer.
 		$customers_table = esc_sql($t['customers']);
+		$updates = $update_existing ? ", first_name = VALUES(first_name), last_name = VALUES(last_name), phone = IF(VALUES(phone) = '', phone, VALUES(phone)), country = IF(VALUES(country) = '', country, VALUES(country)), street = IF(VALUES(street) = '', street, VALUES(street)), language = IF(VALUES(language) = '', language, VALUES(language)), archived_at = NULL" : '';
 		$saved = $wpdb->query($wpdb->prepare(
-			"INSERT INTO {$customers_table} (first_name, last_name, email, phone) VALUES (%s, %s, %s, %s)
-			ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id), first_name = VALUES(first_name), last_name = VALUES(last_name), phone = IF(VALUES(phone) = '', phone, VALUES(phone)), archived_at = NULL",
+			"INSERT INTO {$customers_table} (first_name, last_name, email, phone, country, street, language) VALUES (%s, %s, %s, %s, %s, %s, %s)
+			ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id)" . $updates,
 			$first_name,
 			$last_name,
 			$email,
-			$phone
+			$phone,
+			$country,
+			$street,
+			$language
 		)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Prepared upsert into the plugin's fixed internal table.
 		if ($saved === false) return 0;
 		$customer_id = (int) $wpdb->insert_id;
 
-		$optional = [
-			'country' => Vachr_Appointment_Countries::sanitize($extra['country'] ?? ''),
-			'street' => mb_substr(sanitize_text_field((string) ($extra['street'] ?? '')), 0, 190),
-			'language' => Vachr_Appointment_Util::lang_code($extra['language'] ?? ''),
-		];
-		$optional = array_filter($optional, static function ($value) { return $value !== ''; });
-		if ($customer_id && $optional) $wpdb->update($t['customers'], $optional, ['id' => $customer_id]);
 		return $customer_id;
 	}
 
@@ -64,11 +64,14 @@ class Vachr_Appointment_Customers {
 		$values = [];
 		if (preg_match('/^[\d\s+()-]{3,}$/', $query)) {
 			// Phones are stored as "+" and digits only, so a typed number is matched without spaces and punctuation.
-			$where[] = 'phone LIKE %s';
-			$values[] = '%' . $wpdb->esc_like(preg_replace('/[^\d+]/', '', $query)) . '%';
+			$where[] = '(phone LIKE %s OR external_id LIKE %s)';
+			$phone_query = preg_replace('/[^\d+]/', '', $query);
+			if (strpos($phone_query, '00') === 0) $phone_query = '+' . substr($phone_query, 2);
+			$values[] = '%' . $wpdb->esc_like($phone_query) . '%';
+			$values[] = '%' . $wpdb->esc_like($query) . '%';
 		} else {
 			foreach (array_slice(preg_split('/\s+/', $query, -1, PREG_SPLIT_NO_EMPTY), 0, 5) as $word) {
-				$where[] = "CONCAT_WS(' ', first_name, last_name, email, phone) LIKE %s";
+				$where[] = "CONCAT_WS(' ', first_name, last_name, email, phone, external_id) LIKE %s";
 				$values[] = '%' . $wpdb->esc_like($word) . '%';
 			}
 		}
@@ -77,7 +80,7 @@ class Vachr_Appointment_Customers {
 		$values[] = $safe_limit;
 		return $wpdb->get_results(
 			// $where contains fixed SQL fragments; all user-provided search terms and the limit are prepared below.
-			$wpdb->prepare("SELECT id, first_name, last_name, email, phone FROM {$table} WHERE " . implode(' AND ', $where) . " ORDER BY last_name ASC, first_name ASC LIMIT %d", ...$values), // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Dynamic clauses contain only fixed SQL fragments; their values are placeholders passed to prepare().
+			$wpdb->prepare("SELECT id, first_name, last_name, email, phone, external_id FROM {$table} WHERE " . implode(' AND ', $where) . " ORDER BY last_name ASC, first_name ASC LIMIT %d", ...$values), // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- Dynamic clauses contain only fixed SQL fragments; their values are placeholders passed to prepare().
 			ARRAY_A
 		) ?: []; // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Search is prepared and queries the plugin's fixed internal table.
 	}

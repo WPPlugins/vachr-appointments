@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Vachr Appointments 1.0.0\n"
+"Project-Id-Version: Vachr Appointments 1.3.12\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-10 00:00+0200\n"
 "PO-Revision-Date: 2026-10-10 00:00+0200\n"
@@ -2713,7 +2713,7 @@ msgid ""
 "One pattern per line with delimiters. Capture the values as "
 "(?<reference>...), (?<amount>...) and (?<currency>...). Amounts such as 1 "
 "234,50 and 1,234.50 and symbols such as €89.00 are recognised automatically."
-msgstr ""
+msgstr "Eén patroon per regel met scheidingstekens. Leg de waarden vast als (?<reference>...), (?<amount>...) en (?<currency>...). Bedragen zoals 1 234,50 en 1,234.50 en symbolen zoals €89.00 worden automatisch herkend."
 
 #: includes/appointments/payments
 msgid "Bank parser profiles"
@@ -2724,7 +2724,7 @@ msgid ""
 "Create one profile per bank. The sender address selects the profile, which "
 "has its own reference, amount and currency patterns. Automatic imports need "
 "at least one profile with an allowed sender."
-msgstr ""
+msgstr "Maak één profiel per bank. Het afzenderadres selecteert het profiel, dat eigen patronen heeft voor referentie, bedrag en valuta. Automatische imports hebben minstens één profiel met een toegestane afzender nodig."
 
 #: includes/appointments/payments
 msgid "Add bank profile"
@@ -2738,7 +2738,7 @@ msgstr "Bankprofiel"
 msgid ""
 "Add a bank profile with an allowed sender address or domain before importing"
 " payments."
-msgstr ""
+msgstr "Voeg een bankprofiel met een toegestaan afzenderadres of domein toe voordat u betalingen importeert."
 
 #: includes/appointments/payments
 msgid "Sender matches more than one bank profile."
@@ -2748,12 +2748,12 @@ msgstr "De afzender komt overeen met meer dan één bankprofiel."
 msgid ""
 "Payment amount or currency is missing or does not exactly match the "
 "appointment."
-msgstr ""
+msgstr "Betaalbedrag of valuta ontbreekt of komt niet exact overeen met de afspraak."
 
 #: includes/appointments/payments
 msgid ""
 "The IBAN %s has an invalid check digit. No QR code will be shown for it."
-msgstr ""
+msgstr "De IBAN %s heeft een ongeldig controlecijfer. Hiervoor wordt geen QR-code getoond."
 
 #: includes/appointments/payments
 msgid "Account holder"
@@ -2796,7 +2796,7 @@ msgid ""
 "Shown to the customer after choosing a bank transfer. Leave all texts empty "
 "to generate the instructions from the account. Placeholders: {holder} {iban}"
 " {account_number} {bic} {amount} {currency} {reference}."
-msgstr ""
+msgstr "Wordt aan de klant getoond na het kiezen van bankoverschrijving. Laat alle teksten leeg om de instructies uit de rekening te genereren. Plaatshouders: {holder} {iban} {account_number} {bic} {amount} {currency} {reference}."
 
 #: includes/appointments/payments
 msgid "Default text (languages without their own text)"
@@ -2814,7 +2814,7 @@ msgid ""
 "(PAY by square), CH/LI + CHF or EUR (Swiss QR-bill) and other SEPA countries"
 " + EUR (EPC QR). The Swiss QR-bill also needs the supplier address on the "
 "Invoicing tab."
-msgstr ""
+msgstr "Voeg één rekening per valuta toe. Een rekening zonder valuta wordt gebruikt voor elke valuta die geen eigen rekening heeft. Het formaat van de QR-code volgt het land van de IBAN en de valuta: CZ (Tsjechische QR-betaling), SK + EUR (PAY by square), CH/LI + CHF of EUR (Zwitserse QR-factuur) en andere SEPA-landen + EUR (EPC QR). De Zwitserse QR-factuur heeft ook het adres van de leverancier nodig op het tabblad Facturatie."
 
 #: includes/appointments/payments
 msgid "Add bank account"
@@ -3971,3 +3971,546 @@ msgstr "Voer eerst een URL in die begint met http:// of https://."
 
 msgid "The webhook was not found in the form."
 msgstr "De webhook is niet gevonden in het formulier."
+
+msgid "Sign in"
+msgstr "Aanmelden"
+
+msgid "Send sign-in link"
+msgstr "Aanmeldlink verzenden"
+
+msgid "If this email belongs to a customer, we will send a sign-in link."
+msgstr "Als dit e-mailadres bij een klant hoort, sturen we een aanmeldlink."
+
+msgid "Signed in as"
+msgstr "Aangemeld als"
+
+msgid "Sign out"
+msgstr "Afmelden"
+
+msgid "Your reservations"
+msgstr "Uw reserveringen"
+
+msgid "Unable to connect. Please try again."
+msgstr "Verbinding mislukt. Probeer het opnieuw."
+
+msgid "Your sign-in link"
+msgstr "Uw aanmeldlink"
+
+msgid "Use this link to sign in to your customer account. It expires in 15 minutes:"
+msgstr "Gebruik deze link om u aan te melden. De link verloopt na 15 minuten:"
+
+msgid "If you did not request this link, you can ignore this email."
+msgstr "Als u deze link niet hebt aangevraagd, kunt u deze e-mail negeren."
+
+msgid "This sign-in link has expired or is invalid."
+msgstr "Deze aanmeldlink is verlopen of ongeldig."
+
+msgid "Continue to your account"
+msgstr "Verder naar uw account"
+
+msgid "The sign-in email could not be sent. Please try again later or contact us."
+msgstr "De aanmeldmail kon niet worden verzonden. Probeer het later opnieuw of neem contact met ons op."
+
+msgid "Please wait a moment before requesting another sign-in link."
+msgstr "Wacht even voordat u een nieuwe aanmeldlink aanvraagt."
+
+msgid "Send"
+msgstr "Verzenden"
+
+msgid "If this email belongs to a customer, we will send a PIN and sign-in link."
+msgstr "Als dit e-mailadres bij een klant hoort, sturen we een pincode en aanmeldlink."
+
+msgid "PIN code"
+msgstr "Pincode"
+
+msgid "The PIN is invalid or expired. Please check it or request a new one."
+msgstr "De pincode is ongeldig of verlopen. Controleer de code of vraag een nieuwe aan."
+
+msgid "Your sign-in code and link"
+msgstr "Uw pincode en aanmeldlink"
+
+msgid "Your sign-in PIN:"
+msgstr "Uw pincode:"
+
+msgid "Or use this link to sign in. Both expire in 15 minutes:"
+msgstr "Of meld u aan met deze link. Beide verlopen na 15 minuten:"
+
+msgid "Customer sign-in"
+msgstr "Klantaanmelding"
+
+msgid "Allow customers to sign in with an email link or PIN"
+msgstr "Klanten laten aanmelden met een e-maillink of pincode"
+
+msgid "When disabled, the sign-in form and customer account access are unavailable. Booking without signing in remains available."
+msgstr "Wanneer uitgeschakeld zijn het aanmeldformulier en de klantaccount niet beschikbaar. Reserveren zonder aanmelding blijft mogelijk."
+
+msgid "Reservation email verification"
+msgstr "E-mailverificatie voor reserveringen"
+
+msgid "Require email verification for online reservations"
+msgstr "E-mailverificatie vereisen voor online reserveringen"
+
+msgid "Customers confirm their email with a code before booking. Signed-in customers do not need a code for their verified email. The selected time is not held while the email is verified."
+msgstr "Klanten bevestigen hun e-mail met een code voordat ze reserveren. Aangemelde klanten hebben geen code nodig voor hun geverifieerde e-mail. Het tijdstip wordt tijdens de verificatie niet vastgehouden."
+
+msgid "Enter the six-digit code sent to your email. The time is not held until your reservation is complete."
+msgstr "Voer de zescijferige code uit uw e-mail in. Het tijdstip wordt pas vastgehouden wanneer de reservering is voltooid."
+
+msgid "Verify and reserve"
+msgstr "Verifiëren en reserveren"
+
+msgid "Send a new code"
+msgstr "Nieuwe code verzenden"
+
+msgid "The verification code could not be sent. Please try again later."
+msgstr "De verificatiecode kon niet worden verzonden. Probeer het later opnieuw."
+
+msgid "Confirm your email for the reservation"
+msgstr "Bevestig uw e-mail voor de reservering"
+
+msgid "Enter this code in the booking form to verify your email:"
+msgstr "Voer deze code in het reserveringsformulier in om uw e-mail te verifiëren:"
+
+msgid "The code expires in 15 minutes. If you did not request it, ignore this email."
+msgstr "De code verloopt na 15 minuten. Als u deze niet hebt aangevraagd, negeer dan deze e-mail."
+
+msgid "Only signed-in customers"
+msgstr "Alleen ingelogde klanten"
+
+msgid "Only customers signed in with their verified email can book this provider online. Staff bookings are not restricted."
+msgstr "Alleen klanten die met hun geverifieerde e-mailadres zijn ingelogd, kunnen deze aanbieder online boeken. Boekingen door medewerkers zijn niet beperkt."
+
+msgid "Only customers signed in with their verified email can book this service online. Staff bookings are not restricted."
+msgstr "Alleen klanten die met hun geverifieerde e-mailadres zijn ingelogd, kunnen deze dienst online boeken. Boekingen door medewerkers zijn niet beperkt."
+
+msgid "No services are available. Sign in to see services for existing customers."
+msgstr "Er zijn geen diensten beschikbaar. Log in om diensten voor bestaande klanten te bekijken."
+
+msgid "Sign in with the email used for this reservation to book this service or provider."
+msgstr "Log in met het e-mailadres van deze reservering om deze dienst of aanbieder te boeken."
+
+msgid "External system ID"
+msgstr "Externe systeem-ID"
+
+
+msgid "Cooperation"
+msgstr "Samenwerking"
+
+
+msgid "Not assessed"
+msgstr "Niet beoordeeld"
+
+
+msgid "Difficult cooperation"
+msgstr "Moeilijke samenwerking"
+
+
+msgid "Normal cooperation"
+msgstr "Normale samenwerking"
+
+
+msgid "Excellent cooperation"
+msgstr "Uitstekende samenwerking"
+
+
+msgid "Reliability (manual assessment)"
+msgstr "Betrouwbaarheid (handmatige beoordeling)"
+
+
+msgid "Unreliable"
+msgstr "Onbetrouwbaar"
+
+
+msgid "Normal reliability"
+msgstr "Normale betrouwbaarheid"
+
+
+msgid "Reliable"
+msgstr "Betrouwbaar"
+
+
+msgid "Reservation statistics"
+msgstr "Reserveringsstatistieken"
+
+
+msgid ""
+"Past reservations: %1$d; cancelled reservations: %2$d. Attendance and "
+"reasons for cancellation are not tracked."
+msgstr "Eerdere reserveringen: %1$d; geannuleerde reserveringen: %2$d. Aanwezigheid en redenen voor annulering worden niet bijgehouden."
+
+
+msgid "Include the country calling code, for example +420."
+msgstr "Vermeld de landcode, bijvoorbeeld +420."
+
+
+msgid ""
+"Enter a valid phone number with the country calling code, for example +420."
+msgstr "Voer een geldig telefoonnummer in met de landcode, bijvoorbeeld +420."
+
+
+msgid ""
+"Could not save the customer. Check the email, phone with country calling "
+"code, and contact time ranges."
+msgstr "Kan de klant niet opslaan. Controleer de e-mail, de telefoon met de landcode en de contacttijden."
+
+msgid "Customer and visit"
+msgstr "Klant en bezoek"
+
+
+msgid "Attendance"
+msgstr "Aanwezigheid"
+
+
+msgid "Not recorded"
+msgstr "Niet geregistreerd"
+
+
+msgid "Arrived on time"
+msgstr "Op tijd aangekomen"
+
+
+msgid "Arrived late"
+msgstr "Te laat aangekomen"
+
+
+msgid "Did not attend"
+msgstr "Niet verschenen"
+
+
+msgid "Absence excused"
+msgstr "Afwezigheid afgemeld"
+
+
+msgid ""
+"This reservation is not linked to a customer card. Attendance can still be "
+"recorded."
+msgstr ""
+"Deze reservering is niet gekoppeld aan een klantkaart. Aanwezigheid kan wel "
+"worden geregistreerd."
+
+
+msgid "Save visit and assessment"
+msgstr "Bezoek en beoordeling opslaan"
+
+
+msgid "Visit and assessment saved."
+msgstr "Bezoek en beoordeling opgeslagen."
+
+
+msgid ""
+"Attendance is recorded for this reservation. Assessments apply to the "
+"customer card."
+msgstr ""
+"Aanwezigheid geldt voor deze reservering. Beoordelingen gelden voor de "
+"klantkaart."
+
+
+msgid ""
+"Past reservations: %1$d; cancelled reservations: %2$d. Attendance can be "
+"recorded by staff; reasons for cancellation are not tracked."
+msgstr ""
+"Eerdere reserveringen: %1$d; geannuleerde reserveringen: %2$d. Medewerkers "
+"kunnen aanwezigheid registreren; annuleringsredenen worden niet bijgehouden."
+
+msgid "Internal visit note"
+msgstr "Interne bezoeknotitie"
+
+msgid "This note is for staff and is saved with this reservation."
+msgstr ""
+"Deze notitie is voor medewerkers en wordt bij deze reservering opgeslagen."
+
+msgid "Reception visit card"
+msgstr "Bezoekkaart bij de receptie"
+
+msgid ""
+"Show attendance, customer assessments and internal visit notes on the "
+"reception desk"
+msgstr ""
+"Aanwezigheid, klantbeoordelingen en interne bezoeknotities bij de receptie "
+"tonen"
+
+msgid ""
+"This is the default for reception desk shortcodes. Use visit_card=\"1\" to "
+"enable the card or visit_card=\"0\" to disable it for a specific shortcode. "
+"Existing data is retained."
+msgstr ""
+"Dit is de standaard voor receptieshortcodes. Gebruik visit_card=\"1\" om de "
+"kaart in een specifieke shortcode in te schakelen of visit_card=\"0\" om "
+"deze uit te schakelen. Bestaande gegevens blijven bewaard."
+
+msgid ""
+"For each section, use its shortcode attribute with \"1\" to show it or \"0\""
+" to hide it. The visit card must also be enabled."
+msgstr ""
+"Gebruik voor elke sectie het shortcodeattribuut met \"1\" om deze te tonen "
+"of \"0\" om deze te verbergen. De bezoekkaart moet ook zijn ingeschakeld."
+
+msgid "This reservation is not linked to a customer card."
+msgstr "Deze reservering is niet gekoppeld aan een klantkaart."
+
+msgid "Complexity"
+msgstr "Complexiteit"
+
+msgid "Simple"
+msgstr "Eenvoudig"
+
+msgid "Medium"
+msgstr "Gemiddeld"
+
+msgid "Complex"
+msgstr "Complex"
+
+msgid "Allowed complexity levels"
+msgstr "Toegestane complexiteitsniveaus"
+
+msgid "Only assigned services with a selected complexity can be booked with this provider."
+msgstr "Bij deze aanbieder kunnen alleen toegewezen diensten met een geselecteerde complexiteit worden geboekt."
+
+msgid "Allowed service sequences"
+msgstr "Toegestane dienstvolgordes"
+
+msgid "For each service, select which complexity levels may follow it. The rule applies to consecutive reservations on the same day, even when there is a gap."
+msgstr "Selecteer per dienst welke complexiteitsniveaus mogen volgen. De regel geldt voor opeenvolgende reserveringen op dezelfde dag, ook als er tijd tussen zit."
+
+msgid "After %s"
+msgstr "Na: %s"
+
+msgid "Repeating service patterns"
+msgstr "Herhalende dienstpatronen"
+
+msgid "Add one or more repeating patterns for each day. Reservations must match one complete pattern as it repeats; the day may start at any position in it. Gaps do not reset the pattern. Leave empty to allow any order."
+msgstr "Voeg een of meer herhalende patronen voor elke dag toe. Reserveringen moeten overeenkomen met één herhalend patroon; de dag kan op elke positie beginnen. Tussenpozen resetten het patroon niet. Zonder patronen is elke volgorde toegestaan."
+
+msgid "Service complexity"
+msgstr "Complexiteit van de dienst"
+
+msgid "Remove step"
+msgstr "Stap verwijderen"
+
+msgid "Add step"
+msgstr "Stap toevoegen"
+
+msgid "Remove pattern"
+msgstr "Patroon verwijderen"
+
+msgid "Add pattern"
+msgstr "Patroon toevoegen"
+
+msgid "Add one or more repeating patterns for each day. The day may start at any position in a pattern. Leave empty to allow any order."
+msgstr "Voeg een of meer herhalende patronen voor elke dag toe. De dag kan op elke positie beginnen. Zonder patronen is elke volgorde toegestaan."
+
+msgid "Count breaks in patterns"
+msgstr "Pauzes meetellen in patronen"
+
+msgid "When disabled, break steps and breaks between reservations are ignored."
+msgstr "Indien uitgeschakeld worden pauzestappen en pauzes tussen reserveringen genegeerd."
+
+msgid "Break source"
+msgstr "Bron van pauzes"
+
+msgid "Free gaps between reservations"
+msgstr "Vrije tijd tussen reserveringen"
+
+msgid "Scheduled working-hours breaks"
+msgstr "Geplande pauzes in werktijden"
+
+msgid "Free gaps or scheduled breaks"
+msgstr "Vrije tijd of geplande pauzes"
+
+msgid "Minimum break length (minutes)"
+msgstr "Minimale pauzeduur (minuten)"
+
+msgid "One qualifying break is counted between consecutive reservations. Cleanup time and provider gaps are not included."
+msgstr "Tussen opeenvolgende reserveringen telt maximaal één geschikte pauze mee. Opruimtijd en verplichte tussenpozen van de aanbieder tellen niet mee."
+
+msgid "Available with sequence override"
+msgstr "Beschikbaar met uitzondering op de volgorde"
+
+msgid "Warning: this time does not match the provider’s service sequence. Confirm to book it anyway."
+msgstr "Waarschuwing: dit tijdstip past niet in de dienstvolgorde van de aanbieder. Bevestig om toch te reserveren."
+
+msgid "I understand and want to override the service sequence."
+msgstr "Ik begrijp dit en wil de dienstvolgorde overschrijven."
+
+msgid "Vachr Appointments could not update its database. Booking availability may be unavailable. Check the database permissions and server error log, then reload this page to retry."
+msgstr "Vachr Appointments kon de database niet bijwerken. De beschikbaarheid van afspraken is mogelijk niet beschikbaar. Controleer de databaserechten en het foutenlogboek van de server en laad deze pagina opnieuw."
+
+msgid "Add deposit rule"
+msgstr "Regel voor vooruitbetaling toevoegen"
+
+msgid "All conditions in a rule must match. When several rules match, the highest deposit applies, up to the total price. Fixed amounts and price thresholds require a currency."
+msgstr "Alle voorwaarden in een regel moeten overeenkomen. Wanneer meerdere regels overeenkomen, geldt het hoogste voorschot, tot aan de totaalprijs. Voor vaste bedragen en prijsdrempels is een valuta vereist."
+
+msgid "Amount or percent"
+msgstr "Bedrag of procent"
+
+msgid "Any"
+msgstr "Elke"
+
+msgid "Any service"
+msgstr "Elke dienst"
+
+msgid "Calculate"
+msgstr "Bereken"
+
+msgid "Calculated deposit"
+msgstr "Berekende vooruitbetaling"
+
+msgid "Choose a service"
+msgstr "Kies een dienst"
+
+msgid "Choose currency"
+msgstr "Kies valuta"
+
+msgid "Choose provider"
+msgstr "Kies aanbieder"
+
+msgid "Deposit"
+msgstr "Vooruitbetaling"
+
+msgid "Deposit policy"
+msgstr "Vooruitbetalingsbeleid"
+
+msgid "Deposit rules"
+msgstr "Regels voor vooruitbetaling"
+
+msgid "Do not require deposits"
+msgstr "Vereist geen vooruitbetalingen"
+
+msgid "Fixed amount"
+msgstr "Vast bedrag"
+
+msgid "Full price"
+msgstr "Volledige prijs"
+
+msgid "Percentage"
+msgstr "Percentage"
+
+msgid "Price greater than"
+msgstr "Prijs groter dan"
+
+msgid "Reliability"
+msgstr "Betrouwbaarheid"
+
+msgid "Rules can be saved and calculated, but deposit payments and automatic cancellation are not active yet."
+msgstr "Regels kunnen worden opgeslagen en berekend, maar vooruitbetalingen en automatische annulering zijn nog niet actief."
+
+msgid "Test deposit calculation"
+msgstr "Berekening van de vooruitbetaling testen"
+
+msgid "The test uses the saved rules. Save changes above before testing."
+msgstr "De test gebruikt de opgeslagen regels. Sla bovenstaande wijzigingen op voordat u gaat testen."
+
+msgid "Use provider rules"
+msgstr "Gebruik providerregels"
+
+msgid "Use site rules"
+msgstr "Gebruik siteregels"
+
+msgid "Vachr Appointments - Free Appointment Booking with PayPal & Stripe"
+msgstr "Vachr Appointments - Gratis afspraak maken met PayPal & Stripe"
+
+msgid "Free appointment booking, no Pro version: unlimited providers, PayPal, Stripe & Mollie, bank QR payments, waiting list, invoices, reception desk."
+msgstr "Gratis afspraken maken, geen Pro-versie: onbeperkte providers, PayPal, Stripe & Mollie, bankbetalingen QR, wachtlijst, facturen, receptie."
+
+msgid "chuckumi"
+msgstr "chuckumi"
+
+msgid "A webhook needs a URL starting with http:// or https://. It was saved switched off."
+msgstr "Een webhook heeft een URL nodig die begint met http:// of https://. Het werd uitgeschakeld opgeslagen."
+
+msgid "Day, week and month calendar with reservations and one-click walk-in booking. Protect the page with a password."
+msgstr "Dag-, week- en maandkalender met reserveringen en inloopboeking met één klik. Beveilig de pagina met een wachtwoord."
+
+msgid "Time to pay the deposit (minutes; 0 uses the site setting)"
+msgstr "Tijd om de borg te betalen (minuten; 0 gebruikt de site-instelling)"
+
+msgid "Amount paid"
+msgstr "Bedrag betaald"
+
+msgid "Your payment could not be recorded yet. Please reload this page or contact us."
+msgstr "Uw betaling kon nog niet worden geregistreerd. Herlaad deze pagina of neem contact met ons op."
+
+msgid "Reservation #%1$d is held pending a deposit of %2$s. Pay by %3$s to confirm it. Payment details: %4$s"
+msgstr "Reservering #%1$d wordt vastgehouden in afwachting van een aanbetaling van %2$s. Betaal met %3$s om het te bevestigen. Betaalgegevens: %4$s"
+
+msgid "Deposit required to confirm your appointment"
+msgstr "Aanbetaling vereist om uw afspraak te bevestigen"
+
+msgid "Amount paid: %s"
+msgstr "Betaald bedrag: %s"
+
+msgid "Amount remaining: %s"
+msgstr "Resterend bedrag: %s"
+
+msgid "The request was approved. The customer has been sent the deposit payment details."
+msgstr "Het verzoek werd goedgekeurd. De klant heeft de betalingsgegevens van de aanbetaling ontvangen."
+
+msgid "Amount due"
+msgstr "Verschuldigd bedrag"
+
+msgid "We will contact you about paying the remaining fee."
+msgstr "Wij nemen contact met u op over de betaling van het resterende bedrag."
+
+msgid "Payment requires review: reservation #%d"
+msgstr "Betaling vereist controle: reservering #%d"
+
+msgid "A payment for reservation #%d arrived after cancellation or exceeded the total price. Please review and arrange any refund."
+msgstr "Een betaling voor reservering #%d is ontvangen na annulering of overtrof de totale prijs. Controleer en regel eventuele terugbetalingen."
+
+msgid "Reservation #%d expired with a partial payment. Please review and arrange any refund."
+msgstr "Reservering #%d is verlopen met een gedeeltelijke betaling. Controleer en regel eventuele terugbetalingen."
+
+msgid "Appointment cancelled: deposit not received"
+msgstr "Afspraak geannuleerd: aanbetaling niet ontvangen"
+
+msgid "Reservation #%d was cancelled because the required deposit was not fully received before the deadline. Please contact the provider if you have already paid."
+msgstr "Reservering #%d is geannuleerd omdat de vereiste aanbetaling niet binnen de deadline volledig was ontvangen. Neem contact op met de aanbieder als u al betaald heeft."
+
+msgid "Cancel this reservation? Any payment must be refunded manually."
+msgstr "Deze reservering annuleren? Elke betaling moet handmatig worden terugbetaald."
+
+msgid "Partially paid"
+msgstr "Gedeeltelijk betaald"
+
+msgid "Payment matched and recorded."
+msgstr "Betaling gematcht en geregistreerd."
+
+msgid "Your reservation is held while we wait for the deposit. Pay by the deadline to confirm it."
+msgstr "Uw reservering wordt vastgehouden terwijl wij wachten op de aanbetaling. Betaal vóór de deadline om het te bevestigen."
+
+msgid "Deposit payment deadline"
+msgstr "Betalingstermijn voorschot"
+
+msgid "Open reservation and payment details"
+msgstr "Reserverings- en betalingsgegevens openen"
+
+msgid "The payment email could not be sent. Save the reservation link below or contact us."
+msgstr "De betalings-e-mail kon niet worden verzonden. Bewaar onderstaande reserveringslink of neem contact met ons op."
+
+msgid "This reservation requires a deposit. Please select online payment or bank transfer."
+msgstr "Voor deze reservering is een aanbetaling vereist. Selecteer online betaling of bankoverschrijving."
+
+msgid "Time to pay the deposit (minutes)"
+msgstr "Tijd om de aanbetaling te betalen (minuten)"
+
+msgid "Deposit collection must also be enabled in the site payment settings."
+msgstr "Het innen van aanbetalingen moet ook zijn ingeschakeld in de betalingsinstellingen van de site."
+
+msgid "This appointment has already started. Please contact the customer."
+msgstr "Deze afspraak is al begonnen. Neem contact op met de klant."
+
+msgid "The payment could not be matched to the reservation state."
+msgstr "De betaling kon niet worden gekoppeld aan de reserveringsstatus."
+
+msgid "Require deposits according to the enabled rules"
+msgstr "Vereist stortingen volgens de ingeschakelde regels"
+
+msgid "Unpaid deposit reservations are cancelled after the deadline. Enable this only after checking your rules and payment methods."
+msgstr "Onbetaalde aanbetalingsreserveringen worden na de deadline geannuleerd. Schakel dit alleen in nadat u uw regels en betaalmethoden heeft gecontroleerd."
+
+msgid "Deposit payment deadline expired"
+msgstr "De betalingstermijn voor de aanbetaling is verstreken"
+
+msgid "The service price is invalid for this currency. Please contact us."
+msgstr "De serviceprijs is ongeldig voor deze valuta. Neem contact met ons op."

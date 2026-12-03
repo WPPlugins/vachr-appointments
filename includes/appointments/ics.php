@@ -101,7 +101,7 @@ class Vachr_Appointment_ICS {
 		$rows = $wpdb->get_results($wpdb->prepare(
 			"SELECT * FROM {$t['reservations']}
 			 WHERE provider_id = %d AND appt_date >= %s AND status IN ('pending', 'confirmed')
-			 AND NOT (status = 'pending' AND payment_method = 'online' AND created_at < (NOW() - INTERVAL %d SECOND))
+			 AND NOT (status = 'pending' AND ((deposit_amount > 0 AND deposit_expires_at IS NOT NULL AND deposit_expires_at <= UTC_TIMESTAMP()) OR (deposit_amount = 0 AND payment_method = 'online' AND created_at < (NOW() - INTERVAL %d SECOND))))
 			 ORDER BY appt_date, start_time, id",
 			(int) $provider['id'], $from, Vachr_Appointment_Engine::HOLD_SECONDS
 		), ARRAY_A) ?: [];

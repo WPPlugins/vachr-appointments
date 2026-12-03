@@ -26,6 +26,26 @@ class Vachr_Appointment_Frontend {
 
 	private static function strings() {
 		return [
+			'customerBook' => __('Book an appointment', 'vachr-appointments'),
+			'customerNoServices' => __('No services are available. Sign in to see services for existing customers.', 'vachr-appointments'),
+			'customerSignIn' => __('Sign in', 'vachr-appointments'),
+			'customerSendLink' => __('Send sign-in link', 'vachr-appointments'),
+			'customerSend' => __('Send', 'vachr-appointments'),
+			'customerLinkSent' => __('If this email belongs to a customer, we will send a sign-in link.', 'vachr-appointments'),
+			'customerCodeSent' => __('If this email belongs to a customer, we will send a PIN and sign-in link.', 'vachr-appointments'),
+			'customerPin' => __('PIN code', 'vachr-appointments'),
+			'customerPinInvalid' => __('The PIN is invalid or expired. Please check it or request a new one.', 'vachr-appointments'),
+			'bookingVerifySent' => __('Enter the six-digit code sent to your email. The time is not held until your reservation is complete.', 'vachr-appointments'),
+			'bookingVerifyButton' => __('Verify and reserve', 'vachr-appointments'),
+			'bookingVerifyRetry' => __('Send a new code', 'vachr-appointments'),
+			'bookingVerifyError' => __('The verification code could not be sent. Please try again later.', 'vachr-appointments'),
+			'customerMailUnavailable' => __('The sign-in email could not be sent. Please try again later or contact us.', 'vachr-appointments'),
+			'customerRateLimited' => __('Please wait a moment before requesting another sign-in link.', 'vachr-appointments'),
+			'customerSignedIn' => __('Signed in as', 'vachr-appointments'),
+			'customerLogout' => __('Sign out', 'vachr-appointments'),
+			'customerReservations' => __('Your reservations', 'vachr-appointments'),
+			'customerNoReservations' => __('No reservations found.', 'vachr-appointments'),
+			'customerError' => __('Unable to connect. Please try again.', 'vachr-appointments'),
 			'prev' => __('Previous month', 'vachr-appointments'),
 			'next' => __('Next month', 'vachr-appointments'),
 			'pickService' => __('1. Choose a service', 'vachr-appointments'),
@@ -95,7 +115,13 @@ class Vachr_Appointment_Frontend {
 			'waitJoined' => __('You are on the waiting list. If one of the times becomes free, we will email you a link to confirm it. A confirmation of your waiting list entry was sent to your email.', 'vachr-appointments'),
 			'success' => __('Thank you! Your reservation is confirmed. A confirmation was sent to your email.', 'vachr-appointments'),
 			'awaitingApproval' => __('Your reservation request was sent to the provider. You will receive an email after it is reviewed.', 'vachr-appointments'),
+			'depositPending' => __('Your reservation is held while we wait for the deposit. Pay by the deadline to confirm it.', 'vachr-appointments'),
+			'depositAmount' => __('Deposit', 'vachr-appointments'),
+			'depositDeadline' => __('Deposit payment deadline', 'vachr-appointments'),
+			'depositPortal' => __('Open reservation and payment details', 'vachr-appointments'),
+			'depositMailFailed' => __('The payment email could not be sent. Save the reservation link below or contact us.', 'vachr-appointments'),
 			'errors' => [
+				'customer_sign_in_required' => __('Sign in with the email used for this reservation to book this service or provider.', 'vachr-appointments'),
 				'captcha_invalid' => __('The security answer is wrong.', 'vachr-appointments'),
 				'slot_taken' => __('This time was just taken. Please choose another.', 'vachr-appointments'),
 				'invalid_phone' => __('Please enter a valid phone number.', 'vachr-appointments'),
@@ -104,6 +130,8 @@ class Vachr_Appointment_Frontend {
 				'invalid_custom_field' => __('Please check the custom field values.', 'vachr-appointments'),
 				'consent_required' => __('Please accept the consent.', 'vachr-appointments'),
 				'invalid_payment' => __('Please choose a payment method.', 'vachr-appointments'),
+				'deposit_payment_required' => __('This reservation requires a deposit. Please select online payment or bank transfer.', 'vachr-appointments'),
+				'currency_amount_invalid' => __('The service price is invalid for this currency. Please contact us.', 'vachr-appointments'),
 				'payment_failed' => __('The payment gateway could not be reached. Please try again or choose another payment method.', 'vachr-appointments'),
 				'provider_email_missing' => __('The provider cannot receive approval requests right now. Please contact us to arrange this appointment.', 'vachr-appointments'),
 				'approval_email_failed' => __('The provider could not be notified. Please try again later or contact us.', 'vachr-appointments'),
@@ -152,11 +180,11 @@ class Vachr_Appointment_Frontend {
 			$offers = [];
 			foreach (Vachr_Appointment_Data::offers_for_service($service['id'], 0, $provider_filter) as [$provider, $offer]) {
 				$currency = Vachr_Appointment_Data::resolve_currency($offer, $atts['currency']);
-				$offers[] = ['provider_id' => $provider['id'], 'duration' => (int) $offer['duration'], 'price' => (float) ($offer['prices'][$currency] ?? 0), 'currency' => $currency];
+				$offers[] = ['provider_id' => $provider['id'], 'duration' => (int) $offer['duration'], 'price' => (float) ($offer['prices'][$currency] ?? 0), 'currency' => $currency, 'registeredOnly' => !empty($provider['registered_only'])];
 				$providers[$provider['id']] = $provider;
 			}
 			if (!$offers) continue;
-			$services[] = ['id' => $service['id'], 'label' => Vachr_Appointment_Util::text($service, $language), 'description' => wp_strip_all_tags(Vachr_Appointment_Util::text($service, $language, 'description')), 'waitlist' => !empty($service['waitlist_enabled']), 'customFields' => $service['custom_field_keys'], 'offers' => $offers];
+			$services[] = ['id' => $service['id'], 'label' => Vachr_Appointment_Util::text($service, $language), 'description' => wp_strip_all_tags(Vachr_Appointment_Util::text($service, $language, 'description')), 'waitlist' => !empty($service['waitlist_enabled']), 'registeredOnly' => !empty($service['registered_only']), 'customFields' => $service['custom_field_keys'], 'offers' => $offers];
 		}
 		if (!$services) {
 			return current_user_can('manage_options') ? '<p>' . esc_html__('No bookable services found. Add a provider with at least one service and working hours.', 'vachr-appointments') . '</p>' : '';

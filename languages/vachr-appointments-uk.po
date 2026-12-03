@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Vachr Appointments 1.0.0\n"
+"Project-Id-Version: Vachr Appointments 1.3.12\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-10 00:00+0200\n"
 "PO-Revision-Date: 2026-10-10 00:00+0200\n"
@@ -1552,7 +1552,7 @@ msgstr "Ім'я користувача"
 
 #: assets/appointments-block.js:30 assets/appointments-block.js:96
 msgid "Vachr Appointments"
-msgstr "Вахр Призначення"
+msgstr "Vachr Appointments"
 
 #: assets/appointments-block.js:22
 msgid "Wide"
@@ -2696,7 +2696,7 @@ msgid ""
 "One pattern per line with delimiters. Capture the values as "
 "(?<reference>...), (?<amount>...) and (?<currency>...). Amounts such as 1 "
 "234,50 and 1,234.50 and symbols such as €89.00 are recognised automatically."
-msgstr ""
+msgstr "По одному шаблону в рядку з роздільниками. Захоплюйте значення як (?<reference>...), (?<amount>...) і (?<currency>...). Суми на кшталт 1 234,50 та 1,234.50 і символи на кшталт €89.00 розпізнаються автоматично."
 
 #: includes/appointments/payments
 msgid "Bank parser profiles"
@@ -2707,7 +2707,7 @@ msgid ""
 "Create one profile per bank. The sender address selects the profile, which "
 "has its own reference, amount and currency patterns. Automatic imports need "
 "at least one profile with an allowed sender."
-msgstr ""
+msgstr "Створіть по одному профілю на банк. Адреса відправника обирає профіль, який має власні шаблони референсу, суми та валюти. Для автоматичного імпорту потрібен принаймні один профіль із дозволеним відправником."
 
 #: includes/appointments/payments
 msgid "Add bank profile"
@@ -2721,7 +2721,7 @@ msgstr "Профіль банку"
 msgid ""
 "Add a bank profile with an allowed sender address or domain before importing"
 " payments."
-msgstr ""
+msgstr "Додайте профіль банку з дозволеною адресою або доменом відправника перед імпортом платежів."
 
 #: includes/appointments/payments
 msgid "Sender matches more than one bank profile."
@@ -2731,12 +2731,12 @@ msgstr "Відправник відповідає більш ніж одному
 msgid ""
 "Payment amount or currency is missing or does not exactly match the "
 "appointment."
-msgstr ""
+msgstr "Сума або валюта платежу відсутні або не зовсім відповідають призначенню."
 
 #: includes/appointments/payments
 msgid ""
 "The IBAN %s has an invalid check digit. No QR code will be shown for it."
-msgstr ""
+msgstr "IBAN %s має недійсну контрольну цифру. QR-код для нього не буде показано."
 
 #: includes/appointments/payments
 msgid "Account holder"
@@ -2779,7 +2779,7 @@ msgid ""
 "Shown to the customer after choosing a bank transfer. Leave all texts empty "
 "to generate the instructions from the account. Placeholders: {holder} {iban}"
 " {account_number} {bic} {amount} {currency} {reference}."
-msgstr ""
+msgstr "Показується клієнту після вибору банківського переказу. Залиште всі тексти порожніми, щоб сформувати інструкції з рахунку. Підстановки: {holder} {iban} {account_number} {bic} {amount} {currency} {reference}."
 
 #: includes/appointments/payments
 msgid "Default text (languages without their own text)"
@@ -2797,7 +2797,7 @@ msgid ""
 "(PAY by square), CH/LI + CHF or EUR (Swiss QR-bill) and other SEPA countries"
 " + EUR (EPC QR). The Swiss QR-bill also needs the supplier address on the "
 "Invoicing tab."
-msgstr ""
+msgstr "Додайте по одному рахунку на валюту. Рахунок без валюти використовується для кожної валюти, яка не має власного рахунку. Формат QR-коду залежить від країни IBAN та валюти: CZ (чеський QR-платіж), SK + EUR (PAY by square), CH/LI + CHF або EUR (швейцарський QR-рахунок) та інші країни SEPA + EUR (EPC QR). Для швейцарського QR-рахунку також потрібна адреса постачальника на вкладці «Виставлення рахунків»."
 
 #: includes/appointments/payments
 msgid "Add bank account"
@@ -3935,3 +3935,547 @@ msgstr "Спершу введіть URL, що починається з http:// 
 
 msgid "The webhook was not found in the form."
 msgstr "Вебхук не знайдено у формі."
+
+msgid "Sign in"
+msgstr "Увійти"
+
+msgid "Send sign-in link"
+msgstr "Надіслати посилання для входу"
+
+msgid "If this email belongs to a customer, we will send a sign-in link."
+msgstr "Якщо ця адреса належить клієнту, ми надішлемо посилання для входу."
+
+msgid "Signed in as"
+msgstr "Ви увійшли як"
+
+msgid "Sign out"
+msgstr "Вийти"
+
+msgid "Your reservations"
+msgstr "Ваші записи"
+
+msgid "Unable to connect. Please try again."
+msgstr "Не вдалося підключитися. Спробуйте ще раз."
+
+msgid "Your sign-in link"
+msgstr "Ваше посилання для входу"
+
+msgid "Use this link to sign in to your customer account. It expires in 15 minutes:"
+msgstr "Скористайтеся цим посиланням для входу. Воно діє 15 хвилин:"
+
+msgid "If you did not request this link, you can ignore this email."
+msgstr "Якщо ви не запитували посилання, проігноруйте цей лист."
+
+msgid "This sign-in link has expired or is invalid."
+msgstr "Посилання недійсне або термін його дії минув."
+
+msgid "Continue to your account"
+msgstr "Перейти до облікового запису"
+
+msgid "The sign-in email could not be sent. Please try again later or contact us."
+msgstr "Не вдалося надіслати лист для входу. Спробуйте пізніше або зв’яжіться з нами."
+
+msgid "Please wait a moment before requesting another sign-in link."
+msgstr "Зачекайте трохи перед повторним запитом посилання для входу."
+
+msgid "Send"
+msgstr "Надіслати"
+
+msgid "If this email belongs to a customer, we will send a PIN and sign-in link."
+msgstr "Якщо ця адреса належить клієнту, ми надішлемо PIN-код і посилання для входу."
+
+msgid "PIN code"
+msgstr "PIN-код"
+
+msgid "The PIN is invalid or expired. Please check it or request a new one."
+msgstr "PIN-код неправильний або термін його дії минув. Перевірте його або запитайте новий."
+
+msgid "Your sign-in code and link"
+msgstr "Ваш PIN-код і посилання для входу"
+
+msgid "Your sign-in PIN:"
+msgstr "Ваш PIN-код для входу:"
+
+msgid "Or use this link to sign in. Both expire in 15 minutes:"
+msgstr "Або увійдіть за цим посиланням. Обидва діють 15 хвилин:"
+
+msgid "Customer sign-in"
+msgstr "Вхід клієнтів"
+
+msgid "Allow customers to sign in with an email link or PIN"
+msgstr "Дозволити клієнтам входити за посиланням з листа або PIN-кодом"
+
+msgid "When disabled, the sign-in form and customer account access are unavailable. Booking without signing in remains available."
+msgstr "Після вимкнення форма входу й доступ до облікового запису клієнта недоступні. Запис без входу залишається доступним."
+
+msgid "Reservation email verification"
+msgstr "Підтвердження пошти для запису"
+
+msgid "Require email verification for online reservations"
+msgstr "Вимагати підтвердження пошти для онлайн-записів"
+
+msgid "Customers confirm their email with a code before booking. Signed-in customers do not need a code for their verified email. The selected time is not held while the email is verified."
+msgstr "Клієнти підтверджують пошту кодом перед записом. Авторизованим клієнтам код для підтвердженої пошти не потрібен. Час не утримується під час перевірки."
+
+msgid "Enter the six-digit code sent to your email. The time is not held until your reservation is complete."
+msgstr "Введіть шестизначний код з листа. Час не утримується до завершення запису."
+
+msgid "Verify and reserve"
+msgstr "Підтвердити й записатися"
+
+msgid "Send a new code"
+msgstr "Надіслати новий код"
+
+msgid "The verification code could not be sent. Please try again later."
+msgstr "Не вдалося надіслати код підтвердження. Спробуйте пізніше."
+
+msgid "Confirm your email for the reservation"
+msgstr "Підтвердьте пошту для запису"
+
+msgid "Enter this code in the booking form to verify your email:"
+msgstr "Введіть цей код у формі запису для підтвердження пошти:"
+
+msgid "The code expires in 15 minutes. If you did not request it, ignore this email."
+msgstr "Код діє 15 хвилин. Якщо ви його не запитували, проігноруйте лист."
+
+msgid "Only signed-in customers"
+msgstr "Лише для клієнтів, які увійшли"
+
+msgid "Only customers signed in with their verified email can book this provider online. Staff bookings are not restricted."
+msgstr "Записатися до цього фахівця онлайн можуть лише клієнти, які увійшли з підтвердженою електронною адресою. Записи працівників не обмежені."
+
+msgid "Only customers signed in with their verified email can book this service online. Staff bookings are not restricted."
+msgstr "Записатися на цю послугу онлайн можуть лише клієнти, які увійшли з підтвердженою електронною адресою. Записи працівників не обмежені."
+
+msgid "No services are available. Sign in to see services for existing customers."
+msgstr "Немає доступних послуг. Увійдіть, щоб переглянути послуги для наявних клієнтів."
+
+msgid "Sign in with the email used for this reservation to book this service or provider."
+msgstr "Щоб записатися на цю послугу або до цього фахівця, увійдіть з електронною адресою, вказаною у записі."
+
+msgid "External system ID"
+msgstr "Ідентифікатор зовнішньої системи"
+
+
+msgid "Cooperation"
+msgstr "Співпраця"
+
+
+msgid "Not assessed"
+msgstr "Не оцінено"
+
+
+msgid "Difficult cooperation"
+msgstr "Складна співпраця"
+
+
+msgid "Normal cooperation"
+msgstr "Нормальна співпраця"
+
+
+msgid "Excellent cooperation"
+msgstr "Відмінна співпраця"
+
+
+msgid "Reliability (manual assessment)"
+msgstr "Надійність (оцінка вручну)"
+
+
+msgid "Unreliable"
+msgstr "Ненадійний"
+
+
+msgid "Normal reliability"
+msgstr "Нормальна надійність"
+
+
+msgid "Reliable"
+msgstr "Надійний"
+
+
+msgid "Reservation statistics"
+msgstr "Статистика бронювання"
+
+
+msgid ""
+"Past reservations: %1$d; cancelled reservations: %2$d. Attendance and "
+"reasons for cancellation are not tracked."
+msgstr "Минулі бронювання: %1$d; скасовані бронювання: %2$d. Відвідування та причини скасування не відстежуються."
+
+
+msgid "Include the country calling code, for example +420."
+msgstr "Введіть код країни, наприклад +420."
+
+
+msgid ""
+"Enter a valid phone number with the country calling code, for example +420."
+msgstr "Введіть дійсний номер телефону з кодом країни, наприклад +420."
+
+
+msgid ""
+"Could not save the customer. Check the email, phone with country calling "
+"code, and contact time ranges."
+msgstr "Не вдалося врятувати клієнта. Перевірте електронну пошту, телефон із кодом країни та діапазони часу контакту."
+
+msgid "Customer and visit"
+msgstr "Клієнт і візит"
+
+
+msgid "Attendance"
+msgstr "Відвідування"
+
+
+msgid "Not recorded"
+msgstr "Не зазначено"
+
+
+msgid "Arrived on time"
+msgstr "Прийшов вчасно"
+
+
+msgid "Arrived late"
+msgstr "Запізнився"
+
+
+msgid "Did not attend"
+msgstr "Не прийшов"
+
+
+msgid "Absence excused"
+msgstr "Відсутність з попередженням"
+
+
+msgid ""
+"This reservation is not linked to a customer card. Attendance can still be "
+"recorded."
+msgstr ""
+"Бронювання не пов’язане з карткою клієнта. Відвідування все одно можна "
+"зазначити."
+
+
+msgid "Save visit and assessment"
+msgstr "Зберегти візит та оцінку"
+
+
+msgid "Visit and assessment saved."
+msgstr "Візит та оцінку збережено."
+
+
+msgid ""
+"Attendance is recorded for this reservation. Assessments apply to the "
+"customer card."
+msgstr ""
+"Відвідування стосується цього бронювання. Оцінки зберігаються в картці "
+"клієнта."
+
+
+msgid ""
+"Past reservations: %1$d; cancelled reservations: %2$d. Attendance can be "
+"recorded by staff; reasons for cancellation are not tracked."
+msgstr ""
+"Минулі бронювання: %1$d; скасовані бронювання: %2$d. Працівники можуть "
+"зазначати відвідування; причини скасування не зберігаються."
+
+msgid "Internal visit note"
+msgstr "Внутрішня нотатка про візит"
+
+msgid "This note is for staff and is saved with this reservation."
+msgstr ""
+"Ця нотатка призначена для працівників і зберігається разом із бронюванням."
+
+msgid "Reception visit card"
+msgstr "Картка візиту на рецепції"
+
+msgid ""
+"Show attendance, customer assessments and internal visit notes on the "
+"reception desk"
+msgstr ""
+"Показувати відвідування, оцінки клієнта та внутрішні нотатки про візит на "
+"рецепції"
+
+msgid ""
+"This is the default for reception desk shortcodes. Use visit_card=\"1\" to "
+"enable the card or visit_card=\"0\" to disable it for a specific shortcode. "
+"Existing data is retained."
+msgstr ""
+"Типове налаштування для шорткодів рецепції. Використовуйте visit_card=\"1\","
+" щоб увімкнути картку, або visit_card=\"0\", щоб вимкнути її для певного "
+"шорткоду. Дані зберігаються."
+
+msgid ""
+"For each section, use its shortcode attribute with \"1\" to show it or \"0\""
+" to hide it. The visit card must also be enabled."
+msgstr ""
+"Для кожного розділу використовуйте його атрибут шорткоду зі значенням \"1\" "
+"для показу або \"0\" для приховування. Картка візиту також має бути "
+"увімкнена."
+
+msgid "This reservation is not linked to a customer card."
+msgstr "Бронювання не пов’язане з карткою клієнта."
+
+msgid "Complexity"
+msgstr "Складність"
+
+msgid "Simple"
+msgstr "Проста"
+
+msgid "Medium"
+msgstr "Середня"
+
+msgid "Complex"
+msgstr "Складна"
+
+msgid "Allowed complexity levels"
+msgstr "Дозволені рівні складності"
+
+msgid "Only assigned services with a selected complexity can be booked with this provider."
+msgstr "У цього спеціаліста можна записатися лише на призначені послуги вибраної складності."
+
+msgid "Allowed service sequences"
+msgstr "Дозволена послідовність послуг"
+
+msgid "For each service, select which complexity levels may follow it. The rule applies to consecutive reservations on the same day, even when there is a gap."
+msgstr "Для кожної послуги виберіть рівні складності, які можуть іти після неї. Правило діє для сусідніх записів в один день, навіть якщо між ними є перерва."
+
+msgid "After %s"
+msgstr "Після: %s"
+
+msgid "Repeating service patterns"
+msgstr "Повторювані схеми послуг"
+
+msgid "Add one or more repeating patterns for each day. Reservations must match one complete pattern as it repeats; the day may start at any position in it. Gaps do not reset the pattern. Leave empty to allow any order."
+msgstr "Додайте одну або кілька повторюваних схем на кожен день. Записи мають відповідати одній повторюваній схемі; день може починатися з будь-якої позиції. Перерви не скидають схему. Без схем дозволено будь-який порядок."
+
+msgid "Service complexity"
+msgstr "Складність послуги"
+
+msgid "Remove step"
+msgstr "Видалити крок"
+
+msgid "Add step"
+msgstr "Додати крок"
+
+msgid "Remove pattern"
+msgstr "Видалити схему"
+
+msgid "Add pattern"
+msgstr "Додати схему"
+
+msgid "Add one or more repeating patterns for each day. The day may start at any position in a pattern. Leave empty to allow any order."
+msgstr "Додайте одну або кілька повторюваних схем на кожен день. День може починатися з будь-якої позиції. Без схем дозволено будь-який порядок."
+
+msgid "Count breaks in patterns"
+msgstr "Враховувати перерви у схемах"
+
+msgid "When disabled, break steps and breaks between reservations are ignored."
+msgstr "Якщо вимкнено, кроки перерв і перерви між записами ігноруються."
+
+msgid "Break source"
+msgstr "Джерело перерв"
+
+msgid "Free gaps between reservations"
+msgstr "Вільний час між записами"
+
+msgid "Scheduled working-hours breaks"
+msgstr "Перерви в робочому розкладі"
+
+msgid "Free gaps or scheduled breaks"
+msgstr "Вільний час або перерви за розкладом"
+
+msgid "Minimum break length (minutes)"
+msgstr "Мінімальна тривалість перерви (хвилини)"
+
+msgid "One qualifying break is counted between consecutive reservations. Cleanup time and provider gaps are not included."
+msgstr "Між сусідніми записами враховується не більше однієї відповідної перерви. Час прибирання та інтервали спеціаліста не включаються."
+
+msgid "Available with sequence override"
+msgstr "Доступно з винятком із послідовності"
+
+msgid "Warning: this time does not match the provider’s service sequence. Confirm to book it anyway."
+msgstr "Увага: цей час не відповідає послідовності послуг спеціаліста. Підтвердьте, щоб усе одно створити запис."
+
+msgid "I understand and want to override the service sequence."
+msgstr "Я розумію та хочу обійти правило послідовності послуг."
+
+msgid "Vachr Appointments could not update its database. Booking availability may be unavailable. Check the database permissions and server error log, then reload this page to retry."
+msgstr "Vachr Appointments не вдалося оновити базу даних. Доступність часу запису може не працювати. Перевірте права бази даних і журнал помилок сервера, потім оновіть цю сторінку."
+
+msgid "Add deposit rule"
+msgstr "Додайте правило передоплати"
+
+msgid "All conditions in a rule must match. When several rules match, the highest deposit applies, up to the total price. Fixed amounts and price thresholds require a currency."
+msgstr "Усі умови правила мають збігатися. При збігу декількох правил застосовується найбільший авансовий платіж до загальної вартості. Для фіксованих сум і порогів цін потрібна валюта."
+
+msgid "Amount or percent"
+msgstr "Сума або відсоток"
+
+msgid "Any"
+msgstr "Будь-який"
+
+msgid "Any service"
+msgstr "Будь-які послуги"
+
+msgid "Calculate"
+msgstr "Обчислити"
+
+msgid "Calculated deposit"
+msgstr "Розрахована передоплата"
+
+msgid "Choose a service"
+msgstr "Виберіть послугу"
+
+msgid "Choose currency"
+msgstr "Виберіть валюту"
+
+msgid "Choose provider"
+msgstr "Виберіть провайдера"
+
+msgid "Deposit"
+msgstr "Попередня оплата"
+
+msgid "Deposit policy"
+msgstr "Політика передоплати"
+
+msgid "Deposit rules"
+msgstr "Правила передоплати"
+
+msgid "Do not require deposits"
+msgstr "Не вимагають передоплат"
+
+msgid "Fixed amount"
+msgstr "Фіксована сума"
+
+msgid "Full price"
+msgstr "Повна ціна"
+
+msgid "Percentage"
+msgstr "Відсоток"
+
+msgid "Price greater than"
+msgstr "Ціна більша ніж"
+
+msgid "Reliability"
+msgstr "Надійність"
+
+msgid "Rules can be saved and calculated, but deposit payments and automatic cancellation are not active yet."
+msgstr "Правила можна зберігати та розраховувати, але авансові платежі та автоматичне скасування ще не активні."
+
+msgid "Test deposit calculation"
+msgstr "Тестовий розрахунок передоплати"
+
+msgid "The test uses the saved rules. Save changes above before testing."
+msgstr "Тест використовує збережені правила. Перед тестуванням збережіть зміни вище."
+
+msgid "Use provider rules"
+msgstr "Використовуйте правила провайдера"
+
+msgid "Use site rules"
+msgstr "Використовуйте правила сайту"
+
+msgid "Vachr Appointments - Free Appointment Booking with PayPal & Stripe"
+msgstr "Vachr Appointments - Безкоштовне бронювання зустрічі з PayPal і Stripe"
+
+msgid "Free appointment booking, no Pro version: unlimited providers, PayPal, Stripe & Mollie, bank QR payments, waiting list, invoices, reception desk."
+msgstr "Безкоштовний запис на прийом, без версії Pro: необмежена кількість постачальників, PayPal, Stripe і Mollie, банківські платежі QR, лист очікування, рахунки-фактури, стійка реєстрації."
+
+msgid "chuckumi"
+msgstr "chuckumi"
+
+msgid "A webhook needs a URL starting with http:// or https://. It was saved switched off."
+msgstr "Для вебхука потрібна URL-адреса, яка починається з http:// або https://. Він був збережений вимкненим."
+
+msgid "Day, week and month calendar with reservations and one-click walk-in booking. Protect the page with a password."
+msgstr "Календар днів, тижнів і місяців із резервуванням і бронюванням в один клік. Захистіть сторінку паролем."
+
+msgid "Time to pay the deposit (minutes; 0 uses the site setting)"
+msgstr "Час сплати депозиту (хвилини; 0 використовує налаштування сайту)"
+
+msgid "Amount paid"
+msgstr "Виплачена сума"
+
+msgid "Your payment could not be recorded yet. Please reload this page or contact us."
+msgstr "Ваш платіж ще не вдалося записати. Перезавантажте цю сторінку або зв'яжіться з нами."
+
+msgid "Reservation #%1$d is held pending a deposit of %2$s. Pay by %3$s to confirm it. Payment details: %4$s"
+msgstr "Бронювання №%1$d зберігається в очікуванні депозиту %2$s. Оплатіть через %3$s, щоб підтвердити це. Платіжні реквізити: %4$s"
+
+msgid "Deposit required to confirm your appointment"
+msgstr "Для підтвердження запису необхідний депозит"
+
+msgid "Amount paid: %s"
+msgstr "Сплачена сума: %s"
+
+msgid "Amount remaining: %s"
+msgstr "Сума, що залишилася: %s"
+
+msgid "The request was approved. The customer has been sent the deposit payment details."
+msgstr "Прохання було схвалено. Клієнту надіслано реквізити для оплати депозиту."
+
+msgid "Amount due"
+msgstr "Сума до сплати"
+
+msgid "We will contact you about paying the remaining fee."
+msgstr "Ми зв'яжемося з вами щодо оплати решти комісії."
+
+msgid "Payment requires review: reservation #%d"
+msgstr "Оплата вимагає перегляду: номер бронювання %d"
+
+msgid "A payment for reservation #%d arrived after cancellation or exceeded the total price. Please review and arrange any refund."
+msgstr "Платіж за бронювання #%d надійшов після скасування або перевищив загальну вартість. Будь ласка, перегляньте та організуйте відшкодування."
+
+msgid "Reservation #%d expired with a partial payment. Please review and arrange any refund."
+msgstr "Бронювання #%d закінчилося з частковою оплатою. Будь ласка, перегляньте та організуйте відшкодування."
+
+msgid "Appointment cancelled: deposit not received"
+msgstr "Запис скасовано: депозит не отримано"
+
+msgid "Reservation #%d was cancelled because the required deposit was not fully received before the deadline. Please contact the provider if you have already paid."
+msgstr "Бронювання #%d було скасовано, оскільки необхідний депозит не був повністю отриманий до кінцевого терміну. Будь ласка, зверніться до постачальника, якщо ви вже заплатили."
+
+msgid "Cancel this reservation? Any payment must be refunded manually."
+msgstr "Скасувати бронювання? Будь-який платіж необхідно повернути вручну."
+
+msgid "Partially paid"
+msgstr "Частково оплачено"
+
+msgid "Payment matched and recorded."
+msgstr "Платіж узгоджено та зареєстровано."
+
+msgid "Your reservation is held while we wait for the deposit. Pay by the deadline to confirm it."
+msgstr "Ваше бронювання зберігається, поки ми очікуємо депозит. Сплатіть до кінцевого терміну, щоб підтвердити це."
+
+msgid "Deposit payment deadline"
+msgstr "Термін сплати депозиту"
+
+msgid "Open reservation and payment details"
+msgstr "Відкрийте деталі бронювання та оплати"
+
+msgid "The payment email could not be sent. Save the reservation link below or contact us."
+msgstr "Не вдалося надіслати платіжний електронний лист. Збережіть посилання для бронювання нижче або зв'яжіться з нами."
+
+msgid "This reservation requires a deposit. Please select online payment or bank transfer."
+msgstr "Це бронювання вимагає депозиту. Виберіть оплату онлайн або банківський переказ."
+
+msgid "Time to pay the deposit (minutes)"
+msgstr "Час сплати депозиту (хв.)"
+
+msgid "Deposit collection must also be enabled in the site payment settings."
+msgstr "Також в налаштуваннях платежів на сайті має бути включений збір депозитів."
+
+msgid "This appointment has already started. Please contact the customer."
+msgstr "Це призначення вже розпочато. Будь ласка, зв'яжіться з клієнтом."
+
+msgid "The payment could not be matched to the reservation state."
+msgstr "Не вдалося зіставити платіж із станом бронювання."
+
+msgid "Require deposits according to the enabled rules"
+msgstr "Вимагати депозити згідно з увімкненими правилами"
+
+msgid "Unpaid deposit reservations are cancelled after the deadline. Enable this only after checking your rules and payment methods."
+msgstr "Несплачені депозитні бронювання скасовуються після закінчення терміну. Увімкніть це лише після перевірки правил і способів оплати."
+
+msgid "Deposit payment deadline expired"
+msgstr "Термін сплати авансу минув"
+
+msgid "The service price is invalid for this currency. Please contact us."
+msgstr "Ціна послуги недійсна для цієї валюти. Будь ласка, зв'яжіться з нами."

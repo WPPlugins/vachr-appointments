@@ -112,6 +112,10 @@ class Vachr_Appointment_Waitlist {
 		$lastname = $text('last_name');
 		$email = sanitize_email((string) ($data['email'] ?? ''));
 		if ($name === '' || $lastname === '' || !is_email($email)) return $fail('invalid_contact');
+		$offers = Vachr_Appointment_Data::customer_offers($offers, $email);
+		if (!$offers) return $fail('customer_sign_in_required', 403);
+		$provider_ids = array_map(static function ($pair) { return (int) $pair[0]['id']; }, $offers);
+		$registered_customer = Vachr_Appointment_Customer_Login::verified_email() === strtolower(trim($email)) ? 1 : 0;
 		if (empty($data['consent'])) return $fail('consent_required');
 		$phone = Vachr_Appointment_Countries::normalize_phone($text('phone', 64), $text('phone_prefix', 8));
 		if ($phone === null) return $fail('invalid_phone');
@@ -148,9 +152,9 @@ class Vachr_Appointment_Waitlist {
 		global $wpdb;
 		$t = self::t();
 		$saved = $wpdb->query($wpdb->prepare(
-			"INSERT INTO {$t['waitlist']} (service_id, provider_id, provider_ids, anytime, first_name, last_name, email, phone, country, street, customer_language, note, custom_fields, language, return_url, status, expires_at)
-			 VALUES (%d, %d, %s, %d, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, 'waiting', DATE_ADD(NOW(), INTERVAL %d DAY))",
-			$service['id'], $provider_id, implode(',', $provider_ids), $anytime ? 1 : 0, $name, $lastname, $email, $phone,
+			"INSERT INTO {$t['waitlist']} (service_id, provider_id, provider_ids, registered_customer, anytime, first_name, last_name, email, phone, country, street, customer_language, note, custom_fields, language, return_url, status, expires_at)
+			 VALUES (%d, %d, %s, %d, %d, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, 'waiting', DATE_ADD(NOW(), INTERVAL %d DAY))",
+			$service['id'], $provider_id, implode(',', $provider_ids), $registered_customer, $anytime ? 1 : 0, $name, $lastname, $email, $phone,
 			Vachr_Appointment_Countries::sanitize($text('country', 2)), $text('street', 190), Vachr_Appointment_Util::lang_code($text('customer_language', 10)),
 			mb_substr(sanitize_textarea_field((string) ($data['note'] ?? '')), 0, 2000), $custom['json'], $language,
 			mb_substr(wp_validate_redirect((string) $req->get_header('referer'), home_url('/')), 0, 500), $settings['entry_days']
@@ -295,7 +299,8 @@ class Vachr_Appointment_Waitlist {
 			$service['id'], $provider['id'], $date, $time, $provider['id'], $date, $time,
 			$provider['id'], $date, $time, $block, $time, $block
 		), ARRAY_A) ?: [];
-		$entries = array_values(array_filter($entries, static function ($entry) use ($provider) {
+		$entries = array_values(array_filter($entries, static function ($entry) use ($provider, $service) {
+			if ((!empty($provider['registered_only']) || !empty($service['registered_only'])) && empty($entry['registered_customer'])) return false;
 			$ids = Vachr_Appointment_Util::record_ids($entry['provider_ids'] ?? '');
 			return !$ids || in_array((int) $provider['id'], $ids, true);
 		}));
@@ -429,7 +434,7 @@ class Vachr_Appointment_Waitlist {
 			$last = (string) get_option(self::HOLD_CHECK_OPTION, '');
 			if ($last === '') $last = $now;
 			$held = $wpdb->get_results($wpdb->prepare(
-				"SELECT * FROM {$t['reservations']} WHERE status = 'pending' AND payment_method = 'online'
+				"SELECT * FROM {$t['reservations']} WHERE status = 'pending' AND payment_method = 'online' AND deposit_amount = 0
 				 AND created_at < DATE_SUB(%s, INTERVAL %d SECOND) AND created_at >= DATE_SUB(%s, INTERVAL %d SECOND)",
 				$now, Vachr_Appointment_Engine::HOLD_SECONDS, $last, Vachr_Appointment_Engine::HOLD_SECONDS
 			), ARRAY_A) ?: [];
@@ -563,7 +568,7 @@ class Vachr_Appointment_Waitlist {
 			[[$provider, $link_offer]],
 			$offer['appt_date'],
 			Vachr_Appointment_Util::to_minutes($offer['start_time']),
-			['name' => $entry['first_name'], 'lastname' => $entry['last_name'], 'email' => $entry['email'], 'phone' => $entry['phone'], 'country' => $entry['country'], 'street' => $entry['street'], 'customer_language' => $entry['customer_language'], 'note' => (string) $entry['note']],
+			['name' => $entry['first_name'], 'lastname' => $entry['last_name'], 'email' => $entry['email'], 'phone' => $entry['phone'], 'country' => $entry['country'], 'street' => $entry['street'], 'customer_language' => $entry['customer_language'], 'note' => (string) $entry['note'], 'verified_waitlist' => true, 'registered_waitlist' => !empty($entry['registered_customer'])],
 			$entry['language'],
 			'',
 			$method,

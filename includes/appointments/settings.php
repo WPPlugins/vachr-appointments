@@ -13,7 +13,8 @@ class Vachr_Appointment_Settings {
 
 	public static function init() {
 		add_action('admin_init', [__CLASS__, 'register']);
-		add_filter('allowed_options', [__CLASS__, 'limit_saved_options']);
+		// Run after Settings API has appended registered options to the allowlist.
+		add_filter('allowed_options', [__CLASS__, 'limit_saved_options'], 20);
 	}
 
 	/**
@@ -30,6 +31,21 @@ class Vachr_Appointment_Settings {
 	}
 
 	public static function register() {
+		register_setting(self::GROUP, Vachr_Appointment_Deposit_Rules::ENABLED_OPTION, [
+			'type' => 'boolean',
+			'sanitize_callback' => static function ($value) { return empty($value) ? 0 : 1; },
+			'default' => 0,
+		]);
+		register_setting(self::GROUP, Vachr_Appointment_Deposit_Rules::HOLD_OPTION, [
+			'type' => 'integer',
+			'sanitize_callback' => static function ($value) { return max(1, min(43200, (int) $value)); },
+			'default' => 1440,
+		]);
+		register_setting(self::GROUP, Vachr_Appointment_Deposit_Rules::OPTION, [
+			'type' => 'array',
+			'sanitize_callback' => ['Vachr_Appointment_Deposit_Rules', 'sanitize'],
+			'default' => [],
+		]);
 		register_setting(self::GROUP, 'vachr_appointment_available_currencies', [
 			'type' => 'string',
 			'sanitize_callback' => [__CLASS__, 'sanitize_currencies'],
@@ -50,6 +66,28 @@ class Vachr_Appointment_Settings {
 			'sanitize_callback' => static function ($value) { return empty($value) ? 0 : 1; },
 			'default' => 0,
 		]);
+		register_setting(self::GROUP, Vachr_Appointment_Customer_Login::OPTION, [
+			'type' => 'boolean',
+			'sanitize_callback' => static function ($value) { return empty($value) ? 0 : 1; },
+			'default' => 1,
+		]);
+		register_setting(self::GROUP, Vachr_Appointment_Booking_Verification::OPTION, [
+			'type' => 'boolean',
+			'sanitize_callback' => static function ($value) { return empty($value) ? 0 : 1; },
+			'default' => 1,
+		]);
+		register_setting(self::GROUP, Vachr_Appointment_Desk::VISIT_CARD_OPTION, [
+			'type' => 'boolean',
+			'sanitize_callback' => static function ($value) { return empty($value) ? 0 : 1; },
+			'default' => 1,
+		]);
+		foreach (['attendance', 'cooperation', 'reliability', 'visit_note'] as $section) {
+			register_setting(self::GROUP, 'vachr_appointment_desk_' . $section, [
+				'type' => 'boolean',
+				'sanitize_callback' => static function ($value) { return empty($value) ? 0 : 1; },
+				'default' => 1,
+			]);
+		}
 		register_setting(self::GROUP, 'vachr_appointment_waitlist_mode', [
 			'type' => 'string',
 			'sanitize_callback' => static function ($value) { return $value === 'simultaneous' ? 'simultaneous' : 'sequential'; },
@@ -462,6 +500,25 @@ class Vachr_Appointment_Settings {
 						<input type="hidden" name="vachr_appointment_require_provider_confirmation" value="0"><label><input type="checkbox" name="vachr_appointment_require_provider_confirmation" value="1" <?php checked(get_option('vachr_appointment_require_provider_confirmation', 0), 1); ?>> <?php esc_html_e('Require provider approval for all new reservations by default', 'vachr-appointments'); ?></label>
 						<p class="description"><?php esc_html_e('This can also be enabled separately for each provider. Overtime requests always require provider approval.', 'vachr-appointments'); ?></p>
 					</td></tr>
+					<tr><th scope="row"><?php esc_html_e('Customer sign-in', 'vachr-appointments'); ?></th><td>
+						<input type="hidden" name="<?php echo esc_attr(Vachr_Appointment_Customer_Login::OPTION); ?>" value="0"><label><input type="checkbox" name="<?php echo esc_attr(Vachr_Appointment_Customer_Login::OPTION); ?>" value="1" <?php checked(Vachr_Appointment_Customer_Login::enabled()); ?>> <?php esc_html_e('Allow customers to sign in with an email link or PIN', 'vachr-appointments'); ?></label>
+						<p class="description"><?php esc_html_e('When disabled, the sign-in form and customer account access are unavailable. Booking without signing in remains available.', 'vachr-appointments'); ?></p>
+					</td></tr>
+					<tr><th scope="row"><?php esc_html_e('Reservation email verification', 'vachr-appointments'); ?></th><td>
+						<input type="hidden" name="<?php echo esc_attr(Vachr_Appointment_Booking_Verification::OPTION); ?>" value="0"><label><input type="checkbox" name="<?php echo esc_attr(Vachr_Appointment_Booking_Verification::OPTION); ?>" value="1" <?php checked(Vachr_Appointment_Booking_Verification::enabled()); ?>> <?php esc_html_e('Require email verification for online reservations', 'vachr-appointments'); ?></label>
+						<p class="description"><?php esc_html_e('Customers confirm their email with a code before booking. Signed-in customers do not need a code for their verified email. The selected time is not held while the email is verified.', 'vachr-appointments'); ?></p>
+					</td></tr>
+					<tr><th scope="row"><?php esc_html_e('Reception visit card', 'vachr-appointments'); ?></th><td>
+						<input type="hidden" name="<?php echo esc_attr(Vachr_Appointment_Desk::VISIT_CARD_OPTION); ?>" value="0"><label><input type="checkbox" name="<?php echo esc_attr(Vachr_Appointment_Desk::VISIT_CARD_OPTION); ?>" value="1" <?php checked(Vachr_Appointment_Desk::visit_card_enabled()); ?>> <?php esc_html_e('Show attendance, customer assessments and internal visit notes on the reception desk', 'vachr-appointments'); ?></label>
+						<p class="description"><?php esc_html_e('This is the default for reception desk shortcodes. Use visit_card="1" to enable the card or visit_card="0" to disable it for a specific shortcode. Existing data is retained.', 'vachr-appointments'); ?></p>
+						<?php foreach (['attendance' => __('Attendance', 'vachr-appointments'), 'cooperation' => __('Cooperation', 'vachr-appointments'), 'reliability' => __('Reliability (manual assessment)', 'vachr-appointments'), 'visit_note' => __('Internal visit note', 'vachr-appointments')] as $section => $label) :
+							$option = 'vachr_appointment_desk_' . $section;
+							$attribute = $section === 'visit_note' ? 'visit_note' : 'visit_' . $section;
+						?>
+						<p><input type="hidden" name="<?php echo esc_attr($option); ?>" value="0"><label><input type="checkbox" name="<?php echo esc_attr($option); ?>" value="1" <?php checked(get_option($option, 1), 1); ?>> <?php echo esc_html($label); ?></label> <code><?php echo esc_html($attribute); ?></code></p>
+						<?php endforeach; ?>
+						<p class="description"><?php esc_html_e('For each section, use its shortcode attribute with "1" to show it or "0" to hide it. The visit card must also be enabled.', 'vachr-appointments'); ?></p>
+					</td></tr>
 					<tr><th scope="row"><?php esc_html_e('Custom fields', 'vachr-appointments'); ?></th><td>
 						<div id="vachr-appointment-custom-fields" data-vap-custom-fields-builder></div>
 						<input type="hidden" name="vachr_appointment_booking_custom_fields" data-vap-custom-fields-config value="<?php echo esc_attr(wp_json_encode(Vachr_Appointment_Settings::booking_custom_fields(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)); ?>">
@@ -472,6 +529,12 @@ class Vachr_Appointment_Settings {
 				<?php endif; ?>
 				<?php if ($active_tab === 'payments') : ?>
 				<h2><?php esc_html_e('Payments', 'vachr-appointments'); ?></h2>
+				<h3><?php esc_html_e('Deposit rules', 'vachr-appointments'); ?></h3>
+				<p><input type="hidden" name="<?php echo esc_attr(Vachr_Appointment_Deposit_Rules::ENABLED_OPTION); ?>" value="0"><label><input type="checkbox" name="<?php echo esc_attr(Vachr_Appointment_Deposit_Rules::ENABLED_OPTION); ?>" value="1" <?php checked(get_option(Vachr_Appointment_Deposit_Rules::ENABLED_OPTION, 0), 1); ?>> <?php esc_html_e('Require deposits according to the enabled rules', 'vachr-appointments'); ?></label></p>
+				<p class="description"><?php esc_html_e('Unpaid deposit reservations are cancelled after the deadline. Enable this only after checking your rules and payment methods.', 'vachr-appointments'); ?></p>
+				<p><label><?php esc_html_e('Time to pay the deposit (minutes)', 'vachr-appointments'); ?> <input type="number" min="1" max="43200" name="<?php echo esc_attr(Vachr_Appointment_Deposit_Rules::HOLD_OPTION); ?>" value="<?php echo esc_attr((string) Vachr_Appointment_Deposit_Rules::hold_minutes(0)); ?>" required></label></p>
+				<p class="description"><?php esc_html_e('All conditions in a rule must match. When several rules match, the highest deposit applies, up to the total price. Fixed amounts and price thresholds require a currency.', 'vachr-appointments'); ?></p>
+				<div><?php Vachr_Appointment_Deposit_Rules::render_editor(Vachr_Appointment_Deposit_Rules::OPTION, (array) get_option(Vachr_Appointment_Deposit_Rules::OPTION, []), Vachr_Appointment_Data::services(false), Vachr_Appointment_Util::available_currencies()); ?></div>
 				<table class="form-table" role="presentation"><tbody>
 					<tr><th scope="row"><label for="vachr-appointment-stripe-key"><?php esc_html_e('Stripe secret key', 'vachr-appointments'); ?></label></th><td><input id="vachr-appointment-stripe-key" type="password" class="regular-text" name="vachr_appointment_payment_stripe_secret_key" value="<?php echo esc_attr((string) get_option('vachr_appointment_payment_stripe_secret_key', '')); ?>" autocomplete="new-password"></td></tr>
 					<tr><th scope="row"><label for="vachr-appointment-stripe-webhook"><?php esc_html_e('Stripe webhook signing secret', 'vachr-appointments'); ?></label></th><td>
@@ -604,10 +667,44 @@ class Vachr_Appointment_Settings {
 				<?php endif; ?>
 				<?php submit_button(); ?>
 			</form>
+			<?php if ($active_tab === 'payments') : ?>
+				<?php self::render_deposit_preview(); ?>
+			<?php endif; ?>
 			<?php if ($active_tab === 'webhooks') Vachr_Appointment_Webhooks::render_log(); ?>
 			<?php endif; ?>
 		</div>
 		<?php
+	}
+
+	/** Calculate a sample from the saved rules without changing a reservation. */
+	private static function render_deposit_preview() {
+		$services = Vachr_Appointment_Data::services(false);
+		$providers = Vachr_Appointment_Data::providers(false);
+		$currencies = Vachr_Appointment_Util::available_currencies();
+		// Read-only administrator preview, no changes are made from this form.
+		$input = wp_unslash($_GET); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$service_id = absint($input['deposit_preview_service'] ?? 0);
+		$provider_id = absint($input['deposit_preview_provider'] ?? 0);
+		$currency = sanitize_text_field($input['deposit_preview_currency'] ?? '');
+		$reliability = sanitize_key($input['deposit_preview_reliability'] ?? '');
+		$total = is_numeric($input['deposit_preview_total'] ?? null) ? max(0, (float) $input['deposit_preview_total']) : 0;
+		if (!in_array($currency, $currencies, true)) $currency = $currencies[0];
+		if (!in_array($reliability, ['unassessed', 'unreliable', 'normal', 'reliable'], true)) $reliability = 'unassessed';
+		echo '<hr><h3>' . esc_html__('Test deposit calculation', 'vachr-appointments') . '</h3><p class="description">' . esc_html__('The test uses the saved rules. Save changes above before testing.', 'vachr-appointments') . '</p>';
+		echo '<form method="get"><input type="hidden" name="page" value="' . esc_attr(self::PAGE) . '"><input type="hidden" name="tab" value="payments">';
+		echo '<label>' . esc_html__('Provider', 'vachr-appointments') . ' <select name="deposit_preview_provider" required><option value="">' . esc_html__('Choose provider', 'vachr-appointments') . '</option>';
+		foreach ($providers as $provider) echo '<option value="' . (int) $provider['id'] . '"' . selected($provider_id, (int) $provider['id'], false) . '>' . esc_html($provider['name']) . '</option>';
+		echo '</select></label> <label>' . esc_html__('Service', 'vachr-appointments') . ' <select name="deposit_preview_service" required><option value="">' . esc_html__('Choose a service', 'vachr-appointments') . '</option>';
+		foreach ($services as $service) echo '<option value="' . (int) $service['id'] . '"' . selected($service_id, (int) $service['id'], false) . '>' . esc_html($service['name']) . '</option>';
+		echo '</select></label> <label>' . esc_html__('Reliability', 'vachr-appointments') . ' <select name="deposit_preview_reliability">';
+		foreach (['unassessed' => __('Not assessed', 'vachr-appointments'), 'unreliable' => __('Unreliable', 'vachr-appointments'), 'normal' => __('Normal reliability', 'vachr-appointments'), 'reliable' => __('Reliable', 'vachr-appointments')] as $value => $label) echo '<option value="' . esc_attr($value) . '"' . selected($reliability, $value, false) . '>' . esc_html($label) . '</option>';
+		echo '</select></label> <label>' . esc_html__('Total', 'vachr-appointments') . ' <input type="number" name="deposit_preview_total" min="0" step="0.01" required value="' . esc_attr((string) $total) . '"></label> <label>' . esc_html__('Currency', 'vachr-appointments') . ' <select name="deposit_preview_currency">';
+		foreach ($currencies as $value) echo '<option value="' . esc_attr($value) . '"' . selected($currency, $value, false) . '>' . esc_html($value) . '</option>';
+		echo '</select></label> <button class="button" type="submit">' . esc_html__('Calculate', 'vachr-appointments') . '</button></form>';
+		if (isset($input['deposit_preview_total']) && isset($services[$service_id], $providers[$provider_id])) {
+			$amount = Vachr_Appointment_Deposit_Rules::calculate_configured($provider_id, ['service_id' => $service_id, 'complexity' => $services[$service_id]['complexity'], 'reliability' => $reliability, 'currency' => $currency, 'total' => $total]);
+			echo '<p><strong>' . esc_html__('Calculated deposit', 'vachr-appointments') . ': ' . esc_html(number_format_i18n($amount, 2) . ' ' . $currency) . '</strong></p>';
+		}
 	}
 }
 

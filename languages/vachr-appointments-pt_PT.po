@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Vachr Appointments 1.0.0\n"
+"Project-Id-Version: Vachr Appointments 1.3.12\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-10 00:00+0200\n"
 "PO-Revision-Date: 2026-10-10 00:00+0200\n"
@@ -2713,7 +2713,7 @@ msgid ""
 "One pattern per line with delimiters. Capture the values as "
 "(?<reference>...), (?<amount>...) and (?<currency>...). Amounts such as 1 "
 "234,50 and 1,234.50 and symbols such as €89.00 are recognised automatically."
-msgstr ""
+msgstr "Um padrão por linha com delimitadores. Capture os valores como (?<reference>...), (?<amount>...) e (?<currency>...). Montantes como 1 234,50 e 1,234.50 e símbolos como €89.00 são reconhecidos automaticamente."
 
 #: includes/appointments/payments
 msgid "Bank parser profiles"
@@ -2724,7 +2724,7 @@ msgid ""
 "Create one profile per bank. The sender address selects the profile, which "
 "has its own reference, amount and currency patterns. Automatic imports need "
 "at least one profile with an allowed sender."
-msgstr ""
+msgstr "Crie um perfil por banco. O endereço do remetente seleciona o perfil, que tem os seus próprios padrões de referência, montante e moeda. As importações automáticas precisam de pelo menos um perfil com remetente permitido."
 
 #: includes/appointments/payments
 msgid "Add bank profile"
@@ -2738,7 +2738,7 @@ msgstr "Perfil bancário"
 msgid ""
 "Add a bank profile with an allowed sender address or domain before importing"
 " payments."
-msgstr ""
+msgstr "Adicione um perfil bancário com um endereço ou domínio de remetente permitido antes de importar pagamentos."
 
 #: includes/appointments/payments
 msgid "Sender matches more than one bank profile."
@@ -2748,12 +2748,12 @@ msgstr "O remetente corresponde a mais de um perfil bancário."
 msgid ""
 "Payment amount or currency is missing or does not exactly match the "
 "appointment."
-msgstr ""
+msgstr "O valor ou moeda do pagamento está faltando ou não corresponde exatamente ao agendamento."
 
 #: includes/appointments/payments
 msgid ""
 "The IBAN %s has an invalid check digit. No QR code will be shown for it."
-msgstr ""
+msgstr "O IBAN %s tem um dígito de controlo inválido. Não será apresentado nenhum código QR para ele."
 
 #: includes/appointments/payments
 msgid "Account holder"
@@ -2796,7 +2796,7 @@ msgid ""
 "Shown to the customer after choosing a bank transfer. Leave all texts empty "
 "to generate the instructions from the account. Placeholders: {holder} {iban}"
 " {account_number} {bic} {amount} {currency} {reference}."
-msgstr ""
+msgstr "Apresentado ao cliente depois de escolher a transferência bancária. Deixe todos os textos vazios para gerar as instruções a partir da conta. Marcadores: {holder} {iban} {account_number} {bic} {amount} {currency} {reference}."
 
 #: includes/appointments/payments
 msgid "Default text (languages without their own text)"
@@ -2814,7 +2814,7 @@ msgid ""
 "(PAY by square), CH/LI + CHF or EUR (Swiss QR-bill) and other SEPA countries"
 " + EUR (EPC QR). The Swiss QR-bill also needs the supplier address on the "
 "Invoicing tab."
-msgstr ""
+msgstr "Adicione uma conta por moeda. Uma conta sem moeda é usada para todas as moedas que não têm conta própria. O formato do código QR depende do país do IBAN e da moeda: CZ (pagamento QR checo), SK + EUR (PAY by square), CH/LI + CHF ou EUR (QR-fatura suíça) e outros países SEPA + EUR (EPC QR). A QR-fatura suíça também precisa da morada do fornecedor no separador Faturação."
 
 #: includes/appointments/payments
 msgid "Add bank account"
@@ -3962,3 +3962,545 @@ msgstr "Introduza primeiro um URL que comece por http:// ou https://."
 
 msgid "The webhook was not found in the form."
 msgstr "O webhook não foi encontrado no formulário."
+
+msgid "Sign in"
+msgstr "Iniciar sessão"
+
+msgid "Send sign-in link"
+msgstr "Enviar ligação de acesso"
+
+msgid "If this email belongs to a customer, we will send a sign-in link."
+msgstr "Se este email pertencer a um cliente, enviaremos uma ligação de acesso."
+
+msgid "Signed in as"
+msgstr "Sessão iniciada como"
+
+msgid "Sign out"
+msgstr "Terminar sessão"
+
+msgid "Your reservations"
+msgstr "As suas reservas"
+
+msgid "Unable to connect. Please try again."
+msgstr "Não foi possível ligar. Tente novamente."
+
+msgid "Your sign-in link"
+msgstr "A sua ligação de acesso"
+
+msgid "Use this link to sign in to your customer account. It expires in 15 minutes:"
+msgstr "Use esta ligação para iniciar sessão. Expira em 15 minutos:"
+
+msgid "If you did not request this link, you can ignore this email."
+msgstr "Se não pediu esta ligação, ignore este email."
+
+msgid "This sign-in link has expired or is invalid."
+msgstr "Esta ligação expirou ou é inválida."
+
+msgid "Continue to your account"
+msgstr "Continuar para a sua conta"
+
+msgid "The sign-in email could not be sent. Please try again later or contact us."
+msgstr "Não foi possível enviar o email de acesso. Tente mais tarde ou contacte-nos."
+
+msgid "Please wait a moment before requesting another sign-in link."
+msgstr "Aguarde um momento antes de pedir outra ligação de acesso."
+
+msgid "Send"
+msgstr "Enviar"
+
+msgid "If this email belongs to a customer, we will send a PIN and sign-in link."
+msgstr "Se este email pertencer a um cliente, enviaremos um PIN e uma ligação de acesso."
+
+msgid "PIN code"
+msgstr "Código PIN"
+
+msgid "The PIN is invalid or expired. Please check it or request a new one."
+msgstr "O PIN é inválido ou expirou. Verifique-o ou peça um novo."
+
+msgid "Your sign-in code and link"
+msgstr "O seu PIN e ligação de acesso"
+
+msgid "Your sign-in PIN:"
+msgstr "O seu PIN de acesso:"
+
+msgid "Or use this link to sign in. Both expire in 15 minutes:"
+msgstr "Ou inicie sessão com esta ligação. Ambos expiram em 15 minutos:"
+
+msgid "Customer sign-in"
+msgstr "Acesso de clientes"
+
+msgid "Allow customers to sign in with an email link or PIN"
+msgstr "Permitir que os clientes iniciem sessão com ligação por email ou PIN"
+
+msgid "When disabled, the sign-in form and customer account access are unavailable. Booking without signing in remains available."
+msgstr "Quando desativado, o acesso e a conta do cliente ficam indisponíveis. Continua a ser possível reservar sem iniciar sessão."
+
+msgid "Reservation email verification"
+msgstr "Verificação do email da reserva"
+
+msgid "Require email verification for online reservations"
+msgstr "Exigir verificação de email para reservas online"
+
+msgid "Customers confirm their email with a code before booking. Signed-in customers do not need a code for their verified email. The selected time is not held while the email is verified."
+msgstr "Os clientes confirmam o email com um código antes de reservar. Os clientes com sessão iniciada não precisam de código para o email verificado. O horário não fica reservado durante a verificação."
+
+msgid "Enter the six-digit code sent to your email. The time is not held until your reservation is complete."
+msgstr "Introduza o código de seis dígitos enviado por email. O horário só fica reservado quando concluir a reserva."
+
+msgid "Verify and reserve"
+msgstr "Verificar e reservar"
+
+msgid "Send a new code"
+msgstr "Enviar novo código"
+
+msgid "The verification code could not be sent. Please try again later."
+msgstr "Não foi possível enviar o código de verificação. Tente mais tarde."
+
+msgid "Confirm your email for the reservation"
+msgstr "Confirme o seu email para a reserva"
+
+msgid "Enter this code in the booking form to verify your email:"
+msgstr "Introduza este código no formulário de reserva para verificar o seu email:"
+
+msgid "The code expires in 15 minutes. If you did not request it, ignore this email."
+msgstr "O código expira em 15 minutos. Se não o pediu, ignore este email."
+
+msgid "Only signed-in customers"
+msgstr "Apenas clientes com sessão iniciada"
+
+msgid "Only customers signed in with their verified email can book this provider online. Staff bookings are not restricted."
+msgstr "Só os clientes com sessão iniciada através do email verificado podem reservar este prestador online. As reservas da equipa não são limitadas."
+
+msgid "Only customers signed in with their verified email can book this service online. Staff bookings are not restricted."
+msgstr "Só os clientes com sessão iniciada através do email verificado podem reservar este serviço online. As reservas da equipa não são limitadas."
+
+msgid "No services are available. Sign in to see services for existing customers."
+msgstr "Não há serviços disponíveis. Inicie sessão para ver os serviços para clientes existentes."
+
+msgid "Sign in with the email used for this reservation to book this service or provider."
+msgstr "Inicie sessão com o email usado nesta reserva para reservar este serviço ou prestador."
+
+msgid "External system ID"
+msgstr "ID do sistema externo"
+
+
+msgid "Cooperation"
+msgstr "Cooperação"
+
+
+msgid "Not assessed"
+msgstr "Não avaliado"
+
+
+msgid "Difficult cooperation"
+msgstr "Cooperação difícil"
+
+
+msgid "Normal cooperation"
+msgstr "Cooperação normal"
+
+
+msgid "Excellent cooperation"
+msgstr "Excelente cooperação"
+
+
+msgid "Reliability (manual assessment)"
+msgstr "Fiabilidade (avaliação manual)"
+
+
+msgid "Unreliable"
+msgstr "Não confiável"
+
+
+msgid "Normal reliability"
+msgstr "Fiabilidade normal"
+
+
+msgid "Reliable"
+msgstr "Confiável"
+
+
+msgid "Reservation statistics"
+msgstr "Estatísticas de reserva"
+
+
+msgid ""
+"Past reservations: %1$d; cancelled reservations: %2$d. Attendance and "
+"reasons for cancellation are not tracked."
+msgstr "Reservas anteriores: %1$d; reservas canceladas: %2$d. A frequência e os motivos do cancelamento não são rastreados."
+
+
+msgid "Include the country calling code, for example +420."
+msgstr "Inclua o indicativo do país, por exemplo +420."
+
+
+msgid ""
+"Enter a valid phone number with the country calling code, for example +420."
+msgstr "Introduza um número de telefone válido com o indicativo do país, por exemplo +420."
+
+
+msgid ""
+"Could not save the customer. Check the email, phone with country calling "
+"code, and contact time ranges."
+msgstr "Não foi possível guardar o cliente. Verifique o e-mail, o telefone com o indicativo do país e os intervalos de tempo de contacto."
+
+msgid "Customer and visit"
+msgstr "Cliente e visita"
+
+
+msgid "Attendance"
+msgstr "Presença"
+
+
+msgid "Not recorded"
+msgstr "Não registada"
+
+
+msgid "Arrived on time"
+msgstr "Chegou a horas"
+
+
+msgid "Arrived late"
+msgstr "Chegou atrasado"
+
+
+msgid "Did not attend"
+msgstr "Não compareceu"
+
+
+msgid "Absence excused"
+msgstr "Ausência justificada"
+
+
+msgid ""
+"This reservation is not linked to a customer card. Attendance can still be "
+"recorded."
+msgstr ""
+"Esta reserva não está associada a uma ficha de cliente. A presença pode "
+"ainda ser registada."
+
+
+msgid "Save visit and assessment"
+msgstr "Guardar visita e avaliação"
+
+
+msgid "Visit and assessment saved."
+msgstr "Visita e avaliação guardadas."
+
+
+msgid ""
+"Attendance is recorded for this reservation. Assessments apply to the "
+"customer card."
+msgstr ""
+"A presença aplica-se a esta reserva. As avaliações aplicam-se à ficha do "
+"cliente."
+
+
+msgid ""
+"Past reservations: %1$d; cancelled reservations: %2$d. Attendance can be "
+"recorded by staff; reasons for cancellation are not tracked."
+msgstr ""
+"Reservas anteriores: %1$d; reservas canceladas: %2$d. A equipa pode registar"
+" a presença; os motivos de cancelamento não são registados."
+
+msgid "Internal visit note"
+msgstr "Nota interna da visita"
+
+msgid "This note is for staff and is saved with this reservation."
+msgstr "Esta nota destina-se à equipa e é guardada com esta reserva."
+
+msgid "Reception visit card"
+msgstr "Ficha de visita na receção"
+
+msgid ""
+"Show attendance, customer assessments and internal visit notes on the "
+"reception desk"
+msgstr ""
+"Mostrar presença, avaliações do cliente e notas internas da visita na "
+"receção"
+
+msgid ""
+"This is the default for reception desk shortcodes. Use visit_card=\"1\" to "
+"enable the card or visit_card=\"0\" to disable it for a specific shortcode. "
+"Existing data is retained."
+msgstr ""
+"Predefinição dos shortcodes da receção. Use visit_card=\"1\" para ativar a "
+"ficha ou visit_card=\"0\" para a desativar num shortcode específico. Os "
+"dados existentes são mantidos."
+
+msgid ""
+"For each section, use its shortcode attribute with \"1\" to show it or \"0\""
+" to hide it. The visit card must also be enabled."
+msgstr ""
+"Para cada secção, use o respetivo atributo do shortcode com \"1\" para "
+"mostrar ou \"0\" para ocultar. A ficha de visita também tem de estar ativa."
+
+msgid "This reservation is not linked to a customer card."
+msgstr "Esta reserva não está associada a uma ficha de cliente."
+
+msgid "Complexity"
+msgstr "Complexidade"
+
+msgid "Simple"
+msgstr "Simples"
+
+msgid "Medium"
+msgstr "Média"
+
+msgid "Complex"
+msgstr "Complexa"
+
+msgid "Allowed complexity levels"
+msgstr "Níveis de complexidade permitidos"
+
+msgid "Only assigned services with a selected complexity can be booked with this provider."
+msgstr "Só podem ser reservados com este prestador os serviços atribuídos com uma complexidade selecionada."
+
+msgid "Allowed service sequences"
+msgstr "Sequências de serviços permitidas"
+
+msgid "For each service, select which complexity levels may follow it. The rule applies to consecutive reservations on the same day, even when there is a gap."
+msgstr "Para cada serviço, selecione os níveis de complexidade que podem seguir-se. A regra aplica-se a reservas consecutivas no mesmo dia, mesmo com um intervalo."
+
+msgid "After %s"
+msgstr "Depois de: %s"
+
+msgid "Repeating service patterns"
+msgstr "Padrões de serviços repetidos"
+
+msgid "Add one or more repeating patterns for each day. Reservations must match one complete pattern as it repeats; the day may start at any position in it. Gaps do not reset the pattern. Leave empty to allow any order."
+msgstr "Adicione um ou mais padrões repetidos para cada dia. As reservas têm de corresponder a um padrão repetido; o dia pode começar em qualquer posição. Os intervalos não reiniciam o padrão. Sem padrões, qualquer ordem é permitida."
+
+msgid "Service complexity"
+msgstr "Complexidade do serviço"
+
+msgid "Remove step"
+msgstr "Remover passo"
+
+msgid "Add step"
+msgstr "Adicionar passo"
+
+msgid "Remove pattern"
+msgstr "Remover padrão"
+
+msgid "Add pattern"
+msgstr "Adicionar padrão"
+
+msgid "Add one or more repeating patterns for each day. The day may start at any position in a pattern. Leave empty to allow any order."
+msgstr "Adicione um ou mais padrões repetidos para cada dia. O dia pode começar em qualquer posição. Sem padrões, qualquer ordem é permitida."
+
+msgid "Count breaks in patterns"
+msgstr "Contar pausas nos padrões"
+
+msgid "When disabled, break steps and breaks between reservations are ignored."
+msgstr "Quando desativado, os passos de pausa e as pausas entre reservas são ignorados."
+
+msgid "Break source"
+msgstr "Origem das pausas"
+
+msgid "Free gaps between reservations"
+msgstr "Intervalos livres entre reservas"
+
+msgid "Scheduled working-hours breaks"
+msgstr "Pausas previstas no horário de trabalho"
+
+msgid "Free gaps or scheduled breaks"
+msgstr "Intervalos livres ou pausas previstas"
+
+msgid "Minimum break length (minutes)"
+msgstr "Duração mínima da pausa (minutos)"
+
+msgid "One qualifying break is counted between consecutive reservations. Cleanup time and provider gaps are not included."
+msgstr "É contada no máximo uma pausa válida entre reservas consecutivas. O tempo de limpeza e os intervalos do prestador não estão incluídos."
+
+msgid "Available with sequence override"
+msgstr "Disponível com exceção à sequência"
+
+msgid "Warning: this time does not match the provider’s service sequence. Confirm to book it anyway."
+msgstr "Aviso: este horário não corresponde à sequência de serviços do prestador. Confirme para o reservar na mesma."
+
+msgid "I understand and want to override the service sequence."
+msgstr "Compreendo e pretendo ignorar a sequência de serviços."
+
+msgid "Vachr Appointments could not update its database. Booking availability may be unavailable. Check the database permissions and server error log, then reload this page to retry."
+msgstr "O Vachr Appointments não conseguiu atualizar a base de dados. A disponibilidade de marcações pode estar indisponível. Verifique as permissões da base de dados e o registo de erros do servidor e recarregue esta página."
+
+msgid "Add deposit rule"
+msgstr "Adicionar regra de pagamento antecipado"
+
+msgid "All conditions in a rule must match. When several rules match, the highest deposit applies, up to the total price. Fixed amounts and price thresholds require a currency."
+msgstr "Todas as condições de uma regra devem corresponder. Quando coincidem várias regras, aplica-se o adiantamento mais elevado, até ao preço total. Os valores fixos e os limites de preço exigem uma moeda."
+
+msgid "Amount or percent"
+msgstr "Quantidade ou percentagem"
+
+msgid "Any"
+msgstr "Qualquer"
+
+msgid "Any service"
+msgstr "Qualquer serviço"
+
+msgid "Calculate"
+msgstr "Calcular"
+
+msgid "Calculated deposit"
+msgstr "Pagamento antecipado calculado"
+
+msgid "Choose a service"
+msgstr "Escolha um serviço"
+
+msgid "Choose currency"
+msgstr "Escolha a moeda"
+
+msgid "Choose provider"
+msgstr "Escolha o fornecedor"
+
+msgid "Deposit"
+msgstr "Pagamento antecipado"
+
+msgid "Deposit policy"
+msgstr "Política de pagamento antecipado"
+
+msgid "Deposit rules"
+msgstr "Regras de pagamento antecipado"
+
+msgid "Do not require deposits"
+msgstr "Não exigem pagamentos antecipados"
+
+msgid "Fixed amount"
+msgstr "Valor fixo"
+
+msgid "Full price"
+msgstr "Preço total"
+
+msgid "Percentage"
+msgstr "Porcentagem"
+
+msgid "Price greater than"
+msgstr "Preço superior a"
+
+msgid "Reliability"
+msgstr "Confiabilidade"
+
+msgid "Rules can be saved and calculated, but deposit payments and automatic cancellation are not active yet."
+msgstr "As regras podem ser guardadas e calculadas, mas os pagamentos antecipados e o cancelamento automático ainda não estão ativos."
+
+msgid "Test deposit calculation"
+msgstr "Testar cálculo de adiantamento"
+
+msgid "The test uses the saved rules. Save changes above before testing."
+msgstr "O teste utiliza as regras guardadas. Guarde as alterações acima antes de testar."
+
+msgid "Use provider rules"
+msgstr "Utilize regras do provedor"
+
+msgid "Use site rules"
+msgstr "Usar regras do site"
+
+msgid "Vachr Appointments - Free Appointment Booking with PayPal & Stripe"
+msgstr "Vachr Appointments - Agendamento gratuito com PayPal e Stripe"
+
+msgid "Free appointment booking, no Pro version: unlimited providers, PayPal, Stripe & Mollie, bank QR payments, waiting list, invoices, reception desk."
+msgstr "Agendamento gratuito, sem versão Pro: fornecedores ilimitados, PayPal, Stripe e Mollie, pagamentos bancários QR, lista de espera, faturas, receção."
+
+msgid "chuckumi"
+msgstr "chuckumi"
+
+msgid "A webhook needs a URL starting with http:// or https://. It was saved switched off."
+msgstr "Um webhook necessita de um URL que comece por http:// ou https://. Foi guardado desligado."
+
+msgid "Day, week and month calendar with reservations and one-click walk-in booking. Protect the page with a password."
+msgstr "Calendário diário, semanal e mensal com reservas e reserva imediata com um clique. Proteja a página com uma palavra-passe."
+
+msgid "Time to pay the deposit (minutes; 0 uses the site setting)"
+msgstr "Tempo para pagar o depósito (minutos; 0 utiliza a configuração do site)"
+
+msgid "Amount paid"
+msgstr "Valor pago"
+
+msgid "Your payment could not be recorded yet. Please reload this page or contact us."
+msgstr "O seu pagamento ainda não pôde ser registado. Por favor recarregue esta página ou contacte-nos."
+
+msgid "Reservation #%1$d is held pending a deposit of %2$s. Pay by %3$s to confirm it. Payment details: %4$s"
+msgstr "A reserva #%1$d é mantida enquanto se aguarda um depósito de %2$s. Pague por %3$s para confirmar. Detalhes de pagamento: %4$s"
+
+msgid "Deposit required to confirm your appointment"
+msgstr "Depósito necessário para confirmar a sua consulta"
+
+msgid "Amount paid: %s"
+msgstr "Valor pago: %s"
+
+msgid "Amount remaining: %s"
+msgstr "Valor restante: %s"
+
+msgid "The request was approved. The customer has been sent the deposit payment details."
+msgstr "O pedido foi aprovado. O cliente recebeu os dados de pagamento do depósito."
+
+msgid "Amount due"
+msgstr "Valor devido"
+
+msgid "We will contact you about paying the remaining fee."
+msgstr "Entraremos em contacto consigo sobre o pagamento da taxa restante."
+
+msgid "Payment requires review: reservation #%d"
+msgstr "O pagamento requer revisão: reserva #%d"
+
+msgid "A payment for reservation #%d arrived after cancellation or exceeded the total price. Please review and arrange any refund."
+msgstr "O pagamento da reserva #%d chegou após o cancelamento ou excedeu o preço total. Por favor, reveja e providencie qualquer reembolso."
+
+msgid "Reservation #%d expired with a partial payment. Please review and arrange any refund."
+msgstr "A reserva #%d expirou com pagamento parcial. Por favor, reveja e providencie qualquer reembolso."
+
+msgid "Appointment cancelled: deposit not received"
+msgstr "Agendamento cancelado: depósito não recebido"
+
+msgid "Reservation #%d was cancelled because the required deposit was not fully received before the deadline. Please contact the provider if you have already paid."
+msgstr "A reserva #%d foi cancelada porque o depósito exigido não foi totalmente recebido antes do prazo. Contacte o fornecedor se já tiver pago."
+
+msgid "Cancel this reservation? Any payment must be refunded manually."
+msgstr "Cancelar esta reserva? Qualquer pagamento deve ser reembolsado manualmente."
+
+msgid "Partially paid"
+msgstr "Parcialmente pago"
+
+msgid "Payment matched and recorded."
+msgstr "Pagamento combinado e registado."
+
+msgid "Your reservation is held while we wait for the deposit. Pay by the deadline to confirm it."
+msgstr "A sua reserva é mantida enquanto aguardamos o depósito. Pague dentro do prazo para confirmar."
+
+msgid "Deposit payment deadline"
+msgstr "Prazo de pagamento do depósito"
+
+msgid "Open reservation and payment details"
+msgstr "Abrir dados de reserva e pagamento"
+
+msgid "The payment email could not be sent. Save the reservation link below or contact us."
+msgstr "Não foi possível enviar o e-mail de pagamento. Guarde o link de reserva abaixo ou contacte-nos."
+
+msgid "This reservation requires a deposit. Please select online payment or bank transfer."
+msgstr "Esta reserva requer um depósito. Selecione o pagamento online ou transferência bancária."
+
+msgid "Time to pay the deposit (minutes)"
+msgstr "Hora de pagar o depósito (minutos)"
+
+msgid "Deposit collection must also be enabled in the site payment settings."
+msgstr "A recolha de depósitos também deve estar ativada nas definições de pagamento do site."
+
+msgid "This appointment has already started. Please contact the customer."
+msgstr "Este compromisso já começou. Entre em contacto com o cliente."
+
+msgid "The payment could not be matched to the reservation state."
+msgstr "O pagamento não pôde ser correspondido ao estado da reserva."
+
+msgid "Require deposits according to the enabled rules"
+msgstr "Exigir depósitos de acordo com as regras habilitadas"
+
+msgid "Unpaid deposit reservations are cancelled after the deadline. Enable this only after checking your rules and payment methods."
+msgstr "As reservas de depósito não pagas serão canceladas após o prazo. Ative isto apenas após verificar as suas regras e métodos de pagamento."
+
+msgid "Deposit payment deadline expired"
+msgstr "O prazo de pagamento do adiantamento expirou"
+
+msgid "The service price is invalid for this currency. Please contact us."
+msgstr "O preço do serviço é inválido para esta moeda. Entre em contacto connosco."

@@ -34,7 +34,7 @@ class Vachr_Appointment_Staff {
 		$rows = Vachr_Appointment_Customers::search((string) $req->get_param('q'), 20);
 		$items = array_map(static function ($c) {
 			$name = trim($c['first_name'] . ' ' . $c['last_name']);
-			return ['id' => (int) $c['id'], 'label' => implode(' · ', array_filter([$name, $c['email'], $c['phone']], 'strlen'))];
+			return ['id' => (int) $c['id'], 'label' => implode(' · ', array_filter([$name, $c['email'], $c['phone'], $c['external_id']], 'strlen'))];
 		}, $rows);
 		$response = new WP_REST_Response(['customers' => $items], 200);
 		$response->header('Cache-Control', 'no-store, max-age=0');

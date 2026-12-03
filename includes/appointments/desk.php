@@ -19,6 +19,7 @@ if (!defined('ABSPATH')) exit;
 class Vachr_Appointment_Desk {
 	const TOKEN_TTL = 43200; // 12 hours
 	const HEADER = 'x_vachr_desk';
+	const VISIT_CARD_OPTION = 'vachr_appointment_desk_visit_card';
 
 	public static function init() {
 		add_shortcode('vachr_appointment_desk', [__CLASS__, 'shortcode']);
@@ -37,6 +38,10 @@ class Vachr_Appointment_Desk {
 		$auth = [__CLASS__, 'permission'];
 		register_rest_route('vachr-appointments/v1', '/desk/week', ['methods' => 'GET', 'callback' => [__CLASS__, 'rest_week'], 'permission_callback' => $auth]);
 		register_rest_route('vachr-appointments/v1', '/desk/book', ['methods' => 'POST', 'callback' => [__CLASS__, 'rest_book'], 'permission_callback' => $auth]);
+		register_rest_route('vachr-appointments/v1', '/desk/visit', [
+			['methods' => 'GET', 'callback' => [__CLASS__, 'rest_visit'], 'permission_callback' => $auth],
+			['methods' => 'POST', 'callback' => [__CLASS__, 'rest_save_visit'], 'permission_callback' => $auth],
+		]);
 			register_rest_route('vachr-appointments/v1', '/desk/customers', ['methods' => 'GET', 'callback' => [__CLASS__, 'rest_customers'], 'permission_callback' => $auth]);
 			register_rest_route('vachr-appointments/v1', '/desk/delay', ['methods' => 'POST', 'callback' => [__CLASS__, 'rest_delay'], 'permission_callback' => $auth]);
 			register_rest_route('vachr-appointments/v1', '/desk/cancel-range', ['methods' => 'POST', 'callback' => [__CLASS__, 'rest_cancel_range'], 'permission_callback' => $auth]);
@@ -56,8 +61,8 @@ class Vachr_Appointment_Desk {
 	}
 
 	/** Signed token: payload (post, providers, services, expiry) + HMAC bound to the page password. */
-	private static function make_token(WP_Post $post, array $providers, array $services) {
-		$payload = rtrim(strtr(base64_encode(wp_json_encode(['p' => $post->ID, 'pr' => $providers, 'sv' => $services, 'e' => time() + self::TOKEN_TTL])), '+/', '-_'), '=');
+	private static function make_token(WP_Post $post, array $providers, array $services, $visit_mode, array $section_modes = []) {
+		$payload = rtrim(strtr(base64_encode(wp_json_encode(['p' => $post->ID, 'pr' => $providers, 'sv' => $services, 'vc' => $visit_mode, 'vs' => $section_modes, 'e' => time() + self::TOKEN_TTL])), '+/', '-_'), '=');
 		return $payload . '.' . hash_hmac('sha256', $payload, self::key($post));
 	}
 
@@ -70,7 +75,26 @@ class Vachr_Appointment_Desk {
 		$post = get_post((int) $data['p']);
 		if (!$post || $post->post_status === 'trash') return null;
 		if (!hash_equals(hash_hmac('sha256', $parts[0], self::key($post)), $parts[1])) return null;
-		return ['pr' => Vachr_Appointment_Util::record_ids($data['pr'] ?? []), 'sv' => Vachr_Appointment_Util::record_ids($data['sv'] ?? [])];
+		$visit_mode = in_array($data['vc'] ?? '', ['0', '1'], true) ? $data['vc'] : '';
+		$sections = self::visit_sections(is_array($data['vs'] ?? null) ? $data['vs'] : []);
+		return ['pr' => Vachr_Appointment_Util::record_ids($data['pr'] ?? []), 'sv' => Vachr_Appointment_Util::record_ids($data['sv'] ?? []), 'visit_card' => self::visit_card_enabled($visit_mode) && in_array(true, $sections, true), 'visit_sections' => $sections];
+	}
+
+	/** An explicit shortcode value overrides the site-wide default. */
+	public static function visit_card_enabled($mode = '') {
+		if ($mode === '1') return true;
+		if ($mode === '0') return false;
+		return (bool) get_option(self::VISIT_CARD_OPTION, 1);
+	}
+
+	/** Per-section defaults and signed shortcode overrides. */
+	public static function visit_sections(array $modes = []) {
+		$sections = [];
+		foreach (['attendance', 'cooperation', 'reliability', 'visit_note'] as $name) {
+			$mode = $modes[$name] ?? '';
+			$sections[$name] = $mode === '1' ? true : ($mode === '0' ? false : (bool) get_option('vachr_appointment_desk_' . $name, 1));
+		}
+		return $sections;
 	}
 
 	private static $scope = null;
@@ -98,7 +122,13 @@ class Vachr_Appointment_Desk {
 	}
 
 	public static function shortcode($atts) {
-		$atts = shortcode_atts(['provider' => 0, 'service' => 0, 'language' => '', 'currency' => ''], $atts, 'vachr_appointment_desk');
+		$atts = shortcode_atts(['provider' => 0, 'service' => 0, 'language' => '', 'currency' => '', 'visit_card' => '', 'visit_attendance' => '', 'visit_cooperation' => '', 'visit_reliability' => '', 'visit_note' => ''], $atts, 'vachr_appointment_desk');
+		$visit_mode = in_array((string) $atts['visit_card'], ['0', '1'], true) ? (string) $atts['visit_card'] : '';
+		$section_modes = [];
+		foreach (['attendance' => 'visit_attendance', 'cooperation' => 'visit_cooperation', 'reliability' => 'visit_reliability', 'visit_note' => 'visit_note'] as $name => $attribute) {
+			$section_modes[$name] = in_array((string) $atts[$attribute], ['0', '1'], true) ? (string) $atts[$attribute] : '';
+		}
+		$sections = self::visit_sections($section_modes);
 		$post = get_post();
 		$staff = Vachr_Appointment_Staff::can();
 		$protected = $post && $post->post_password !== '' && !post_password_required($post);
@@ -140,7 +170,8 @@ class Vachr_Appointment_Desk {
 		wp_enqueue_script('vachr-appointments-desk');
 		$payload = [
 			'restUrl' => esc_url_raw(rest_url('vachr-appointments/v1/')),
-			'token' => self::make_token($post, array_column($providers, 'id'), $service_filter),
+			'token' => self::make_token($post, array_column($providers, 'id'), $service_filter, $visit_mode, $section_modes),
+			'visitCard' => self::visit_card_enabled($visit_mode) && in_array(true, $sections, true),
 			'header' => 'X-Vachr-Desk',
 			'language' => $language,
 			'currency' => strtoupper((string) $atts['currency']),
@@ -205,6 +236,9 @@ class Vachr_Appointment_Desk {
 			'noWork' => __('No working hours on this day.', 'vachr-appointments'),
 			'noBookings' => __('No reservations yet.', 'vachr-appointments'),
 			'freeTimes' => __('Free times', 'vachr-appointments'),
+			'overrideTimes' => __('Available with sequence override', 'vachr-appointments'),
+			'overrideWarning' => __('Warning: this time does not match the provider’s service sequence. Confirm to book it anyway.', 'vachr-appointments'),
+			'overrideConfirm' => __('I understand and want to override the service sequence.', 'vachr-appointments'),
 			'paid' => __('Paid', 'vachr-appointments'),
 			'delete' => __('Delete reservation', 'vachr-appointments'),
 			'time' => __('Time', 'vachr-appointments'),
@@ -217,6 +251,8 @@ class Vachr_Appointment_Desk {
 			'cancelBooking' =>__('Cancel reservation', 'vachr-appointments'),
 			'confirmDelete' => __('Delete this unpaid reservation?', 'vachr-appointments'),
 			'confirmCancel' => __('Cancel this paid reservation? The payment is not refunded automatically.', 'vachr-appointments'),
+			'confirmCancelDeposit' => __('Cancel this reservation? Any payment must be refunded manually.', 'vachr-appointments'),
+			'partiallyPaid' => __('Partially paid', 'vachr-appointments'),
 			'bookings' => __('reservations', 'vachr-appointments'),
 			'loading' => __('Loading…', 'vachr-appointments'),
 			'loadError' => __('The calendar could not be loaded. Reload the page.', 'vachr-appointments'),
@@ -225,11 +261,31 @@ class Vachr_Appointment_Desk {
 			'bookTitle' => __('Quick reservation', 'vachr-appointments'),
 			'name' => __('Name (optional)', 'vachr-appointments'),
 			'email' => __('Email (optional)', 'vachr-appointments'),
-			'contactSearch' => __('Find a customer (name, email or phone)', 'vachr-appointments'),
+			'contactSearch' => __('Find a customer (name, email or phone)', 'vachr-appointments') . ' / ' . __('External system ID', 'vachr-appointments'),
 			'contactNone' => __('No customer found', 'vachr-appointments'),
 			'contactClear' => __('Remove the selected customer', 'vachr-appointments'),
 			'notifyCustomer' => __('Send a confirmation email to the customer', 'vachr-appointments'),
 			'phone' => __('Phone (optional)', 'vachr-appointments'),
+			'visitCard' => __('Customer and visit', 'vachr-appointments'),
+			'attendance' => __('Attendance', 'vachr-appointments'),
+			'attendanceOptions' => [
+				'' => __('Not recorded', 'vachr-appointments'),
+				'on_time' => __('Arrived on time', 'vachr-appointments'),
+				'late' => __('Arrived late', 'vachr-appointments'),
+				'no_show' => __('Did not attend', 'vachr-appointments'),
+				'excused' => __('Absence excused', 'vachr-appointments'),
+			],
+			'cooperation' => __('Cooperation', 'vachr-appointments'),
+			'cooperationOptions' => ['' => __('Not assessed', 'vachr-appointments'), 'difficult' => __('Difficult cooperation', 'vachr-appointments'), 'normal' => __('Normal cooperation', 'vachr-appointments'), 'excellent' => __('Excellent cooperation', 'vachr-appointments')],
+			'reliability' => __('Reliability (manual assessment)', 'vachr-appointments'),
+			'reliabilityOptions' => ['' => __('Not assessed', 'vachr-appointments'), 'unreliable' => __('Unreliable', 'vachr-appointments'), 'normal' => __('Normal reliability', 'vachr-appointments'), 'reliable' => __('Reliable', 'vachr-appointments')],
+			'externalId' => __('External system ID', 'vachr-appointments'),
+			'visitNoCustomer' => __('This reservation is not linked to a customer card.', 'vachr-appointments'),
+			'visitSave' => __('Save visit and assessment', 'vachr-appointments'),
+			'visitSaved' => __('Visit and assessment saved.', 'vachr-appointments'),
+			'visitHint' => __('Attendance is recorded for this reservation. Assessments apply to the customer card.', 'vachr-appointments'),
+			'visitNote' => __('Internal visit note', 'vachr-appointments'),
+			'visitNoteHint' => __('This note is for staff and is saved with this reservation.', 'vachr-appointments'),
 			'language' => __('Language', 'vachr-appointments'),
 			'note' => __('Note', 'vachr-appointments'),
 			'payment' => __('Payment method', 'vachr-appointments'),
@@ -251,6 +307,7 @@ class Vachr_Appointment_Desk {
 				'slot_taken' => __('This time was just taken. The calendar was refreshed.', 'vachr-appointments'),
 				'invalid_date' => __('Choose a valid date range (at most 90 days).', 'vachr-appointments'),
 				'invalid_email' => __('Enter a valid email address.', 'vachr-appointments'),
+				'invalid_phone' => __('Enter a valid phone number with the country calling code, for example +420.', 'vachr-appointments'),
 				'invalid_payment' => __('Choose a payment method.', 'vachr-appointments'),
 				'service_not_found' => __('The service is not available.', 'vachr-appointments'),
 				'paid' => __('A paid reservation cannot be deleted. Cancel it instead.', 'vachr-appointments'),
@@ -290,10 +347,10 @@ class Vachr_Appointment_Desk {
 		$to = $first->modify('+' . ($span - 1) . ' days')->format('Y-m-d');
 
 		$rows = $wpdb->get_results($wpdb->prepare(
-			"SELECT id, appt_date, start_time, end_time, service_name, status, is_overtime, customer_name, customer_lastname, customer_email, customer_phone, language, note, service_id, total_price, currency, payment_status
+			"SELECT id, appt_date, start_time, end_time, service_name, status, is_overtime, customer_name, customer_lastname, customer_email, customer_phone, language, note, service_id, total_price, currency, payment_status, amount_paid, deposit_amount
 			 FROM {$t['reservations']}
 			 WHERE provider_id = %d AND appt_date BETWEEN %s AND %s AND status <> 'cancelled'
-			 AND NOT (status = 'pending' AND payment_method = 'online' AND created_at < (NOW() - INTERVAL %d SECOND))
+			 AND NOT (status = 'pending' AND ((deposit_amount > 0 AND deposit_expires_at IS NOT NULL AND deposit_expires_at <= UTC_TIMESTAMP()) OR (deposit_amount = 0 AND payment_method = 'online' AND created_at < (NOW() - INTERVAL %d SECOND))))
 			 ORDER BY appt_date, start_time",
 			$provider_id, $from, $to, Vachr_Appointment_Engine::HOLD_SECONDS
 		), ARRAY_A) ?: [];
@@ -302,8 +359,10 @@ class Vachr_Appointment_Desk {
 		$days = [];
 		for ($d = $first; $d->format('Y-m-d') <= $to; $d = $d->modify('+1 day')) {
 			$ymd = $d->format('Y-m-d');
-			$starts = self::future_only(Vachr_Appointment_Engine::day_starts($provider, $offer, $ymd, $busy[$ymd] ?? [], true, true), $ymd);
-			$days[] = ['date' => $ymd, 'free' => array_map('intval', $starts), 'bookings' => []];
+			$day_busy = $busy[$ymd] ?? [];
+			$starts = self::future_only(Vachr_Appointment_Engine::day_starts($provider, $offer, $ymd, $day_busy, true, true), $ymd);
+			$without_sequence = self::future_only(Vachr_Appointment_Engine::day_starts($provider, $offer, $ymd, $day_busy, true, true, true), $ymd);
+			$days[] = ['date' => $ymd, 'free' => array_map('intval', $starts), 'sequence_override' => array_values(array_map('intval', array_diff($without_sequence, $starts))), 'bookings' => []];
 		}
 		foreach ($rows as $r) {
 			foreach ($days as &$day) {
@@ -326,6 +385,8 @@ class Vachr_Appointment_Desk {
 					'price' => (float) $r['total_price'],
 					'currency' => (string) $r['currency'],
 					'paid' => $r['payment_status'] === 'paid',
+					'partially_paid' => $r['payment_status'] !== 'paid' && (float) $r['amount_paid'] > 0,
+					'cancel_only' => (float) $r['deposit_amount'] > 0,
 				];
 			}
 			unset($day);
@@ -390,13 +451,78 @@ class Vachr_Appointment_Desk {
 		return $b && self::provider_allowed($b['provider_id']) ? $b : null;
 	}
 
+	/** Read and update visit data only through a reservation in this desk's scope. */
+	public static function rest_visit($req) {
+		if (empty(self::$scope['visit_card'])) return self::respond(['error' => 'not_found'], 404);
+		$b = self::scoped_booking($req);
+		if (!$b || !self::service_allowed($b['service_id'])) return self::respond(['error' => 'not_found'], 404);
+		$c = !empty($b['customer_id']) ? Vachr_Appointment_Customers::get((int) $b['customer_id']) : null;
+		$sections = self::$scope['visit_sections'];
+		$customer = $c ? ['id' => (int) $c['id'], 'external_id' => (string) $c['external_id']] : null;
+		if ($c && $sections['cooperation']) $customer['cooperation'] = (string) $c['cooperation'];
+		if ($c && $sections['reliability']) $customer['reliability'] = (string) $c['reliability'];
+		$result = ['sections' => $sections, 'customer' => $customer];
+		if ($sections['attendance']) $result['attendance'] = (string) ($b['attendance'] ?? '');
+		if ($sections['visit_note']) $result['visit_note'] = (string) ($b['visit_note'] ?? '');
+		return self::respond($result);
+	}
+
+	public static function rest_save_visit($req) {
+		global $wpdb;
+		if (empty(self::$scope['visit_card'])) return self::respond(['error' => 'not_found'], 404);
+		$b = self::scoped_booking($req);
+		if (!$b || !self::service_allowed($b['service_id'])) return self::respond(['error' => 'not_found'], 404);
+		$data = $req->get_json_params();
+		if (!is_array($data) || !isset($data['customer_id']) || !is_numeric($data['customer_id'])) return self::respond(['error' => 'generic'], 400);
+		$sections = self::$scope['visit_sections'];
+		$reservation_values = [];
+		$customer_values = [];
+		$allowed = ['attendance' => ['', 'on_time', 'late', 'no_show', 'excused'], 'cooperation' => ['', 'difficult', 'normal', 'excellent'], 'reliability' => ['', 'unreliable', 'normal', 'reliable']];
+		foreach ($allowed as $field => $values) {
+			if (!$sections[$field] || ($field !== 'attendance' && empty($b['customer_id']))) continue;
+			if (!is_string($data[$field] ?? null) || !in_array($data[$field], $values, true)) return self::respond(['error' => 'generic'], 400);
+			if ($field === 'attendance') $reservation_values[$field] = $data[$field];
+			else $customer_values[$field] = $data[$field];
+		}
+		if ($sections['visit_note']) {
+			if (!is_string($data['visit_note'] ?? null)) return self::respond(['error' => 'generic'], 400);
+			$reservation_values['visit_note'] = mb_substr(sanitize_textarea_field($data['visit_note']), 0, 4000);
+		}
+		$t = Vachr_Appointment_DB::tables();
+		$wpdb->query('START TRANSACTION');
+		$table = esc_sql($t['reservations']);
+		$locked = $wpdb->get_row($wpdb->prepare("SELECT customer_id, provider_id, service_id FROM {$table} WHERE id = %d FOR UPDATE", (int) $b['id']), ARRAY_A);
+		if (!$locked || !self::provider_allowed($locked['provider_id']) || !self::service_allowed($locked['service_id']) || (int) $locked['customer_id'] !== (int) $data['customer_id']) {
+			$wpdb->query('ROLLBACK');
+			return self::respond(['error' => 'not_found'], 404);
+		}
+		$saved = $reservation_values ? $wpdb->update($t['reservations'], $reservation_values, ['id' => (int) $b['id']]) : true;
+		$customer_saved = true;
+		if (!empty($locked['customer_id']) && $customer_values) $customer_saved = $wpdb->update($t['customers'], $customer_values, ['id' => (int) $locked['customer_id']]);
+		if ($saved === false || $customer_saved === false) {
+			$wpdb->query('ROLLBACK');
+			return self::respond(['error' => 'generic'], 500);
+		}
+		$wpdb->query('COMMIT');
+		return self::respond(['ok' => true]);
+	}
+
 	/** Deletes a reservation that has not been paid. */
 	public static function rest_delete($req) {
 		global $wpdb;
 		$b = self::scoped_booking($req);
 		if (!$b) return self::respond(['error' => 'not_found'], 404);
-		if ($b['payment_status'] === 'paid') return self::respond(['error' => 'paid'], 409);
-		$wpdb->delete(Vachr_Appointment_DB::tables()['reservations'], ['id' => (int) $b['id']]);
+		if ($b['payment_status'] === 'paid' || (float) ($b['amount_paid'] ?? 0) > 0 || (float) ($b['deposit_amount'] ?? 0) > 0) return self::respond(['error' => 'paid'], 409);
+		$lock = 'vachr_appointment_' . (int) $b['provider_id'];
+		if ((int) $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 5)', $lock)) !== 1) return self::respond(['error' => 'generic'], 503);
+		try {
+			$b = self::scoped_booking($req);
+			if (!$b) return self::respond(['error' => 'not_found'], 404);
+			if ($b['payment_status'] === 'paid' || (float) ($b['amount_paid'] ?? 0) > 0 || (float) ($b['deposit_amount'] ?? 0) > 0) return self::respond(['error' => 'paid'], 409);
+			$wpdb->delete(Vachr_Appointment_DB::tables()['reservations'], ['id' => (int) $b['id']]);
+		} finally {
+			$wpdb->query($wpdb->prepare('SELECT RELEASE_LOCK(%s)', $lock));
+		}
 		if ($b['status'] !== 'cancelled') Vachr_Appointment_Waitlist::reservation_freed($b);
 		return self::respond(['ok' => true]);
 	}
@@ -435,6 +561,7 @@ class Vachr_Appointment_Desk {
 		if (!Vachr_Appointment_Util::valid_date($date) || !preg_match('/^\d{1,2}:\d{2}$/', $start_text)) return 'invalid_slot';
 		$start = Vachr_Appointment_Util::to_minutes($start_text);
 		if ($service_id === (int) $b['service_id'] && $date === $b['appt_date'] && $start === Vachr_Appointment_Util::to_minutes($b['start_time'])) return null;
+		if ((float) ($b['deposit_amount'] ?? 0) > 0 && $service_id !== (int) $b['service_id']) return 'paid_price';
 		$target = self::edit_offer($b, $service_id);
 		if (!$target) return 'service_not_found';
 		[$provider, $service, $offer] = $target;
@@ -442,6 +569,9 @@ class Vachr_Appointment_Desk {
 		$lock = 'vachr_appointment_' . (int) $provider['id'];
 		if ((int) $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 5)', $lock)) !== 1) return 'busy';
 		try {
+			$current = Vachr_Appointment_Booking::reservation((int) $b['id']);
+			if (!$current || $current['status'] !== $b['status'] || (int) $current['provider_id'] !== (int) $provider['id']) return 'busy';
+			$b = $current;
 			$manual = !empty($data['manual']);
 			$busy = Vachr_Appointment_Engine::busy((int) $provider['id'], $date, $date, (int) $b['id'], !$manual)[$date] ?? [];
 			if ($manual) {
@@ -451,6 +581,7 @@ class Vachr_Appointment_Desk {
 				foreach ($busy as [$bs, $be]) {
 					if ($start < $be && $bs < $start + $block) return 'slot_taken';
 				}
+				if (!Vachr_Appointment_Engine::sequence_allowed($provider, $offer, $start, $busy)) return 'slot_taken';
 			} elseif (!in_array($start, Vachr_Appointment_Engine::day_starts($provider, $offer, $date, $busy, true, true), true)) {
 				return 'slot_taken';
 			}
@@ -458,7 +589,7 @@ class Vachr_Appointment_Desk {
 			$is_overtime = Vachr_Appointment_Engine::is_overtime_start($provider, $date, $start, (int) $offer['duration']);
 			$fee = $is_overtime ? Vachr_Appointment_Data::overtime_surcharge($provider, $offer, $currency, $date, $start, $busy) : 0;
 			$total = round((float) ($offer['prices'][$currency] ?? 0) + $fee, 2);
-			$paid = $b['payment_status'] === 'paid';
+			$paid = $b['payment_status'] === 'paid' || (float) ($b['amount_paid'] ?? 0) > 0 || (float) ($b['deposit_amount'] ?? 0) > 0;
 			if ($paid && ($currency !== $b['currency'] || abs($total - (float) $b['total_price']) > 0.001)) return 'paid_price';
 			$row = [
 				'service_id' => (int) $service['id'],
@@ -470,6 +601,10 @@ class Vachr_Appointment_Desk {
 				'is_overtime' => $is_overtime ? 1 : 0,
 				'overtime_fee' => $fee,
 			];
+			if ((float) ($b['deposit_amount'] ?? 0) > 0 && $b['status'] === 'pending' && !empty($b['deposit_expires_at'])) {
+				$new_start = new DateTimeImmutable($date . ' ' . Vachr_Appointment_Util::minutes_to_time($start), wp_timezone());
+				$row['deposit_expires_at'] = gmdate('Y-m-d H:i:s', min(strtotime($b['deposit_expires_at'] . ' UTC'), $new_start->getTimestamp()));
+			}
 			if (!$paid) {
 				$method = (string) $b['payment_method'];
 				if ($total > 0) {
@@ -504,7 +639,8 @@ class Vachr_Appointment_Desk {
 		$email = sanitize_email((string) ($data['email'] ?? ''));
 		if ($email !== '' && !is_email($email)) return self::respond(['error' => 'invalid_email'], 400);
 		$raw_phone = $text('phone', 64);
-		$phone = $raw_phone === '' ? '' : (Vachr_Appointment_Countries::normalize_phone($raw_phone) ?? mb_substr(preg_replace('/[^\d+]/', '', $raw_phone), 0, 64));
+		$phone = Vachr_Appointment_Countries::normalize_phone($raw_phone);
+		if ($phone === null) return self::respond(['error' => 'invalid_phone'], 400);
 		$changed = false;
 		if ($b['status'] !== 'cancelled' && ($error = self::reschedule($b, $data, $changed))) return self::respond(['error' => $error], in_array($error, ['slot_taken', 'paid_price'], true) ? 409 : 400);
 		$wpdb->update(Vachr_Appointment_DB::tables()['reservations'], [
@@ -514,7 +650,11 @@ class Vachr_Appointment_Desk {
 			'customer_phone' => $phone,
 			'note' => mb_substr(sanitize_textarea_field((string) ($data['note'] ?? '')), 0, 2000),
 		], ['id' => (int) $b['id']]);
-		if ($changed && is_email($email) && !empty($data['notify'])) Vachr_Appointment_Booking::send_emails((int) $b['id'], true);
+		if ($changed && is_email($email) && !empty($data['notify'])) {
+			$current = Vachr_Appointment_Booking::reservation((int) $b['id']);
+			if ($current && $current['status'] === 'pending' && (float) ($current['deposit_amount'] ?? 0) > 0) Vachr_Appointment_Booking::send_deposit_request((int) $b['id']);
+			else Vachr_Appointment_Booking::send_emails((int) $b['id'], true);
+		}
 		Vachr_Appointment_Webhooks::fire('booking_updated', (int) $b['id']);
 		return self::respond(['ok' => true]);
 	}
@@ -524,9 +664,17 @@ class Vachr_Appointment_Desk {
 		global $wpdb;
 		$b = self::scoped_booking($req);
 		if (!$b) return self::respond(['error' => 'not_found'], 404);
-		if ($b['payment_status'] !== 'paid') return self::respond(['error' => 'unpaid'], 409);
+		if ($b['payment_status'] !== 'paid' && (float) ($b['amount_paid'] ?? 0) <= 0 && (float) ($b['deposit_amount'] ?? 0) <= 0) return self::respond(['error' => 'unpaid'], 409);
 		if ($b['status'] === 'cancelled') return self::respond(['ok' => true]);
-		$wpdb->update(Vachr_Appointment_DB::tables()['reservations'], ['status' => 'cancelled', 'approval_token_hash' => null, 'cancelled_at' => current_time('mysql'), 'cancel_fee' => 0], ['id' => (int) $b['id']]);
+		$lock = 'vachr_appointment_' . (int) $b['provider_id'];
+		if ((int) $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 5)', $lock)) !== 1) return self::respond(['error' => 'generic'], 503);
+		try {
+			$b = self::scoped_booking($req);
+			if (!$b || $b['status'] === 'cancelled') return self::respond(['ok' => true]);
+			$wpdb->update(Vachr_Appointment_DB::tables()['reservations'], ['status' => 'cancelled', 'approval_token_hash' => null, 'cancelled_at' => current_time('mysql'), 'cancel_fee' => 0], ['id' => (int) $b['id']]);
+		} finally {
+			$wpdb->query($wpdb->prepare('SELECT RELEASE_LOCK(%s)', $lock));
+		}
 		Vachr_Appointment_Waitlist::reservation_freed($b);
 		Vachr_Appointment_Webhooks::fire('booking_cancelled', (int) $b['id']);
 		return self::respond(['ok' => true]);
@@ -544,7 +692,7 @@ class Vachr_Appointment_Desk {
 					'name' => $name,
 					'email' => (string) $c['email'],
 					'phone' => (string) $c['phone'],
-					'label' => implode(' · ', array_filter([$name, $c['email'], $c['phone']], 'strlen')),
+					'label' => implode(' · ', array_filter([$name, $c['email'], $c['phone'], $c['external_id']], 'strlen')),
 				];
 			}
 		}
@@ -585,7 +733,8 @@ class Vachr_Appointment_Desk {
 			$customer = null;
 		}
 		if ($name === '' && $lastname === '') $name = Vachr_Appointment_Util::in_language($language, static function () { return __('Walk-in', 'vachr-appointments'); });
-		$phone = $raw_phone === '' ? '' : (Vachr_Appointment_Countries::normalize_phone($raw_phone) ?? mb_substr(preg_replace('/[^\d+]/', '', $raw_phone), 0, 64));
+		$phone = Vachr_Appointment_Countries::normalize_phone($raw_phone);
+		if ($phone === null) return self::respond(['error' => 'invalid_phone'], 400);
 		$result = Vachr_Appointment_Booking::book_slot($offers, $date, Vachr_Appointment_Util::to_minutes($start), [
 			'name' => $name,
 			'lastname' => $lastname,
@@ -594,6 +743,7 @@ class Vachr_Appointment_Desk {
 			'note' => mb_substr(sanitize_textarea_field((string) ($data['note'] ?? '')), 0, 2000),
 			'staff' => true,
 			'immediate' => true,
+			'override_sequence' => !empty($data['override_sequence']),
 			'customer_id' => $customer ? (int) $customer['id'] : 0,
 			'notify' => is_email($email) && !empty($data['notify']),
 		], $language, $text('currency', 3), $text('payment_method', 10), '[]', home_url('/'));

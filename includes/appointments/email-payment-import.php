@@ -369,6 +369,21 @@ class Vachr_Appointment_Email_Payment_Import {
 		global $wpdb;
 		$table = esc_sql(Vachr_Appointment_DB::tables()['reservations']);
 		$booking = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$table} WHERE id=%d", $id), ARRAY_A); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		if ($booking && $booking['payment_method'] === 'bank' && (float) ($booking['deposit_amount'] ?? 0) > 0) {
+			if ($amount === null || $amount <= 0 || $currency === '' || strtoupper($currency) !== strtoupper($booking['currency'])) {
+				self::log_message($key, $uid, $email, $sender, $reference, $amount, $currency, $id, 'unmatched', self::profile_detail($config, __('Payment amount or currency is missing or does not exactly match the appointment.', 'vachr-appointments')));
+				return 'unmatched';
+			}
+			$settled = Vachr_Appointment_Deposit_Payments::settle($id, $amount, $currency, 'bank-email:' . $key);
+			if ($settled === 'error') return 'error';
+			if ($settled === 'duplicate') return 'duplicate';
+			if ($settled !== 'recorded') {
+				self::log_message($key, $uid, $email, $sender, $reference, $amount, $currency, $id, 'unmatched', self::profile_detail($config, __('The payment could not be matched to the reservation state.', 'vachr-appointments')));
+				return 'unmatched';
+			}
+			self::log_message($key, $uid, $email, $sender, $reference, $amount, $currency, $id, 'matched', self::profile_detail($config, __('Payment matched and recorded.', 'vachr-appointments')));
+			return 'matched';
+		}
 		if (!$booking || $booking['payment_method'] !== 'bank' || !in_array($booking['status'], ['pending', 'confirmed'], true)) {
 			self::log_message($key, $uid, $email, $sender, $reference, $amount, $currency, 0, 'unmatched', self::profile_detail($config, __('No active bank-transfer appointment matches this number.', 'vachr-appointments')));
 			return 'unmatched';

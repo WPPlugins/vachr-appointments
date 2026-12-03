@@ -80,12 +80,13 @@ final class Vachr_Appointment_Countries {
 	/**
 	 * Canonical phone number: "+" and digits only, no spaces, dashes or brackets (so numbers can be matched to customers).
 	 * A number written with "+" or "00" is taken as international; otherwise the calling prefix is prepended.
-	 * Without any prefix the digits are returned as they are. Returns '' for an empty number and null when the result is not a plausible number (6-15 digits).
+	 * Returns '' for an empty number and null when the number lacks a prefix or is not plausible (6-15 digits).
 	 */
 	public static function normalize_phone($number, $prefix = '') {
 		$number = trim((string) $number);
+		if ($number !== '' && !preg_match('/^\+?[0-9\s().-]+$/', $number)) return null;
 		$digits = preg_replace('/\D+/', '', $number);
-		if ($digits === '') return '';
+		if ($digits === '') return $number === '' ? '' : null;
 		$international = $number[0] === '+';
 		if (!$international && strpos($digits, '00') === 0) {
 			$international = true;
@@ -99,7 +100,7 @@ final class Vachr_Appointment_Countries {
 			}
 		}
 		$length = strlen($digits);
-		if ($length < 6 || $length > 15) return null;
+		if (!$international || $length < 6 || $length > 15 || $digits[0] === '0') return null;
 		return ($international ? '+' : '') . $digits;
 	}
 }

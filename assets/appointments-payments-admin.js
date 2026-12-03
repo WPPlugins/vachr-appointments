@@ -23,4 +23,23 @@
   }
 
   document.querySelectorAll('[data-vap-repeater]').forEach(init);
+
+  document.querySelectorAll('form').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+      for (const row of form.querySelectorAll('[data-vap-deposit-rule]')) {
+        const type = row.querySelector('select[name$="[type]"]');
+        const currency = row.querySelector('select[name$="[currency]"]');
+        const minimum = row.querySelector('input[name$="[minimum_price]"]');
+        const amount = row.querySelector('input[name$="[value]"]');
+        if (!type || !currency || !minimum || !amount) continue;
+        currency.required = type.value === 'fixed' || Number(minimum.value) > 0;
+        amount.required = type.value !== 'full';
+        amount.min = type.value === 'full' ? '0' : '0.01';
+        if (!currency.reportValidity() || !amount.reportValidity()) {
+          event.preventDefault();
+          break;
+        }
+      }
+    });
+  });
 })();

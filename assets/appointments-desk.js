@@ -176,7 +176,7 @@
 		function bounds(days) {
 			var lo = 8 * 60, hi = 18 * 60;
 			days.forEach(function (d) {
-				d.free.forEach(function (s) {
+				d.free.concat(d.sequence_override || []).forEach(function (s) {
 					lo = Math.min(lo, s);
 					hi = Math.max(hi, s + state.data.duration);
 				});
@@ -194,13 +194,13 @@
 
 		function bookingLine(bk) {
 			var status = bk.status === 'awaiting_provider' ? T.awaiting : bk.status === 'pending' ? T.pending : bk.status === 'restore_pending' ? T.restorePending : '';
-			return [bk.name || T.walkIn, bk.phone, status, bk.paid ? T.paid : ''].filter(Boolean).join(' · ');
+			return [bk.name || T.walkIn, bk.phone, status, bk.paid ? T.paid : (bk.partially_paid ? T.partiallyPaid : '')].filter(Boolean).join(' · ');
 		}
 
 		function renderDay() {
 			var day = state.data.days[0];
 			var list = el('div', 'vachr-desk-daylist');
-			if (!day.free.length && !day.bookings.length) list.appendChild(el('p', 'vachr-desk-loading', T.noWork));
+			if (!day.free.length && !(day.sequence_override || []).length && !day.bookings.length) list.appendChild(el('p', 'vachr-desk-loading', T.noWork));
 			else {
 				if (!day.bookings.length) list.appendChild(el('p', 'vachr-desk-loading', T.noBookings));
 				day.bookings.forEach(function (bk) {
@@ -227,6 +227,17 @@
 					});
 					list.appendChild(chips);
 				}
+				if ((day.sequence_override || []).length) {
+					list.appendChild(el('h4', 'vachr-desk-subhead', T.overrideTimes));
+					var overrideChips = el('div', 'vachr-desk-chips');
+					day.sequence_override.forEach(function (s) {
+						var chip = el('button', 'vachr-desk-chip vachr-desk-chip--override', hm(s) + ' ⚠');
+						chip.type = 'button'; chip.title = T.overrideWarning;
+						chip.addEventListener('click', function () { openModal(day.date, s, true); });
+						overrideChips.appendChild(chip);
+					});
+					list.appendChild(overrideChips);
+				}
 			}
 			scroller.appendChild(list);
 		}
@@ -243,6 +254,7 @@
 				cell.appendChild(el('strong', '', String(d.getDate())));
 				if (day.bookings.length) cell.appendChild(el('span', 'vachr-desk-count', day.bookings.length + ' ' + T.bookings));
 				else if (day.free.length) cell.appendChild(el('span', 'vachr-desk-mfree', T.free));
+				else if ((day.sequence_override || []).length) cell.appendChild(el('span', 'vachr-desk-moverride', T.overrideTimes));
 				cell.addEventListener('click', function () { state.date = d; state.view = 'day'; renderBar(); load(); });
 				grid.appendChild(cell);
 			});
@@ -283,6 +295,17 @@
 					zone.appendChild(el('span', '', hm(s)));
 					zone.title = T.free + ' ' + hm(s) + '–' + hm(s + state.data.duration);
 					zone.addEventListener('click', function () { openModal(day.date, s); });
+					body.appendChild(zone);
+				});
+				(day.sequence_override || []).forEach(function (s) {
+					var zone = el('button', 'vachr-desk-free vachr-desk-free--override');
+					zone.type = 'button';
+					zone.style.top = ((s - lo) * PX) + 'px';
+					zone.style.height = Math.max(14, Math.min(state.provider.step, 60) * PX) + 'px';
+					zone.appendChild(el('span', '', hm(s) + ' ⚠'));
+					zone.title = T.overrideWarning;
+					zone.setAttribute('aria-label', hm(s) + ' ' + T.overrideWarning);
+					zone.addEventListener('click', function () { openModal(day.date, s, true); });
 					body.appendChild(zone);
 				});
 
@@ -353,6 +376,7 @@
 			else if (bk.status === 'pending') rows.push(['', T.pending]);
 			else if (bk.status === 'restore_pending') rows.push(['', T.restorePending]);
 			if (bk.paid) rows.push(['', T.paid]);
+			else if (bk.partially_paid) rows.push(['', T.partiallyPaid]);
 			if (bk.overtime) rows.push(['', T.overtime]);
 			rows.forEach(function (r) {
 				if (!r[1]) return;
@@ -361,6 +385,69 @@
 				p.appendChild(document.createTextNode(r[1]));
 				box.appendChild(p);
 			});
+			function showVisitCard() {
+			var visit = el('section', 'vachr-desk-visit');
+			visit.appendChild(el('h4', '', T.visitCard));
+			var visitBody = el('div', '', T.loading);
+			visit.appendChild(visitBody);
+			box.appendChild(visit);
+			call('desk/visit?id=' + bk.id).then(function (res) {
+				if (!res.ok || !res.body) { visitBody.textContent = T.errors.generic; return; }
+				visitBody.textContent = '';
+				if (res.body.sections.attendance) visitBody.appendChild(el('p', 'vachr-desk-hint', T.visitHint));
+				function rating(label, options, value) {
+					var wrap = el('fieldset', 'vachr-desk-rating');
+					wrap.appendChild(el('legend', '', label));
+					var group = el('div', 'vachr-desk-rating-options');
+					group.setAttribute('role', 'group'); group.setAttribute('aria-label', label);
+					var current = value || '', buttons = [];
+					Object.keys(options).forEach(function (key) {
+						var button = el('button', 'vachr-desk-rating-button rating-' + (key || 'unset'), options[key]);
+						button.type = 'button'; button.setAttribute('aria-pressed', key === current ? 'true' : 'false');
+						button.addEventListener('click', function () {
+							current = key;
+							buttons.forEach(function (item) { item.button.setAttribute('aria-pressed', item.key === current ? 'true' : 'false'); });
+						});
+						buttons.push({ button: button, key: key }); group.appendChild(button);
+					});
+					wrap.appendChild(group); visitBody.appendChild(wrap);
+					return function () { return current; };
+				}
+				var sections = res.body.sections;
+				var attendance = sections.attendance ? rating(T.attendance, T.attendanceOptions, res.body.attendance) : null;
+				var customer = res.body.customer, cooperation, reliability;
+				if (customer) {
+					if (customer.external_id) visitBody.appendChild(el('p', 'vachr-desk-row', T.externalId + ': ' + customer.external_id));
+					if (sections.cooperation) cooperation = rating(T.cooperation, T.cooperationOptions, customer.cooperation);
+					if (sections.reliability) reliability = rating(T.reliability, T.reliabilityOptions, customer.reliability);
+				} else visitBody.appendChild(el('p', 'vachr-desk-hint', T.visitNoCustomer));
+				var visitNote = null;
+				if (sections.visit_note) {
+				var noteWrap = el('label', 'vachr-desk-field vachr-desk-field--block');
+				noteWrap.appendChild(el('span', '', T.visitNote));
+				visitNote = el('textarea'); visitNote.rows = 3; visitNote.maxLength = 4000; visitNote.value = res.body.visit_note || '';
+				noteWrap.appendChild(visitNote); visitBody.appendChild(noteWrap);
+				visitBody.appendChild(el('p', 'vachr-desk-hint', T.visitNoteHint));
+				}
+				if (!attendance && !cooperation && !reliability && !visitNote) return;
+				var feedback = el('p', 'vachr-desk-visit-feedback'); feedback.setAttribute('role', 'status');
+				var saveVisit = el('button', 'vachr-desk-btn', T.visitSave); saveVisit.type = 'button';
+				saveVisit.addEventListener('click', function () {
+					saveVisit.disabled = true; feedback.textContent = '';
+					var values = { customer_id: customer ? customer.id : 0 };
+					if (attendance) values.attendance = attendance();
+					if (cooperation) values.cooperation = cooperation();
+					if (reliability) values.reliability = reliability();
+					if (visitNote) values.visit_note = visitNote.value;
+					call('desk/visit?id=' + bk.id, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(values) }).then(function (result) {
+						feedback.textContent = result.ok && result.body && result.body.ok ? T.visitSaved : T.errors.generic;
+						saveVisit.disabled = false;
+					}).catch(function () { feedback.textContent = T.errors.generic; saveVisit.disabled = false; });
+				});
+				visitBody.appendChild(saveVisit); visitBody.appendChild(feedback);
+			}).catch(function () { visitBody.textContent = T.errors.generic; });
+			}
+			if (cfg.visitCard) showVisitCard();
 			var actions = el('div', 'vachr-desk-actions');
 			var close = el('button', 'vachr-desk-btn vachr-desk-btn--primary', T.close);
 			close.type = 'button';
@@ -368,13 +455,14 @@
 			var derr = el('p', 'vachr-desk-error');
 			derr.setAttribute('role', 'alert');
 			box.appendChild(derr);
-			var danger = el('button', 'vachr-desk-btn vachr-desk-btn--danger', bk.paid ? T.cancelBooking : T.delete);
+			var mustCancel = bk.paid || bk.partially_paid || bk.cancel_only;
+			var danger = el('button', 'vachr-desk-btn vachr-desk-btn--danger', mustCancel ? T.cancelBooking : T.delete);
 			danger.type = 'button';
 			danger.addEventListener('click', function () {
-				if (!window.confirm(bk.paid ? T.confirmCancel : T.confirmDelete)) return;
+				if (!window.confirm(bk.paid ? T.confirmCancel : (mustCancel ? T.confirmCancelDeposit : T.confirmDelete))) return;
 				danger.disabled = true;
 				derr.textContent = '';
-				call('desk/' + (bk.paid ? 'cancel' : 'delete') + '?id=' + bk.id, { method: 'POST' }).then(function (res) {
+				call('desk/' + (mustCancel ? 'cancel' : 'delete') + '?id=' + bk.id, { method: 'POST' }).then(function (res) {
 					if (res.ok && res.body && res.body.ok) { closeModal(overlay); load(true); return; }
 					derr.textContent = T.errors[res.body && res.body.error] || T.errors.generic;
 					danger.disabled = false;
@@ -451,7 +539,6 @@
 				time.parentNode.style.display = manual.checked ? 'none' : '';
 				submit.disabled = manual.checked ? false : !time.value;
 			}
-			showManual();
 			manual.addEventListener('change', showManual);
 			service.addEventListener('change', function () { loadSlots(0); });
 			dateInput.addEventListener('change', function () { if (dateInput.value) loadSlots(0); });
@@ -480,6 +567,7 @@
 			cancel.addEventListener('click', function () { closeModal(overlay); });
 			var submit = el('button', 'vachr-desk-btn vachr-desk-btn--primary', T.save);
 			submit.type = 'submit';
+			showManual();
 			actions.appendChild(cancel); actions.appendChild(submit);
 			form.appendChild(actions);
 			form.addEventListener('submit', function (e) {
@@ -749,7 +837,7 @@
 			from.focus();
 		}
 
-		function openModal(date, start) {
+		function openModal(date, start, needsOverride) {
 			state.modal = true;
 			var svc = state.service;
 			var overlay = el('div', 'vachr-desk-overlay');
@@ -834,6 +922,17 @@
 			var err = el('p', 'vachr-desk-error');
 			err.setAttribute('role', 'alert');
 			form.appendChild(err);
+			var warning = el('div', 'vachr-desk-override-warning');
+			warning.hidden = !needsOverride;
+			warning.setAttribute('role', 'alert');
+			warning.appendChild(el('p', '', T.overrideWarning));
+			var confirmLabel = el('label', 'vachr-desk-check');
+			var confirmOverride = el('input');
+			confirmOverride.type = 'checkbox';
+			confirmLabel.appendChild(confirmOverride);
+			confirmLabel.appendChild(el('span', '', ' ' + T.overrideConfirm));
+			warning.appendChild(confirmLabel);
+			form.appendChild(warning);
 			var actions = el('div', 'vachr-desk-actions');
 			var cancel = el('button', 'vachr-desk-btn', T.cancel);
 			cancel.type = 'button';
@@ -845,6 +944,7 @@
 
 			form.addEventListener('submit', function (e) {
 				e.preventDefault();
+				if (needsOverride && !confirmOverride.checked) { confirmOverride.focus(); return; }
 				submit.disabled = true;
 				submit.textContent = T.saving;
 				err.textContent = '';
@@ -854,7 +954,8 @@
 					body: JSON.stringify({
 						provider_id: state.provider.id, service_id: svc.id, date: date, start: hm(start),
 						name: name.value, email: email.value, phone: phone.value, note: note.value, customer_id: customerId, notify: notify.checked,
-						payment_method: method ? method.value : '', currency: svc.currency, language: cfg.language
+						payment_method: method ? method.value : '', currency: svc.currency, language: cfg.language,
+						override_sequence: !!needsOverride && confirmOverride.checked
 					})
 				}).then(function (res) {
 					if (res.ok && res.body && res.body.ok) {
@@ -864,7 +965,13 @@
 						return;
 					}
 					var code = res.body && res.body.error;
-					err.textContent = T.errors[code] || T.errors.generic;
+					if (code === 'sequence_conflict') {
+						needsOverride = true;
+						warning.hidden = false;
+						confirmOverride.checked = false;
+						confirmOverride.focus();
+					}
+					err.textContent = code === 'sequence_conflict' ? '' : (T.errors[code] || T.errors.generic);
 					submit.disabled = false;
 					submit.textContent = T.save;
 					if (code === 'slot_taken') { closeModal(overlay); showFlash(T.errors.slot_taken, true); load(true); }

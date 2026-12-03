@@ -51,7 +51,12 @@ class Vachr_Appointment_Portal {
 	/** Methods the customer may still pay with on this reservation. */
 	private static function payable_methods(array $b, array $provider) {
 		if (!in_array($b['status'], ['pending', 'confirmed'], true) || $b['payment_status'] === 'paid' || (float) $b['total_price'] <= 0) return [];
-		return Vachr_Appointment_Booking::allowed_methods($provider, false, $b['currency']);
+		$methods = Vachr_Appointment_Booking::allowed_methods($provider, false, $b['currency']);
+		if ((float) ($b['deposit_amount'] ?? 0) > 0 && $b['status'] === 'pending') {
+			if (empty($b['deposit_expires_at']) || strtotime($b['deposit_expires_at'] . ' UTC') <= time()) return [];
+			$methods = array_values(array_intersect($methods, ['online', 'bank']));
+		}
+		return $methods;
 	}
 
 	/** Saves the chosen payment method and, for online payment, sends the customer to the hosted checkout. */
@@ -67,7 +72,7 @@ class Vachr_Appointment_Portal {
 		}
 		if ($method !== $b['payment_method']) {
 			global $wpdb;
-			$wpdb->update(Vachr_Appointment_DB::tables()['reservations'], ['payment_method' => $method, 'payment_status' => 'pending'], ['id' => $id]); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->update(Vachr_Appointment_DB::tables()['reservations'], ['payment_method' => $method], ['id' => $id]); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$b['payment_method'] = $method;
 		}
 		if ($method === 'online') {
@@ -156,7 +161,8 @@ class Vachr_Appointment_Portal {
 		if ($status === 'cancelled' && !empty($b['cancelled_at'])) {
 			$total_price = max(0, (float) $b['total_price']);
 			$fee = (float) $b['cancel_fee'];
-			$outcome = Vachr_Appointment_Cancellation::outcome_text($b, ['fee' => $fee, 'fee_percent' => $total_price > 0 ? round($fee / $total_price * 100, 2) : 0, 'refund' => round($total_price - $fee, 2)]);
+			$paid_amount = (float) ($b['deposit_amount'] ?? 0) > 0 ? max(0, (float) $b['amount_paid']) : ($b['payment_status'] === 'paid' ? $total_price : 0);
+			$outcome = Vachr_Appointment_Cancellation::outcome_text($b, ['fee' => $fee, 'fee_percent' => $total_price > 0 ? round($fee / $total_price * 100, 2) : 0, 'refund' => round(max(0, $paid_amount - $fee), 2)]);
 			echo '<p class="notice ok" role="status">' . esc_html(trim(__('This reservation has been cancelled.', 'vachr-appointments') . ' ' . $outcome)) . '</p>';
 		}
 
@@ -180,10 +186,17 @@ class Vachr_Appointment_Portal {
 
 		if ($total > 0) {
 			$overtime_fee = max(0, (float) ($b['overtime_fee'] ?? 0));
-			echo '<section><h2>' . esc_html__('Payment', 'vachr-appointments') . ' <span class="badge ' . ($paid ? 'ok' : 'warn') . '">' . esc_html($paid ? __('Paid', 'vachr-appointments') : __('Unpaid', 'vachr-appointments')) . '</span></h2>';
+			$payment_label = $paid ? __('Paid', 'vachr-appointments') : ((float) ($b['amount_paid'] ?? 0) > 0 ? __('Partially paid', 'vachr-appointments') : __('Unpaid', 'vachr-appointments'));
+			echo '<section><h2>' . esc_html__('Payment', 'vachr-appointments') . ' <span class="badge ' . ($paid ? 'ok' : 'warn') . '">' . esc_html($payment_label) . '</span></h2>';
 			echo '<table><tbody><tr><th>' . esc_html($b['service_name']) . '</th><td>' . esc_html($money(max(0, $total - $overtime_fee))) . '</td></tr>';
 			if ($overtime_fee > 0) echo '<tr><th>' . esc_html__('Overtime surcharge', 'vachr-appointments') . '</th><td>' . esc_html($money($overtime_fee)) . '</td></tr>';
 			echo '<tr class="total"><th>' . esc_html__('Total', 'vachr-appointments') . '</th><td>' . esc_html($money($total)) . '</td></tr></tbody></table>';
+			if ((float) ($b['deposit_amount'] ?? 0) > 0) {
+				echo '<p>' . esc_html__('Deposit', 'vachr-appointments') . ': <strong>' . esc_html($money($b['deposit_amount'])) . '</strong><br>' . esc_html__('Amount paid', 'vachr-appointments') . ': <strong>' . esc_html($money($b['amount_paid'])) . '</strong>';
+				if ($status !== 'cancelled') echo '<br>' . esc_html__('Amount due', 'vachr-appointments') . ': <strong>' . esc_html($money(Vachr_Appointment_Deposit_Payments::amount_due($b))) . '</strong>';
+				echo '</p>';
+				if ($status === 'pending' && !empty($b['deposit_expires_at'])) echo '<p>' . esc_html__('Deposit payment deadline', 'vachr-appointments') . ': <strong>' . esc_html(wp_date(get_option('date_format') . ' ' . get_option('time_format'), strtotime($b['deposit_expires_at'] . ' UTC'), wp_timezone())) . '</strong></p>';
+			}
 			if ($paid && !empty($b['paid_at'])) {
 				echo '<p class="notice ok">' . esc_html(sprintf(/* translators: %s: payment date */ __('Payment received on %s. Thank you!', 'vachr-appointments'), wp_date(get_option('date_format'), strtotime($b['paid_at'])))) . '</p>';
 			} elseif ($active) {
@@ -223,7 +236,8 @@ class Vachr_Appointment_Portal {
 		];
 		$current = in_array($b['payment_method'], $methods, true) ? $b['payment_method'] : '';
 		if ($current === 'bank') {
-			$bank = Vachr_Appointment_Booking::bank_info($id, $b['language'], $b['currency'], (float) $b['total_price']);
+			$bank_amount = (float) ($b['deposit_amount'] ?? 0) > 0 ? Vachr_Appointment_Deposit_Payments::amount_due($b) : (float) $b['total_price'];
+			$bank = Vachr_Appointment_Booking::bank_info($id, $b['language'], $b['currency'], $bank_amount);
 			echo '<div class="box"><h3>' . esc_html__('Bank transfer', 'vachr-appointments') . '</h3>' . wp_kses_post($bank['instructions']) . '<p>' . esc_html__('Payment reference', 'vachr-appointments') . ': <strong>' . esc_html($bank['reference']) . '</strong></p>';
 			if ($bank['qr'] !== '') {
 				Vachr_Appointment_Payment_QR::render($bank['qr'], __('Bank transfer (QR)', 'vachr-appointments'));

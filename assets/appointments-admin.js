@@ -15,6 +15,32 @@
         var existing = form.dataset.existing === '1';
         var current = 0;
 
+        var patterns = form.querySelector('[data-vap-patterns]');
+        if (patterns) {
+            var patternList = patterns.querySelector('[data-vap-pattern-list]');
+            var patternIndex = patternList.querySelectorAll('[data-vap-pattern]').length;
+            patterns.addEventListener('click', function (event) {
+                var button = event.target.closest('button');
+                if (!button) return;
+                var row = button.closest('[data-vap-pattern]');
+                if (button.hasAttribute('data-vap-pattern-add')) {
+                    if (patternList.querySelectorAll('[data-vap-pattern]').length >= 20) return;
+                    var patternHtml = patterns.querySelector('[data-vap-pattern-template]').innerHTML.replace(/__INDEX__/g, String(patternIndex++));
+                    patternList.insertAdjacentHTML('beforeend', patternHtml);
+                } else if (row && button.hasAttribute('data-vap-pattern-remove')) {
+                    row.remove();
+                } else if (row && button.hasAttribute('data-vap-pattern-add-step')) {
+                    var steps = row.querySelector('[data-vap-pattern-steps]');
+                    if (steps.querySelectorAll('[data-vap-pattern-step]').length >= 20) return;
+                    var stepHtml = patterns.querySelector('[data-vap-pattern-step-template]').innerHTML.replace(/__INDEX__/g, row.dataset.index);
+                    steps.insertAdjacentHTML('beforeend', stepHtml);
+                } else if (row && button.hasAttribute('data-vap-pattern-remove-step')) {
+                    if (row.querySelectorAll('[data-vap-pattern-step]').length === 1) row.remove();
+                    else button.closest('[data-vap-pattern-step]').remove();
+                }
+            });
+        }
+
         var photoSelect = form.querySelector('[data-vachr-provider-photo-select]');
         if (photoSelect && window.wp && wp.media) {
             var photoFrame;
@@ -295,6 +321,7 @@
                 var chip = document.createElement('span');
                 chip.className = 'vstrb-wizard-new-item';
                 chip.appendChild(hidden(prefix + '[name]', name));
+                chip.appendChild(hidden(prefix + '[complexity]', box.querySelector('[data-vstrb-item-complexity]').value));
                 chip.appendChild(hidden(prefix + '[duration]', box.querySelector('[data-vstrb-item-duration]').value));
                 chip.appendChild(hidden(prefix + '[buffer]', box.querySelector('[data-vstrb-item-buffer]').value));
                 var summaryParts = [box.querySelector('[data-vstrb-item-duration]').value + ' min'];

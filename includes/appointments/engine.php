@@ -20,6 +20,16 @@ if (!defined('ABSPATH')) exit;
 class Vachr_Appointment_Engine {
 	const HOLD_SECONDS = 1800; // unpaid online reservations hold their time this long
 
+	/** Block the requested days when availability cannot be read safely. */
+	private static function unavailable_days($from, $to) {
+		$first = Vachr_Appointment_Util::valid_date($from);
+		$last = Vachr_Appointment_Util::valid_date($to);
+		if (!$first || !$last || $last < $first) return [];
+		$out = [];
+		for ($day = $first; $day <= $last; $day = $day->modify('+1 day')) $out[$day->format('Y-m-d')] = [[0, 1440]];
+		return $out;
+	}
+
 	/**
 	 * Occupied intervals of a provider per date: [ymd => [[start, end_with_buffer], ...]] in minutes.
 	 * Cancelled reservations and expired online payment holds are ignored.
@@ -29,24 +39,39 @@ class Vachr_Appointment_Engine {
 		global $wpdb;
 		$t = Vachr_Appointment_DB::tables();
 		$rows = $wpdb->get_results($wpdb->prepare(
-			"SELECT appt_date, start_time, end_time, buffer_minutes FROM {$t['reservations']}
-			 WHERE provider_id = %d AND appt_date BETWEEN %s AND %s AND status <> 'cancelled' AND id <> %d
-			 AND NOT (status = 'pending' AND payment_method = 'online' AND created_at < (NOW() - INTERVAL %d SECOND))",
+			"SELECT r.appt_date, r.start_time, r.end_time, r.buffer_minutes, s.complexity FROM {$t['reservations']} r
+			 LEFT JOIN {$t['services']} s ON s.id = r.service_id
+			 WHERE r.provider_id = %d AND r.appt_date BETWEEN %s AND %s AND r.status <> 'cancelled' AND r.id <> %d
+			 AND NOT (r.status = 'pending' AND ((r.deposit_amount > 0 AND r.deposit_expires_at IS NOT NULL AND r.deposit_expires_at <= UTC_TIMESTAMP()) OR (r.deposit_amount = 0 AND r.payment_method = 'online' AND r.created_at < (NOW() - INTERVAL %d SECOND))))",
 			(int) $provider_id, $from, $to, (int) $exclude_id, self::HOLD_SECONDS
-		), ARRAY_A) ?: [];
+		), ARRAY_A);
+		if (!empty($wpdb->last_error) || !is_array($rows)) {
+			error_log('Vachr Appointments: could not read occupied reservation times; availability is blocked.'); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Operational database error, without customer data.
+			return self::unavailable_days($from, $to);
+		}
 		$out = [];
 		foreach ($rows as $r) {
-			$out[$r['appt_date']][] = [Vachr_Appointment_Util::to_minutes($r['start_time']), Vachr_Appointment_Util::to_minutes($r['end_time']) + (int) $r['buffer_minutes']];
+			$out[$r['appt_date']][] = [Vachr_Appointment_Util::to_minutes($r['start_time']), Vachr_Appointment_Util::to_minutes($r['end_time']) + (int) $r['buffer_minutes'], $r['complexity'] === null ? null : Vachr_Appointment_Data::complexity($r['complexity'])];
 		}
 		// A delay of the provider blocks the next minutes of today for new bookings.
 		if ($with_delay) {
-			foreach (Vachr_Appointment_Delay::blocks($provider_id, $from, $to) as $ymd => $blocks) {
+			$delay_blocks = Vachr_Appointment_Delay::blocks($provider_id, $from, $to);
+			if (!empty($wpdb->last_error)) {
+				error_log('Vachr Appointments: could not read provider delays; availability is blocked.'); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Operational database error, without customer data.
+				return self::unavailable_days($from, $to);
+			}
+			foreach ($delay_blocks as $ymd => $blocks) {
 				foreach ($blocks as $block) $out[$ymd][] = $block;
 			}
 		}
 		// Events imported from an external calendar block the provider as well.
 		if ($with_delay) {
-			foreach (Vachr_Appointment_ICS::external_blocks($provider_id, $from, $to) as $ymd => $blocks) {
+			$external_blocks = Vachr_Appointment_ICS::external_blocks($provider_id, $from, $to);
+			if (!empty($wpdb->last_error)) {
+				error_log('Vachr Appointments: could not read external calendar blocks; availability is blocked.'); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Operational database error, without customer data.
+				return self::unavailable_days($from, $to);
+			}
+			foreach ($external_blocks as $ymd => $blocks) {
 				foreach ($blocks as $block) $out[$ymd][] = $block;
 			}
 		}
@@ -74,11 +99,34 @@ class Vachr_Appointment_Engine {
 		return [false, $parts];
 	}
 
+	/** The day's reservations must fit one repeating pattern, starting at any position in it. */
+	public static function sequence_allowed(array $provider, array $offer, $start, array $busy) {
+		$patterns = Vachr_Appointment_Data::service_patterns($provider['complexity_patterns'] ?? []);
+		if (!$patterns) return true;
+		$sequence = [[$start, Vachr_Appointment_Data::complexity($offer['complexity'] ?? 'medium')]];
+		foreach ($busy as $interval) {
+			// Imported calendar events and delay blocks have no service complexity.
+			if (!isset($interval[2]) || !in_array($interval[2], ['simple', 'medium', 'complex'], true)) continue;
+			$sequence[] = [(int) $interval[0], $interval[2]];
+		}
+		usort($sequence, static function ($a, $b) { return $a[0] <=> $b[0]; });
+		foreach ($patterns as $pattern) {
+			$count = count($pattern);
+			for ($phase = 0; $phase < $count; $phase++) {
+				foreach ($sequence as $index => $item) {
+					if ($item[1] !== $pattern[($phase + $index) % $count]) continue 2;
+				}
+				return true;
+			}
+		}
+		return false;
+	}
+
 	/**
 	 * Bookable start times (minutes from midnight) of a provider on a day for an offer.
 	 * $busy is the provider's occupied intervals of that day; pass [] and $apply_fill = false to list every possible start.
 	 */
-	public static function day_starts(array $provider, array $offer, $ymd, array $busy, $apply_fill = true, $ignore_notice = false) {
+	public static function day_starts(array $provider, array $offer, $ymd, array $busy, $apply_fill = true, $ignore_notice = false, $ignore_sequence = false) {
 		$day = Vachr_Appointment_Util::valid_date($ymd);
 		if (!$day) return [];
 		$tz = wp_timezone();
@@ -127,6 +175,7 @@ class Vachr_Appointment_Engine {
 			foreach ($busy as [$bs, $be]) {
 				if ($s < $be && $bs < $s + $block) continue 2;
 			}
+			if (!$ignore_sequence && !self::sequence_allowed($provider, $offer, $s, $busy)) continue;
 			$out[] = $s;
 		}
 		if ($apply_fill && ($provider['overtime_mode'] ?? 'standard') === 'fill' && self::has_paid_overtime($provider)) {

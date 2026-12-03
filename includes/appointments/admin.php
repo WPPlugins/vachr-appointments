@@ -172,6 +172,11 @@ class Vachr_Appointment_Admin {
 		$t = self::t();
 		$p = wp_unslash($_POST); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified in guard().
 		$id = (int) ($p['id'] ?? 0);
+		$patterns = [];
+		foreach (array_slice((array) ($p['complexity_patterns'] ?? []), 0, 20) as $pattern) {
+			$levels = array_values(array_filter(array_map('sanitize_key', array_filter(array_slice((array) $pattern, 0, 20), 'is_scalar')), static function ($level) { return in_array($level, ['simple', 'medium', 'complex'], true); }));
+			if ($levels) $patterns[] = $levels;
+		}
 		$row = [
 			'name' => sanitize_text_field($p['name'] ?? ''),
 			'bio' => wp_kses_post($p['bio'] ?? ''),
@@ -180,6 +185,8 @@ class Vachr_Appointment_Admin {
 			'email' => sanitize_email($p['email'] ?? ''),
 			'phone' => sanitize_text_field($p['phone'] ?? ''),
 			'status' => in_array($p['status'] ?? '', ['inactive', 'archived'], true) ? $p['status'] : 'active',
+			'registered_only' => empty($p['registered_only']) ? 0 : 1,
+			'complexity_patterns' => wp_json_encode($patterns),
 			'mode' => ($p['mode'] ?? '') === 'fixed' ? 'fixed' : 'free',
 			'step_minutes' => max(1, min(240, (int) ($p['step_minutes'] ?? 15))),
 			'gap_minutes' => max(0, min(480, (int) ($p['gap_minutes'] ?? 0))),
@@ -205,6 +212,10 @@ class Vachr_Appointment_Admin {
 		} else {
 			$wpdb->insert($t['providers'], $row);
 			$id = (int) $wpdb->insert_id;
+		}
+		if ($id && isset($p['deposit_rules_present'])) {
+			$mode = in_array($p['deposit_mode'] ?? '', ['inherit', 'override', 'disabled'], true) ? $p['deposit_mode'] : 'inherit';
+			update_option(Vachr_Appointment_Deposit_Rules::PROVIDER_OPTION_PREFIX . $id, ['mode' => $mode, 'rules' => Vachr_Appointment_Deposit_Rules::sanitize($p['deposit_rules'] ?? []), 'hold_minutes' => max(0, min(43200, (int) ($p['deposit_hold_minutes'] ?? 0)))], false);
 		}
 		self::save_hours($id, $p);
 		self::save_offers($id, $p);
@@ -320,7 +331,7 @@ class Vachr_Appointment_Admin {
 			if (!is_array($new)) continue;
 			$name = sanitize_text_field($new['name'] ?? '');
 			if ($name === '') continue;
-			$wpdb->insert($t['services'], ['name' => $name, 'duration' => max(1, min(1440, (int) ($new['duration'] ?? 60))), 'buffer_after' => max(0, min(480, (int) ($new['buffer'] ?? 0)))]);
+			$wpdb->insert($t['services'], ['name' => $name, 'complexity' => Vachr_Appointment_Data::complexity($new['complexity'] ?? 'medium'), 'duration' => max(1, min(1440, (int) ($new['duration'] ?? 60))), 'buffer_after' => max(0, min(480, (int) ($new['buffer'] ?? 0)))]);
 			$service_id = (int) $wpdb->insert_id;
 			foreach ($currencies as $cur) {
 				if (trim((string) ($new['prices'][$cur] ?? '')) === '') continue;
@@ -386,11 +397,13 @@ class Vachr_Appointment_Admin {
 		$row = [
 			'name' => sanitize_text_field($p['name'] ?? ''),
 			'description' => wp_kses_post($p['description'] ?? ''),
+			'complexity' => Vachr_Appointment_Data::complexity($p['complexity'] ?? 'medium'),
 			'duration' => max(1, min(1440, (int) ($p['duration'] ?? 60))),
 			'buffer_after' => max(0, min(480, (int) ($p['buffer_after'] ?? 0))),
 			'time_from' => $from === null ? null : $from . ':00',
 			'time_to' => $to === null ? null : $to . ':00',
 			'status' => ($p['status'] ?? '') === 'inactive' ? 'inactive' : 'active',
+			'registered_only' => empty($p['registered_only']) ? 0 : 1,
 			'waitlist_enabled' => empty($p['waitlist_enabled']) ? 0 : 1,
 			'custom_field_keys' => wp_json_encode(array_values(array_intersect(array_column(Vachr_Appointment_Settings::booking_custom_fields(), 'key'), array_map('sanitize_key', (array) ($p['custom_field_keys'] ?? []))))),
 			'i18n' => Vachr_Appointment_Util::i18n_from_input($p['tr'] ?? [], ['name', 'description']),
@@ -433,14 +446,34 @@ class Vachr_Appointment_Admin {
 		$booking = self::booking_row($id);
 		$was_occupying = $booking && $booking['status'] !== 'cancelled';
 		if ($status === 'delete') {
+			if ($booking && ((float) ($booking['amount_paid'] ?? 0) > 0 || (float) ($booking['deposit_amount'] ?? 0) > 0)) self::redirect(self::BOOKINGS_PAGE, [], 'edit_error');
 			$wpdb->delete($t['reservations'], ['id' => $id]);
 			if ($was_occupying) Vachr_Appointment_Waitlist::reservation_freed($booking);
 			if ($was_occupying) Vachr_Appointment_Webhooks::fire('booking_cancelled', ['status' => 'cancelled'] + $booking);
 		} elseif ($status === 'paid') {
+			if ($booking && (float) ($booking['deposit_amount'] ?? 0) > 0) {
+				$result = Vachr_Appointment_Deposit_Payments::settle($id, 1, $booking['currency'], 'manual:' . $id, true);
+				if (!in_array($result, ['recorded', 'duplicate'], true)) self::redirect(self::BOOKINGS_PAGE, [], 'edit_error');
+				self::redirect(self::BOOKINGS_PAGE, [], 'updated');
+			}
 			$wpdb->update($t['reservations'], ['status' => 'confirmed', 'payment_status' => 'paid', 'paid_at' => current_time('mysql')], ['id' => $id]);
 			if ($booking && $booking['payment_status'] !== 'paid') Vachr_Appointment_Webhooks::fire('booking_paid', $id);
 			if ($booking && $booking['status'] !== 'confirmed') Vachr_Appointment_Webhooks::fire('booking_confirmed', $id);
 		} elseif (in_array($status, ['pending', 'awaiting_provider', 'confirmed', 'cancelled'], true)) {
+			if ($booking && (float) ($booking['deposit_amount'] ?? 0) > 0 && $status === 'cancelled') {
+				$lock = 'vachr_appointment_' . (int) $booking['provider_id'];
+				if ((int) $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 5)', $lock)) !== 1) self::redirect(self::BOOKINGS_PAGE, [], 'edit_error');
+				try {
+					$booking = self::booking_row($id);
+					$changed = $booking && $booking['status'] !== 'cancelled' ? $wpdb->update($t['reservations'], ['status' => 'cancelled', 'approval_token_hash' => null, 'cancelled_at' => current_time('mysql'), 'cancel_fee' => 0], ['id' => $id, 'status' => $booking['status']]) : false;
+				} finally {
+					$wpdb->query($wpdb->prepare('SELECT RELEASE_LOCK(%s)', $lock));
+				}
+				if ($changed) { Vachr_Appointment_Waitlist::reservation_freed($booking); Vachr_Appointment_Webhooks::fire('booking_cancelled', $id); }
+				self::redirect(self::BOOKINGS_PAGE, [], 'updated');
+			}
+			if ($booking && (float) ($booking['deposit_amount'] ?? 0) > 0 && $status !== $booking['status'] && !($booking['status'] === 'awaiting_provider' && $status === 'confirmed')) self::redirect(self::BOOKINGS_PAGE, [], 'edit_error');
+			if ($booking && $booking['status'] !== 'awaiting_provider' && $status === 'confirmed' && (float) ($booking['deposit_amount'] ?? 0) > (float) ($booking['amount_paid'] ?? 0)) self::redirect(self::BOOKINGS_PAGE, [], 'edit_error');
 			if ($booking && $booking['status'] === 'awaiting_provider' && $status === 'confirmed') {
 				Vachr_Appointment_Booking::approve_from_admin($id);
 			} else {
@@ -461,13 +494,14 @@ class Vachr_Appointment_Admin {
 		$booking = self::booking_row($id);
 		if (!$booking) self::redirect(self::BOOKINGS_PAGE, [], 'updated');
 		$provider_id = absint($_POST['provider_id'] ?? 0);
+		if ((float) ($booking['deposit_amount'] ?? 0) > 0 && $provider_id !== (int) $booking['provider_id']) self::redirect(self::BOOKINGS_PAGE, [], 'edit_error');
 		$date = sanitize_text_field(wp_unslash($_POST['appt_date'] ?? ''));
 		$start = sanitize_text_field(wp_unslash($_POST['start_time'] ?? ''));
 		$name = mb_substr(sanitize_text_field(wp_unslash($_POST['customer_name'] ?? '')), 0, 190);
 		$lastname = mb_substr(sanitize_text_field(wp_unslash($_POST['customer_lastname'] ?? '')), 0, 190);
 		$email = sanitize_email(wp_unslash($_POST['customer_email'] ?? ''));
 		$phone = sanitize_text_field(wp_unslash($_POST['customer_phone'] ?? ''));
-		$phone = Vachr_Appointment_Countries::normalize_phone($phone) ?? mb_substr(preg_replace('/[^\d+]/', '', $phone), 0, 64);
+		$phone = Vachr_Appointment_Countries::normalize_phone($phone);
 		$admin_note = mb_substr(sanitize_textarea_field(wp_unslash($_POST['admin_note'] ?? '')), 0, 4000);
 		$link_customer = Vachr_Appointment_Customers::get(absint($_POST['link_customer_id'] ?? 0));
 		if ($link_customer) {
@@ -476,6 +510,7 @@ class Vachr_Appointment_Admin {
 			$email = $link_customer['email'];
 			$phone = $link_customer['phone'];
 		}
+		if ($phone === null || ($link_customer && Vachr_Appointment_Countries::normalize_phone($phone) === null)) self::redirect(self::BOOKINGS_PAGE, [], 'edit_error');
 		// A reservation made by phone may be only a name; an email is required once it belongs to a customer.
 		$contactless = !$link_customer && $email === '' && empty($booking['customer_id']);
 		$custom_fields_post = wp_unslash($_POST['custom_fields'] ?? '[]');
@@ -515,11 +550,19 @@ class Vachr_Appointment_Admin {
 		if ((int) $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 5)', $lock)) !== 1) self::redirect(self::BOOKINGS_PAGE, [], 'edit_error');
 		$updated = false;
 		try {
+			$current = self::booking_row($id);
+			if (!$current || $current['status'] !== $booking['status'] || (int) $current['provider_id'] !== (int) $booking['provider_id']) self::redirect(self::BOOKINGS_PAGE, [], 'edit_error');
+			$booking = $current;
 			$busy = Vachr_Appointment_Engine::busy($provider_id, $date, $date, $id, false)[$date] ?? [];
 			$minute = Vachr_Appointment_Util::to_minutes($start);
 			$same_slot = (int) $booking['provider_id'] === $provider_id && $booking['appt_date'] === $date && substr($booking['start_time'], 0, 5) === $start;
 			if ($same_slot || in_array($minute, Vachr_Appointment_Engine::day_starts($provider, $offer, $date, $busy), true)) {
 				$customer_id = $link_customer ? (int) $link_customer['id'] : ($contactless ? 0 : Vachr_Appointment_Customers::find_or_create($name, $lastname, $email, $phone));
+				$deadline = $booking['deposit_expires_at'];
+				if ((float) ($booking['deposit_amount'] ?? 0) > 0 && $booking['status'] === 'pending' && !empty($deadline)) {
+					$new_start = new DateTimeImmutable($date . ' ' . Vachr_Appointment_Util::minutes_to_time($minute), wp_timezone());
+					$deadline = gmdate('Y-m-d H:i:s', min(strtotime($deadline . ' UTC'), $new_start->getTimestamp()));
+				}
 				$updated = ($customer_id || $contactless) ? $wpdb->update($t['reservations'], [
 					'customer_id' => $customer_id ?: null,
 					'provider_id' => $provider_id,
@@ -534,6 +577,7 @@ class Vachr_Appointment_Admin {
 					'customer_phone' => $phone,
 					'admin_note' => $admin_note,
 					'custom_fields' => $custom_fields_json,
+					'deposit_expires_at' => $deadline,
 				], ['id' => $id]) : false;
 				if ($updated !== false && $customer_id) Vachr_Appointment_Customers::link_provider($customer_id, $provider_id);
 			}
@@ -554,7 +598,10 @@ class Vachr_Appointment_Admin {
 		$last_name = mb_substr(sanitize_text_field($p['last_name'] ?? ''), 0, 190);
 		$email = strtolower(trim(sanitize_email($p['email'] ?? '')));
 		$phone = sanitize_text_field($p['phone'] ?? '');
-		$phone = Vachr_Appointment_Countries::normalize_phone($phone) ?? mb_substr(preg_replace('/[^\d+]/', '', $phone), 0, 64);
+		$phone = Vachr_Appointment_Countries::normalize_phone($phone);
+		$external_id = mb_substr(sanitize_text_field($p['external_id'] ?? ''), 0, 190);
+		$cooperation = sanitize_key($p['cooperation'] ?? '');
+		$reliability = sanitize_key($p['reliability'] ?? '');
 		$country = Vachr_Appointment_Countries::sanitize($p['country'] ?? '');
 		$street = mb_substr(sanitize_text_field($p['street'] ?? ''), 0, 190);
 		$customer_language = Vachr_Appointment_Util::lang_code($p['language'] ?? '');
@@ -563,7 +610,7 @@ class Vachr_Appointment_Admin {
 		$customer = $id ? $wpdb->get_row($wpdb->prepare("SELECT id, archived_at FROM {$t['customers']} WHERE id = %d", $id), ARRAY_A) : null;
 		$args = ['customer_id' => $id];
 		if ($customer && !empty($customer['archived_at'])) $args['show_archived'] = 1;
-		if (!$customer || $first_name === '' || $last_name === '' || !is_email($email)) self::redirect(self::CUSTOMERS_PAGE, $args + ['notice' => 'customer_save_error']);
+		if (!$customer || $first_name === '' || $last_name === '' || !is_email($email) || $phone === null || !in_array($cooperation, ['', 'difficult', 'normal', 'excellent'], true) || !in_array($reliability, ['', 'unreliable', 'normal', 'reliable'], true)) self::redirect(self::CUSTOMERS_PAGE, $args + ['notice' => 'customer_save_error']);
 
 		$windows = [];
 		foreach (array_slice((array) ($p['contact_windows'] ?? []), 0, 100) as $window) {
@@ -591,6 +638,9 @@ class Vachr_Appointment_Admin {
 			'last_name' => $last_name,
 			'email' => $email,
 			'phone' => $phone,
+			'external_id' => $external_id,
+			'cooperation' => $cooperation,
+			'reliability' => $reliability,
 			'country' => $country,
 			'street' => $street,
 			'language' => $customer_language,
@@ -760,6 +810,18 @@ class Vachr_Appointment_Admin {
 		echo '</template><p><button type="button" class="button" data-vachr-appointment-add="' . esc_attr($kind) . '"><span class="dashicons dashicons-plus-alt2" aria-hidden="true"></span> ' . esc_html($add_label) . '</button></p>';
 	}
 
+	private static function render_complexity_step($index, $value, array $labels) {
+		echo '<span data-vap-pattern-step style="display:inline-flex;align-items:center;margin:4px 8px 4px 0"><select name="complexity_patterns[' . esc_attr($index) . '][]" aria-label="' . esc_attr__('Service complexity', 'vachr-appointments') . '">';
+		foreach ($labels as $key => $label) echo '<option value="' . esc_attr($key) . '"' . selected($value, $key, false) . '>' . esc_html($label) . '</option>';
+		echo '</select> <button type="button" class="button" data-vap-pattern-remove-step aria-label="' . esc_attr__('Remove step', 'vachr-appointments') . '">×</button></span>';
+	}
+
+	private static function render_complexity_pattern($index, array $pattern, array $labels) {
+		echo '<div data-vap-pattern data-index="' . esc_attr($index) . '" style="margin:8px 0"><span data-vap-pattern-steps>';
+		foreach ($pattern as $level) self::render_complexity_step($index, $level, $labels);
+		echo '</span><button type="button" class="button" data-vap-pattern-add-step>' . esc_html__('Add step', 'vachr-appointments') . '</button> <button type="button" class="button" data-vap-pattern-remove>' . esc_html__('Remove pattern', 'vachr-appointments') . '</button></div>';
+	}
+
 	public static function page_edit() {
 		if (!current_user_can('manage_options')) return;
 		$id = isset($_GET['provider_id']) ? (int) $_GET['provider_id'] : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -864,6 +926,7 @@ class Vachr_Appointment_Admin {
 		echo '<div class="vap-field"><label><strong>' . esc_html__('Minimum notice (hours)', 'vachr-appointments') . '</strong></label>' . $num('min_notice_hours', $p['min_notice_hours']) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '<div class="vap-field"><label><strong>' . esc_html__('Book at most this many days ahead (0 = no limit)', 'vachr-appointments') . '</strong></label>' . $num('max_advance_days', $p['max_advance_days']) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '</div><div class="vap-field"><label><input type="checkbox" name="require_confirmation" value="1"' . checked($p['require_confirmation'], 1, false) . ' /> <strong>' . esc_html__('Require my approval for every reservation', 'vachr-appointments') . '</strong></label><span class="description">' . esc_html__('The customer will receive a confirmation only after you approve the request by email.', 'vachr-appointments') . '</span></div>';
+		echo '<div class="vap-field"><label><input type="checkbox" name="registered_only" value="1"' . checked(!empty($p['registered_only']), true, false) . '> <strong>' . esc_html__('Only signed-in customers', 'vachr-appointments') . '</strong></label><span class="description">' . esc_html__('Only customers signed in with their verified email can book this provider online. Staff bookings are not restricted.', 'vachr-appointments') . '</span></div>';
 		echo '<h4>' . esc_html__('Calendar feed (Google Calendar, Apple, Outlook)', 'vachr-appointments') . '</h4>';
 		if ($p['id']) {
 			$feed_url = Vachr_Appointment_ICS::feed_url((int) $p['id']);
@@ -920,6 +983,15 @@ class Vachr_Appointment_Admin {
 
 		// Step 4: services.
 		echo '<section class="vstrb-unit-wizard-section vap-customer-card" data-vstrb-wizard-section="services" hidden><h3>' . esc_html__('Services', 'vachr-appointments') . '</h3>';
+		$complexities = Vachr_Appointment_Data::complexity_labels();
+		echo '<fieldset class="vap-field" data-vap-patterns><legend><strong>' . esc_html__('Repeating service patterns', 'vachr-appointments') . '</strong></legend><p class="description">' . esc_html__('Add one or more repeating patterns for each day. The day may start at any position in a pattern. Leave empty to allow any order.', 'vachr-appointments') . '</p>';
+		echo '<div data-vap-pattern-list>';
+		foreach (($p['complexity_patterns'] ?? []) as $index => $pattern) self::render_complexity_pattern($index, $pattern, $complexities);
+		echo '</div><template data-vap-pattern-template>';
+		self::render_complexity_pattern('__INDEX__', ['simple'], $complexities);
+		echo '</template><template data-vap-pattern-step-template>';
+		self::render_complexity_step('__INDEX__', 'simple', $complexities);
+		echo '</template><p><button type="button" class="button" data-vap-pattern-add>' . esc_html__('Add pattern', 'vachr-appointments') . '</button></p></fieldset>';
 		if ($services) {
 			echo '<p class="description">' . esc_html__('Tick the services this provider performs. Empty fields use the service defaults; fill them in to override them for this provider. The time window limits when during the day the service can be done, e.g. hair colouring only in the morning.', 'vachr-appointments') . '</p>';
 			echo '<div style="overflow-x:auto"><table class="widefat striped"><thead><tr><th></th><th>' . esc_html__('Service', 'vachr-appointments') . '</th><th>' . esc_html__('Duration (min)', 'vachr-appointments') . '</th><th>' . esc_html__('Only from', 'vachr-appointments') . '</th><th>' . esc_html__('Until', 'vachr-appointments') . '</th><th>' . esc_html__('Days', 'vachr-appointments') . '</th>';
@@ -930,7 +1002,7 @@ class Vachr_Appointment_Admin {
 				$n = 'svc[' . (int) $sid . ']';
 				$time = static function ($m) { return $m === null ? '' : Vachr_Appointment_Util::minutes_to_time((int) $m, false); };
 				echo '<tr><td><input type="checkbox" name="' . esc_attr($n) . '[enabled]" value="1"' . checked($link !== null, true, false) . ' /></td>';
-				echo '<td><strong>' . esc_html($svc['name']) . '</strong></td>';
+				echo '<td><strong>' . esc_html($svc['name']) . '</strong><br><span class="description">' . esc_html(Vachr_Appointment_Data::complexity_labels()[$svc['complexity']]) . '</span></td>';
 				echo '<td><input type="number" min="1" class="small-text" name="' . esc_attr($n) . '[duration]" value="' . esc_attr($link && $link['duration'] !== null ? (string) $link['duration'] : '') . '" placeholder="' . esc_attr((string) $svc['duration']) . '" /></td>';
 				echo '<td><input type="time" name="' . esc_attr($n) . '[time_from]" value="' . esc_attr($link ? $time($link['time_from']) : '') . '" title="' . esc_attr($svc['time_from'] !== null ? $time($svc['time_from']) : '') . '" /></td>';
 				echo '<td><input type="time" name="' . esc_attr($n) . '[time_to]" value="' . esc_attr($link ? $time($link['time_to']) : '') . '" title="' . esc_attr($svc['time_to'] !== null ? $time($svc['time_to']) : '') . '" /></td>';
@@ -949,6 +1021,9 @@ class Vachr_Appointment_Admin {
 		}
 		echo '<div class="vstrb-wizard-catalog-add" data-vachr-appointment-newservice><strong>' . esc_html__('Create a new service', 'vachr-appointments') . '</strong><p class="description">' . esc_html__('The service is added to the shared list and assigned to this provider when you save. Details such as translations are on the Services page.', 'vachr-appointments') . '</p><div class="vstrb-wizard-catalog-add__fields">';
 		echo '<label>' . esc_html__('Name', 'vachr-appointments') . '<input type="text" data-vstrb-item-name /></label>';
+		echo '<label>' . esc_html__('Complexity', 'vachr-appointments') . '<select data-vstrb-item-complexity>';
+		foreach (Vachr_Appointment_Data::complexity_labels() as $key => $label) echo '<option value="' . esc_attr($key) . '"' . selected($key, 'medium', false) . '>' . esc_html($label) . '</option>';
+		echo '</select></label>';
 		echo '<label>' . esc_html__('Duration (min)', 'vachr-appointments') . '<input type="number" min="1" value="60" class="small-text" data-vstrb-item-duration /></label>';
 		echo '<label>' . esc_html__('Cleanup after (min)', 'vachr-appointments') . '<input type="number" min="0" value="0" class="small-text" data-vstrb-item-buffer /></label>';
 		foreach ($currencies as $cur) echo '<label>' . esc_html($cur) . '<input type="number" min="0" step="0.01" class="small-text" data-vstrb-item-price="' . esc_attr($cur) . '" /></label>';
@@ -958,6 +1033,13 @@ class Vachr_Appointment_Admin {
 
 		// Step 5: payment.
 		echo '<section class="vstrb-unit-wizard-section vap-customer-card" data-vstrb-wizard-section="payment" hidden><h3>' . esc_html__('Payment', 'vachr-appointments') . '</h3>';
+		$deposit = Vachr_Appointment_Deposit_Rules::provider_settings((int) $p['id']);
+		echo '<h4>' . esc_html__('Deposit rules', 'vachr-appointments') . '</h4><p class="description">' . esc_html__('Deposit collection must also be enabled in the site payment settings.', 'vachr-appointments') . '</p>';
+		echo '<label>' . esc_html__('Deposit policy', 'vachr-appointments') . ' <select name="deposit_mode">';
+		foreach (['inherit' => __('Use site rules', 'vachr-appointments'), 'override' => __('Use provider rules', 'vachr-appointments'), 'disabled' => __('Do not require deposits', 'vachr-appointments')] as $value => $label) echo '<option value="' . esc_attr($value) . '"' . selected($deposit['mode'], $value, false) . '>' . esc_html($label) . '</option>';
+		echo '</select></label> <label>' . esc_html__('Time to pay the deposit (minutes; 0 uses the site setting)', 'vachr-appointments') . ' <input type="number" name="deposit_hold_minutes" min="0" max="43200" value="' . (int) $deposit['hold_minutes'] . '"></label><div>';
+		Vachr_Appointment_Deposit_Rules::render_editor('deposit_rules', $deposit['rules'], Vachr_Appointment_Data::services(false), $currencies);
+		echo '</div>';
 		$allowed = array_map('trim', explode(',', $p['payment_methods']));
 		$labels = ['online' => __('Online (card via Stripe/Mollie)', 'vachr-appointments'), 'bank' => __('Bank transfer (with QR code)', 'vachr-appointments'), 'cash' => __('Cash on the spot', 'vachr-appointments')];
 		foreach ($labels as $key => $label) echo '<label style="display:block;margin-bottom:4px"><input type="checkbox" name="payment_methods[]" value="' . esc_attr($key) . '"' . checked(in_array($key, $allowed, true), true, false) . ' /> ' . esc_html($label) . '</label>';
@@ -1020,6 +1102,9 @@ class Vachr_Appointment_Admin {
 		wp_nonce_field('vachr_appointment_service_save');
 		echo '<p><label><strong>' . esc_html__('Name', 'vachr-appointments') . '</strong><br><input type="text" name="name" class="widefat" value="' . esc_attr($s['name']) . '" placeholder="' . esc_attr__('e.g. Hair colouring', 'vachr-appointments') . '" required /></label></p>';
 		echo '<p><label><strong>' . esc_html__('Description', 'vachr-appointments') . '</strong><br><textarea name="description" rows="3" class="widefat">' . esc_textarea($s['description']) . '</textarea></label></p>';
+		echo '<p><label><strong>' . esc_html__('Complexity', 'vachr-appointments') . '</strong><br><select name="complexity">';
+		foreach (Vachr_Appointment_Data::complexity_labels() as $key => $label) echo '<option value="' . esc_attr($key) . '"' . selected($s['complexity'] ?? 'medium', $key, false) . '>' . esc_html($label) . '</option>';
+		echo '</select></label></p>';
 		echo '<div class="vap-field-row"><div class="vap-field"><label for="vap-service-duration"><strong>' . esc_html__('Duration (minutes)', 'vachr-appointments') . '</strong></label><input id="vap-service-duration" type="number" min="1" name="duration" class="small-text" value="' . (int) $s['duration'] . '" /></div>';
 		echo '<div class="vap-field"><label for="vap-service-buffer"><strong>' . esc_html__('Cleanup after (minutes)', 'vachr-appointments') . '</strong></label><input id="vap-service-buffer" type="number" min="0" name="buffer_after" class="small-text" value="' . (int) $s['buffer_after'] . '" /></div></div>';
 		echo '<div class="vap-field"><strong>' . esc_html__('Time window of the day (optional)', 'vachr-appointments') . '</strong><span class="vap-field-inline"><input type="time" name="time_from" value="' . esc_attr($time($s['time_from'])) . '" aria-label="' . esc_attr__('From', 'vachr-appointments') . '" /> – <input type="time" name="time_to" value="' . esc_attr($time($s['time_to'])) . '" aria-label="' . esc_attr__('To', 'vachr-appointments') . '" /></span><span class="description">' . esc_html__('The whole service must happen inside this window, e.g. 8:00–14:00 for hair colouring. Each provider can override it.', 'vachr-appointments') . '</span></div>';
@@ -1028,6 +1113,7 @@ class Vachr_Appointment_Admin {
 		echo '</div><span class="description">' . esc_html__('Leave a currency empty to not offer the service in it; enter 0 for a free service.', 'vachr-appointments') . '</span></div>';
 		echo '<p><label><strong>' . esc_html__('Status', 'vachr-appointments') . '</strong><br><select name="status"><option value="active"' . selected($s['status'], 'active', false) . '>' . esc_html__('Active', 'vachr-appointments') . '</option><option value="inactive"' . selected($s['status'], 'inactive', false) . '>' . esc_html__('Inactive', 'vachr-appointments') . '</option></select></label></p>';
 		echo '<p><input type="hidden" name="waitlist_enabled" value="0"><label><input type="checkbox" name="waitlist_enabled" value="1"' . checked(!empty($s['waitlist_enabled']), true, false) . '> <strong>' . esc_html__('Offer a waiting list', 'vachr-appointments') . '</strong></label><br><span class="description">' . esc_html__('When a time is taken, customers can wait for it (or for any time) and get an email with a confirmation link if it becomes free again.', 'vachr-appointments') . '</span></p>';
+		echo '<p><label><input type="checkbox" name="registered_only" value="1"' . checked(!empty($s['registered_only']), true, false) . '> <strong>' . esc_html__('Only signed-in customers', 'vachr-appointments') . '</strong></label><br><span class="description">' . esc_html__('Only customers signed in with their verified email can book this service online. Staff bookings are not restricted.', 'vachr-appointments') . '</span></p>';
 		$field_language = Vachr_Appointment_Util::lang_code(determine_locale());
 		$available_fields = Vachr_Appointment_Settings::booking_custom_fields_for_language($field_language);
 		echo '<fieldset class="vap-field"><legend><strong>' . esc_html__('Custom fields', 'vachr-appointments') . '</strong></legend>';
@@ -1051,12 +1137,12 @@ class Vachr_Appointment_Admin {
 		}
 		echo '</form></div></div><div class="vap-customer-col"><div class="vap-customer-card"><h2>' . esc_html__('Services', 'vachr-appointments') . '</h2>';
 		if ($services) {
-			echo '<table class="widefat striped"><thead><tr><th>' . esc_html__('Name', 'vachr-appointments') . '</th><th>' . esc_html__('Duration', 'vachr-appointments') . '</th><th>' . esc_html__('Price', 'vachr-appointments') . '</th><th>' . esc_html__('Status', 'vachr-appointments') . '</th></tr></thead><tbody>';
+			echo '<table class="widefat striped"><thead><tr><th>' . esc_html__('Name', 'vachr-appointments') . '</th><th>' . esc_html__('Complexity', 'vachr-appointments') . '</th><th>' . esc_html__('Duration', 'vachr-appointments') . '</th><th>' . esc_html__('Price', 'vachr-appointments') . '</th><th>' . esc_html__('Status', 'vachr-appointments') . '</th></tr></thead><tbody>';
 			foreach ($services as $svc) {
 				$prices = [];
 				foreach ($svc['prices'] as $cur => $price) $prices[] = number_format_i18n($price, 2) . ' ' . $cur;
 				$name = '<a href="' . esc_url(self::url(self::SERVICES_PAGE, ['service_id' => $svc['id']])) . '">' . esc_html($svc['name']) . '</a>';
-				echo '<tr' . ((int) $svc['id'] === (int) $s['id'] ? ' class="vap-customer-current"' : '') . '><td><strong>' . $name . '</strong></td><td>' . (int) $svc['duration'] . ' min' . ((int) $svc['buffer_after'] ? ' + ' . (int) $svc['buffer_after'] : '') . '</td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+				echo '<tr' . ((int) $svc['id'] === (int) $s['id'] ? ' class="vap-customer-current"' : '') . '><td><strong>' . $name . '</strong></td><td>' . esc_html(Vachr_Appointment_Data::complexity_labels()[$svc['complexity']]) . '</td><td>' . (int) $svc['duration'] . ' min' . ((int) $svc['buffer_after'] ? ' + ' . (int) $svc['buffer_after'] : '') . '</td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 				echo '<td>' . esc_html(implode(', ', $prices)) . '</td><td>' . esc_html($svc['status'] === 'active' ? __('Active', 'vachr-appointments') : __('Inactive', 'vachr-appointments')) . '</td></tr>';
 			}
 			echo '</tbody></table>';
@@ -1128,9 +1214,10 @@ class Vachr_Appointment_Admin {
 			$details = [];
 			if (!empty($b['overbooked'])) $details[] = '⚠ ' . __('Overbooked – refund or reschedule', 'vachr-appointments');
 			if (!empty($b['cancelled_at'])) {
-				$details[] = __('Cancelled by the customer', 'vachr-appointments') . ': ' . ((float) $b['cancel_fee'] > 0
-					? __('fee', 'vachr-appointments') . ' ' . number_format_i18n((float) $b['cancel_fee'], 2) . ' ' . $b['currency'] . ($b['payment_status'] === 'paid' ? ' · ' . __('refund', 'vachr-appointments') . ' ' . number_format_i18n(max(0, (float) $b['total_price'] - (float) $b['cancel_fee']), 2) . ' ' . $b['currency'] : '')
-					: ($b['payment_status'] === 'paid' ? __('full refund due', 'vachr-appointments') : __('no fee', 'vachr-appointments')));
+				$paid_amount = (float) ($b['deposit_amount'] ?? 0) > 0 ? (float) ($b['amount_paid'] ?? 0) : ($b['payment_status'] === 'paid' ? (float) $b['total_price'] : 0);
+				$details[] = (!empty($b['deposit_expired']) ? __('Deposit payment deadline expired', 'vachr-appointments') : __('Cancelled by the customer', 'vachr-appointments')) . ': ' . ((float) $b['cancel_fee'] > 0
+					? __('fee', 'vachr-appointments') . ' ' . number_format_i18n((float) $b['cancel_fee'], 2) . ' ' . $b['currency'] . ($paid_amount > 0 ? ' · ' . __('refund', 'vachr-appointments') . ' ' . number_format_i18n(max(0, $paid_amount - (float) $b['cancel_fee']), 2) . ' ' . $b['currency'] : '')
+					: ($paid_amount > 0 ? __('full refund due', 'vachr-appointments') : __('no fee', 'vachr-appointments')));
 			}
 			if (!empty($b['is_overtime'])) $details[] = __('Overtime request', 'vachr-appointments');
 			if ((float) ($b['overtime_fee'] ?? 0) > 0) $details[] = __('Overtime surcharge', 'vachr-appointments') . ': ' . number_format_i18n((float) $b['overtime_fee'], 2) . ' ' . $b['currency'];
@@ -1153,7 +1240,9 @@ class Vachr_Appointment_Admin {
 			echo '<td>' . esc_html($b['appt_date']) . '</td><td>' . esc_html(substr($b['start_time'], 0, 5) . '–' . substr($b['end_time'], 0, 5)) . '</td>';
 			echo '<td>' . esc_html(trim($b['customer_name'] . ' ' . $b['customer_lastname'])) . '<br /><small>' . esc_html($b['customer_email'] . ' ' . $b['customer_phone']) . '</small>' . (empty($b['customer_id']) ? '<br /><small><em>' . esc_html__('No customer record – link or complete the contact via Edit', 'vachr-appointments') . '</em></small>' : '') . '</td>';
 			echo '<td>' . esc_html(number_format_i18n((float) $b['total_price'], 2) . ' ' . $b['currency']) . '</td>';
-			echo '<td>' . esc_html(trim($b['payment_method'] . ' ' . $b['payment_status'])) . '</td>';
+			echo '<td>' . esc_html(trim($b['payment_method'] . ' ' . $b['payment_status']));
+			if ((float) ($b['deposit_amount'] ?? 0) > 0) echo '<br>' . esc_html__('Deposit', 'vachr-appointments') . ': ' . esc_html(number_format_i18n((float) $b['deposit_amount'], 2) . ' ' . $b['currency']) . '<br>' . esc_html__('Amount paid', 'vachr-appointments') . ': ' . esc_html(number_format_i18n((float) $b['amount_paid'], 2) . ' ' . $b['currency']);
+			echo '</td>';
 			if (!empty($b['admin_note'])) $details[] = __('Internal note', 'vachr-appointments') . ': ' . $b['admin_note'];
 			$actions[] = '<button type="button" class="button-link" data-vap-booking-edit="' . esc_attr(wp_json_encode($edit_data)) . '">' . esc_html__('Edit', 'vachr-appointments') . '</button>';
 			echo '<td>' . esc_html($status_labels[$b['status']] ?? $b['status']) . ($details ? '<br /><small>' . esc_html(implode(' · ', $details)) . '</small>' : '') . '</td><td>' . implode(' | ', $actions) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- links and data attributes escaped above.
@@ -1163,7 +1252,7 @@ class Vachr_Appointment_Admin {
 		echo '<h2 data-vap-title>' . esc_html__('Edit reservation', 'vachr-appointments') . '</h2><p><label>' . esc_html__('Provider', 'vachr-appointments') . '<select name="provider_id" data-vap-provider required></select></label></p>';
 		echo '<div class="vap-booking-calendar" data-vap-calendar></div><div class="vap-booking-times" data-vap-times><p>' . esc_html__('Choose a date in the calendar.', 'vachr-appointments') . '</p></div>';
 		echo '<fieldset class="vap-booking-link"><legend>' . esc_html__('Link to an existing customer', 'vachr-appointments') . '</legend><input type="search" data-vap-link-search placeholder="' . esc_attr__('Search by name, email or phone…', 'vachr-appointments') . '" /> <select name="link_customer_id" data-vap-link><option value="0">—</option></select><p class="description">' . esc_html__('Replaces the contact details below with the chosen customer. Leave empty to keep or complete the details below – a reservation with only a name stays without a customer record until an email is added.', 'vachr-appointments') . '</p></fieldset>';
-		echo '<div class="vap-booking-contact"><label>' . esc_html__('First name', 'vachr-appointments') . '<input name="customer_name" data-vap-name required /></label><label>' . esc_html__('Last name', 'vachr-appointments') . '<input name="customer_lastname" data-vap-lastname /></label><label>' . esc_html__('Email', 'vachr-appointments') . '<input type="email" name="customer_email" data-vap-email /></label><label>' . esc_html__('Phone', 'vachr-appointments') . '<input name="customer_phone" data-vap-phone /></label><label class="vap-booking-note">' . esc_html__('Internal note', 'vachr-appointments') . '<textarea name="admin_note" data-vap-note rows="3"></textarea></label></div>';
+		echo '<div class="vap-booking-contact"><label>' . esc_html__('First name', 'vachr-appointments') . '<input name="customer_name" data-vap-name required /></label><label>' . esc_html__('Last name', 'vachr-appointments') . '<input name="customer_lastname" data-vap-lastname /></label><label>' . esc_html__('Email', 'vachr-appointments') . '<input type="email" name="customer_email" data-vap-email /></label><label>' . esc_html__('Phone', 'vachr-appointments') . '<input name="customer_phone" data-vap-phone placeholder="+420777123456" title="' . esc_attr__('Include the country calling code, for example +420.', 'vachr-appointments') . '" /></label><label class="vap-booking-note">' . esc_html__('Internal note', 'vachr-appointments') . '<textarea name="admin_note" data-vap-note rows="3"></textarea></label></div>';
 		echo '<fieldset class="vap-booking-custom-fields"><legend>' . esc_html__('Custom fields', 'vachr-appointments') . '</legend><div data-vap-custom-fields></div><input type="hidden" name="custom_fields" data-vap-custom-fields-json value="[]" /><button type="button" class="button" data-vap-add-field>' . esc_html__('Add field', 'vachr-appointments') . '</button></fieldset>';
 		echo '<p class="vap-booking-dialog__actions"><button type="button" class="button" data-vap-close>' . esc_html__('Close', 'vachr-appointments') . '</button> <button type="submit" class="button button-primary">' . esc_html__('Save changes', 'vachr-appointments') . '</button></p></form></dialog></div>';
 	}
@@ -1182,7 +1271,7 @@ class Vachr_Appointment_Admin {
 			'customer_saved' => __('Customer saved.', 'vachr-appointments'),
 			'customer_archived' => __('Customer archived.', 'vachr-appointments'),
 			'customer_restored' => __('Customer restored.', 'vachr-appointments'),
-			'customer_save_error' => __('Could not save the customer. Check the email address and contact time ranges.', 'vachr-appointments'),
+			'customer_save_error' => __('Could not save the customer. Check the email, phone with country calling code, and contact time ranges.', 'vachr-appointments'),
 		];
 		if (isset($notice_messages[$notice])) echo '<div class="notice ' . ($notice === 'customer_save_error' ? 'notice-error' : 'notice-success') . ' is-dismissible"><p>' . esc_html($notice_messages[$notice]) . '</p></div>';
 		if ($customer_id) {
@@ -1201,12 +1290,12 @@ class Vachr_Appointment_Admin {
 			), ARRAY_A) ?: [];
 			$now = current_time('mysql');
 			$upcoming_reservations = $wpdb->get_results($wpdb->prepare(
-				"SELECT id, service_name, appt_date, start_time, status, total_price, currency FROM {$t['reservations']} WHERE customer_id = %d AND CONCAT(appt_date, ' ', start_time) >= %s ORDER BY appt_date ASC, start_time ASC",
+				"SELECT id, service_name, appt_date, start_time, status, attendance, visit_note, total_price, currency FROM {$t['reservations']} WHERE customer_id = %d AND CONCAT(appt_date, ' ', start_time) >= %s ORDER BY appt_date ASC, start_time ASC",
 				$customer_id,
 				$now
 			), ARRAY_A) ?: [];
 			$past_reservations = $wpdb->get_results($wpdb->prepare(
-				"SELECT id, service_name, appt_date, start_time, status, total_price, currency FROM {$t['reservations']} WHERE customer_id = %d AND CONCAT(appt_date, ' ', start_time) < %s ORDER BY appt_date DESC, start_time DESC",
+				"SELECT id, service_name, appt_date, start_time, status, attendance, visit_note, total_price, currency FROM {$t['reservations']} WHERE customer_id = %d AND CONCAT(appt_date, ' ', start_time) < %s ORDER BY appt_date DESC, start_time DESC",
 				$customer_id,
 				$now
 			), ARRAY_A) ?: [];
@@ -1226,7 +1315,18 @@ class Vachr_Appointment_Admin {
 			echo '<tr><th><label for="vap-customer-first-name">' . esc_html__('First name', 'vachr-appointments') . '</label></th><td><input id="vap-customer-first-name" class="regular-text" name="first_name" value="' . esc_attr($customer['first_name']) . '" required maxlength="190" /></td></tr>';
 			echo '<tr><th><label for="vap-customer-last-name">' . esc_html__('Last name', 'vachr-appointments') . '</label></th><td><input id="vap-customer-last-name" class="regular-text" name="last_name" value="' . esc_attr($customer['last_name']) . '" required maxlength="190" /></td></tr>';
 			echo '<tr><th><label for="vap-customer-email">' . esc_html__('Email', 'vachr-appointments') . '</label></th><td><input id="vap-customer-email" type="email" class="regular-text" name="email" value="' . esc_attr($customer['email']) . '" required maxlength="190" /></td></tr>';
-			echo '<tr><th><label for="vap-customer-phone">' . esc_html__('Phone', 'vachr-appointments') . '</label></th><td><input id="vap-customer-phone" class="regular-text" name="phone" value="' . esc_attr($customer['phone']) . '" maxlength="64" /></td></tr>';
+			echo '<tr><th><label for="vap-customer-phone">' . esc_html__('Phone', 'vachr-appointments') . '</label></th><td><input id="vap-customer-phone" type="tel" class="regular-text" name="phone" value="' . esc_attr($customer['phone']) . '" maxlength="64" placeholder="+420777123456" /><p class="description">' . esc_html__('Include the country calling code, for example +420.', 'vachr-appointments') . '</p></td></tr>';
+			echo '<tr><th><label for="vap-customer-external-id">' . esc_html__('External system ID', 'vachr-appointments') . '</label></th><td><input id="vap-customer-external-id" class="regular-text" name="external_id" value="' . esc_attr($customer['external_id']) . '" maxlength="190" /></td></tr>';
+			$ratings = [
+				'cooperation' => [__('Cooperation', 'vachr-appointments'), ['' => __('Not assessed', 'vachr-appointments'), 'difficult' => __('Difficult cooperation', 'vachr-appointments'), 'normal' => __('Normal cooperation', 'vachr-appointments'), 'excellent' => __('Excellent cooperation', 'vachr-appointments')]],
+				'reliability' => [__('Reliability (manual assessment)', 'vachr-appointments'), ['' => __('Not assessed', 'vachr-appointments'), 'unreliable' => __('Unreliable', 'vachr-appointments'), 'normal' => __('Normal reliability', 'vachr-appointments'), 'reliable' => __('Reliable', 'vachr-appointments')]],
+			];
+			foreach ($ratings as $field => [$label, $options]) {
+				echo '<tr><th><label for="vap-customer-' . esc_attr($field) . '">' . esc_html($label) . '</label></th><td><select id="vap-customer-' . esc_attr($field) . '" name="' . esc_attr($field) . '">';
+				foreach ($options as $value => $option_label) echo '<option value="' . esc_attr($value) . '"' . selected($customer[$field], $value, false) . '>' . esc_html($option_label) . '</option>';
+				echo '</select></td></tr>';
+			}
+			echo '<tr><th>' . esc_html__('Reservation statistics', 'vachr-appointments') . '</th><td>' . esc_html(sprintf(__('Past reservations: %1$d; cancelled reservations: %2$d. Attendance can be recorded by staff; reasons for cancellation are not tracked.', 'vachr-appointments'), count($past_reservations), count(array_filter(array_merge($past_reservations, $upcoming_reservations), static function ($reservation) { return $reservation['status'] === 'cancelled'; })))) . '</td></tr>';
 			echo '<tr><th><label for="vap-customer-street">' . esc_html__('Street', 'vachr-appointments') . '</label></th><td><input id="vap-customer-street" class="regular-text" name="street" value="' . esc_attr($customer['street']) . '" maxlength="190" /></td></tr>';
 			echo '<tr><th><label for="vap-customer-country">' . esc_html__('Country', 'vachr-appointments') . '</label></th><td><select id="vap-customer-country" name="country"><option value="">—</option>';
 			$country_names = Vachr_Appointment_Countries::all();
@@ -1273,9 +1373,10 @@ class Vachr_Appointment_Admin {
 					echo '<p>' . esc_html($empty_message) . '</p>';
 					return;
 				}
-				echo '<table class="widefat striped"><thead><tr><th>' . esc_html__('Reservation', 'vachr-appointments') . '</th><th>' . esc_html__('Service', 'vachr-appointments') . '</th><th>' . esc_html__('Date', 'vachr-appointments') . '</th><th>' . esc_html__('Time', 'vachr-appointments') . '</th><th>' . esc_html__('Status', 'vachr-appointments') . '</th><th>' . esc_html__('Price', 'vachr-appointments') . '</th></tr></thead><tbody>';
+				$attendance_labels = ['' => __('Not recorded', 'vachr-appointments'), 'on_time' => __('Arrived on time', 'vachr-appointments'), 'late' => __('Arrived late', 'vachr-appointments'), 'no_show' => __('Did not attend', 'vachr-appointments'), 'excused' => __('Absence excused', 'vachr-appointments')];
+				echo '<table class="widefat striped"><thead><tr><th>' . esc_html__('Reservation', 'vachr-appointments') . '</th><th>' . esc_html__('Service', 'vachr-appointments') . '</th><th>' . esc_html__('Date', 'vachr-appointments') . '</th><th>' . esc_html__('Time', 'vachr-appointments') . '</th><th>' . esc_html__('Status', 'vachr-appointments') . '</th><th>' . esc_html__('Attendance', 'vachr-appointments') . '</th><th>' . esc_html__('Internal visit note', 'vachr-appointments') . '</th><th>' . esc_html__('Price', 'vachr-appointments') . '</th></tr></thead><tbody>';
 				foreach ($reservations as $reservation) {
-					echo '<tr><td>#' . (int) $reservation['id'] . '</td><td>' . esc_html($reservation['service_name']) . '</td><td>' . esc_html($reservation['appt_date']) . '</td><td>' . esc_html(substr($reservation['start_time'], 0, 5)) . '</td><td>' . esc_html($reservation['status']) . '</td><td>' . esc_html(number_format_i18n((float) $reservation['total_price'], 2) . ' ' . $reservation['currency']) . '</td></tr>';
+					echo '<tr><td>#' . (int) $reservation['id'] . '</td><td>' . esc_html($reservation['service_name']) . '</td><td>' . esc_html($reservation['appt_date']) . '</td><td>' . esc_html(substr($reservation['start_time'], 0, 5)) . '</td><td>' . esc_html($reservation['status']) . '</td><td>' . esc_html($attendance_labels[$reservation['attendance']] ?? $attendance_labels['']) . '</td><td style="white-space:pre-wrap">' . esc_html((string) $reservation['visit_note']) . '</td><td>' . esc_html(number_format_i18n((float) $reservation['total_price'], 2) . ' ' . $reservation['currency']) . '</td></tr>';
 				}
 				echo '</tbody></table>';
 			};
@@ -1320,13 +1421,16 @@ class Vachr_Appointment_Admin {
 		$params = [current_time('mysql')];
 		if ($search !== '') {
 			$like = '%' . $wpdb->esc_like($search) . '%';
-			$where .= ' AND (first_name LIKE %s OR last_name LIKE %s OR email LIKE %s OR phone LIKE %s)';
-			array_push($params, $like, $like, $like, $like);
+			$phone_search = preg_replace('/[^\d+]/', '', $search);
+			if (strpos($phone_search, '00') === 0) $phone_search = '+' . substr($phone_search, 2);
+			$phone_like = '%' . $wpdb->esc_like($phone_search) . '%';
+			$where .= ' AND (first_name LIKE %s OR last_name LIKE %s OR email LIKE %s OR phone LIKE %s OR external_id LIKE %s)';
+			array_push($params, $like, $like, $like, preg_match('/^[\d\s+()-]+$/', $search) ? $phone_like : $like, $like);
 		}
 		$sql = "SELECT c.id, c.first_name, c.last_name, c.email, c.phone, COUNT(r.id) AS reservation_count, MAX(CASE WHEN CONCAT(r.appt_date, ' ', r.start_time) < %s THEN r.appt_date ELSE NULL END) AS last_appointment FROM {$t['customers']} c LEFT JOIN {$t['reservations']} r ON r.customer_id = c.id WHERE {$where} GROUP BY c.id ORDER BY c.last_name ASC, c.first_name ASC LIMIT 500";
 		$rows = $wpdb->get_results($wpdb->prepare($sql, ...$params), ARRAY_A);
 		$rows = $rows ?: [];
-		echo '<form method="get" style="margin:12px 0"><input type="hidden" name="page" value="' . esc_attr(self::CUSTOMERS_PAGE) . '" />' . ($show_archived ? '<input type="hidden" name="show_archived" value="1" />' : '') . '<input type="search" name="s" placeholder="' . esc_attr__('Name, email or phone', 'vachr-appointments') . '" value="' . esc_attr($search) . '" /> <button class="button">' . esc_html__('Search customers', 'vachr-appointments') . '</button> <a class="button" href="' . esc_url(self::url(self::CUSTOMERS_PAGE, array_filter(['s' => $search, 'show_archived' => $show_archived ? null : 1]))) . '">' . esc_html($show_archived ? __('Show active customers', 'vachr-appointments') : __('Show archived customers', 'vachr-appointments')) . '</a></form>';
+		echo '<form method="get" style="margin:12px 0"><input type="hidden" name="page" value="' . esc_attr(self::CUSTOMERS_PAGE) . '" />' . ($show_archived ? '<input type="hidden" name="show_archived" value="1" />' : '') . '<input type="search" name="s" placeholder="' . esc_attr(__('Name, email or phone', 'vachr-appointments') . ' / ' . __('External system ID', 'vachr-appointments')) . '" value="' . esc_attr($search) . '" /> <button class="button">' . esc_html__('Search customers', 'vachr-appointments') . '</button> <a class="button" href="' . esc_url(self::url(self::CUSTOMERS_PAGE, array_filter(['s' => $search, 'show_archived' => $show_archived ? null : 1]))) . '">' . esc_html($show_archived ? __('Show active customers', 'vachr-appointments') : __('Show archived customers', 'vachr-appointments')) . '</a></form>';
 		if (!$rows) {
 			echo '<p>' . esc_html__('No customers found.', 'vachr-appointments') . '</p></div>';
 			return;

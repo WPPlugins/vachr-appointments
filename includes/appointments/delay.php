@@ -52,7 +52,7 @@ class Vachr_Appointment_Delay {
 			"SELECT id, start_time, end_time, buffer_minutes, service_name, customer_name, customer_email, language
 			 FROM {$t['reservations']}
 			 WHERE provider_id = %d AND appt_date = %s AND status IN ('confirmed', 'pending')
-			 AND NOT (status = 'pending' AND payment_method = 'online' AND created_at < (NOW() - INTERVAL %d SECOND))
+			 AND NOT (status = 'pending' AND ((deposit_amount > 0 AND deposit_expires_at IS NOT NULL AND deposit_expires_at <= UTC_TIMESTAMP()) OR (deposit_amount = 0 AND payment_method = 'online' AND created_at < (NOW() - INTERVAL %d SECOND))))
 			 ORDER BY start_time, id",
 			(int) $provider['id'], self::today()->format('Y-m-d'), Vachr_Appointment_Engine::HOLD_SECONDS
 		), ARRAY_A) ?: [];

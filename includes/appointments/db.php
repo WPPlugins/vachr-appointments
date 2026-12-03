@@ -13,7 +13,8 @@ if (!defined('ABSPATH')) exit;
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.SchemaChange, PluginCheck.Security.DirectDB.UnescapedDBParameter
 class Vachr_Appointment_DB {
 	const SCHEMA_OPTION = 'vachr_appointment_schema';
-	const SCHEMA_VERSION = '27';
+	const SCHEMA_VERSION = '37';
+	const MIGRATION_ERROR_OPTION = 'vachr_appointment_schema_error';
 
 	public static function tables() {
 		global $wpdb;
@@ -29,6 +30,7 @@ class Vachr_Appointment_DB {
 			'customer_providers' => $p . 'vachr_appointment_customer_providers',
 			'customer_contact_windows' => $p . 'vachr_appointment_customer_contact_windows',
 			'reservations' => $p . 'vachr_appointment_reservations',
+			'payment_transactions' => $p . 'vachr_appointment_payment_transactions',
 			'email_payment_messages' => $p . 'vachr_appointment_email_payment_messages',
 			'waitlist' => $p . 'vachr_appointment_waitlist',
 			'waitlist_slots' => $p . 'vachr_appointment_waitlist_slots',
@@ -40,6 +42,26 @@ class Vachr_Appointment_DB {
 
 	public static function maybe_migrate() {
 		if (get_option(self::SCHEMA_OPTION) !== self::SCHEMA_VERSION) self::migrate();
+	}
+
+	/** Check every declared table and column before recording a successful migration. */
+	private static function schema_ready(array $statements) {
+		global $wpdb;
+		foreach ($statements as $sql) {
+			if (!preg_match('/^CREATE TABLE\s+(\S+)\s*\(/i', $sql, $table)) return false;
+			$columns = [];
+			foreach (preg_split('/\R/', $sql) as $line) {
+				if (preg_match('/^\s*([a-z_][a-z0-9_]*)\s+(?:BIGINT|TINYINT|SMALLINT|INT|VARCHAR|CHAR|TEXT|LONGTEXT|DATETIME|DATE|TIME|DECIMAL)\b/i', $line, $match)) $columns[] = $match[1];
+			}
+			$actual = $wpdb->get_col('SHOW COLUMNS FROM `' . str_replace('`', '``', $table[1]) . '`');
+			if (!empty($wpdb->last_error) || !is_array($actual) || array_diff($columns, $actual)) return false;
+		}
+		return true;
+	}
+
+	public static function migration_notice() {
+		if (!current_user_can('manage_options') || !get_option(self::MIGRATION_ERROR_OPTION)) return;
+		echo '<div class="notice notice-error"><p>' . esc_html__('Vachr Appointments could not update its database. Booking availability may be unavailable. Check the database permissions and server error log, then reload this page to retry.', 'vachr-appointments') . '</p></div>';
 	}
 
 	public static function migrate() {
@@ -61,6 +83,9 @@ class Vachr_Appointment_DB {
 			email VARCHAR(190) NOT NULL DEFAULT '',
 			phone VARCHAR(64) NOT NULL DEFAULT '',
 			status VARCHAR(20) NOT NULL DEFAULT 'active',
+			registered_only TINYINT(1) NOT NULL DEFAULT 0,
+			allowed_complexities TEXT NULL,
+			complexity_patterns TEXT NULL,
 			mode VARCHAR(10) NOT NULL DEFAULT 'free',
 			step_minutes SMALLINT UNSIGNED NOT NULL DEFAULT 15,
 			gap_minutes SMALLINT UNSIGNED NOT NULL DEFAULT 0,
@@ -90,11 +115,13 @@ class Vachr_Appointment_DB {
 			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
 			name VARCHAR(190) NOT NULL DEFAULT '',
 			description TEXT NULL,
+			complexity VARCHAR(20) NOT NULL DEFAULT 'medium',
 			duration SMALLINT UNSIGNED NOT NULL DEFAULT 60,
 			buffer_after SMALLINT UNSIGNED NOT NULL DEFAULT 0,
 			time_from TIME NULL,
 			time_to TIME NULL,
 			status VARCHAR(20) NOT NULL DEFAULT 'active',
+			registered_only TINYINT(1) NOT NULL DEFAULT 0,
 			waitlist_enabled TINYINT(1) NOT NULL DEFAULT 1,
 			custom_field_keys TEXT NULL,
 			i18n LONGTEXT NULL,
@@ -150,6 +177,9 @@ class Vachr_Appointment_DB {
 			last_name VARCHAR(190) NOT NULL DEFAULT '',
 			email VARCHAR(190) NOT NULL DEFAULT '',
 			phone VARCHAR(64) NOT NULL DEFAULT '',
+			external_id VARCHAR(190) NOT NULL DEFAULT '',
+			cooperation VARCHAR(32) NOT NULL DEFAULT '',
+			reliability VARCHAR(32) NOT NULL DEFAULT '',
 			country VARCHAR(100) NOT NULL DEFAULT '',
 			street VARCHAR(190) NOT NULL DEFAULT '',
 			language VARCHAR(10) NOT NULL DEFAULT '',
@@ -159,7 +189,9 @@ class Vachr_Appointment_DB {
 			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 			updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 			PRIMARY KEY  (id),
-			UNIQUE KEY email (email)
+			UNIQUE KEY email (email),
+			KEY phone (phone),
+			KEY external_id (external_id)
 		) $charset;";
 
 		$sql[] = "CREATE TABLE {$t['customer_contact_windows']} (
@@ -195,6 +227,8 @@ class Vachr_Appointment_DB {
 			end_time TIME NOT NULL,
 			buffer_minutes SMALLINT UNSIGNED NOT NULL DEFAULT 0,
 			status VARCHAR(20) NOT NULL DEFAULT 'pending',
+			attendance VARCHAR(20) NOT NULL DEFAULT '',
+			visit_note TEXT NULL,
 			is_overtime TINYINT(1) NOT NULL DEFAULT 0,
 			approval_token_hash CHAR(64) NULL,
 			language VARCHAR(10) NOT NULL DEFAULT '',
@@ -206,6 +240,11 @@ class Vachr_Appointment_DB {
 			admin_note TEXT NULL,
 			custom_fields LONGTEXT NULL,
 			total_price DECIMAL(10,2) NOT NULL DEFAULT 0,
+			deposit_amount DECIMAL(10,2) NOT NULL DEFAULT 0,
+			amount_paid DECIMAL(10,2) NOT NULL DEFAULT 0,
+			deposit_expires_at DATETIME NULL,
+			deposit_hold_minutes INT UNSIGNED NOT NULL DEFAULT 0,
+			deposit_expired TINYINT(1) NOT NULL DEFAULT 0,
 			overtime_fee DECIMAL(10,2) NOT NULL DEFAULT 0,
 			currency CHAR(3) NOT NULL DEFAULT 'EUR',
 			payment_method VARCHAR(20) NOT NULL DEFAULT '',
@@ -226,7 +265,21 @@ class Vachr_Appointment_DB {
 			KEY status (status),
 			KEY customer_email (customer_email),
 			KEY appt_date (appt_date),
+			KEY deposit_expires_at (deposit_expires_at),
 			KEY restore_expires_at (restore_expires_at)
+		) $charset;";
+
+		$sql[] = "CREATE TABLE {$t['payment_transactions']} (
+			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			reservation_id BIGINT UNSIGNED NOT NULL,
+			transaction_key CHAR(64) NOT NULL,
+			amount DECIMAL(10,2) NOT NULL,
+			currency CHAR(3) NOT NULL,
+			reference VARCHAR(190) NOT NULL DEFAULT '',
+			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+			PRIMARY KEY  (id),
+			UNIQUE KEY transaction_key (transaction_key),
+			KEY reservation_id (reservation_id)
 		) $charset;";
 
 		$sql[] = "CREATE TABLE {$t['email_payment_messages']} (
@@ -256,6 +309,7 @@ class Vachr_Appointment_DB {
 			service_id BIGINT UNSIGNED NOT NULL,
 			provider_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
 			provider_ids TEXT NULL,
+			registered_customer TINYINT(1) NOT NULL DEFAULT 0,
 			anytime TINYINT(1) NOT NULL DEFAULT 0,
 			first_name VARCHAR(190) NOT NULL DEFAULT '',
 			last_name VARCHAR(190) NOT NULL DEFAULT '',
@@ -335,6 +389,11 @@ class Vachr_Appointment_DB {
 		foreach ($sql as $q) {
 			dbDelta($q);
 		}
+		if (!self::schema_ready($sql)) {
+			error_log('Vachr Appointments: database migration did not create all required tables and columns.'); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Operational database error, without customer data.
+			update_option(self::MIGRATION_ERROR_OPTION, 1, false);
+			return false;
+		}
 
 		// Strip spaces and punctuation from stored customer phones ("+420 777 123 456" -> "+420777123456").
 		if (version_compare($previous_version, '13', '<')) {
@@ -353,15 +412,22 @@ class Vachr_Appointment_DB {
 					$reservation['customer_name'],
 					$reservation['customer_lastname'],
 					$reservation['customer_email'],
-					$reservation['customer_phone']
+					Vachr_Appointment_Countries::normalize_phone($reservation['customer_phone']) ?? ''
 				);
 				if ($customer_id) {
+					// Preserve legacy numbers that cannot be converted without guessing a country.
+					if (Vachr_Appointment_Countries::normalize_phone($reservation['customer_phone']) === null) {
+						$legacy_phone = mb_substr(sanitize_text_field((string) $reservation['customer_phone']), 0, 64);
+						$wpdb->query($wpdb->prepare("UPDATE {$t['customers']} SET phone = %s WHERE id = %d AND phone = ''", $legacy_phone, $customer_id));
+					}
 					$wpdb->update($t['reservations'], ['customer_id' => $customer_id], ['id' => (int) $reservation['id']]);
 					Vachr_Appointment_Customers::link_provider($customer_id, (int) $reservation['provider_id']);
 				}
 			}
 		}
 		update_option(self::SCHEMA_OPTION, self::SCHEMA_VERSION);
+		delete_option(self::MIGRATION_ERROR_OPTION);
+		return true;
 	}
 }
 // phpcs:enable

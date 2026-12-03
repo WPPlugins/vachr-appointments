@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Vachr Appointments 1.0.0\n"
+"Project-Id-Version: Vachr Appointments 1.3.12\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-10 00:00+0200\n"
 "PO-Revision-Date: 2026-10-10 00:00+0200\n"
@@ -308,7 +308,7 @@ msgid "Minimum pause between reservations (minutes)"
 msgstr "予約間の最小休止時間 (分)"
 
 msgid "Mollie API key"
-msgstr "モリー API キー"
+msgstr "Mollie API キー"
 
 msgid "Name"
 msgstr "ĺŤç§°"
@@ -1451,7 +1451,7 @@ msgstr "ユーザー名"
 
 #: assets/appointments-block.js:30 assets/appointments-block.js:96
 msgid "Vachr Appointments"
-msgstr "ヴァクルの予定"
+msgstr "Vachr Appointments"
 
 #: assets/appointments-block.js:22
 msgid "Wide"
@@ -2530,7 +2530,7 @@ msgid ""
 "One pattern per line with delimiters. Capture the values as "
 "(?<reference>...), (?<amount>...) and (?<currency>...). Amounts such as 1 "
 "234,50 and 1,234.50 and symbols such as €89.00 are recognised automatically."
-msgstr ""
+msgstr "1行に1つのパターン（区切り文字付き）。値は (?<reference>...)、(?<amount>...)、(?<currency>...) として取得してください。1 234,50 や 1,234.50 のような金額、€89.00 のような記号は自動的に認識されます。"
 
 #: includes/appointments/payments
 msgid "Bank parser profiles"
@@ -2541,7 +2541,7 @@ msgid ""
 "Create one profile per bank. The sender address selects the profile, which "
 "has its own reference, amount and currency patterns. Automatic imports need "
 "at least one profile with an allowed sender."
-msgstr ""
+msgstr "銀行ごとに1つのプロファイルを作成してください。送信元アドレスによってプロファイルが選ばれ、各プロファイルには独自の参照番号・金額・通貨のパターンがあります。自動インポートには、許可された送信元を持つプロファイルが少なくとも1つ必要です。"
 
 #: includes/appointments/payments
 msgid "Add bank profile"
@@ -2555,7 +2555,7 @@ msgstr "銀行プロファイル"
 msgid ""
 "Add a bank profile with an allowed sender address or domain before importing"
 " payments."
-msgstr ""
+msgstr "支払いをインポートする前に、許可された送信元アドレスまたはドメインを持つ銀行プロファイルを追加してください。"
 
 #: includes/appointments/payments
 msgid "Sender matches more than one bank profile."
@@ -2565,12 +2565,12 @@ msgstr "送信元が複数の銀行プロファイルに一致しています。
 msgid ""
 "Payment amount or currency is missing or does not exactly match the "
 "appointment."
-msgstr ""
+msgstr "支払い金額または通貨が不足しているか、予定と正確に一致しません。"
 
 #: includes/appointments/payments
 msgid ""
 "The IBAN %s has an invalid check digit. No QR code will be shown for it."
-msgstr ""
+msgstr "IBAN %s のチェックディジットが無効です。このIBANにはQRコードは表示されません。"
 
 #: includes/appointments/payments
 msgid "Account holder"
@@ -2613,7 +2613,7 @@ msgid ""
 "Shown to the customer after choosing a bank transfer. Leave all texts empty "
 "to generate the instructions from the account. Placeholders: {holder} {iban}"
 " {account_number} {bic} {amount} {currency} {reference}."
-msgstr ""
+msgstr "銀行振込を選択した後、お客様に表示されます。すべて空欄にすると、口座から案内が自動生成されます。プレースホルダー：{holder} {iban} {account_number} {bic} {amount} {currency} {reference}。"
 
 #: includes/appointments/payments
 msgid "Default text (languages without their own text)"
@@ -2631,7 +2631,7 @@ msgid ""
 "(PAY by square), CH/LI + CHF or EUR (Swiss QR-bill) and other SEPA countries"
 " + EUR (EPC QR). The Swiss QR-bill also needs the supplier address on the "
 "Invoicing tab."
-msgstr ""
+msgstr "通貨ごとに1つの口座を追加してください。通貨が未設定の口座は、専用の口座がないすべての通貨に使用されます。QRコードの形式はIBANの国と通貨に従います：CZ（チェコQR決済）、SK＋EUR（PAY by square）、CH/LI＋CHFまたはEUR（スイスQR請求書）、その他のSEPA諸国＋EUR（EPC QR）。スイスQR請求書には、請求タブの供給者住所も必要です。"
 
 #: includes/appointments/payments
 msgid "Add bank account"
@@ -3700,3 +3700,534 @@ msgstr "先にhttp://またはhttps://で始まるURLを入力してください
 
 msgid "The webhook was not found in the form."
 msgstr "フォームにWebhookが見つかりませんでした。"
+
+msgid "Sign in"
+msgstr "ログイン"
+
+msgid "Send sign-in link"
+msgstr "ログインリンクを送信"
+
+msgid "If this email belongs to a customer, we will send a sign-in link."
+msgstr "このメールアドレスが登録済みの場合、ログインリンクを送信します。"
+
+msgid "Signed in as"
+msgstr "ログイン中："
+
+msgid "Sign out"
+msgstr "ログアウト"
+
+msgid "Your reservations"
+msgstr "予約一覧"
+
+msgid "Unable to connect. Please try again."
+msgstr "接続できませんでした。もう一度お試しください。"
+
+msgid "Your sign-in link"
+msgstr "ログインリンク"
+
+msgid "Use this link to sign in to your customer account. It expires in 15 minutes:"
+msgstr "このリンクからログインしてください。リンクは15分間有効です："
+
+msgid "If you did not request this link, you can ignore this email."
+msgstr "このリンクをリクエストしていない場合は、このメールを無視してください。"
+
+msgid "This sign-in link has expired or is invalid."
+msgstr "ログインリンクの有効期限が切れているか、無効です。"
+
+msgid "Continue to your account"
+msgstr "アカウントに進む"
+
+msgid "The sign-in email could not be sent. Please try again later or contact us."
+msgstr "ログインメールを送信できませんでした。後でもう一度お試しいただくか、お問い合わせください。"
+
+msgid "Please wait a moment before requesting another sign-in link."
+msgstr "再度ログインリンクをリクエストする前に、しばらくお待ちください。"
+
+msgid "Send"
+msgstr "送信"
+
+msgid "If this email belongs to a customer, we will send a PIN and sign-in link."
+msgstr "このメールアドレスが登録済みの場合、PINコードとログインリンクを送信します。"
+
+msgid "PIN code"
+msgstr "PINコード"
+
+msgid "The PIN is invalid or expired. Please check it or request a new one."
+msgstr "PINが無効か期限切れです。確認するか新しいPINをリクエストしてください。"
+
+msgid "Your sign-in code and link"
+msgstr "ログイン用PINとリンク"
+
+msgid "Your sign-in PIN:"
+msgstr "ログイン用PIN："
+
+msgid "Or use this link to sign in. Both expire in 15 minutes:"
+msgstr "またはこのリンクからログインしてください。どちらも15分間有効です："
+
+msgid "Customer sign-in"
+msgstr "顧客のログイン"
+
+msgid "Allow customers to sign in with an email link or PIN"
+msgstr "メールリンクまたはPINによる顧客のログインを許可する"
+
+msgid "When disabled, the sign-in form and customer account access are unavailable. Booking without signing in remains available."
+msgstr "無効にすると、ログインフォームと顧客アカウントを利用できません。ログインせずに予約することはできます。"
+
+msgid "Reservation email verification"
+msgstr "予約メールの確認"
+
+msgid "Require email verification for online reservations"
+msgstr "オンライン予約時にメール確認を必須にする"
+
+msgid "Customers confirm their email with a code before booking. Signed-in customers do not need a code for their verified email. The selected time is not held while the email is verified."
+msgstr "予約前にコードでメールを確認します。ログイン済みの顧客は確認済みメールにコードは不要です。確認中、予約枠は確保されません。"
+
+msgid "Enter the six-digit code sent to your email. The time is not held until your reservation is complete."
+msgstr "メールに届いた6桁のコードを入力してください。予約完了まで予約枠は確保されません。"
+
+msgid "Verify and reserve"
+msgstr "確認して予約"
+
+msgid "Send a new code"
+msgstr "新しいコードを送信"
+
+msgid "The verification code could not be sent. Please try again later."
+msgstr "確認コードを送信できませんでした。後でもう一度お試しください。"
+
+msgid "Confirm your email for the reservation"
+msgstr "予約用メールアドレスの確認"
+
+msgid "Enter this code in the booking form to verify your email:"
+msgstr "メールを確認するには、予約フォームにこのコードを入力してください："
+
+msgid "The code expires in 15 minutes. If you did not request it, ignore this email."
+msgstr "コードは15分間有効です。リクエストしていない場合は、このメールを無視してください。"
+
+msgid "Only signed-in customers"
+msgstr "ログイン済みのお客様のみ"
+
+msgid "Only customers signed in with their verified email can book this provider online. Staff bookings are not restricted."
+msgstr "認証済みメールアドレスでログインしたお客様のみ、この担当者をオンライン予約できます。スタッフによる予約には制限はありません。"
+
+msgid "Only customers signed in with their verified email can book this service online. Staff bookings are not restricted."
+msgstr "認証済みメールアドレスでログインしたお客様のみ、このサービスをオンライン予約できます。スタッフによる予約には制限はありません。"
+
+msgid "No services are available. Sign in to see services for existing customers."
+msgstr "利用できるサービスがありません。既存のお客様向けサービスを見るにはログインしてください。"
+
+msgid "Sign in with the email used for this reservation to book this service or provider."
+msgstr "このサービスまたは担当者を予約するには、予約に使用するメールアドレスでログインしてください。"
+
+msgid "External system ID"
+msgstr "外部システムID"
+
+
+msgid "Cooperation"
+msgstr "協力"
+
+
+msgid "Not assessed"
+msgstr "評価されていない"
+
+
+msgid "Difficult cooperation"
+msgstr "難しい協力"
+
+
+msgid "Normal cooperation"
+msgstr "通常の協力"
+
+
+msgid "Excellent cooperation"
+msgstr "素晴らしい協力関係"
+
+
+msgid "Reliability (manual assessment)"
+msgstr "信頼性（手動評価）"
+
+
+msgid "Unreliable"
+msgstr "信頼できない"
+
+
+msgid "Normal reliability"
+msgstr "通常の信頼性"
+
+
+msgid "Reliable"
+msgstr "信頼できる"
+
+
+msgid "Reservation statistics"
+msgstr "予約統計"
+
+
+msgid ""
+"Past reservations: %1$d; cancelled reservations: %2$d. Attendance and "
+"reasons for cancellation are not tracked."
+msgstr "過去の予約: %1$d;キャンセルされた予約: %2$d。出席とキャンセルの理由は追跡されません。"
+
+
+msgid "Include the country calling code, for example +420."
+msgstr "国の発信コード (+420 など) を含めます。"
+
+
+msgid ""
+"Enter a valid phone number with the country calling code, for example +420."
+msgstr "有効な電話番号と国番号を入力します (例: +420)。"
+
+
+msgid ""
+"Could not save the customer. Check the email, phone with country calling "
+"code, and contact time ranges."
+msgstr "顧客を救うことができませんでした。電子メール、国の電話番号を含む電話、および連絡可能な時間帯を確認してください。"
+
+msgid "Customer and visit"
+msgstr "顧客と来店"
+
+
+msgid "Attendance"
+msgstr "来店状況"
+
+
+msgid "Not recorded"
+msgstr "未記録"
+
+
+msgid "Arrived on time"
+msgstr "時間どおりに来店"
+
+
+msgid "Arrived late"
+msgstr "遅れて来店"
+
+
+msgid "Did not attend"
+msgstr "来店なし"
+
+
+msgid "Absence excused"
+msgstr "欠席の連絡あり"
+
+
+msgid ""
+"This reservation is not linked to a customer card. Attendance can still be "
+"recorded."
+msgstr "この予約は顧客カードに関連付けられていません。来店状況は記録できます。"
+
+
+msgid "Save visit and assessment"
+msgstr "来店状況と評価を保存"
+
+
+msgid "Visit and assessment saved."
+msgstr "来店状況と評価を保存しました。"
+
+
+msgid ""
+"Attendance is recorded for this reservation. Assessments apply to the "
+"customer card."
+msgstr "来店状況はこの予約に記録されます。評価は顧客カードに保存されます。"
+
+
+msgid ""
+"Past reservations: %1$d; cancelled reservations: %2$d. Attendance can be "
+"recorded by staff; reasons for cancellation are not tracked."
+msgstr "過去の予約: %1$d、キャンセルされた予約: %2$d。スタッフは来店状況を記録できます。キャンセル理由は記録されません。"
+
+msgid "Internal visit note"
+msgstr "来店に関する内部メモ"
+
+msgid "This note is for staff and is saved with this reservation."
+msgstr "このメモはスタッフ向けで、この予約とともに保存されます。"
+
+msgid "Reception visit card"
+msgstr "受付の来店カード"
+
+msgid ""
+"Show attendance, customer assessments and internal visit notes on the "
+"reception desk"
+msgstr "受付に来店状況、顧客評価、来店に関する内部メモを表示"
+
+msgid ""
+"This is the default for reception desk shortcodes. Use visit_card=\"1\" to "
+"enable the card or visit_card=\"0\" to disable it for a specific shortcode. "
+"Existing data is retained."
+msgstr ""
+"受付ショートコードの既定設定です。特定のショートコードでカードを有効にするには visit_card=\"1\"、無効にするには "
+"visit_card=\"0\" を使用します。既存のデータは保持されます。"
+
+msgid ""
+"For each section, use its shortcode attribute with \"1\" to show it or \"0\""
+" to hide it. The visit card must also be enabled."
+msgstr "各セクションのショートコード属性を「1」にすると表示、「0」にすると非表示になります。来店カードも有効にする必要があります。"
+
+msgid "This reservation is not linked to a customer card."
+msgstr "この予約は顧客カードに関連付けられていません。"
+
+msgid "Complexity"
+msgstr "難易度"
+
+msgid "Simple"
+msgstr "簡単"
+
+msgid "Medium"
+msgstr "普通"
+
+msgid "Complex"
+msgstr "複雑"
+
+msgid "Allowed complexity levels"
+msgstr "許可する難易度"
+
+msgid "Only assigned services with a selected complexity can be booked with this provider."
+msgstr "この担当者には、選択した難易度の割り当て済みサービスのみ予約できます。"
+
+msgid "Allowed service sequences"
+msgstr "許可するサービスの順序"
+
+msgid "For each service, select which complexity levels may follow it. The rule applies to consecutive reservations on the same day, even when there is a gap."
+msgstr "各サービスの後に続けられる難易度を選択します。同じ日の連続する予約に適用され、間に時間が空いていても有効です。"
+
+msgid "After %s"
+msgstr "%s の後"
+
+msgid "Repeating service patterns"
+msgstr "繰り返すサービスのパターン"
+
+msgid "Add one or more repeating patterns for each day. Reservations must match one complete pattern as it repeats; the day may start at any position in it. Gaps do not reset the pattern. Leave empty to allow any order."
+msgstr "各日に適用する繰り返しパターンを追加します。予約は繰り返されるいずれかのパターンに一致する必要があります。1日の開始位置は自由です。空き時間があってもパターンはリセットされません。パターンがない場合は順序を制限しません。"
+
+msgid "Service complexity"
+msgstr "サービスの難易度"
+
+msgid "Remove step"
+msgstr "ステップを削除"
+
+msgid "Add step"
+msgstr "ステップを追加"
+
+msgid "Remove pattern"
+msgstr "パターンを削除"
+
+msgid "Add pattern"
+msgstr "パターンを追加"
+
+msgid "Add one or more repeating patterns for each day. The day may start at any position in a pattern. Leave empty to allow any order."
+msgstr "各日に適用する繰り返しパターンを追加します。1日の開始位置は自由です。パターンがない場合は順序を制限しません。"
+
+msgid "Count breaks in patterns"
+msgstr "パターンに休憩を含める"
+
+msgid "When disabled, break steps and breaks between reservations are ignored."
+msgstr "無効にすると、パターン内の休憩と予約間の休憩は無視されます。"
+
+msgid "Break source"
+msgstr "休憩の種類"
+
+msgid "Free gaps between reservations"
+msgstr "予約間の空き時間"
+
+msgid "Scheduled working-hours breaks"
+msgstr "勤務時間に設定された休憩"
+
+msgid "Free gaps or scheduled breaks"
+msgstr "空き時間または設定された休憩"
+
+msgid "Minimum break length (minutes)"
+msgstr "休憩の最短時間（分）"
+
+msgid "One qualifying break is counted between consecutive reservations. Cleanup time and provider gaps are not included."
+msgstr "連続する予約の間では条件を満たす休憩を最大1回数えます。片付け時間と担当者の予約間隔は含みません。"
+
+msgid "Available with sequence override"
+msgstr "順序ルールの例外として予約可能"
+
+msgid "Warning: this time does not match the provider’s service sequence. Confirm to book it anyway."
+msgstr "警告：この時間は担当者のサービス順序に一致しません。それでも予約するには確認してください。"
+
+msgid "I understand and want to override the service sequence."
+msgstr "内容を理解し、サービス順序のルールを上書きします。"
+
+msgid "Vachr Appointments could not update its database. Booking availability may be unavailable. Check the database permissions and server error log, then reload this page to retry."
+msgstr "Vachr Appointments のデータベースを更新できませんでした。予約可能な時間を利用できない場合があります。データベースの権限とサーバーのエラーログを確認し、このページを再読み込みしてください。"
+
+msgid "Add deposit rule"
+msgstr "前払いルールを追加する"
+
+msgid "All conditions in a rule must match. When several rules match, the highest deposit applies, up to the total price. Fixed amounts and price thresholds require a currency."
+msgstr "ルール内のすべての条件が一致する必要があります。複数のルールが一致する場合、合計金額を上限として、最も高額な前払いが適用されます。固定金額と価格しきい値には通貨が必要です。"
+
+msgid "Amount or percent"
+msgstr "金額またはパーセント"
+
+msgid "Any"
+msgstr "どれでも"
+
+msgid "Any service"
+msgstr "あらゆるサービス"
+
+msgid "Calculate"
+msgstr "計算する"
+
+msgid "Calculated deposit"
+msgstr "計算された前払い金"
+
+msgid "Choose a service"
+msgstr "サービスを選択してください"
+
+msgid "Choose currency"
+msgstr "通貨を選択してください"
+
+msgid "Choose provider"
+msgstr "プロバイダーの選択"
+
+msgid "Deposit"
+msgstr "前払い"
+
+msgid "Deposit policy"
+msgstr "前払いポリシー"
+
+msgid "Deposit rules"
+msgstr "前払いルール"
+
+msgid "Do not require deposits"
+msgstr "前払いは必要ありません"
+
+msgid "Fixed amount"
+msgstr "定額"
+
+msgid "Full price"
+msgstr "正規価格"
+
+msgid "Percentage"
+msgstr "パーセンテージ"
+
+msgid "Price greater than"
+msgstr "を超える価格"
+
+msgid "Reliability"
+msgstr "信頼性"
+
+msgid "Rules can be saved and calculated, but deposit payments and automatic cancellation are not active yet."
+msgstr "ルールは保存して計算できますが、前払いと自動キャンセルはまだ有効になっていません。"
+
+msgid "Test deposit calculation"
+msgstr "前払い計算のテスト"
+
+msgid "The test uses the saved rules. Save changes above before testing."
+msgstr "テストでは保存されたルールが使用されます。テストする前に上記の変更を保存します。"
+
+msgid "Use provider rules"
+msgstr "プロバイダールールを使用する"
+
+msgid "Use site rules"
+msgstr "サイトルールを使用する"
+
+msgid "Vachr Appointments - Free Appointment Booking with PayPal & Stripe"
+msgstr "Vachr Appointments - PayPal および Stripe での無料予約"
+
+msgid "Free appointment booking, no Pro version: unlimited providers, PayPal, Stripe & Mollie, bank QR payments, waiting list, invoices, reception desk."
+msgstr "無料の予約、プロ版なし: 無制限のプロバイダー、PayPal、Stripe & Mollie、銀行 QR 支払い、順番待ちリスト、請求書、受付デスク。"
+
+msgid "chuckumi"
+msgstr "chuckumi"
+
+msgid "A webhook needs a URL starting with http:// or https://. It was saved switched off."
+msgstr "Webhook には、http:// または https:// で始まる URL が必要です。電源を切った状態で保存されていました。"
+
+msgid "Day, week and month calendar with reservations and one-click walk-in booking. Protect the page with a password."
+msgstr "予約機能を備えた日、週、月のカレンダーとワンクリックでのウォークイン予約。ページをパスワードで保護します。"
+
+msgid "Time to pay the deposit (minutes; 0 uses the site setting)"
+msgstr "デポジットの支払い時間 (分、0 はサイト設定を使用)"
+
+msgid "Amount paid"
+msgstr "支払った金額"
+
+msgid "Your payment could not be recorded yet. Please reload this page or contact us."
+msgstr "お支払いはまだ記録できませんでした。このページをリロードするか、お問い合わせください。"
+
+msgid "Reservation #%1$d is held pending a deposit of %2$s. Pay by %3$s to confirm it. Payment details: %4$s"
+msgstr "予約 #%1$d は、%2$s のデポジットが保留されるまで保留されます。 %3$sで支払いを確認してください。支払い詳細: %4$s"
+
+msgid "Deposit required to confirm your appointment"
+msgstr "予約の確認には予約金が必要です"
+
+msgid "Amount paid: %s"
+msgstr "支払った金額: %s"
+
+msgid "Amount remaining: %s"
+msgstr "残量：%s"
+
+msgid "The request was approved. The customer has been sent the deposit payment details."
+msgstr "リクエストは承認されました。顧客にはデポジットの支払い詳細が送信されました。"
+
+msgid "Amount due"
+msgstr "未払い額"
+
+msgid "We will contact you about paying the remaining fee."
+msgstr "残金のお支払いにつきましては別途ご連絡させていただきます。"
+
+msgid "Payment requires review: reservation #%d"
+msgstr "支払いには確認が必要です: 予約 #%d"
+
+msgid "A payment for reservation #%d arrived after cancellation or exceeded the total price. Please review and arrange any refund."
+msgstr "予約 #%d の支払いがキャンセル後に到着したか、合計金額を超えました。内容を確認し、払い戻しの手配を行ってください。"
+
+msgid "Reservation #%d expired with a partial payment. Please review and arrange any refund."
+msgstr "予約 #%d は一部支払いにより期限切れになりました。内容を確認し、払い戻しの手配を行ってください。"
+
+msgid "Appointment cancelled: deposit not received"
+msgstr "予約がキャンセルされました: デポジットが受け取られていません"
+
+msgid "Reservation #%d was cancelled because the required deposit was not fully received before the deadline. Please contact the provider if you have already paid."
+msgstr "必要なデポジットが期限までに全額受け取られなかったため、予約 #%d はキャンセルされました。すでにお支払い済みの場合は、プロバイダーにお問い合わせください。"
+
+msgid "Cancel this reservation? Any payment must be refunded manually."
+msgstr "この予約をキャンセルしますか?支払いは手動で返金する必要があります。"
+
+msgid "Partially paid"
+msgstr "一部支払い済み"
+
+msgid "Payment matched and recorded."
+msgstr "支払いが照合され、記録されました。"
+
+msgid "Your reservation is held while we wait for the deposit. Pay by the deadline to confirm it."
+msgstr "入金を待つ間、ご予約は保留されます。確認期限までにお支払いください。"
+
+msgid "Deposit payment deadline"
+msgstr "デポジットの支払期限"
+
+msgid "Open reservation and payment details"
+msgstr "予約と支払いの詳細を開く"
+
+msgid "The payment email could not be sent. Save the reservation link below or contact us."
+msgstr "支払いメールが送信できませんでした。以下の予約リンクを保存するか、お問い合わせください。"
+
+msgid "This reservation requires a deposit. Please select online payment or bank transfer."
+msgstr "この予約にはデポジットが必要です。オンライン決済または銀行振込をご選択ください。"
+
+msgid "Time to pay the deposit (minutes)"
+msgstr "デポジットの支払い時間 (分)"
+
+msgid "Deposit collection must also be enabled in the site payment settings."
+msgstr "サイトの支払い設定でもデポジットの収集を有効にする必要があります。"
+
+msgid "This appointment has already started. Please contact the customer."
+msgstr "この予定はすでに始まっています。お客様にご連絡ください。"
+
+msgid "The payment could not be matched to the reservation state."
+msgstr "支払いが予約状態と一致しませんでした。"
+
+msgid "Require deposits according to the enabled rules"
+msgstr "有効なルールに従ってデポジットを要求する"
+
+msgid "Unpaid deposit reservations are cancelled after the deadline. Enable this only after checking your rules and payment methods."
+msgstr "デポジットの未払いの予約は期限を過ぎるとキャンセルされます。ルールと支払い方法を確認した後でのみ、これを有効にしてください。"
+
+msgid "Deposit payment deadline expired"
+msgstr "前払いの支払期限が過ぎました"
+
+msgid "The service price is invalid for this currency. Please contact us."
+msgstr "サービス価格はこの通貨では無効です。お問い合わせください。"

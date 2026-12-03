@@ -4,7 +4,7 @@ Tags: appointment booking, booking calendar, scheduling, salon, doctor
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,7 @@ Many booking plugins give you a basic free version and put staff, online payment
 * **No limits** on providers, services or bookings.
 * **No commission and no monthly fee.** Online payments go straight to your own PayPal, Stripe or Mollie account; bank transfers and cash cost nothing.
 * **No external booking service and no sign-up.** Bookings and customer records stay in your WordPress database.
+* **Returning customers:** optional sign-in using an email link on the booking form, contact details prefilled and links to their reservations. Customers can still book without signing in.
 
 = Why salons, practices and therapists choose it =
 
@@ -54,9 +55,11 @@ This plugin connects to external services only when the site owner enables and c
 * Public booking form via the `[vachr_appointment_form]` shortcode, a block or an Elementor widget. The reception desk is available as an Elementor widget too.
 * Each provider has their own working hours, calendar rules, photo, link and phone number.
 * Services with their own duration and price; optional overtime surcharge per started 30-minute block.
+* Assign each service a simple, medium or complex difficulty. Each provider can configure repeating sequences of service difficulties for the daily calendar. Cleanup time after a service and working-hours breaks remain separately configurable.
 * Restrict the form to a provider or service and override language or currency with shortcode attributes.
 * Hovering a provider icon on the time slots shows a card with an enlarged photo and full name.
 * Reception desk `[vachr_appointment_desk]`: day, week and month calendar with a date picker, reservations, one-click walk-in booking, deleting unpaid and cancelling paid reservations, usable behind a password-protected page. Staff can also cancel a day or a range of days (for example when the provider is ill) and notify the customers.
+* Reception staff can book a time that conflicts with the provider's service sequence after acknowledging a warning. Other availability restrictions still apply.
 * Calendar feed per provider: subscribe to a private address in Google Calendar, Apple Calendar or Outlook to see pending and confirmed reservations there; the address can be replaced at any time. Confirmation emails include an "Add to Google Calendar" link.
 * Delays: when a provider runs late, the booking form warns visitors, the customer's reservation page shows the expected later start, and the waiting room shortcode `[vachr_appointment_status provider="1"]` shows the delay and the expected start of the remaining times of the day (no personal data, refreshes itself).
 
@@ -67,6 +70,7 @@ This plugin connects to external services only when the site owner enables and c
 * Own payment details for every provider, for example a salon where providers rent a chair: separate bank accounts (QR codes and payment instructions follow the provider) and separate PayPal, Stripe or Mollie keys, so each provider is paid directly. Providers without their own details use the site-wide ones.
 * Cash payments.
 * Email payment import: match bank notification emails from an IMAP inbox to reservations by number, amount and currency, with a parser profile per bank.
+* Optional deposit rules can be configured globally or per provider, based on service, complexity, customer reliability, price and currency. The reservation is confirmed when the required deposit is received; unpaid holds expire and release the time. Bank transfer matching requires Email Payments to be configured.
 
 **Customers and reservations**
 
@@ -121,6 +125,18 @@ The Vachr Appointments block supports selecting multiple services and providers.
 
 Yes. Use the reception desk `[vachr_appointment_desk]` described below.
 
+= How do returning customers sign in? =
+
+The booking form includes an optional Sign in control, enabled by default. To turn it off or on, use Appointments -> Settings -> General -> Customer sign-in. When disabled, customer account access is unavailable. Existing sessions can be used again if sign-in is re-enabled before they expire. A customer enters the email address already in their customer record and receives a single-use PIN and link valid for 15 minutes. They can enter the PIN in the booking form or confirm the link; using either invalidates the other. PIN entry is limited to five attempts. Their contact details are then prefilled and up to 100 recent reservations associated with that email can be opened. The customer can sign out from the form; otherwise the session expires after seven days. Booking without signing in remains available. The site must be able to send WordPress email. People sharing an email address can access reservations associated with that address.
+
+= Can I limit services or providers to returning customers? =
+
+In the service or provider settings, enable Only signed-in customers. The item appears in the online booking choices only after a customer signs in with an email already in their customer record. Restricted bookings and waiting-list entries must use that verified email. Reception bookings are not restricted. Keep Customer sign-in enabled in General settings, or customers will not be able to book restricted items online.
+
+= Is the customer's email verified before booking? =
+
+Email verification for public online reservations is enabled by default and can be switched off under Appointments -> Settings -> General -> Reservation email verification, independently of customer sign-in. A guest receives a six-digit code and enters it before the reservation is created. The code expires after 15 minutes and allows five attempts. A signed-in customer booking with their verified email does not need another code. A different email must be verified separately. The selected time is not held while the customer enters the code and may be booked by someone else. Reception bookings are unaffected. When verification is off, unverified online bookings do not overwrite an existing customer's contact details. The site must be able to send WordPress email.
+
 = How do I set up the reception desk for walk-in customers? =
 
 1. Create a page and add `[vachr_appointment_desk provider="1"]` (use the provider's ID; leave `provider` out to show all providers).
@@ -128,6 +144,10 @@ Yes. Use the reception desk `[vachr_appointment_desk]` described below.
 3. Staff open the page, enter the password and see today's reservations with all details (service, customer, phone, note). Switch between Day, Week and Month, or pick any date. Clicking a free time books it; name, phone and note are optional and no email is sent. Open a reservation to delete it (unpaid) or cancel it (paid).
 
 No WordPress login is needed. Create one page and password per provider if every provider should see only their own calendar. Administrators and Appointment staff can use the page while logged in, even without a password.
+
+Under Appointments -> Settings -> General -> Reception visit card, choose whether the desk shows attendance, customer assessments and internal visit notes by default. Override the setting for a specific page with `[vachr_appointment_desk visit_card="1"]` to show the card or `[vachr_appointment_desk visit_card="0"]` to hide it. Existing data is retained when the card is hidden.
+
+Each section can also be enabled or disabled independently in the same settings. Override an individual section with `visit_attendance`, `visit_cooperation`, `visit_reliability` or `visit_note`, each set to `"1"` or `"0"`. For example, `[vachr_appointment_desk visit_card="1" visit_cooperation="0" visit_reliability="0"]` shows the card while hiding both assessments. The card itself must be enabled for its sections to appear.
 
 = Does it work with Google Calendar? =
 
@@ -163,6 +183,65 @@ PayPal, Stripe, Mollie, bank transfer with QR codes, cash and automatic matching
 10. Configure currencies, provider approval and custom booking fields.
 
 == Changelog ==
+
+= 1.3.12 =
+* Enable optional deposits based on the saved site or provider rules, with a configurable payment deadline and provider override. The feature is off by default, including on upgrade.
+* Hold public reservations until the deposit is received; confirm on payment and track the remaining balance. Cancel unpaid reservations after the deadline and release the time.
+* Record verified payment transactions once, support gateway and configured bank-email matching, and notify the administrator when payments arrive after cancellation or require refund review.
+* Preserve staff bookings without mandatory deposits, display paid amounts and remaining balances, and handle whole-unit Stripe currencies correctly.
+* Add database fields and a transaction table; translate the new settings and messages into all bundled languages. WordPress scheduled tasks process cancellation notifications and may run late without site traffic.
+
+= 1.3.11 =
+* Use bundled translations when an older WordPress language pack does not contain a plugin message.
+* Preserve the names Stripe, PayPal and Mollie when an external translation changes them.
+
+= 1.3.10 =
+* Add an administrator editor for deposit rules, including service, difficulty, customer reliability, price, currency and provider-specific overrides.
+* Test the calculated deposit against saved rules. When multiple rules match, the highest amount is selected, capped at the service price.
+* Deposit collection, payment deadlines and automatic cancellation are not active in this release; existing booking and payment behavior is unchanged.
+* Add database fields reserved for future deposit payment support and complete the bundled translations, preserving payment provider names.
+
+= 1.3.9 =
+* Set a difficulty level for each service and configure repeating sequences for each provider's daily calendar, including patterns with more than two steps.
+* Configure time after each service and working-hours breaks independently of the service sequence.
+* Let reception staff override the service sequence for a reservation after acknowledging a warning.
+* Verify database tables and columns before marking a schema upgrade complete, and block availability if occupied times cannot be read.
+* Existing services default to medium difficulty and all sequences are initially allowed, preserving current availability.
+* Add the new settings to all 13 bundled translations.
+
+= 1.3.8 =
+* Assign simple, medium or complex difficulty to services and select allowed difficulty levels for each provider.
+* Existing services default to medium and providers initially allow all levels.
+
+= 1.3.7 =
+* Add manual cooperation and reliability assessments and an external system ID to customer cards.
+* Search customers by external ID, email or phone and show reservation statistics on their card.
+* Normalize new phone numbers to international format and require a country calling code. Existing numbers without a code are preserved for review.
+
+= 1.3.6 =
+* Restrict individual services or providers to customers signed in with their verified email; reception bookings remain available to staff.
+* Filter booking choices and availability for signed-in customers, and enforce the same access rules for online bookings and waiting-list entries.
+* Add the new settings and messages to all 13 bundled translations.
+
+= 1.3.5 =
+* Verify the email of public reservations with a one-time code before creating the reservation; signed-in customers can book with their verified address without another code.
+* Email verification is configurable separately from customer sign-in. Reception bookings remain unchanged; the selected time is not held during verification.
+* Unverified online bookings no longer overwrite an existing customer's contact details.
+* Fix settings from another tab being overwritten when saving.
+
+= 1.3.4 =
+* Customer sign-in can now be enabled or disabled in Appointments -> Settings -> General.
+
+= 1.3.3 =
+* Customer sign-in emails now include a single-use PIN alongside the sign-in link. The PIN can be entered directly in the booking form.
+* Match the sign-in section to the booking form appearance and limit incorrect PIN attempts.
+
+= 1.3.2 =
+* Improve the returning-customer sign-in form and show an error when the email cannot be sent or requests are temporarily limited.
+
+= 1.3.1 =
+* Returning customers can optionally sign in with a single-use email link, prefill their contact details and open their reservations from the booking form.
+* Sign-in texts are available in all 13 bundled translations. No database changes.
 
 = 1.3.0 =
 * New: Webhooks (Appointments -> Settings -> Webhooks). Call another system, for example an SMS gateway, a CRM or Zapier, when a reservation is created, confirmed, paid, cancelled, declined by the provider or changed, or when a provider delay is announced.
@@ -293,6 +372,42 @@ PayPal, Stripe, Mollie, bank transfer with QR codes, cash and automatic matching
 * Optional overtime surcharge per currency and per started 30-minute block.
 
 == Upgrade Notice ==
+
+= 1.3.12 =
+Optional deposit collection and expiry are available under Payments. The feature is off by default: review your saved rules and payment methods before enabling it. This update adds database fields and a payment transaction table.
+
+= 1.3.11 =
+Fixes missing plugin translations when an outdated WordPress language pack is installed and preserves payment provider names.
+
+= 1.3.10 =
+Adds a draft deposit rule editor and calculator, plus database fields for future payment support. Deposit collection and automatic cancellation are not yet available; existing bookings and payments continue as before.
+
+= 1.3.9 =
+Providers can configure repeating sequences of service difficulties. Reception staff can override a sequence after acknowledging a warning. Choose which services a provider performs in the provider's service settings; the earlier difficulty-level filter no longer limits their services. This update adds fields to the appointments database tables.
+
+= 1.3.8 =
+Services now have a difficulty level, and providers can limit the levels they perform. Existing services default to medium and providers initially allow all levels. This update adds fields to the appointments database tables.
+
+= 1.3.7 =
+Customer cards now include cooperation, reliability and an external system ID. New phone numbers require a country calling code; existing numbers without one should be reviewed. This update adds fields to the customer database table.
+
+= 1.3.6 =
+Services and providers can now be limited to signed-in customers. The update adds fields to the appointments database tables.
+
+= 1.3.5 =
+Public reservations now require email verification by default. Configure it under General settings.
+
+= 1.3.4 =
+Customer sign-in can be enabled or disabled in General settings.
+
+= 1.3.3 =
+Returning customers can now sign in using a PIN or the link in their email.
+
+= 1.3.2 =
+Improved customer sign-in form and email error handling.
+
+= 1.3.1 =
+Returning customers can sign in by email to prefill their details and view their reservations. No database changes.
 
 = 1.3.0 =
 New: webhooks that call other systems (SMS gateway, CRM, Zapier) when a reservation changes. No database changes.

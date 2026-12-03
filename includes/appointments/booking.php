@@ -111,7 +111,8 @@ class Vachr_Appointment_Booking {
 			return new WP_REST_Response(['ok' => true, 'ignored' => true], 200);
 		}
 
-		do_action('vachr_appointment_payment_event', $booking_id, $state, is_numeric($amount) ? (float) $amount / 100 : null, strtoupper(sanitize_text_field((string) ($object['currency'] ?? ''))), $reference);
+		$currency = strtoupper(sanitize_text_field((string) ($object['currency'] ?? '')));
+		if (!self::dispatch_payment_event($booking_id, $state, is_numeric($amount) ? (float) $amount / self::stripe_unit_factor($currency) : null, $currency, $reference)) return new WP_REST_Response(['error' => 'payment_recording_failed'], 503);
 		return new WP_REST_Response(['ok' => true, 'appointment' => true], 200);
 	}
 
@@ -158,7 +159,7 @@ class Vachr_Appointment_Booking {
 		$status = sanitize_key((string) ($payment['status'] ?? ''));
 		if (!isset($states[$status])) return new WP_REST_Response(['ok' => true, 'ignored' => true, 'status' => $status], 200);
 		$amount = $payment['amount']['value'] ?? null;
-		do_action('vachr_appointment_payment_event', $booking_id, $states[$status], is_numeric($amount) ? (float) $amount : null, strtoupper(sanitize_text_field((string) ($payment['amount']['currency'] ?? ''))), $payment_id);
+		if (!self::dispatch_payment_event($booking_id, $states[$status], is_numeric($amount) ? (float) $amount : null, strtoupper(sanitize_text_field((string) ($payment['amount']['currency'] ?? ''))), $payment_id)) return new WP_REST_Response(['error' => 'payment_recording_failed'], 503);
 
 		return new WP_REST_Response(['ok' => true, 'appointment' => true, 'status' => $status], 200);
 	}
@@ -171,6 +172,7 @@ class Vachr_Appointment_Booking {
 	/** Days of a month on which the service can be booked with the provider (0 = anyone). */
 	public static function rest_days($req) {
 		$offers = Vachr_Appointment_Data::offers_for_service((int) $req->get_param('service_id'), (int) $req->get_param('provider_id'), $req->get_param('provider_ids'));
+		if (!current_user_can('manage_options')) $offers = Vachr_Appointment_Data::customer_offers($offers);
 		if (!$offers) return new WP_REST_Response(['error' => 'service_not_found'], 404);
 		$month = Vachr_Appointment_Util::valid_date(sanitize_text_field((string) $req->get_param('month')) . '-01');
 		if (!$month) return new WP_REST_Response(['error' => 'invalid_month'], 400);
@@ -213,6 +215,7 @@ class Vachr_Appointment_Booking {
 	/** Free start times of one day. With "anyone" each time is offered by the first provider who has it free. */
 	public static function rest_times($req) {
 		$offers = Vachr_Appointment_Data::offers_for_service((int) $req->get_param('service_id'), (int) $req->get_param('provider_id'), $req->get_param('provider_ids'));
+		if (!current_user_can('manage_options')) $offers = Vachr_Appointment_Data::customer_offers($offers);
 		if (!$offers) return new WP_REST_Response(['error' => 'service_not_found'], 404);
 		$date = sanitize_text_field((string) $req->get_param('date'));
 		if (!Vachr_Appointment_Util::valid_date($date)) return new WP_REST_Response(['error' => 'invalid_date'], 400);
@@ -322,17 +325,22 @@ class Vachr_Appointment_Booking {
 		$lastname = $text('last_name');
 		$email = sanitize_email((string) ($data['email'] ?? ''));
 		if ($name === '' || $lastname === '' || !is_email($email)) return $fail('invalid_contact');
+		$offers = Vachr_Appointment_Data::customer_offers($offers, $email);
+		if (!$offers) return $fail('customer_sign_in_required', 403);
 		if (empty($data['consent'])) return $fail('consent_required');
 		$phone = Vachr_Appointment_Countries::normalize_phone($text('phone', 64), $text('phone_prefix', 8));
 		if ($phone === null) return $fail('invalid_phone');
 		$language = Vachr_Appointment_Util::lang_code($text('language', 10));
 		$custom = self::parse_custom_fields($data, $language);
 		if ($custom['error'] !== '') return $fail($custom['error']);
+		$verified_email = Vachr_Appointment_Booking_Verification::verified($email, $text('email_verification_proof', 64));
+		if (Vachr_Appointment_Booking_Verification::enabled() && !$verified_email) return $fail('email_verification_required', 403);
 
 		$result = self::book_slot($offers, $date, $start_min, [
 			'name' => $name,
 			'lastname' => $lastname,
 			'email' => $email,
+			'verified_email' => $verified_email,
 			'phone' => $phone,
 			'country' => Vachr_Appointment_Countries::sanitize($text('country', 2)),
 			'street' => $text('street', 190),
@@ -416,6 +424,9 @@ class Vachr_Appointment_Booking {
 		$id = 0;
 		$chosen = null;
 		foreach ($offers as [$provider, $offer]) {
+			$service_access = Vachr_Appointment_Data::get_service($offer['service_id']);
+			if (!$service_access) continue;
+			if (!$staff && (!empty($provider['registered_only']) || !empty($service_access['registered_only'])) && empty($contact['registered_waitlist']) && !Vachr_Appointment_Data::customer_offers([[$provider, $offer]], $email)) { $error = 'customer_sign_in_required'; continue; }
 			$currency = Vachr_Appointment_Data::resolve_currency($offer, $currency_input);
 			$base_total = round((float) ($offer['prices'][$currency] ?? 0), 2);
 			$is_overtime = Vachr_Appointment_Engine::is_overtime_start($provider, $date, $start_min, (int) $offer['duration']);
@@ -435,7 +446,12 @@ class Vachr_Appointment_Booking {
 			if ((int) $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 5)', $lock)) !== 1) return $fail('busy', 503);
 			try {
 				$busy = Vachr_Appointment_Engine::busy($provider['id'], $date, $date)[$date] ?? [];
-				if (!in_array($start_min, Vachr_Appointment_Engine::day_starts($provider, $offer, $date, $busy, true, !empty($contact['immediate'])), true)) continue;
+				$ignore_notice = !empty($contact['immediate']);
+				$override_sequence = $staff && !empty($contact['override_sequence']);
+				if (!in_array($start_min, Vachr_Appointment_Engine::day_starts($provider, $offer, $date, $busy, true, $ignore_notice, $override_sequence), true)) {
+					if ($staff && !$override_sequence && in_array($start_min, Vachr_Appointment_Engine::day_starts($provider, $offer, $date, $busy, true, $ignore_notice, true), true)) $error = 'sequence_conflict';
+					continue;
+				}
 				$is_overtime = Vachr_Appointment_Engine::is_overtime_start($provider, $date, $start_min, (int) $offer['duration']);
 				$overtime_fee = $is_overtime ? Vachr_Appointment_Data::overtime_surcharge($provider, $offer, $currency, $date, $start_min, $busy) : 0;
 				$total = round($base_total + $overtime_fee, 2);
@@ -457,8 +473,24 @@ class Vachr_Appointment_Booking {
 				} elseif ($staff && !is_email($email)) {
 					$customer_id = 0; // pseudo contact: just the typed name, to be linked to a customer later
 				} else {
-					$customer_id = Vachr_Appointment_Customers::find_or_create($name, $lastname, $email, $phone, ['country' => $contact['country'] ?? '', 'street' => $contact['street'] ?? '', 'language' => $contact['customer_language'] ?? '']);
+					$customer_id = Vachr_Appointment_Customers::find_or_create($name, $lastname, $email, $phone, ['country' => $contact['country'] ?? '', 'street' => $contact['street'] ?? '', 'language' => $contact['customer_language'] ?? ''], $staff || !empty($contact['verified_email']) || !empty($contact['verified_waitlist']));
 					if (!$customer_id) return $fail('save_failed', 500);
+				}
+				$deposit = 0;
+				$hold_minutes = 0;
+				$deposit_expiry = null;
+				if (!$staff && get_option(Vachr_Appointment_Deposit_Rules::ENABLED_OPTION, 0)) {
+					$customer = $customer_id ? Vachr_Appointment_Customers::get($customer_id) : null;
+					$deposit = Vachr_Appointment_Deposit_Rules::calculate_configured((int) $provider['id'], ['service_id' => (int) $offer['service_id'], 'complexity' => $service['complexity'], 'reliability' => $customer['reliability'] ?? '', 'total' => $total, 'currency' => $currency]);
+					if ($deposit > 0 && !in_array($method, ['online', 'bank'], true)) { $error = 'deposit_payment_required'; continue; }
+					if ($deposit > 0 && Vachr_Appointment_Deposit_Rules::whole_unit_currency($currency) && abs($total - round($total)) > 0.001) { $error = 'currency_amount_invalid'; continue; }
+					if ($deposit > 0) {
+						$hold_minutes = Vachr_Appointment_Deposit_Rules::hold_minutes((int) $provider['id']);
+						if (!$needs_approval) {
+							$deposit_expiry = Vachr_Appointment_Deposit_Payments::deadline($date, Vachr_Appointment_Util::minutes_to_time($start_min), $hold_minutes);
+							if (!$deposit_expiry || strtotime($deposit_expiry . ' UTC') <= time()) { $error = 'slot_taken'; continue; }
+						}
+					}
 				}
 				$ok = $wpdb->insert($t['reservations'], [
 					'customer_id' => $customer_id ?: null,
@@ -469,7 +501,7 @@ class Vachr_Appointment_Booking {
 					'start_time' => Vachr_Appointment_Util::minutes_to_time($start_min),
 					'end_time' => Vachr_Appointment_Util::minutes_to_time($start_min + $offer['duration']),
 					'buffer_minutes' => (int) $offer['buffer'] + (int) $provider['gap_minutes'],
-					'status' => $needs_approval ? 'awaiting_provider' : ($online ? 'pending' : 'confirmed'),
+					'status' => $needs_approval ? 'awaiting_provider' : (($online || $deposit > 0) ? 'pending' : 'confirmed'),
 					'is_overtime' => $is_overtime ? 1 : 0,
 					'approval_token_hash' => $needs_approval ? hash('sha256', $approval_token) : null,
 					'language' => $language,
@@ -480,13 +512,16 @@ class Vachr_Appointment_Booking {
 					'note' => $note,
 					'custom_fields' => $custom_fields_json,
 					'total_price' => $total,
+					'deposit_amount' => $deposit,
+					'deposit_expires_at' => $deposit_expiry,
+					'deposit_hold_minutes' => $hold_minutes,
 					'overtime_fee' => $overtime_fee,
 					'currency' => $currency,
 					'payment_method' => $method,
-					'payment_status' => $needs_approval ? 'none' : ($total > 0 ? ($online ? 'pending' : 'unpaid') : 'none'),
+					'payment_status' => $needs_approval ? 'none' : ($total > 0 ? (($online || $deposit > 0) ? 'pending' : 'unpaid') : 'none'),
 				]);
 				$id = (int) $wpdb->insert_id;
-				$chosen = [$provider, $offer, $currency, $total, $overtime_fee, $method, $online, $needs_approval, $approval_token];
+				$chosen = [$provider, $offer, $currency, $total, $overtime_fee, $method, $online, $needs_approval, $approval_token, $deposit, $deposit_expiry];
 			} finally {
 				$wpdb->query($wpdb->prepare('SELECT RELEASE_LOCK(%s)', $lock));
 			}
@@ -495,9 +530,9 @@ class Vachr_Appointment_Booking {
 				break;
 			}
 		}
-		if (!$chosen) return $fail($error, $error === 'slot_taken' ? 409 : 400);
+		if (!$chosen) return $fail($error, in_array($error, ['slot_taken', 'sequence_conflict'], true) ? 409 : 400);
 
-		[$provider, $offer, $currency, $total, $overtime_fee, $method, $online, $needs_approval, $approval_token] = $chosen;
+		[$provider, $offer, $currency, $total, $overtime_fee, $method, $online, $needs_approval, $approval_token, $deposit, $deposit_expiry] = $chosen;
 		if ($customer_id) Vachr_Appointment_Customers::link_provider($customer_id, (int) $provider['id']);
 		if (is_email($email)) Vachr_Appointment_Waitlist::reservation_booked($email, (int) $offer['service_id']);
 		$response = ['ok' => true, 'booking_id' => $id, 'total' => $total, 'currency' => $currency, 'provider' => Vachr_Appointment_Util::text($provider, $language)];
@@ -513,17 +548,27 @@ class Vachr_Appointment_Booking {
 		}
 		if ($online) {
 			$return = wp_validate_redirect($return_url, home_url('/'));
-			$checkout = self::create_checkout($id, $total, $currency, $email, $return, $language);
+			$checkout = self::create_checkout($id, $deposit > 0 ? $deposit : $total, $currency, $email, $return, $language);
 			if (empty($checkout['url'])) {
 				$wpdb->update($t['reservations'], ['status' => 'cancelled', 'payment_status' => 'failed'], ['id' => $id]);
 				return $fail('payment_failed', 502);
 			}
 			$wpdb->update($t['reservations'], ['payment_ref' => $checkout['id']], ['id' => $id]);
+			if ($deposit > 0) self::send_deposit_request($id);
 			$response['redirect_url'] = $checkout['url'];
 			Vachr_Appointment_Webhooks::fire('booking_created', $id);
 			return ['status' => 200, 'body' => $response];
 		}
-		if ($method === 'bank') $response['bank'] = self::bank_info($id, $language, $currency, $total);
+		if ($method === 'bank') $response['bank'] = self::bank_info($id, $language, $currency, $deposit > 0 ? $deposit : $total);
+		if ($deposit > 0) {
+			$response['deposit_required'] = true;
+			$response['deposit'] = $deposit;
+			$response['deposit_deadline'] = wp_date(get_option('date_format') . ' ' . get_option('time_format'), strtotime($deposit_expiry . ' UTC'), wp_timezone());
+			$response['portal_url'] = Vachr_Appointment_Portal::url($id);
+			$response['deposit_email_sent'] = (bool) self::send_deposit_request($id);
+			Vachr_Appointment_Webhooks::fire('booking_created', $id);
+			return ['status' => 200, 'body' => $response];
+		}
 		self::send_emails($id, !$staff || !empty($contact['notify']));
 		Vachr_Appointment_Webhooks::fire('booking_created', $id);
 		Vachr_Appointment_Webhooks::fire('booking_confirmed', $id);
@@ -551,6 +596,11 @@ class Vachr_Appointment_Booking {
 		];
 	}
 
+	/** Stripe charge amounts use whole units for zero-decimal currencies; UGX has a compatibility exception. */
+	public static function stripe_unit_factor($currency) {
+		return in_array(strtoupper((string) $currency), ['BIF', 'CLP', 'DJF', 'GNF', 'JPY', 'KMF', 'KRW', 'MGA', 'PYG', 'RWF', 'VND', 'VUV', 'XAF', 'XOF', 'XPF'], true) ? 1 : 100;
+	}
+
 	/** Create a hosted checkout at the configured provider. Returns ['id' => ..., 'url' => ...] or [] on failure. */
 	private static function create_checkout($id, $total, $currency, $email, $return_url, $language) {
 		$b = self::reservation($id);
@@ -564,6 +614,8 @@ class Vachr_Appointment_Booking {
 			return sprintf(__('Reservation #%1$d – %2$s', 'vachr-appointments'), $id, $service_name);
 		});
 		if ($provider === 'stripe') {
+			$factor = self::stripe_unit_factor($currency);
+			if (($factor === 1 || in_array(strtoupper($currency), ['ISK', 'UGX'], true)) && abs((float) $total - round((float) $total)) > 0.001) return [];
 			$response = wp_remote_post('https://api.stripe.com/v1/checkout/sessions', [
 				'timeout' => 20,
 				'headers' => ['Authorization' => 'Bearer ' . $gateway['key'], 'Idempotency-Key' => 'appt-' . $id . '-' . wp_generate_uuid4()],
@@ -574,7 +626,7 @@ class Vachr_Appointment_Booking {
 					'customer_email' => $email,
 					'line_items[0][quantity]' => 1,
 					'line_items[0][price_data][currency]' => strtolower($currency),
-					'line_items[0][price_data][unit_amount]' => (int) round($total * 100),
+					'line_items[0][price_data][unit_amount]' => (int) round($total * $factor),
 					'line_items[0][price_data][product_data][name]' => $title,
 					'metadata[appt_booking_id]' => (string) $id,
 					'payment_intent_data[metadata][appt_booking_id]' => (string) $id,
@@ -660,7 +712,7 @@ class Vachr_Appointment_Booking {
 		$order_id = sanitize_text_field(wp_unslash($_GET['token']));
 		// phpcs:enable
 		$b = $booking_id ? self::reservation($booking_id) : null;
-		if ($b && $order_id !== '' && hash_equals((string) $b['payment_ref'], $order_id) && in_array($b['payment_status'], ['pending', 'unpaid'], true)) {
+		if ($b && $order_id !== '' && hash_equals((string) $b['payment_ref'], $order_id) && in_array($b['payment_status'], ['pending', 'unpaid', 'partial'], true)) {
 			$gateway = Vachr_Appointment_Util::online_gateway((int) $b['provider_id']);
 			if ($gateway && $gateway['type'] === 'paypal') {
 				$token = self::paypal_token($gateway);
@@ -677,7 +729,9 @@ class Vachr_Appointment_Booking {
 					$capture = $unit['payments']['captures'][0] ?? [];
 					if (($order['status'] ?? '') === 'COMPLETED' && ($capture['status'] ?? '') === 'COMPLETED' && (string) ($unit['custom_id'] ?? $unit['reference_id'] ?? '') === (string) $booking_id) {
 						$amount = $capture['amount']['value'] ?? null;
-						do_action('vachr_appointment_payment_event', $booking_id, 'paid', is_numeric($amount) ? (float) $amount : null, strtoupper(sanitize_text_field((string) ($capture['amount']['currency_code'] ?? ''))), sanitize_text_field((string) ($capture['id'] ?? $order_id)));
+						if (!self::dispatch_payment_event($booking_id, 'paid', is_numeric($amount) ? (float) $amount : null, strtoupper(sanitize_text_field((string) ($capture['amount']['currency_code'] ?? ''))), sanitize_text_field((string) ($capture['id'] ?? $order_id)))) {
+							wp_die(esc_html__('Your payment could not be recorded yet. Please reload this page or contact us.', 'vachr-appointments'), '', ['response' => 503]);
+						}
 					}
 				}
 			}
@@ -689,9 +743,22 @@ class Vachr_Appointment_Booking {
 	/** New hosted checkout for a reservation that is still unpaid (customer page). Returns ['id' => ..., 'url' => ...] or [] on failure. */
 	public static function portal_checkout(array $b, $return_url) {
 		global $wpdb;
-		$checkout = self::create_checkout((int) $b['id'], (float) $b['total_price'], $b['currency'], $b['customer_email'], $return_url, $b['language']);
+		$amount = (float) ($b['deposit_amount'] ?? 0) > 0 ? Vachr_Appointment_Deposit_Payments::amount_due($b) : (float) $b['total_price'];
+		if ($amount <= 0) return [];
+		$checkout = self::create_checkout((int) $b['id'], $amount, $b['currency'], $b['customer_email'], $return_url, $b['language']);
 		if (!empty($checkout['url'])) $wpdb->update(self::t()['reservations'], ['payment_ref' => $checkout['id']], ['id' => (int) $b['id']]);
 		return $checkout;
+	}
+
+	/** Persist deposit events before acknowledging gateway webhooks, so transient errors are retried. */
+	private static function dispatch_payment_event($booking_id, $state, $amount, $currency, $reference) {
+		$b = self::reservation($booking_id);
+		if ($b && (float) ($b['deposit_amount'] ?? 0) > 0 && $state === 'paid') {
+			$result = Vachr_Appointment_Deposit_Payments::settle($booking_id, $amount, $currency, $reference);
+			if (!in_array($result, ['recorded', 'duplicate'], true)) return false;
+		}
+		do_action('vachr_appointment_payment_event', $booking_id, $state, $amount, $currency, $reference);
+		return true;
 	}
 
 	/** Called from the Stripe/Mollie webhooks for payments created by this module. */
@@ -699,6 +766,10 @@ class Vachr_Appointment_Booking {
 		global $wpdb;
 		$t = self::t();
 		$b = self::reservation($booking_id);
+		if ($b && (float) ($b['deposit_amount'] ?? 0) > 0) {
+			if ($state === 'paid') Vachr_Appointment_Deposit_Payments::settle($booking_id, $amount, $currency, $reference);
+			return;
+		}
 		if (!$b || $b['payment_status'] === 'paid') return;
 		if (!empty($b['cancelled_at'])) {
 			// The customer cancelled while the payment was still in progress: keep it cancelled and let the owner refund.
@@ -771,6 +842,19 @@ class Vachr_Appointment_Booking {
 		return add_query_arg(['action' => 'vachr_appointment_receipt', 'id' => (int) $id, 'key' => hash_hmac('sha256', 'appt-receipt-' . (int) $id, wp_salt('auth'))], admin_url('admin-post.php'));
 	}
 
+	/** Send the pending deposit instructions without claiming that the booking is confirmed. */
+	public static function send_deposit_request($booking_id) {
+		$b = self::reservation($booking_id);
+		if (!$b || !is_email($b['customer_email']) || empty($b['deposit_expires_at'])) return false;
+		return Vachr_Appointment_Util::in_language($b['language'], static function () use ($b) {
+			$deadline = wp_date(get_option('date_format') . ' ' . get_option('time_format'), strtotime($b['deposit_expires_at'] . ' UTC'), wp_timezone());
+			$amount = number_format_i18n((float) $b['deposit_amount'], 2) . ' ' . $b['currency'];
+			/* translators: 1: reservation number, 2: deposit amount, 3: payment deadline, 4: reservation URL. */
+			$body = sprintf(__('Reservation #%1$d is held pending a deposit of %2$s. Pay by %3$s to confirm it. Payment details: %4$s', 'vachr-appointments'), (int) $b['id'], $amount, $deadline, Vachr_Appointment_Portal::url((int) $b['id']));
+			return wp_mail($b['customer_email'], __('Deposit required to confirm your appointment', 'vachr-appointments'), $body);
+		});
+	}
+
 	public static function send_emails($booking_id, $notify_customer = true) {
 		$b = self::reservation($booking_id);
 		$provider = $b ? Vachr_Appointment_Data::get_provider($b['provider_id']) : null;
@@ -781,12 +865,17 @@ class Vachr_Appointment_Booking {
 			if ((float) $b['total_price'] > 0) {
 				/* translators: %s: formatted price */
 				$lines[] = sprintf(__('Total: %s', 'vachr-appointments'), number_format_i18n((float) $b['total_price'], 2) . ' ' . $b['currency']);
+				if ((float) ($b['deposit_amount'] ?? 0) > 0 && (float) ($b['amount_paid'] ?? 0) > 0) {
+					$lines[] = sprintf(/* translators: %s: formatted amount */ __('Amount paid: %s', 'vachr-appointments'), number_format_i18n((float) $b['amount_paid'], 2) . ' ' . $b['currency']);
+					$lines[] = sprintf(/* translators: %s: formatted amount */ __('Amount remaining: %s', 'vachr-appointments'), number_format_i18n(max(0, (float) $b['total_price'] - (float) $b['amount_paid']), 2) . ' ' . $b['currency']);
+				}
 				/* translators: %s: URL of the customer reservation page */
 				$lines[] = sprintf(__('Your reservation page (details, payment, receipt): %s', 'vachr-appointments'), Vachr_Appointment_Portal::url((int) $b['id']));
 				if ($b['payment_status'] === 'paid') {
 					$lines[] = __('Payment received. Thank you!', 'vachr-appointments');
 				} elseif ($b['payment_method'] === 'bank') {
-					$bank = self::bank_info((int) $b['id'], $lang, $b['currency'], (float) $b['total_price']);
+					$bank_amount = (float) ($b['deposit_amount'] ?? 0) > 0 ? Vachr_Appointment_Deposit_Payments::amount_due($b) : (float) $b['total_price'];
+					$bank = self::bank_info((int) $b['id'], $lang, $b['currency'], $bank_amount);
 					$lines[] = __('Please pay by bank transfer:', 'vachr-appointments');
 					$lines[] = wp_strip_all_tags($bank['instructions']);
 					/* translators: %s: variable symbol / reservation number */
@@ -881,14 +970,23 @@ class Vachr_Appointment_Booking {
 		if (!$b || $b['status'] !== 'awaiting_provider') return false;
 		$t = self::t();
 		global $wpdb;
+		$deposit = (float) ($b['deposit_amount'] ?? 0);
+		$deadline = $deposit > 0 ? Vachr_Appointment_Deposit_Payments::deadline($b['appt_date'], $b['start_time'], (int) $b['deposit_hold_minutes']) : null;
+		if ($deposit > 0 && (!$deadline || strtotime($deadline . ' UTC') <= time())) return false;
 		if ($b['payment_method'] === 'online' && (float) $b['total_price'] > 0) {
-			$checkout = self::create_checkout((int) $b['id'], (float) $b['total_price'], $b['currency'], $b['customer_email'], home_url('/'), $b['language']);
+			$checkout = self::create_checkout((int) $b['id'], $deposit > 0 ? $deposit : (float) $b['total_price'], $b['currency'], $b['customer_email'], home_url('/'), $b['language']);
 			if (empty($checkout['url'])) return false;
-			$updated = $wpdb->update($t['reservations'], ['status' => 'pending', 'payment_status' => 'pending', 'payment_ref' => $checkout['id'], 'approval_token_hash' => null], ['id' => (int) $b['id'], 'status' => 'awaiting_provider']);
+			$updated = $wpdb->update($t['reservations'], ['status' => 'pending', 'payment_status' => 'pending', 'payment_ref' => $checkout['id'], 'approval_token_hash' => null, 'deposit_expires_at' => $deadline], ['id' => (int) $b['id'], 'status' => 'awaiting_provider']);
 			if ($updated) {
+				if ($deposit > 0) self::send_deposit_request((int) $b['id']);
 				/* translators: 1: reservation number, 2: service name, 3: appointment date, 4: appointment time, 5: payment URL. */
 				wp_mail($b['customer_email'], __('Your appointment was approved — payment required', 'vachr-appointments'), sprintf(__('The provider approved reservation #%1$d for %2$s on %3$s at %4$s. Complete payment here: %5$s', 'vachr-appointments'), $b['id'], $b['service_name'], $b['appt_date'], substr($b['start_time'], 0, 5), $checkout['url']));
 			}
+			return (bool) $updated;
+		}
+		if ($deposit > 0 && $b['payment_method'] === 'bank') {
+			$updated = $wpdb->update($t['reservations'], ['status' => 'pending', 'payment_status' => 'pending', 'approval_token_hash' => null, 'deposit_expires_at' => $deadline], ['id' => (int) $b['id'], 'status' => 'awaiting_provider']);
+			if ($updated) self::send_deposit_request((int) $b['id']);
 			return (bool) $updated;
 		}
 		$updated = $wpdb->update($t['reservations'], ['status' => 'confirmed', 'payment_status' => (float) $b['total_price'] > 0 ? 'unpaid' : 'none', 'approval_token_hash' => null], ['id' => (int) $b['id'], 'status' => 'awaiting_provider']);
@@ -955,7 +1053,10 @@ class Vachr_Appointment_Booking {
 				wp_mail($b['customer_email'], __('Appointment request declined', 'vachr-appointments'), sprintf(__('The provider could not accept reservation #%1$d for %2$s on %3$s at %4$s. Please choose another time.', 'vachr-appointments'), $id, $b['service_name'], $b['appt_date'], substr($b['start_time'], 0, 5)));
 				$message = __('The request was declined. The customer has been notified.', 'vachr-appointments');
 			} elseif ($b['payment_method'] === 'online' && (float) $b['total_price'] > 0) {
-				$checkout = self::create_checkout($id, (float) $b['total_price'], $b['currency'], $b['customer_email'], home_url('/'), $b['language']);
+				$deposit = (float) ($b['deposit_amount'] ?? 0);
+				$deadline = $deposit > 0 ? Vachr_Appointment_Deposit_Payments::deadline($b['appt_date'], $b['start_time'], (int) $b['deposit_hold_minutes']) : null;
+				if ($deposit > 0 && (!$deadline || strtotime($deadline . ' UTC') <= time())) wp_die(esc_html__('This appointment has already started. Please contact the customer.', 'vachr-appointments'), '', ['response' => 409]);
+				$checkout = self::create_checkout($id, $deposit > 0 ? $deposit : (float) $b['total_price'], $b['currency'], $b['customer_email'], home_url('/'), $b['language']);
 				if (empty($checkout['url'])) {
 					$wpdb->update($t['reservations'], ['status' => 'cancelled', 'payment_status' => 'failed', 'approval_token_hash' => null], ['id' => $id, 'status' => 'awaiting_provider']);
 					/* translators: %d: reservation number. */
@@ -964,11 +1065,18 @@ class Vachr_Appointment_Booking {
 					wp_mail(get_option('admin_email'), __('Appointment payment link could not be created', 'vachr-appointments'), sprintf(__('Reservation #%d was approved, but its checkout link could not be created.', 'vachr-appointments'), $id));
 					$message = __('The request was approved, but the payment link could not be created. The site administrator has been notified.', 'vachr-appointments');
 				} else {
-					$wpdb->update($t['reservations'], ['status' => 'pending', 'payment_status' => 'pending', 'payment_ref' => $checkout['id'], 'approval_token_hash' => null], ['id' => $id, 'status' => 'awaiting_provider']);
+					$wpdb->update($t['reservations'], ['status' => 'pending', 'payment_status' => 'pending', 'payment_ref' => $checkout['id'], 'approval_token_hash' => null, 'deposit_expires_at' => $deadline], ['id' => $id, 'status' => 'awaiting_provider']);
+					if ($deposit > 0) self::send_deposit_request($id);
 					/* translators: 1: reservation number, 2: service name, 3: appointment date, 4: appointment time, 5: payment URL. */
 					wp_mail($b['customer_email'], __('Your appointment was approved — payment required', 'vachr-appointments'), sprintf(__('The provider approved reservation #%1$d for %2$s on %3$s at %4$s. Complete payment here: %5$s', 'vachr-appointments'), $id, $b['service_name'], $b['appt_date'], substr($b['start_time'], 0, 5), $checkout['url']));
 					$message = __('The request was approved. The customer has been sent a payment link.', 'vachr-appointments');
 				}
+			} elseif ((float) ($b['deposit_amount'] ?? 0) > 0 && $b['payment_method'] === 'bank') {
+				$deadline = Vachr_Appointment_Deposit_Payments::deadline($b['appt_date'], $b['start_time'], (int) $b['deposit_hold_minutes']);
+				if (!$deadline || strtotime($deadline . ' UTC') <= time()) wp_die(esc_html__('This appointment has already started. Please contact the customer.', 'vachr-appointments'), '', ['response' => 409]);
+				$wpdb->update($t['reservations'], ['status' => 'pending', 'payment_status' => 'pending', 'approval_token_hash' => null, 'deposit_expires_at' => $deadline], ['id' => $id, 'status' => 'awaiting_provider']);
+				self::send_deposit_request($id);
+				$message = __('The request was approved. The customer has been sent the deposit payment details.', 'vachr-appointments');
 			} else {
 				$wpdb->update($t['reservations'], ['status' => 'confirmed', 'payment_status' => (float) $b['total_price'] > 0 ? 'unpaid' : 'none', 'approval_token_hash' => null], ['id' => $id, 'status' => 'awaiting_provider']);
 				self::send_emails($id);
@@ -1044,9 +1152,17 @@ class Vachr_Appointment_Booking {
 		echo '<tr><td>' . esc_html($b['service_name']) . '</td><td class="r">' . esc_html($money($service_total)) . '</td></tr>';
 		if ($overtime_fee > 0) echo '<tr><td>' . esc_html__('Overtime surcharge', 'vachr-appointments') . '</td><td class="r">' . esc_html($money($overtime_fee)) . '</td></tr>';
 		echo '<tr><th class="r">' . esc_html__('Total', 'vachr-appointments') . '</th><th class="r">' . esc_html($money($b['total_price'])) . '</th></tr></tbody></table>';
-		echo '<p><strong>' . esc_html($paid ? __('Paid', 'vachr-appointments') : __('Unpaid', 'vachr-appointments')) . '</strong></p>';
-		if (!$paid && $b['payment_method'] === 'bank') {
-			$bank = self::bank_info((int) $b['id'], $b['language'], $b['currency'], (float) $b['total_price']);
+		if ((float) ($b['deposit_amount'] ?? 0) > 0) {
+			echo '<p>' . esc_html__('Deposit', 'vachr-appointments') . ': ' . esc_html($money($b['deposit_amount'])) . '<br>' . esc_html__('Amount paid', 'vachr-appointments') . ': ' . esc_html($money($b['amount_paid']));
+			if ($b['status'] !== 'cancelled') echo '<br>' . esc_html__('Amount due', 'vachr-appointments') . ': ' . esc_html($money(Vachr_Appointment_Deposit_Payments::amount_due($b)));
+			echo '</p>';
+		}
+		$payment_label = $paid ? __('Paid', 'vachr-appointments') : ((float) ($b['amount_paid'] ?? 0) > 0 ? __('Partially paid', 'vachr-appointments') : __('Unpaid', 'vachr-appointments'));
+		echo '<p><strong>' . esc_html($payment_label) . '</strong></p>';
+		$deposit_expired = (float) ($b['deposit_amount'] ?? 0) > 0 && $b['status'] === 'pending' && (!empty($b['deposit_expires_at']) && strtotime($b['deposit_expires_at'] . ' UTC') <= time());
+		if (!$paid && $b['payment_method'] === 'bank' && $b['status'] !== 'cancelled' && !$deposit_expired) {
+			$bank_amount = (float) ($b['deposit_amount'] ?? 0) > 0 ? Vachr_Appointment_Deposit_Payments::amount_due($b) : (float) $b['total_price'];
+			$bank = self::bank_info((int) $b['id'], $b['language'], $b['currency'], $bank_amount);
 			echo wp_kses_post($bank['instructions']) . '<p>' . esc_html__('Payment reference', 'vachr-appointments') . ': ' . esc_html($bank['reference']) . '</p>';
 			if ($bank['qr'] !== '') {
 				Vachr_Appointment_Payment_QR::render($bank['qr'], __('Bank transfer (QR)', 'vachr-appointments'));

@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Vachr Appointments 1.0.0\n"
+"Project-Id-Version: Vachr Appointments 1.3.12\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-10 00:00+0200\n"
 "PO-Revision-Date: 2026-10-10 00:00+0200\n"
@@ -3880,3 +3880,550 @@ msgstr "Najprv zadajte URL začínajúcu http:// alebo https://."
 
 msgid "The webhook was not found in the form."
 msgstr "Webhook sa vo formulári nenašiel."
+
+msgid "Sign in"
+msgstr "Prihlásiť sa"
+
+msgid "Send sign-in link"
+msgstr "Odoslať prihlasovací odkaz"
+
+msgid "If this email belongs to a customer, we will send a sign-in link."
+msgstr "Ak tento e-mail patrí klientovi, pošleme naň prihlasovací odkaz."
+
+msgid "Signed in as"
+msgstr "Prihlásený používateľ:"
+
+msgid "Sign out"
+msgstr "Odhlásiť sa"
+
+msgid "Your reservations"
+msgstr "Vaše rezervácie"
+
+msgid "Unable to connect. Please try again."
+msgstr "Pripojenie zlyhalo. Skúste to znova."
+
+msgid "Your sign-in link"
+msgstr "Váš prihlasovací odkaz"
+
+msgid "Use this link to sign in to your customer account. It expires in 15 minutes:"
+msgstr "Na prihlásenie do účtu použite tento odkaz. Platí 15 minút:"
+
+msgid "If you did not request this link, you can ignore this email."
+msgstr "Ak ste o odkaz nežiadali, tento e-mail môžete ignorovať."
+
+msgid "This sign-in link has expired or is invalid."
+msgstr "Prihlasovací odkaz vypršal alebo je neplatný."
+
+msgid "Continue to your account"
+msgstr "Pokračovať do účtu"
+
+msgid "The sign-in email could not be sent. Please try again later or contact us."
+msgstr "Prihlasovací e-mail sa nepodarilo odoslať. Skúste to neskôr alebo nás kontaktujte."
+
+msgid "Please wait a moment before requesting another sign-in link."
+msgstr "Pred ďalším odoslaním prihlasovacieho odkazu chvíľu počkajte."
+
+msgid "Send"
+msgstr "Odoslať"
+
+msgid "If this email belongs to a customer, we will send a PIN and sign-in link."
+msgstr "Ak tento e-mail patrí klientovi, pošleme naň PIN a prihlasovací odkaz."
+
+msgid "PIN code"
+msgstr "PIN kód"
+
+msgid "The PIN is invalid or expired. Please check it or request a new one."
+msgstr "PIN je nesprávny alebo vypršal. Skontrolujte ho alebo požiadajte o nový."
+
+msgid "Your sign-in code and link"
+msgstr "Váš prihlasovací PIN a odkaz"
+
+msgid "Your sign-in PIN:"
+msgstr "Váš prihlasovací PIN:"
+
+msgid "Or use this link to sign in. Both expire in 15 minutes:"
+msgstr "Alebo sa prihláste týmto odkazom. Oboje platí 15 minút:"
+
+msgid "Customer sign-in"
+msgstr "Prihlásenie klientov"
+
+msgid "Allow customers to sign in with an email link or PIN"
+msgstr "Povoliť klientom prihlásenie pomocou e-mailového odkazu alebo PINu"
+
+msgid "When disabled, the sign-in form and customer account access are unavailable. Booking without signing in remains available."
+msgstr "Po vypnutí nebude dostupné prihlásenie ani prístup ku klientskemu účtu. Rezervácia bez prihlásenia zostáva dostupná."
+
+msgid "Reservation email verification"
+msgstr "Overenie e-mailu rezervácie"
+
+msgid "Require email verification for online reservations"
+msgstr "Vyžadovať overenie e-mailu pre online rezervácie"
+
+msgid "Customers confirm their email with a code before booking. Signed-in customers do not need a code for their verified email. The selected time is not held while the email is verified."
+msgstr "Klienti pred rezerváciou potvrdia e-mail kódom. Prihlásení klienti nemusia potvrdzovať svoju overenú adresu. Vybraný termín sa počas overovania nedrží."
+
+msgid "Enter the six-digit code sent to your email. The time is not held until your reservation is complete."
+msgstr "Zadajte šesťmiestny kód zaslaný na váš e-mail. Termín nie je do dokončenia rezervácie blokovaný."
+
+msgid "Verify and reserve"
+msgstr "Overiť a rezervovať"
+
+msgid "Send a new code"
+msgstr "Poslať nový kód"
+
+msgid "The verification code could not be sent. Please try again later."
+msgstr "Overovací kód sa nepodarilo odoslať. Skúste to neskôr."
+
+msgid "Confirm your email for the reservation"
+msgstr "Potvrďte e-mail pre rezerváciu"
+
+msgid "Enter this code in the booking form to verify your email:"
+msgstr "Na overenie e-mailu zadajte tento kód do rezervačného formulára:"
+
+msgid "The code expires in 15 minutes. If you did not request it, ignore this email."
+msgstr "Kód platí 15 minút. Ak ste oň nežiadali, tento e-mail ignorujte."
+
+msgid "Only signed-in customers"
+msgstr "Iba prihlásení zákazníci"
+
+msgid "Only customers signed in with their verified email can book this provider online. Staff bookings are not restricted."
+msgstr "Tohto poskytovateľa si môžu online rezervovať iba zákazníci prihlásení overeným e-mailom. Rezervácie personálu nie sú obmedzené."
+
+msgid "Only customers signed in with their verified email can book this service online. Staff bookings are not restricted."
+msgstr "Túto službu si môžu online rezervovať iba zákazníci prihlásení overeným e-mailom. Rezervácie personálu nie sú obmedzené."
+
+msgid "No services are available. Sign in to see services for existing customers."
+msgstr "Nie sú dostupné žiadne služby. Prihláste sa na zobrazenie služieb pre existujúcich zákazníkov."
+
+msgid "Sign in with the email used for this reservation to book this service or provider."
+msgstr "Na rezerváciu tejto služby alebo poskytovateľa sa prihláste e-mailom použitým v rezervácii."
+
+msgid "External system ID"
+msgstr "ID externého systému"
+
+
+msgid "Cooperation"
+msgstr "Spolupráca"
+
+
+msgid "Not assessed"
+msgstr "Nehodnotené"
+
+
+msgid "Difficult cooperation"
+msgstr "Náročná spolupráca"
+
+
+msgid "Normal cooperation"
+msgstr "Bežná spolupráca"
+
+
+msgid "Excellent cooperation"
+msgstr "Výborná spolupráca"
+
+
+msgid "Reliability (manual assessment)"
+msgstr "Spoľahlivosť (ručné hodnotenie)"
+
+
+msgid "Unreliable"
+msgstr "Nespoľahlivý"
+
+
+msgid "Normal reliability"
+msgstr "Bežná spoľahlivosť"
+
+
+msgid "Reliable"
+msgstr "Spoľahlivý"
+
+
+msgid "Reservation statistics"
+msgstr "Štatistiky rezervácií"
+
+
+msgid ""
+"Past reservations: %1$d; cancelled reservations: %2$d. Attendance and "
+"reasons for cancellation are not tracked."
+msgstr ""
+"Minulé rezervácie: %1$d; zrušené rezervácie: %2$d. Účasť ani dôvody zrušenia"
+" sa neevidujú."
+
+
+msgid "Include the country calling code, for example +420."
+msgstr "Uveďte medzinárodnú predvoľbu, napríklad +420."
+
+
+msgid ""
+"Enter a valid phone number with the country calling code, for example +420."
+msgstr ""
+"Zadajte platné telefónne číslo s medzinárodnou predvoľbou, napríklad +420."
+
+
+msgid ""
+"Could not save the customer. Check the email, phone with country calling "
+"code, and contact time ranges."
+msgstr ""
+"Klienta sa nepodarilo uložiť. Skontrolujte e-mail, telefón s medzinárodnou "
+"predvoľbou a časy kontaktovania."
+
+msgid "Customer and visit"
+msgstr "Klient a návšteva"
+
+
+msgid "Attendance"
+msgstr "Dochádzka"
+
+
+msgid "Not recorded"
+msgstr "Nezaznamenané"
+
+
+msgid "Arrived on time"
+msgstr "Prišiel včas"
+
+
+msgid "Arrived late"
+msgstr "Prišiel neskoro"
+
+
+msgid "Did not attend"
+msgstr "Nedostavil sa"
+
+
+msgid "Absence excused"
+msgstr "Neprítomnosť ospravedlnená"
+
+
+msgid ""
+"This reservation is not linked to a customer card. Attendance can still be "
+"recorded."
+msgstr ""
+"Táto rezervácia nie je spojená s kartou klienta. Dochádzku možno aj tak "
+"zaznamenať."
+
+
+msgid "Save visit and assessment"
+msgstr "Uložiť návštevu a hodnotenie"
+
+
+msgid "Visit and assessment saved."
+msgstr "Návšteva a hodnotenie boli uložené."
+
+
+msgid ""
+"Attendance is recorded for this reservation. Assessments apply to the "
+"customer card."
+msgstr ""
+"Dochádzka sa ukladá k tejto rezervácii. Hodnotenie sa ukladá na kartu "
+"klienta."
+
+
+msgid ""
+"Past reservations: %1$d; cancelled reservations: %2$d. Attendance can be "
+"recorded by staff; reasons for cancellation are not tracked."
+msgstr ""
+"Minulé rezervácie: %1$d; zrušené rezervácie: %2$d. Dochádzku môže zaznamenať"
+" personál; dôvody zrušenia sa neevidujú."
+
+msgid "Internal visit note"
+msgstr "Interná poznámka k návšteve"
+
+msgid "This note is for staff and is saved with this reservation."
+msgstr "Poznámka je určená personálu a ukladá sa k tejto rezervácii."
+
+msgid "Reception visit card"
+msgstr "Karta návštevy na recepcii"
+
+msgid ""
+"Show attendance, customer assessments and internal visit notes on the "
+"reception desk"
+msgstr ""
+"Zobrazovať na recepcii dochádzku, hodnotenia klienta a interné poznámky k "
+"návšteve"
+
+msgid ""
+"This is the default for reception desk shortcodes. Use visit_card=\"1\" to "
+"enable the card or visit_card=\"0\" to disable it for a specific shortcode. "
+"Existing data is retained."
+msgstr ""
+"Predvolené nastavenie pre shortcody recepcie. Pre konkrétny shortcode "
+"použite visit_card=\"1\" na zapnutie alebo visit_card=\"0\" na vypnutie "
+"karty. Uložené údaje zostanú zachované."
+
+msgid ""
+"For each section, use its shortcode attribute with \"1\" to show it or \"0\""
+" to hide it. The visit card must also be enabled."
+msgstr ""
+"Pri každej sekcii použite jej atribút shortcode s hodnotou \"1\" na "
+"zobrazenie alebo \"0\" na skrytie. Karta návštevy musí byť tiež zapnutá."
+
+msgid "This reservation is not linked to a customer card."
+msgstr "Táto rezervácia nie je spojená s kartou klienta."
+
+msgid "Complexity"
+msgstr "Náročnosť"
+
+msgid "Simple"
+msgstr "Jednoduchá"
+
+msgid "Medium"
+msgstr "Stredná"
+
+msgid "Complex"
+msgstr "Náročná"
+
+msgid "Allowed complexity levels"
+msgstr "Povolené úrovne náročnosti"
+
+msgid "Only assigned services with a selected complexity can be booked with this provider."
+msgstr "U tohto poskytovateľa možno objednať iba priradené služby s vybranou náročnosťou."
+
+msgid "Allowed service sequences"
+msgstr "Povolené nadväznosti služieb"
+
+msgid "For each service, select which complexity levels may follow it. The rule applies to consecutive reservations on the same day, even when there is a gap."
+msgstr "Pri každej službe vyberte, aké náročnosti po nej môžu nasledovať. Pravidlo platí pre susedné rezervácie v ten istý deň aj pri časovej medzere."
+
+msgid "After %s"
+msgstr "Po službe: %s"
+
+msgid "Repeating service patterns"
+msgstr "Opakujúce sa vzory služieb"
+
+msgid "Add one or more repeating patterns for each day. Reservations must match one complete pattern as it repeats; the day may start at any position in it. Gaps do not reset the pattern. Leave empty to allow any order."
+msgstr "Pridajte jeden alebo viac opakujúcich sa vzorov pre každý deň. Rezervácie musia zodpovedať jednému opakujúcemu sa vzoru; deň môže začať na ľubovoľnej pozícii. Časové medzery vzor neprerušujú. Bez vzorov je povolené ľubovoľné poradie."
+
+msgid "Service complexity"
+msgstr "Náročnosť služby"
+
+msgid "Remove step"
+msgstr "Odstrániť krok"
+
+msgid "Add step"
+msgstr "Pridať krok"
+
+msgid "Remove pattern"
+msgstr "Odstrániť vzor"
+
+msgid "Add pattern"
+msgstr "Pridať vzor"
+
+msgid "Add one or more repeating patterns for each day. The day may start at any position in a pattern. Leave empty to allow any order."
+msgstr "Pridajte jeden alebo viac opakujúcich sa vzorov pre každý deň. Deň môže začať na ľubovoľnej pozícii vo vzore. Bez vzorov je povolené ľubovoľné poradie."
+
+msgid "Count breaks in patterns"
+msgstr "Započítavať prestávky do vzorov"
+
+msgid "When disabled, break steps and breaks between reservations are ignored."
+msgstr "Pri vypnutí sa kroky prestávky aj prestávky medzi rezerváciami ignorujú."
+
+msgid "Break source"
+msgstr "Zdroj prestávok"
+
+msgid "Free gaps between reservations"
+msgstr "Voľné medzery medzi rezerváciami"
+
+msgid "Scheduled working-hours breaks"
+msgstr "Prestávky nastavené v pracovnom čase"
+
+msgid "Free gaps or scheduled breaks"
+msgstr "Voľné medzery alebo nastavené prestávky"
+
+msgid "Minimum break length (minutes)"
+msgstr "Minimálna dĺžka prestávky (minúty)"
+
+msgid "One qualifying break is counted between consecutive reservations. Cleanup time and provider gaps are not included."
+msgstr "Medzi susednými rezerváciami sa započíta najviac jedna vyhovujúca prestávka. Čas na upratovanie ani povinné odstupy poskytovateľa sa nezapočítavajú."
+
+msgid "Available with sequence override"
+msgstr "Dostupné s prepísaním poradia služieb"
+
+msgid "Warning: this time does not match the provider’s service sequence. Confirm to book it anyway."
+msgstr "Upozornenie: tento termín nezodpovedá vzoru služieb poskytovateľa. Ak ho napriek tomu chcete objednať, potvrďte výnimku."
+
+msgid "I understand and want to override the service sequence."
+msgstr "Rozumiem a chcem prepísať pravidlo poradia služieb."
+
+msgid "Vachr Appointments could not update its database. Booking availability may be unavailable. Check the database permissions and server error log, then reload this page to retry."
+msgstr "Plugin Vachr Appointments nemohol aktualizovať databázu. Dostupnosť termínov nemusí fungovať. Skontrolujte oprávnenia databázy a chybový záznam servera a potom znovu načítajte túto stránku."
+
+msgid "Add deposit rule"
+msgstr "Pridať pravidlo zálohovej platby"
+
+msgid "All conditions in a rule must match. When several rules match, the highest deposit applies, up to the total price. Fixed amounts and price thresholds require a currency."
+msgstr "Všetky podmienky v pravidle sa musia zhodovať. Pri zhode viacerých pravidiel platí najvyššia záloha až do celkovej ceny. Pevné sumy a cenové limity vyžadujú menu."
+
+msgid "Amount or percent"
+msgstr "Suma alebo percento"
+
+msgid "Any"
+msgstr "Akékoľvek"
+
+msgid "Any service"
+msgstr "Akákoľvek služba"
+
+msgid "Calculate"
+msgstr "Vypočítajte"
+
+msgid "Calculated deposit"
+msgstr "Vypočítaná zálohová platba"
+
+msgid "Choose a service"
+msgstr "Vyberte si službu"
+
+msgid "Choose currency"
+msgstr "Vyberte menu"
+
+msgid "Choose provider"
+msgstr "Vyberte poskytovateľa"
+
+msgid "Deposit"
+msgstr "Platba vopred"
+
+msgid "Deposit policy"
+msgstr "Zásady platby vopred"
+
+msgid "Deposit rules"
+msgstr "Pravidlá platby vopred"
+
+msgid "Do not require deposits"
+msgstr "Nevyžadovať zálohy"
+
+msgid "Fixed amount"
+msgstr "Pevná suma"
+
+msgid "Full price"
+msgstr "Plná cena"
+
+msgid "Percentage"
+msgstr "Percento"
+
+msgid "Price greater than"
+msgstr "Cena vyššia ako"
+
+msgid "Reliability"
+msgstr "Spoľahlivosť"
+
+msgid "Rules can be saved and calculated, but deposit payments and automatic cancellation are not active yet."
+msgstr "Pravidlá je možné uložiť a vypočítať, ale zálohové platby a automatické zrušenie zatiaľ nie sú aktívne."
+
+msgid "Test deposit calculation"
+msgstr "Otestujte výpočet zálohovej platby"
+
+msgid "The test uses the saved rules. Save changes above before testing."
+msgstr "Test používa uložené pravidlá. Pred testovaním uložte vyššie uvedené zmeny."
+
+msgid "Use provider rules"
+msgstr "Použite pravidlá poskytovateľa"
+
+msgid "Use site rules"
+msgstr "Použite pravidlá stránky"
+
+msgid "Vachr Appointments - Free Appointment Booking with PayPal & Stripe"
+msgstr "Vachr Appointments – bezplatné rezervácie termínov s PayPal a Stripe"
+
+msgid "Free appointment booking, no Pro version: unlimited providers, PayPal, Stripe & Mollie, bank QR payments, waiting list, invoices, reception desk."
+msgstr "Bezplatné rezervácie bez verzie Pro: neobmedzený počet poskytovateľov, PayPal, Stripe a Mollie, platby bankovým QR kódom, poradovník, faktúry a recepcia."
+
+msgid "chuckumi"
+msgstr "chuckumi"
+
+msgid "A webhook needs a URL starting with http:// or https://. It was saved switched off."
+msgstr "Adresa webhooku musí začínať http:// alebo https://. Webhook bol uložený ako vypnutý."
+
+msgid "Day, week and month calendar with reservations and one-click walk-in booking. Protect the page with a password."
+msgstr "Denný, týždenný a mesačný kalendár s rezerváciami a rýchlou rezerváciou pre prichádzajúcich jedným kliknutím. Stránku chráňte heslom."
+
+msgid "Time to pay the deposit (minutes; 0 uses the site setting)"
+msgstr "Čas na zaplatenie zálohy (minúty; 0 používa nastavenie stránky)"
+
+msgid "Amount paid"
+msgstr "Zaplatená suma"
+
+msgid "Your payment could not be recorded yet. Please reload this page or contact us."
+msgstr "Vašu platbu ešte nebolo možné zaznamenať. Znova načítajte túto stránku alebo nás kontaktujte."
+
+msgid "Reservation #%1$d is held pending a deposit of %2$s. Pay by %3$s to confirm it. Payment details: %4$s"
+msgstr "Rezervácia #%1$d je zadržaná, kým sa neuhradí záloha vo výške %2$s. Zaplatením %3$s to potvrďte. Platobné údaje: %4$s"
+
+msgid "Deposit required to confirm your appointment"
+msgstr "Na potvrdenie termínu je potrebná záloha"
+
+msgid "Amount paid: %s"
+msgstr "Zaplatená suma: %s"
+
+msgid "Amount remaining: %s"
+msgstr "Zostávajúca suma: %s"
+
+msgid "The request was approved. The customer has been sent the deposit payment details."
+msgstr "Žiadosť bola schválená. Zákazníkovi boli zaslané údaje o platbe zálohy."
+
+msgid "Amount due"
+msgstr "Splatná suma"
+
+msgid "We will contact you about paying the remaining fee."
+msgstr "O zaplatení zvyšného poplatku Vás budeme kontaktovať."
+
+msgid "Payment requires review: reservation #%d"
+msgstr "Platba vyžaduje kontrolu: rezervácia #%d"
+
+msgid "A payment for reservation #%d arrived after cancellation or exceeded the total price. Please review and arrange any refund."
+msgstr "Platba za rezerváciu #%d prišla po zrušení alebo presiahla celkovú cenu. Skontrolujte a dohodnite si prípadné vrátenie platby."
+
+msgid "Reservation #%d expired with a partial payment. Please review and arrange any refund."
+msgstr "Platnosť rezervácie #%d vypršala čiastočnou platbou. Skontrolujte a dohodnite si prípadné vrátenie platby."
+
+msgid "Appointment cancelled: deposit not received"
+msgstr "Zrušenie termínu: záloha nebola prijatá"
+
+msgid "Reservation #%d was cancelled because the required deposit was not fully received before the deadline. Please contact the provider if you have already paid."
+msgstr "Rezervácia #%d bola zrušená, pretože požadovaná záloha nebola úplne prijatá pred termínom. Ak ste už zaplatili, kontaktujte poskytovateľa."
+
+msgid "Cancel this reservation? Any payment must be refunded manually."
+msgstr "Zrušiť túto rezerváciu? Akákoľvek platba musí byť vrátená ručne."
+
+msgid "Partially paid"
+msgstr "Čiastočne zaplatené"
+
+msgid "Payment matched and recorded."
+msgstr "Platba spárovaná a zaznamenaná."
+
+msgid "Your reservation is held while we wait for the deposit. Pay by the deadline to confirm it."
+msgstr "Vaša rezervácia je pozastavená, kým čakáme na zálohu. Zaplaťte do termínu, aby ste to potvrdili."
+
+msgid "Deposit payment deadline"
+msgstr "Termín zaplatenia zálohy"
+
+msgid "Open reservation and payment details"
+msgstr "Otvoriť údaje o rezervácii a platbe"
+
+msgid "The payment email could not be sent. Save the reservation link below or contact us."
+msgstr "Platobný email sa nepodarilo odoslať. Uložte si odkaz na rezerváciu nižšie alebo nás kontaktujte."
+
+msgid "This reservation requires a deposit. Please select online payment or bank transfer."
+msgstr "Táto rezervácia vyžaduje zálohu. Vyberte si online platbu alebo bankový prevod."
+
+msgid "Time to pay the deposit (minutes)"
+msgstr "Čas na zaplatenie zálohy (minúty)"
+
+msgid "Deposit collection must also be enabled in the site payment settings."
+msgstr "V nastaveniach platieb na stránke musí byť povolené aj vyberanie zálohy."
+
+msgid "This appointment has already started. Please contact the customer."
+msgstr "Toto stretnutie sa už začalo. Kontaktujte zákazníka."
+
+msgid "The payment could not be matched to the reservation state."
+msgstr "Platbu nebolo možné priradiť k stavu rezervácie."
+
+msgid "Require deposits according to the enabled rules"
+msgstr "Vyžadovať vklady podľa povolených pravidiel"
+
+msgid "Unpaid deposit reservations are cancelled after the deadline. Enable this only after checking your rules and payment methods."
+msgstr "Rezervácie nezaplatenej zálohy sú po termíne zrušené. Povoľte to až po kontrole pravidiel a spôsobov platby."
+
+msgid "Deposit payment deadline expired"
+msgstr "Lehota na zaplatenie zálohy uplynula"
+
+msgid "The service price is invalid for this currency. Please contact us."
+msgstr "Cena služby je pre túto menu neplatná. Kontaktujte nás."
