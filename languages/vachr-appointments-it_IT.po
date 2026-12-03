@@ -362,6 +362,9 @@ msgstr ""
 msgid "No free times on this day."
 msgstr "Non ci sono orari liberi in questo giorno."
 
+msgid "Enter the exact time manually"
+msgstr "Inserisci l'orario esatto manualmente"
+
 msgid ""
 "No providers yet. A provider is a person with their own calendar, for "
 "example a hairdresser or a masseur."
@@ -3784,3 +3787,207 @@ msgstr "Usa la sandbox di PayPal (test)"
 
 msgid "You are not allowed to do this."
 msgstr "Non hai l'autorizzazione per eseguire questa azione."
+
+msgid "Reservation created"
+msgstr "Prenotazione creata"
+
+msgid "Reservation paid"
+msgstr "Prenotazione pagata"
+
+msgid "Request declined by the provider"
+msgstr "Richiesta rifiutata dal professionista"
+
+msgid "Reservation changed (time or contact details)"
+msgstr "Prenotazione modificata (orario o dati di contatto)"
+
+msgid "Provider delay announced (one call per affected reservation)"
+msgstr "Ritardo del professionista comunicato (una chiamata per ogni prenotazione interessata)"
+
+msgid "event name, e.g. booking_created"
+msgstr "nome dell'evento, ad es. booking_created"
+
+msgid "reservation number"
+msgstr "numero di prenotazione"
+
+msgid "reservation status"
+msgstr "stato della prenotazione"
+
+msgid "payment status"
+msgstr "stato del pagamento"
+
+msgid "payment method"
+msgstr "metodo di pagamento"
+
+msgid "customer full name"
+msgstr "nome completo del cliente"
+
+msgid "customer first name"
+msgstr "nome del cliente"
+
+msgid "customer last name"
+msgstr "cognome del cliente"
+
+msgid "customer email"
+msgstr "e-mail del cliente"
+
+msgid "customer phone"
+msgstr "telefono del cliente"
+
+msgid "customer note"
+msgstr "nota del cliente"
+
+msgid "service name"
+msgstr "nome del servizio"
+
+msgid "provider name"
+msgstr "nome del professionista"
+
+msgid "provider email"
+msgstr "e-mail del professionista"
+
+msgid "provider phone"
+msgstr "telefono del professionista"
+
+msgid "date (YYYY-MM-DD)"
+msgstr "data (AAAA-MM-GG)"
+
+msgid "start time (HH:MM)"
+msgstr "ora di inizio (HH:MM)"
+
+msgid "end time (HH:MM)"
+msgstr "ora di fine (HH:MM)"
+
+msgid "start in ISO 8601 with time zone"
+msgstr "inizio in formato ISO 8601 con fuso orario"
+
+msgid "total price"
+msgstr "prezzo totale"
+
+msgid "currency"
+msgstr "valuta"
+
+msgid "cancellation fee"
+msgstr "penale di cancellazione"
+
+msgid "reservation language"
+msgstr "lingua della prenotazione"
+
+msgid "customer reservation page"
+msgstr "pagina della prenotazione del cliente"
+
+msgid "all custom fields as JSON"
+msgstr "tutti i campi personalizzati come JSON"
+
+msgid "one custom field by its key"
+msgstr "un campo personalizzato in base alla sua chiave"
+
+msgid "delay in minutes (delay_notice only)"
+msgstr "ritardo in minuti (solo delay_notice)"
+
+msgid "expected new start time (delay_notice only)"
+msgstr "nuovo orario di inizio previsto (solo delay_notice)"
+
+msgid "site name"
+msgstr "nome del sito"
+
+msgid "site URL"
+msgstr "URL del sito"
+
+msgid "time of the event (ISO 8601)"
+msgstr "ora dell'evento (ISO 8601)"
+
+msgid "Webhook"
+msgstr "Webhook"
+
+msgid "SMS gateway"
+msgstr "Gateway SMS"
+
+msgid "Method"
+msgstr "Metodo"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Send when"
+msgstr "Invia quando"
+
+msgid "Headers (one per line, Name: value)"
+msgstr "Intestazioni (una per riga, Nome: valore)"
+
+msgid "Body (not sent with GET and DELETE)"
+msgstr "Corpo (non inviato con GET e DELETE)"
+
+msgid "Leave the body empty to send all variables as JSON. Values are escaped for the place they are used: URL-encoded in the URL, JSON-escaped when the Content-Type header is JSON, URL-encoded for application/x-www-form-urlencoded."
+msgstr "Lasciate il corpo vuoto per inviare tutte le variabili come JSON. I valori vengono sottoposti a escape in base al punto in cui sono usati: codificati come URL nell'URL, con escape JSON quando l'intestazione Content-Type è JSON e codificati come URL per application/x-www-form-urlencoded."
+
+msgid "Send a test request"
+msgstr "Invia una richiesta di prova"
+
+msgid "Uses the values in this form (no need to save first) and sample reservation data."
+msgstr "Usa i valori di questo modulo (non occorre salvare prima) e dati di prenotazione di esempio."
+
+msgid "Webhooks"
+msgstr "Webhook"
+
+msgid "Call another system (an SMS gateway, a CRM, Zapier, ...) when a reservation changes. Requests are sent in the background; a failed request is retried twice."
+msgstr "Chiamate un altro sistema (gateway SMS, CRM, Zapier, ...) quando una prenotazione cambia. Le richieste vengono inviate in background; una richiesta non riuscita viene ritentata due volte."
+
+msgid "Quick start"
+msgstr "Avvio rapido"
+
+msgid "Click “Add webhook” and enter the URL of the system you want to call, for example your SMS gateway."
+msgstr "Fate clic su «Aggiungi webhook» e inserite l'URL del sistema da chiamare, ad esempio il vostro gateway SMS."
+
+msgid "Tick the events that should trigger the call."
+msgstr "Selezionate gli eventi che devono attivare la chiamata."
+
+msgid "Add the headers (for example Authorization) and the body that the other system expects, as described in its API documentation. Put variables in curly braces wherever the data should appear."
+msgstr "Aggiungete le intestazioni (ad esempio Authorization) e il corpo che l'altro sistema si aspetta, come descritto nella sua documentazione API. Inserite le variabili tra parentesi graffe dove devono comparire i dati."
+
+msgid "Press “Send a test request” to check the connection, then save the settings."
+msgstr "Premete «Invia una richiesta di prova» per verificare la connessione, quindi salvate le impostazioni."
+
+msgid "Example: SMS gateway with a GET request"
+msgstr "Esempio: gateway SMS con richiesta GET"
+
+msgid "Example: JSON body for Zapier, Make or your own API"
+msgstr "Esempio: corpo JSON per Zapier, Make o la vostra API"
+
+msgid "A call is successful when the other system answers with an HTTP status 2xx. The log below the form shows the result of every call. In a JSON body keep the quotes around text variables; the value itself is escaped for you."
+msgstr "Una chiamata ha successo quando l'altro sistema risponde con uno stato HTTP 2xx. Il registro sotto il modulo mostra il risultato di ogni chiamata. In un corpo JSON mantenete le virgolette attorno alle variabili di testo; il valore stesso viene sottoposto a escape automaticamente."
+
+msgid "Available variables"
+msgstr "Variabili disponibili"
+
+msgid "Use them in the URL, headers and body, for example {customer_phone}."
+msgstr "Usatele nell'URL, nelle intestazioni e nel corpo, ad esempio {customer_phone}."
+
+msgid "Add webhook"
+msgstr "Aggiungi webhook"
+
+msgid "Recent webhook calls"
+msgstr "Ultime chiamate dei webhook"
+
+msgid "Nothing has been sent yet."
+msgstr "Non è stato ancora inviato nulla."
+
+msgid "Event"
+msgstr "Evento"
+
+msgid "Request"
+msgstr "Richiesta"
+
+msgid "attempt %d"
+msgstr "tentativo %d"
+
+msgid "Test request sent: %s"
+msgstr "Richiesta di prova inviata: %s"
+
+msgid "Test request failed: %s"
+msgstr "Richiesta di prova non riuscita: %s"
+
+msgid "Enter a URL starting with http:// or https:// first."
+msgstr "Inserite prima un URL che inizi con http:// o https://."
+
+msgid "The webhook was not found in the form."
+msgstr "Il webhook non è stato trovato nel modulo."

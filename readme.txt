@@ -4,7 +4,7 @@ Tags: appointment booking, booking calendar, scheduling, salon, doctor
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,6 +33,7 @@ Many booking plugins give you a basic free version and put staff, online payment
 * **A reception desk for staff without WordPress accounts:** a password-protected page with the day, week and month calendar and one-click walk-in booking.
 * **Bookings in your own calendar:** every provider gets a private calendar feed for Google Calendar, Apple Calendar or Outlook, and customers get an "Add to Google Calendar" link in their confirmation email.
 * **Chair rental and shared practices:** every provider can have their own bank account and PayPal, Stripe or Mollie account, so each one is paid directly.
+* **Connect other systems:** webhooks call an SMS gateway, CRM or Zapier when a reservation is created, paid, changed or cancelled - with your own URL, headers and body.
 * **Get paid by bank transfer without checking statements:** QR payment codes and automatic matching of bank notification emails to reservations.
 * **Receipts and proforma invoices** with your numbering, tax details and document language.
 * **Ready for European businesses:** 13 translations, multiple currencies, consent handling and Czech, Slovak, Swiss and SEPA payment QR codes.
@@ -45,6 +46,7 @@ This plugin connects to external services only when the site owner enables and c
 * **PayPal:** When a customer chooses PayPal, the site sends PayPal the reservation description and ID, amount, currency, the site name and return and cancel URLs to create an order, and captures that order when the customer returns. The site obtains an access token from PayPal with the client ID and secret configured by the site owner. PayPal's [User Agreement](https://www.paypal.com/webapps/mpp/ua/useragreement-full) and [Privacy Statement](https://www.paypal.com/webapps/mpp/ua/privacy-full) apply.
 * **Mollie:** When a customer chooses Mollie, the site sends Mollie the reservation description and ID, amount, currency, and redirect and webhook URLs to create a payment. The plugin retrieves that payment's status from Mollie when processing its webhook. Mollie's [User Agreement](https://www.mollie.com/legal/user-agreement) and [Privacy Statement](https://www.mollie.com/legal/privacy) apply.
 * **Google Calendar and other calendar apps:** The plugin does not connect to Google itself. If a provider subscribes to their private calendar feed in Google Calendar, Apple Calendar, Outlook or another calendar app, that service downloads the feed from your site; it contains the provider's reservations with the service, time and the customer's name, phone and email. The "Add to Google Calendar" link in the confirmation email opens Google Calendar with the service, provider name, time and reservation number when the customer clicks it. Google's [Terms of Service](https://policies.google.com/terms) and [Privacy Policy](https://policies.google.com/privacy) apply to Google Calendar.
+* **Webhooks:** If the site owner adds a webhook (Appointments -> Settings -> Webhooks), the site sends an HTTP request to the URL the owner entered whenever a selected event happens. The request contains what the owner put in the URL, headers and body, which can include the reservation number, service, time, price and the customer's name, email and phone. Nothing is sent unless a webhook is configured and active. The privacy policy of the receiving service applies.
 * **IMAP mailbox:** If the site owner enables email payment import, the site connects to the IMAP server configured by the owner to read bank notification messages and match them to reservations. Mailbox credentials and message contents are sent only to that configured mail server; parsed message contents are not stored by the plugin.
 
 **Booking**
@@ -139,6 +141,10 @@ Add `[vachr_appointment_status provider="1"]` to a page (it also works on a pass
 
 Yes. The confirmation email links to a private reservation page with the appointment details, payment status, bank transfer instructions with a QR code, online payment and the proforma invoice or receipt. Unpaid reservations can switch between the payment methods the provider offers. If you enable cancellation, customers can also cancel there, with fee levels depending on how long before the appointment they cancel.
 
+= Can the plugin call other systems, for example an SMS gateway? =
+
+Yes. Under Appointments -> Settings -> Webhooks you can add webhooks that are sent when a reservation is created, confirmed, paid, cancelled, changed or declined, or when a delay is announced. Set the URL, the method (GET, POST, PUT, PATCH or DELETE), headers and body, and insert variables such as {customer_phone}, {service_name}, {date} or {start_time}. Requests are sent in the background and retried twice on failure; the last calls are listed on the same page, and every webhook has a test button.
+
 = Which payment methods are supported? =
 
 PayPal, Stripe, Mollie, bank transfer with QR codes, cash and automatic matching of bank notification emails.
@@ -157,6 +163,19 @@ PayPal, Stripe, Mollie, bank transfer with QR codes, cash and automatic matching
 10. Configure currencies, provider approval and custom booking fields.
 
 == Changelog ==
+
+= 1.3.0 =
+* New: Webhooks (Appointments -> Settings -> Webhooks). Call another system, for example an SMS gateway, a CRM or Zapier, when a reservation is created, confirmed, paid, cancelled, declined by the provider or changed, or when a provider delay is announced.
+* Set the URL, the method (GET, POST, PUT, PATCH, DELETE), headers and body for each webhook. Variables such as {customer_phone}, {service_name}, {date}, {start_time}, {booking_id} and the custom fields can be used everywhere and are escaped for the place they are used.
+* Requests are sent in the background so they never slow down a booking; a failed request is retried twice. A log of the recent calls and a test button are on the settings tab, together with a short quick-start guide.
+* All 13 translations updated.
+* No database changes.
+
+= 1.2.2 =
+* New: when editing a reservation at the reception desk you can tick "Enter the exact time manually" and type any time down to the minute instead of choosing one of the free slots. The time must not overlap another reservation.
+* The delay email to customers now contains a link to their reservation page.
+* Fix: setting a delay now reports an error when it could not be saved, instead of silently showing it as saved.
+* No database changes.
 
 = 1.2.1 =
 * New: calendar feed for every provider. Subscribe to the private address (provider settings -> Calendar rules) in Google Calendar (Other calendars -> From URL), Apple Calendar or Outlook to see the provider's pending and confirmed reservations there. No Google account connection or Google Cloud project is needed. Google refreshes subscribed calendars only every several hours.
@@ -274,6 +293,12 @@ PayPal, Stripe, Mollie, bank transfer with QR codes, cash and automatic matching
 * Optional overtime surcharge per currency and per started 30-minute block.
 
 == Upgrade Notice ==
+
+= 1.3.0 =
+New: webhooks that call other systems (SMS gateway, CRM, Zapier) when a reservation changes. No database changes.
+
+= 1.2.2 =
+New: exact manual time when editing a reservation at the reception desk, and a link to the reservation page in delay emails. No database changes.
 
 = 1.2.0 =
 New: PayPal as an online payment gateway next to Stripe and Mollie. No database changes.

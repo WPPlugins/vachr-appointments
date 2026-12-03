@@ -43,6 +43,7 @@ It suits doctors and private practices, hairdressers, barbers, massage therapist
 - **Customers:** records linked by email, searchable directory, contact cards, notes, history, archiving and typed custom fields that can be assigned per service.
 - **Waiting list:** customers wait for taken or any times and confirm freed slots by email.
 - **Customer reservation page:** the confirmation email links to a private page with the appointment details, status, price, payment (bank transfer instructions with QR code, online card payment, cash), a change of payment method and the proforma invoice or receipt. Optional self-service cancellation with fee levels by notice time.
+- **Webhooks:** call an SMS gateway, CRM, Zapier or another system when a reservation is created, confirmed, paid, cancelled, declined or changed, or a delay is announced. URL, method, headers and body are configurable and can contain variables.
 - **Invoicing:** printable receipts and proforma invoices with configurable numbering and tax details.
 - **Multilingual, multi-currency:** 13 translations, multiple currencies with a base currency.
 - **Customizable:** accent and surface colors, corner radius, maximum width; built-in CAPTCHA.
@@ -150,6 +151,23 @@ It works like the public form (optional `provider`, `service`, `language`, `curr
 
 The public REST API is under `/wp-json/vachr-appointments/v1/`. Reservation data is stored in this plugin's own `vachr_appointment_*` tables and options. WordPress's configured database prefix (for example `wp_`) is placed before these names.
 
+
+### Webhooks
+
+Appointments -> Settings -> Webhooks. Each webhook has a name, an on/off switch, the events that trigger it, a method (GET, POST, PUT, PATCH, DELETE), a URL, headers (one `Name: value` per line) and a body.
+
+Events: `booking_created`, `booking_confirmed`, `booking_paid`, `booking_cancelled`, `booking_declined`, `booking_updated`, `delay_notice` (one call per affected reservation).
+
+Variables (in the URL, headers and body): `{event}` `{booking_id}` `{status}` `{payment_status}` `{payment_method}` `{customer_name}` `{customer_first_name}` `{customer_last_name}` `{customer_email}` `{customer_phone}` `{note}` `{service_name}` `{provider_name}` `{provider_email}` `{provider_phone}` `{date}` `{start_time}` `{end_time}` `{start}` `{total_price}` `{currency}` `{cancel_fee}` `{language}` `{reservation_url}` `{custom_fields}` `{custom_<key>}` `{delay_minutes}` `{delay_expected_time}` `{site_name}` `{site_url}` `{timestamp}`. Values are URL-encoded in the URL, JSON-escaped when the `Content-Type` header is JSON and URL-encoded for `application/x-www-form-urlencoded`. An empty body sends all variables as JSON (not for GET and DELETE).
+
+```
+GET https://sms.example.com/send?key=SECRET&to={customer_phone}&text=Reservation+{date}+{start_time}
+
+POST  Content-Type: application/json
+{"phone": "{customer_phone}", "text": "{service_name}, {date} {start_time}"}
+```
+
+Requests are queued with WP-Cron, so they never delay a booking, and a failed one (error or a status other than 2xx) is retried after 1 and 5 minutes. The settings tab lists the last 30 calls (the query string of the URL is not logged) and has a "Send a test request" button that uses the values in the form and sample data.
 
 ### Reception desk
 

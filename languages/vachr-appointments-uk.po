@@ -356,6 +356,9 @@ msgstr ""
 msgid "No free times on this day."
 msgstr "У цей день немає вільного часу."
 
+msgid "Enter the exact time manually"
+msgstr "Ввести точний час вручну"
+
 msgid ""
 "No providers yet. A provider is a person with their own calendar, for "
 "example a hairdresser or a masseur."
@@ -3728,3 +3731,207 @@ msgstr "Використовувати пісочницю PayPal (тестува
 
 msgid "You are not allowed to do this."
 msgstr "У вас немає прав на цю дію."
+
+msgid "Reservation created"
+msgstr "Бронювання створено"
+
+msgid "Reservation paid"
+msgstr "Бронювання оплачено"
+
+msgid "Request declined by the provider"
+msgstr "Запит відхилено виконавцем"
+
+msgid "Reservation changed (time or contact details)"
+msgstr "Бронювання змінено (час або контактні дані)"
+
+msgid "Provider delay announced (one call per affected reservation)"
+msgstr "Оголошено затримку виконавця (один виклик на кожне зачеплене бронювання)"
+
+msgid "event name, e.g. booking_created"
+msgstr "назва події, наприклад booking_created"
+
+msgid "reservation number"
+msgstr "номер бронювання"
+
+msgid "reservation status"
+msgstr "статус бронювання"
+
+msgid "payment status"
+msgstr "статус оплати"
+
+msgid "payment method"
+msgstr "спосіб оплати"
+
+msgid "customer full name"
+msgstr "повне ім'я клієнта"
+
+msgid "customer first name"
+msgstr "ім'я клієнта"
+
+msgid "customer last name"
+msgstr "прізвище клієнта"
+
+msgid "customer email"
+msgstr "e-mail клієнта"
+
+msgid "customer phone"
+msgstr "телефон клієнта"
+
+msgid "customer note"
+msgstr "примітка клієнта"
+
+msgid "service name"
+msgstr "назва послуги"
+
+msgid "provider name"
+msgstr "ім'я виконавця"
+
+msgid "provider email"
+msgstr "e-mail виконавця"
+
+msgid "provider phone"
+msgstr "телефон виконавця"
+
+msgid "date (YYYY-MM-DD)"
+msgstr "дата (РРРР-ММ-ДД)"
+
+msgid "start time (HH:MM)"
+msgstr "час початку (ГГ:ХХ)"
+
+msgid "end time (HH:MM)"
+msgstr "час завершення (ГГ:ХХ)"
+
+msgid "start in ISO 8601 with time zone"
+msgstr "початок у форматі ISO 8601 з часовим поясом"
+
+msgid "total price"
+msgstr "загальна вартість"
+
+msgid "currency"
+msgstr "валюта"
+
+msgid "cancellation fee"
+msgstr "плата за скасування"
+
+msgid "reservation language"
+msgstr "мова бронювання"
+
+msgid "customer reservation page"
+msgstr "сторінка бронювання клієнта"
+
+msgid "all custom fields as JSON"
+msgstr "усі користувацькі поля у форматі JSON"
+
+msgid "one custom field by its key"
+msgstr "одне користувацьке поле за його ключем"
+
+msgid "delay in minutes (delay_notice only)"
+msgstr "затримка в хвилинах (лише delay_notice)"
+
+msgid "expected new start time (delay_notice only)"
+msgstr "очікуваний новий час початку (лише delay_notice)"
+
+msgid "site name"
+msgstr "назва сайту"
+
+msgid "site URL"
+msgstr "URL сайту"
+
+msgid "time of the event (ISO 8601)"
+msgstr "час події (ISO 8601)"
+
+msgid "Webhook"
+msgstr "Вебхук"
+
+msgid "SMS gateway"
+msgstr "SMS-шлюз"
+
+msgid "Method"
+msgstr "Метод"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Send when"
+msgstr "Надсилати, коли"
+
+msgid "Headers (one per line, Name: value)"
+msgstr "Заголовки (по одному в рядку, Назва: значення)"
+
+msgid "Body (not sent with GET and DELETE)"
+msgstr "Тіло (не надсилається для GET і DELETE)"
+
+msgid "Leave the body empty to send all variables as JSON. Values are escaped for the place they are used: URL-encoded in the URL, JSON-escaped when the Content-Type header is JSON, URL-encoded for application/x-www-form-urlencoded."
+msgstr "Залиште тіло порожнім, щоб надіслати всі змінні у форматі JSON. Значення екрануються залежно від місця використання: в URL вони кодуються як URL, у JSON екрануються, якщо заголовок Content-Type — JSON, а для application/x-www-form-urlencoded кодуються як URL."
+
+msgid "Send a test request"
+msgstr "Надіслати тестовий запит"
+
+msgid "Uses the values in this form (no need to save first) and sample reservation data."
+msgstr "Використовує значення з цієї форми (зберігати заздалегідь не потрібно) та приклад даних бронювання."
+
+msgid "Webhooks"
+msgstr "Вебхуки"
+
+msgid "Call another system (an SMS gateway, a CRM, Zapier, ...) when a reservation changes. Requests are sent in the background; a failed request is retried twice."
+msgstr "Викликайте іншу систему (SMS-шлюз, CRM, Zapier, ...) під час зміни бронювання. Запити надсилаються у фоновому режимі; невдалий запит повторюється двічі."
+
+msgid "Quick start"
+msgstr "Швидкий старт"
+
+msgid "Click “Add webhook” and enter the URL of the system you want to call, for example your SMS gateway."
+msgstr "Натисніть «Додати вебхук» і введіть URL системи, яку потрібно викликати, наприклад вашого SMS-шлюзу."
+
+msgid "Tick the events that should trigger the call."
+msgstr "Позначте події, які мають запускати виклик."
+
+msgid "Add the headers (for example Authorization) and the body that the other system expects, as described in its API documentation. Put variables in curly braces wherever the data should appear."
+msgstr "Додайте заголовки (наприклад, Authorization) і тіло, яких очікує інша система згідно з її документацією API. Вставте змінні у фігурні дужки там, де мають з'явитися дані."
+
+msgid "Press “Send a test request” to check the connection, then save the settings."
+msgstr "Натисніть «Надіслати тестовий запит», щоб перевірити з'єднання, потім збережіть налаштування."
+
+msgid "Example: SMS gateway with a GET request"
+msgstr "Приклад: SMS-шлюз із запитом GET"
+
+msgid "Example: JSON body for Zapier, Make or your own API"
+msgstr "Приклад: тіло JSON для Zapier, Make або вашого власного API"
+
+msgid "A call is successful when the other system answers with an HTTP status 2xx. The log below the form shows the result of every call. In a JSON body keep the quotes around text variables; the value itself is escaped for you."
+msgstr "Виклик успішний, коли інша система відповідає статусом HTTP 2xx. Журнал під формою показує результат кожного виклику. У тілі JSON залишайте лапки навколо текстових змінних; саме значення екранується автоматично."
+
+msgid "Available variables"
+msgstr "Доступні змінні"
+
+msgid "Use them in the URL, headers and body, for example {customer_phone}."
+msgstr "Використовуйте їх в URL, заголовках і тілі, наприклад {customer_phone}."
+
+msgid "Add webhook"
+msgstr "Додати вебхук"
+
+msgid "Recent webhook calls"
+msgstr "Останні виклики вебхуків"
+
+msgid "Nothing has been sent yet."
+msgstr "Поки що нічого не надіслано."
+
+msgid "Event"
+msgstr "Подія"
+
+msgid "Request"
+msgstr "Запит"
+
+msgid "attempt %d"
+msgstr "спроба %d"
+
+msgid "Test request sent: %s"
+msgstr "Тестовий запит надіслано: %s"
+
+msgid "Test request failed: %s"
+msgstr "Тестовий запит не вдався: %s"
+
+msgid "Enter a URL starting with http:// or https:// first."
+msgstr "Спершу введіть URL, що починається з http:// або https://."
+
+msgid "The webhook was not found in the form."
+msgstr "Вебхук не знайдено у формі."

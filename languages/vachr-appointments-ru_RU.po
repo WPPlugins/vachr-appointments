@@ -359,6 +359,9 @@ msgstr ""
 msgid "No free times on this day."
 msgstr "Свободного времени в этот день нет."
 
+msgid "Enter the exact time manually"
+msgstr "Ввести точное время вручную"
+
 msgid ""
 "No providers yet. A provider is a person with their own calendar, for "
 "example a hairdresser or a masseur."
@@ -3752,3 +3755,207 @@ msgstr "Использовать песочницу PayPal (тестирован
 
 msgid "You are not allowed to do this."
 msgstr "У вас нет прав на это действие."
+
+msgid "Reservation created"
+msgstr "Бронирование создано"
+
+msgid "Reservation paid"
+msgstr "Бронирование оплачено"
+
+msgid "Request declined by the provider"
+msgstr "Запрос отклонён исполнителем"
+
+msgid "Reservation changed (time or contact details)"
+msgstr "Бронирование изменено (время или контактные данные)"
+
+msgid "Provider delay announced (one call per affected reservation)"
+msgstr "Объявлена задержка исполнителя (один вызов на каждое затронутое бронирование)"
+
+msgid "event name, e.g. booking_created"
+msgstr "название события, например booking_created"
+
+msgid "reservation number"
+msgstr "номер бронирования"
+
+msgid "reservation status"
+msgstr "статус бронирования"
+
+msgid "payment status"
+msgstr "статус оплаты"
+
+msgid "payment method"
+msgstr "способ оплаты"
+
+msgid "customer full name"
+msgstr "полное имя клиента"
+
+msgid "customer first name"
+msgstr "имя клиента"
+
+msgid "customer last name"
+msgstr "фамилия клиента"
+
+msgid "customer email"
+msgstr "e-mail клиента"
+
+msgid "customer phone"
+msgstr "телефон клиента"
+
+msgid "customer note"
+msgstr "примечание клиента"
+
+msgid "service name"
+msgstr "название услуги"
+
+msgid "provider name"
+msgstr "имя исполнителя"
+
+msgid "provider email"
+msgstr "e-mail исполнителя"
+
+msgid "provider phone"
+msgstr "телефон исполнителя"
+
+msgid "date (YYYY-MM-DD)"
+msgstr "дата (ГГГГ-ММ-ДД)"
+
+msgid "start time (HH:MM)"
+msgstr "время начала (ЧЧ:ММ)"
+
+msgid "end time (HH:MM)"
+msgstr "время окончания (ЧЧ:ММ)"
+
+msgid "start in ISO 8601 with time zone"
+msgstr "начало в формате ISO 8601 с часовым поясом"
+
+msgid "total price"
+msgstr "общая стоимость"
+
+msgid "currency"
+msgstr "валюта"
+
+msgid "cancellation fee"
+msgstr "плата за отмену"
+
+msgid "reservation language"
+msgstr "язык бронирования"
+
+msgid "customer reservation page"
+msgstr "страница бронирования клиента"
+
+msgid "all custom fields as JSON"
+msgstr "все пользовательские поля в формате JSON"
+
+msgid "one custom field by its key"
+msgstr "одно пользовательское поле по его ключу"
+
+msgid "delay in minutes (delay_notice only)"
+msgstr "задержка в минутах (только delay_notice)"
+
+msgid "expected new start time (delay_notice only)"
+msgstr "ожидаемое новое время начала (только delay_notice)"
+
+msgid "site name"
+msgstr "название сайта"
+
+msgid "site URL"
+msgstr "URL сайта"
+
+msgid "time of the event (ISO 8601)"
+msgstr "время события (ISO 8601)"
+
+msgid "Webhook"
+msgstr "Вебхук"
+
+msgid "SMS gateway"
+msgstr "SMS-шлюз"
+
+msgid "Method"
+msgstr "Метод"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Send when"
+msgstr "Отправлять при"
+
+msgid "Headers (one per line, Name: value)"
+msgstr "Заголовки (по одному в строке, Имя: значение)"
+
+msgid "Body (not sent with GET and DELETE)"
+msgstr "Тело (не отправляется при GET и DELETE)"
+
+msgid "Leave the body empty to send all variables as JSON. Values are escaped for the place they are used: URL-encoded in the URL, JSON-escaped when the Content-Type header is JSON, URL-encoded for application/x-www-form-urlencoded."
+msgstr "Оставьте тело пустым, чтобы отправить все переменные в формате JSON. Значения экранируются в зависимости от места использования: в URL они кодируются как URL, в JSON экранируются, если заголовок Content-Type — JSON, а для application/x-www-form-urlencoded кодируются как URL."
+
+msgid "Send a test request"
+msgstr "Отправить тестовый запрос"
+
+msgid "Uses the values in this form (no need to save first) and sample reservation data."
+msgstr "Использует значения из этой формы (сохранять заранее не нужно) и примерные данные бронирования."
+
+msgid "Webhooks"
+msgstr "Вебхуки"
+
+msgid "Call another system (an SMS gateway, a CRM, Zapier, ...) when a reservation changes. Requests are sent in the background; a failed request is retried twice."
+msgstr "Вызывайте другую систему (SMS-шлюз, CRM, Zapier, ...) при изменении бронирования. Запросы отправляются в фоновом режиме; неудачный запрос повторяется дважды."
+
+msgid "Quick start"
+msgstr "Быстрый старт"
+
+msgid "Click “Add webhook” and enter the URL of the system you want to call, for example your SMS gateway."
+msgstr "Нажмите «Добавить вебхук» и введите URL системы, которую нужно вызывать, например вашего SMS-шлюза."
+
+msgid "Tick the events that should trigger the call."
+msgstr "Отметьте события, которые должны запускать вызов."
+
+msgid "Add the headers (for example Authorization) and the body that the other system expects, as described in its API documentation. Put variables in curly braces wherever the data should appear."
+msgstr "Добавьте заголовки (например, Authorization) и тело, которые ожидает другая система согласно её документации API. Вставьте переменные в фигурные скобки там, где должны появиться данные."
+
+msgid "Press “Send a test request” to check the connection, then save the settings."
+msgstr "Нажмите «Отправить тестовый запрос», чтобы проверить соединение, затем сохраните настройки."
+
+msgid "Example: SMS gateway with a GET request"
+msgstr "Пример: SMS-шлюз с запросом GET"
+
+msgid "Example: JSON body for Zapier, Make or your own API"
+msgstr "Пример: тело JSON для Zapier, Make или вашего собственного API"
+
+msgid "A call is successful when the other system answers with an HTTP status 2xx. The log below the form shows the result of every call. In a JSON body keep the quotes around text variables; the value itself is escaped for you."
+msgstr "Вызов считается успешным, если другая система отвечает статусом HTTP 2xx. Журнал под формой показывает результат каждого вызова. В теле JSON оставляйте кавычки вокруг текстовых переменных; само значение экранируется автоматически."
+
+msgid "Available variables"
+msgstr "Доступные переменные"
+
+msgid "Use them in the URL, headers and body, for example {customer_phone}."
+msgstr "Используйте их в URL, заголовках и теле, например {customer_phone}."
+
+msgid "Add webhook"
+msgstr "Добавить вебхук"
+
+msgid "Recent webhook calls"
+msgstr "Последние вызовы вебхуков"
+
+msgid "Nothing has been sent yet."
+msgstr "Пока ничего не отправлено."
+
+msgid "Event"
+msgstr "Событие"
+
+msgid "Request"
+msgstr "Запрос"
+
+msgid "attempt %d"
+msgstr "попытка %d"
+
+msgid "Test request sent: %s"
+msgstr "Тестовый запрос отправлен: %s"
+
+msgid "Test request failed: %s"
+msgstr "Тестовый запрос не удался: %s"
+
+msgid "Enter a URL starting with http:// or https:// first."
+msgstr "Сначала введите URL, начинающийся с http:// или https://."
+
+msgid "The webhook was not found in the form."
+msgstr "Вебхук не найден в форме."

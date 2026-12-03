@@ -336,6 +336,9 @@ msgstr "找不到可预订的服务。添加至少提供一项服务和工作时
 msgid "No free times on this day."
 msgstr "这一天没有空闲时间。"
 
+msgid "Enter the exact time manually"
+msgstr "手动输入确切时间"
+
 msgid ""
 "No providers yet. A provider is a person with their own calendar, for "
 "example a hairdresser or a masseur."
@@ -3472,3 +3475,207 @@ msgstr "使用 PayPal 沙盒（测试）"
 
 msgid "You are not allowed to do this."
 msgstr "您无权执行此操作。"
+
+msgid "Reservation created"
+msgstr "预约已创建"
+
+msgid "Reservation paid"
+msgstr "预约已付款"
+
+msgid "Request declined by the provider"
+msgstr "服务人员已拒绝请求"
+
+msgid "Reservation changed (time or contact details)"
+msgstr "预约已更改（时间或联系方式）"
+
+msgid "Provider delay announced (one call per affected reservation)"
+msgstr "已通知服务人员延误（每个受影响的预约调用一次）"
+
+msgid "event name, e.g. booking_created"
+msgstr "事件名称，例如 booking_created"
+
+msgid "reservation number"
+msgstr "预约编号"
+
+msgid "reservation status"
+msgstr "预约状态"
+
+msgid "payment status"
+msgstr "付款状态"
+
+msgid "payment method"
+msgstr "付款方式"
+
+msgid "customer full name"
+msgstr "客户全名"
+
+msgid "customer first name"
+msgstr "客户名字"
+
+msgid "customer last name"
+msgstr "客户姓氏"
+
+msgid "customer email"
+msgstr "客户电子邮箱"
+
+msgid "customer phone"
+msgstr "客户电话"
+
+msgid "customer note"
+msgstr "客户备注"
+
+msgid "service name"
+msgstr "服务名称"
+
+msgid "provider name"
+msgstr "服务人员姓名"
+
+msgid "provider email"
+msgstr "服务人员电子邮箱"
+
+msgid "provider phone"
+msgstr "服务人员电话"
+
+msgid "date (YYYY-MM-DD)"
+msgstr "日期（YYYY-MM-DD）"
+
+msgid "start time (HH:MM)"
+msgstr "开始时间（HH:MM）"
+
+msgid "end time (HH:MM)"
+msgstr "结束时间（HH:MM）"
+
+msgid "start in ISO 8601 with time zone"
+msgstr "带时区的 ISO 8601 格式开始时间"
+
+msgid "total price"
+msgstr "总价"
+
+msgid "currency"
+msgstr "货币"
+
+msgid "cancellation fee"
+msgstr "取消费用"
+
+msgid "reservation language"
+msgstr "预约语言"
+
+msgid "customer reservation page"
+msgstr "客户预约页面"
+
+msgid "all custom fields as JSON"
+msgstr "所有自定义字段（JSON）"
+
+msgid "one custom field by its key"
+msgstr "按键名指定的单个自定义字段"
+
+msgid "delay in minutes (delay_notice only)"
+msgstr "延误分钟数（仅 delay_notice）"
+
+msgid "expected new start time (delay_notice only)"
+msgstr "预计的新开始时间（仅 delay_notice）"
+
+msgid "site name"
+msgstr "网站名称"
+
+msgid "site URL"
+msgstr "网站 URL"
+
+msgid "time of the event (ISO 8601)"
+msgstr "事件发生时间（ISO 8601）"
+
+msgid "Webhook"
+msgstr "Webhook"
+
+msgid "SMS gateway"
+msgstr "短信网关"
+
+msgid "Method"
+msgstr "方法"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Send when"
+msgstr "发送时机"
+
+msgid "Headers (one per line, Name: value)"
+msgstr "请求头（每行一个，名称: 值）"
+
+msgid "Body (not sent with GET and DELETE)"
+msgstr "请求体（GET 和 DELETE 不发送）"
+
+msgid "Leave the body empty to send all variables as JSON. Values are escaped for the place they are used: URL-encoded in the URL, JSON-escaped when the Content-Type header is JSON, URL-encoded for application/x-www-form-urlencoded."
+msgstr "将请求体留空即可以 JSON 形式发送所有变量。值会根据使用位置进行转义：在 URL 中进行 URL 编码，当 Content-Type 头为 JSON 时进行 JSON 转义，application/x-www-form-urlencoded 则进行 URL 编码。"
+
+msgid "Send a test request"
+msgstr "发送测试请求"
+
+msgid "Uses the values in this form (no need to save first) and sample reservation data."
+msgstr "使用此表单中的值（无需先保存）和示例预约数据。"
+
+msgid "Webhooks"
+msgstr "Webhook"
+
+msgid "Call another system (an SMS gateway, a CRM, Zapier, ...) when a reservation changes. Requests are sent in the background; a failed request is retried twice."
+msgstr "预约变更时调用其他系统（短信网关、CRM、Zapier 等）。请求在后台发送；失败的请求会重试两次。"
+
+msgid "Quick start"
+msgstr "快速入门"
+
+msgid "Click “Add webhook” and enter the URL of the system you want to call, for example your SMS gateway."
+msgstr "点击“添加 Webhook”，输入要调用的系统的 URL，例如您的短信网关。"
+
+msgid "Tick the events that should trigger the call."
+msgstr "勾选应触发调用的事件。"
+
+msgid "Add the headers (for example Authorization) and the body that the other system expects, as described in its API documentation. Put variables in curly braces wherever the data should appear."
+msgstr "按照对方系统的 API 文档，添加其所需的请求头（例如 Authorization）和请求体。在需要出现数据的位置，将变量放入花括号中。"
+
+msgid "Press “Send a test request” to check the connection, then save the settings."
+msgstr "点击“发送测试请求”检查连接，然后保存设置。"
+
+msgid "Example: SMS gateway with a GET request"
+msgstr "示例：使用 GET 请求的短信网关"
+
+msgid "Example: JSON body for Zapier, Make or your own API"
+msgstr "示例：用于 Zapier、Make 或您自己 API 的 JSON 请求体"
+
+msgid "A call is successful when the other system answers with an HTTP status 2xx. The log below the form shows the result of every call. In a JSON body keep the quotes around text variables; the value itself is escaped for you."
+msgstr "当对方系统返回 HTTP 状态码 2xx 时，调用即为成功。表单下方的日志显示每次调用的结果。在 JSON 请求体中，请保留文本变量两侧的引号；值本身会自动为您转义。"
+
+msgid "Available variables"
+msgstr "可用变量"
+
+msgid "Use them in the URL, headers and body, for example {customer_phone}."
+msgstr "可在 URL、请求头和请求体中使用，例如 {customer_phone}。"
+
+msgid "Add webhook"
+msgstr "添加 Webhook"
+
+msgid "Recent webhook calls"
+msgstr "最近的 Webhook 调用"
+
+msgid "Nothing has been sent yet."
+msgstr "尚未发送任何内容。"
+
+msgid "Event"
+msgstr "事件"
+
+msgid "Request"
+msgstr "请求"
+
+msgid "attempt %d"
+msgstr "第 %d 次尝试"
+
+msgid "Test request sent: %s"
+msgstr "测试请求已发送：%s"
+
+msgid "Test request failed: %s"
+msgstr "测试请求失败：%s"
+
+msgid "Enter a URL starting with http:// or https:// first."
+msgstr "请先输入以 http:// 或 https:// 开头的 URL。"
+
+msgid "The webhook was not found in the form."
+msgstr "在表单中未找到该 Webhook。"

@@ -119,12 +119,21 @@ class Vachr_Appointment_Delay {
 		$wpdb->delete($t['delays'], ['provider_id' => (int) $provider['id'], 'appt_date' => $now->format('Y-m-d')]);
 		$result = ['minutes' => $minutes, 'affected' => 0, 'emailed' => 0, 'no_email' => 0];
 		if ($minutes <= 0) return $result;
-		$wpdb->insert($t['delays'], ['provider_id' => (int) $provider['id'], 'appt_date' => $now->format('Y-m-d'), 'from_minute' => $now_minute, 'minutes' => $minutes]);
+		$saved = $wpdb->insert($t['delays'], ['provider_id' => (int) $provider['id'], 'appt_date' => $now->format('Y-m-d'), 'from_minute' => $now_minute, 'minutes' => $minutes]);
+		if ($saved === false) {
+			error_log('Vachr delay not saved: ' . $wpdb->last_error); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+			$result['error'] = 'db';
+			return $result;
+		}
 
 		$plan = self::plan($provider, $minutes, $now_minute);
 		if ($limit > 0) $plan = array_slice($plan, 0, $limit);
 		$result['affected'] = count($plan);
 		foreach ($plan as [$r, $late]) {
+			if ($send) {
+				$start = Vachr_Appointment_Util::to_minutes($r['start_time']);
+				Vachr_Appointment_Webhooks::fire('delay_notice', $r, ['delay_minutes' => $late, 'delay_expected_time' => sprintf('%02d:%02d', intdiv(($start + $late) % 1440, 60), ($start + $late) % 60)]);
+			}
 			if (!is_email($r['customer_email'])) { $result['no_email']++; continue; }
 			if ($send && self::notify($provider, $r, $late)) $result['emailed']++;
 		}
@@ -145,7 +154,9 @@ class Vachr_Appointment_Delay {
 					/* translators: 1: provider name, 2: delay in minutes */
 					sprintf(__('%1$s is running about %2$d minutes late.', 'vachr-appointments'), $who, $late) . "\n" .
 					/* translators: 1: service name, 2: original time, 3: expected new time */
-					sprintf(__('Your appointment (%1$s) at %2$s will probably start around %3$s. We apologise for the delay.', 'vachr-appointments'), $r['service_name'], $time, $new)
+					sprintf(__('Your appointment (%1$s) at %2$s will probably start around %3$s. We apologise for the delay.', 'vachr-appointments'), $r['service_name'], $time, $new) . "\n\n" .
+						/* translators: %s: URL of the customer reservation page */
+						sprintf(__('Follow the status on your reservation page: %s', 'vachr-appointments'), Vachr_Appointment_Portal::url((int) $r['id']))
 				),
 			];
 		});

@@ -209,6 +209,7 @@ class Vachr_Appointment_Desk {
 			'delete' => __('Delete reservation', 'vachr-appointments'),
 			'time' => __('Time', 'vachr-appointments'),
 			'noFree' => __('No free times on this day.', 'vachr-appointments'),
+			'manualTime' => __('Enter the exact time manually', 'vachr-appointments'),
 			'edit' => __('Edit', 'vachr-appointments'),
 			'editTitle' => __('Edit reservation', 'vachr-appointments'),
 			'firstName' => __('First name', 'vachr-appointments'),
@@ -229,6 +230,7 @@ class Vachr_Appointment_Desk {
 			'contactClear' => __('Remove the selected customer', 'vachr-appointments'),
 			'notifyCustomer' => __('Send a confirmation email to the customer', 'vachr-appointments'),
 			'phone' => __('Phone (optional)', 'vachr-appointments'),
+			'language' => __('Language', 'vachr-appointments'),
 			'note' => __('Note', 'vachr-appointments'),
 			'payment' => __('Payment method', 'vachr-appointments'),
 			'methods' => [
@@ -288,7 +290,7 @@ class Vachr_Appointment_Desk {
 		$to = $first->modify('+' . ($span - 1) . ' days')->format('Y-m-d');
 
 		$rows = $wpdb->get_results($wpdb->prepare(
-			"SELECT id, appt_date, start_time, end_time, service_name, status, is_overtime, customer_name, customer_lastname, customer_email, customer_phone, note, service_id, total_price, currency, payment_status
+			"SELECT id, appt_date, start_time, end_time, service_name, status, is_overtime, customer_name, customer_lastname, customer_email, customer_phone, language, note, service_id, total_price, currency, payment_status
 			 FROM {$t['reservations']}
 			 WHERE provider_id = %d AND appt_date BETWEEN %s AND %s AND status <> 'cancelled'
 			 AND NOT (status = 'pending' AND payment_method = 'online' AND created_at < (NOW() - INTERVAL %d SECOND))
@@ -300,7 +302,7 @@ class Vachr_Appointment_Desk {
 		$days = [];
 		for ($d = $first; $d->format('Y-m-d') <= $to; $d = $d->modify('+1 day')) {
 			$ymd = $d->format('Y-m-d');
-			$starts = Vachr_Appointment_Engine::day_starts($provider, $offer, $ymd, $busy[$ymd] ?? [], true, true);
+			$starts = self::future_only(Vachr_Appointment_Engine::day_starts($provider, $offer, $ymd, $busy[$ymd] ?? [], true, true), $ymd);
 			$days[] = ['date' => $ymd, 'free' => array_map('intval', $starts), 'bookings' => []];
 		}
 		foreach ($rows as $r) {
@@ -317,6 +319,7 @@ class Vachr_Appointment_Desk {
 					'last' => (string) $r['customer_lastname'],
 					'email' => (string) $r['customer_email'],
 					'phone' => (string) $r['customer_phone'],
+						'language' => strtoupper((string) $r['language']),
 					'note' => (string) $r['note'],
 					'status' => (string) $r['status'],
 					'overtime' => (bool) $r['is_overtime'],
@@ -330,6 +333,14 @@ class Vachr_Appointment_Desk {
 		return self::respond(['days' => $days, 'duration' => (int) $offer['duration'], 'delay' => Vachr_Appointment_Delay::current($provider_id), 'closed' => Vachr_Appointment_Cancellation::closed_ranges($provider)]);
 	}
 
+	/** Drops start times that have already passed when the day is today. */
+	private static function future_only(array $starts, $ymd) {
+		$now = new DateTimeImmutable('now', wp_timezone());
+		if ($now->format('Y-m-d') !== $ymd) return $starts;
+		$minute = (int) $now->format('G') * 60 + (int) $now->format('i');
+		return array_values(array_filter($starts, static function ($s) use ($minute) { return (int) $s > $minute; }));
+	}
+
 	/** Sets or clears today's delay of a provider and optionally emails the customers it pushes back. */
 	public static function rest_delay($req) {
 		$data = $req->get_json_params();
@@ -338,6 +349,7 @@ class Vachr_Appointment_Desk {
 		$provider = self::provider_allowed($provider_id) ? Vachr_Appointment_Data::get_provider($provider_id) : null;
 		if (!$provider || $provider['status'] !== 'active') return self::respond(['error' => 'service_not_found'], 404);
 		$result = Vachr_Appointment_Delay::set($provider, (int) ($data['minutes'] ?? 0), max(0, (int) ($data['count'] ?? 0)), !empty($data['email']));
+		if (!empty($result['error'])) return self::respond(['error' => 'generic'], 500);
 		return self::respond($result + ['ok' => true]);
 	}
 
@@ -410,7 +422,7 @@ class Vachr_Appointment_Desk {
 		[$provider, , $offer] = $target;
 		$ymd = $first->format('Y-m-d');
 		$busy = Vachr_Appointment_Engine::busy((int) $b['provider_id'], $ymd, $ymd, (int) $b['id'])[$ymd] ?? [];
-		return self::respond(['free' => array_map('intval', Vachr_Appointment_Engine::day_starts($provider, $offer, $ymd, $busy, true, true))]);
+		return self::respond(['free' => array_map('intval', self::future_only(Vachr_Appointment_Engine::day_starts($provider, $offer, $ymd, $busy, true, true), $ymd))]);
 	}
 
 	/** Moves a reservation to another service and/or time when that time is free. Returns an error code or null. */
@@ -430,8 +442,18 @@ class Vachr_Appointment_Desk {
 		$lock = 'vachr_appointment_' . (int) $provider['id'];
 		if ((int) $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 5)', $lock)) !== 1) return 'busy';
 		try {
-			$busy = Vachr_Appointment_Engine::busy((int) $provider['id'], $date, $date, (int) $b['id'])[$date] ?? [];
-			if (!in_array($start, Vachr_Appointment_Engine::day_starts($provider, $offer, $date, $busy, true, true), true)) return 'slot_taken';
+			$manual = !empty($data['manual']);
+			$busy = Vachr_Appointment_Engine::busy((int) $provider['id'], $date, $date, (int) $b['id'], !$manual)[$date] ?? [];
+			if ($manual) {
+				// Staff picks an exact minute: the opening hours and the time grid are not applied, but it must not overlap another reservation.
+				$block = (int) $offer['duration'] + (int) $offer['buffer'] + (int) $provider['gap_minutes'];
+				if ($date < wp_date('Y-m-d') || $start + (int) $offer['duration'] > 1440) return 'invalid_slot';
+				foreach ($busy as [$bs, $be]) {
+					if ($start < $be && $bs < $start + $block) return 'slot_taken';
+				}
+			} elseif (!in_array($start, Vachr_Appointment_Engine::day_starts($provider, $offer, $date, $busy, true, true), true)) {
+				return 'slot_taken';
+			}
 			$currency = Vachr_Appointment_Data::resolve_currency($offer, $b['currency']);
 			$is_overtime = Vachr_Appointment_Engine::is_overtime_start($provider, $date, $start, (int) $offer['duration']);
 			$fee = $is_overtime ? Vachr_Appointment_Data::overtime_surcharge($provider, $offer, $currency, $date, $start, $busy) : 0;
@@ -493,6 +515,7 @@ class Vachr_Appointment_Desk {
 			'note' => mb_substr(sanitize_textarea_field((string) ($data['note'] ?? '')), 0, 2000),
 		], ['id' => (int) $b['id']]);
 		if ($changed && is_email($email) && !empty($data['notify'])) Vachr_Appointment_Booking::send_emails((int) $b['id'], true);
+		Vachr_Appointment_Webhooks::fire('booking_updated', (int) $b['id']);
 		return self::respond(['ok' => true]);
 	}
 
@@ -505,6 +528,7 @@ class Vachr_Appointment_Desk {
 		if ($b['status'] === 'cancelled') return self::respond(['ok' => true]);
 		$wpdb->update(Vachr_Appointment_DB::tables()['reservations'], ['status' => 'cancelled', 'approval_token_hash' => null, 'cancelled_at' => current_time('mysql'), 'cancel_fee' => 0], ['id' => (int) $b['id']]);
 		Vachr_Appointment_Waitlist::reservation_freed($b);
+		Vachr_Appointment_Webhooks::fire('booking_cancelled', (int) $b['id']);
 		return self::respond(['ok' => true]);
 	}
 

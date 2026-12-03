@@ -67,6 +67,11 @@ class Vachr_Appointment_Settings {
 			'sanitize_callback' => ['Vachr_Appointment_Cancellation', 'sanitize'],
 			'default' => Vachr_Appointment_Cancellation::defaults(),
 		]);
+		register_setting(self::GROUP, Vachr_Appointment_Webhooks::OPTION, [
+			'type' => 'array',
+			'sanitize_callback' => ['Vachr_Appointment_Webhooks', 'sanitize'],
+			'default' => [],
+		]);
 		register_setting(self::GROUP, 'vachr_appointment_booking_custom_fields', [
 			'type' => 'string',
 			'sanitize_callback' => [__CLASS__, 'sanitize_booking_custom_fields'],
@@ -417,6 +422,7 @@ class Vachr_Appointment_Settings {
 			'cancellation' => __('Cancellation', 'vachr-appointments'),
 			'waitlist' => __('Waiting list', 'vachr-appointments'),
 			'appearance' => __('Appearance', 'vachr-appointments'),
+			'webhooks' => __('Webhooks', 'vachr-appointments'),
 			'email-payments' => __('Email Payments', 'vachr-appointments'),
 		];
 		$active_tab = sanitize_key(wp_unslash($_GET['tab'] ?? 'general')); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only settings tab selection; output is allowlisted below.
@@ -429,6 +435,7 @@ class Vachr_Appointment_Settings {
 					<a class="nav-tab <?php echo $active_tab === $tab ? 'nav-tab-active' : ''; ?>" href="<?php echo esc_url(add_query_arg(['page' => self::PAGE, 'tab' => $tab], admin_url('admin.php'))); ?>"><?php echo esc_html($label); ?></a>
 				<?php endforeach; ?>
 			</nav>
+			<?php if ($active_tab === 'webhooks') Vachr_Appointment_Webhooks::render_test_notice(); ?>
 			<?php if (isset($_GET['settings-updated'])) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
 				<div class="notice notice-success is-dismissible"><p><?php esc_html_e('Settings saved.', 'vachr-appointments'); ?></p></div>
 			<?php endif; ?>
@@ -516,6 +523,7 @@ class Vachr_Appointment_Settings {
 				</tbody></table>
 				<?php endif; ?>
 				<?php if ($active_tab === 'cancellation') Vachr_Appointment_Cancellation::render_settings(); ?>
+				<?php if ($active_tab === 'webhooks') Vachr_Appointment_Webhooks::render_settings(); ?>
 				<?php if ($active_tab === 'waitlist') : $waitlist = Vachr_Appointment_Waitlist::settings(); ?>
 				<h2><?php esc_html_e('Waiting list', 'vachr-appointments'); ?></h2>
 				<p><?php esc_html_e('When a time is taken, customers can join a waiting list. If the time is freed, they get an email with a confirmation link. The waiting list is switched on or off for each service on the Services page.', 'vachr-appointments'); ?></p>
@@ -596,6 +604,7 @@ class Vachr_Appointment_Settings {
 				<?php endif; ?>
 				<?php submit_button(); ?>
 			</form>
+			<?php if ($active_tab === 'webhooks') Vachr_Appointment_Webhooks::render_log(); ?>
 			<?php endif; ?>
 		</div>
 		<?php

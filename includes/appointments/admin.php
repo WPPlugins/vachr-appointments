@@ -98,7 +98,7 @@ class Vachr_Appointment_Admin {
 					'weekdays' => self::weekday_labels(),
 					'labels' => ['addTimeRange' => __('Add time range', 'vachr-appointments'), 'remove' => __('Remove', 'vachr-appointments')],
 				]);
-			} elseif ($is_settings && in_array(sanitize_key(wp_unslash($_GET['tab'] ?? 'general')), ['payments', 'email-payments', 'cancellation'], true)) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only selection of the active settings tab.
+			} elseif ($is_settings && in_array(sanitize_key(wp_unslash($_GET['tab'] ?? 'general')), ['payments', 'email-payments', 'cancellation', 'webhooks'], true)) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only selection of the active settings tab.
 				$js = VACHR_APPOINTMENTS_PLUGIN_DIR . 'assets/appointments-payments-admin.js';
 				wp_enqueue_script('vachr-appointments-payments-admin', VACHR_APPOINTMENTS_PLUGIN_URL . 'assets/appointments-payments-admin.js', [], VACHR_APPOINTMENTS_VERSION . '.' . (string) @filemtime($js), true);
 			} elseif ($is_settings && sanitize_key(wp_unslash($_GET['tab'] ?? 'general')) === 'appearance') { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only selection of the active settings tab.
@@ -435,14 +435,18 @@ class Vachr_Appointment_Admin {
 		if ($status === 'delete') {
 			$wpdb->delete($t['reservations'], ['id' => $id]);
 			if ($was_occupying) Vachr_Appointment_Waitlist::reservation_freed($booking);
+			if ($was_occupying) Vachr_Appointment_Webhooks::fire('booking_cancelled', ['status' => 'cancelled'] + $booking);
 		} elseif ($status === 'paid') {
 			$wpdb->update($t['reservations'], ['status' => 'confirmed', 'payment_status' => 'paid', 'paid_at' => current_time('mysql')], ['id' => $id]);
+			if ($booking && $booking['payment_status'] !== 'paid') Vachr_Appointment_Webhooks::fire('booking_paid', $id);
+			if ($booking && $booking['status'] !== 'confirmed') Vachr_Appointment_Webhooks::fire('booking_confirmed', $id);
 		} elseif (in_array($status, ['pending', 'awaiting_provider', 'confirmed', 'cancelled'], true)) {
 			if ($booking && $booking['status'] === 'awaiting_provider' && $status === 'confirmed') {
 				Vachr_Appointment_Booking::approve_from_admin($id);
 			} else {
 				$wpdb->update($t['reservations'], ['status' => $status, 'approval_token_hash' => null], ['id' => $id]);
 				if ($status === 'cancelled' && $was_occupying) Vachr_Appointment_Waitlist::reservation_freed($booking);
+				if ($booking && $status !== $booking['status']) Vachr_Appointment_Webhooks::fire($status === 'cancelled' ? 'booking_cancelled' : ($status === 'confirmed' ? 'booking_confirmed' : 'booking_updated'), $id);
 			}
 		}
 		self::redirect(self::BOOKINGS_PAGE, [], 'updated');

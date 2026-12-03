@@ -354,6 +354,9 @@ msgstr ""
 msgid "No free times on this day."
 msgstr "V tento deň nie sú žiadne voľné časy."
 
+msgid "Enter the exact time manually"
+msgstr "Zadať presný čas ručne"
+
 msgid ""
 "No providers yet. A provider is a person with their own calendar, for "
 "example a hairdresser or a masseur."
@@ -3673,3 +3676,207 @@ msgstr "Použiť PayPal sandbox (testovanie)"
 
 msgid "You are not allowed to do this."
 msgstr "Na túto akciu nemáte oprávnenie."
+
+msgid "Reservation created"
+msgstr "Rezervácia vytvorená"
+
+msgid "Reservation paid"
+msgstr "Rezervácia zaplatená"
+
+msgid "Request declined by the provider"
+msgstr "Žiadosť zamietnutá poskytovateľom"
+
+msgid "Reservation changed (time or contact details)"
+msgstr "Rezervácia zmenená (čas alebo kontaktné údaje)"
+
+msgid "Provider delay announced (one call per affected reservation)"
+msgstr "Oznámené meškanie poskytovateľa (jedno volanie na každú dotknutú rezerváciu)"
+
+msgid "event name, e.g. booking_created"
+msgstr "názov udalosti, napr. booking_created"
+
+msgid "reservation number"
+msgstr "číslo rezervácie"
+
+msgid "reservation status"
+msgstr "stav rezervácie"
+
+msgid "payment status"
+msgstr "stav platby"
+
+msgid "payment method"
+msgstr "spôsob platby"
+
+msgid "customer full name"
+msgstr "celé meno zákazníka"
+
+msgid "customer first name"
+msgstr "meno zákazníka"
+
+msgid "customer last name"
+msgstr "priezvisko zákazníka"
+
+msgid "customer email"
+msgstr "e-mail zákazníka"
+
+msgid "customer phone"
+msgstr "telefón zákazníka"
+
+msgid "customer note"
+msgstr "poznámka zákazníka"
+
+msgid "service name"
+msgstr "názov služby"
+
+msgid "provider name"
+msgstr "meno poskytovateľa"
+
+msgid "provider email"
+msgstr "e-mail poskytovateľa"
+
+msgid "provider phone"
+msgstr "telefón poskytovateľa"
+
+msgid "date (YYYY-MM-DD)"
+msgstr "dátum (RRRR-MM-DD)"
+
+msgid "start time (HH:MM)"
+msgstr "začiatok (HH:MM)"
+
+msgid "end time (HH:MM)"
+msgstr "koniec (HH:MM)"
+
+msgid "start in ISO 8601 with time zone"
+msgstr "začiatok vo formáte ISO 8601 s časovým pásmom"
+
+msgid "total price"
+msgstr "celková cena"
+
+msgid "currency"
+msgstr "mena"
+
+msgid "cancellation fee"
+msgstr "storno poplatok"
+
+msgid "reservation language"
+msgstr "jazyk rezervácie"
+
+msgid "customer reservation page"
+msgstr "stránka rezervácie zákazníka"
+
+msgid "all custom fields as JSON"
+msgstr "všetky vlastné polia ako JSON"
+
+msgid "one custom field by its key"
+msgstr "jedno vlastné pole podľa jeho kľúča"
+
+msgid "delay in minutes (delay_notice only)"
+msgstr "meškanie v minútach (len delay_notice)"
+
+msgid "expected new start time (delay_notice only)"
+msgstr "očakávaný nový čas začiatku (len delay_notice)"
+
+msgid "site name"
+msgstr "názov webu"
+
+msgid "site URL"
+msgstr "adresa webu"
+
+msgid "time of the event (ISO 8601)"
+msgstr "čas udalosti (ISO 8601)"
+
+msgid "Webhook"
+msgstr "Webhook"
+
+msgid "SMS gateway"
+msgstr "SMS brána"
+
+msgid "Method"
+msgstr "Metóda"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Send when"
+msgstr "Odoslať pri"
+
+msgid "Headers (one per line, Name: value)"
+msgstr "Hlavičky (jedna na riadok, Názov: hodnota)"
+
+msgid "Body (not sent with GET and DELETE)"
+msgstr "Telo (pri GET a DELETE sa neodosiela)"
+
+msgid "Leave the body empty to send all variables as JSON. Values are escaped for the place they are used: URL-encoded in the URL, JSON-escaped when the Content-Type header is JSON, URL-encoded for application/x-www-form-urlencoded."
+msgstr "Nechajte telo prázdne, aby sa odoslali všetky premenné ako JSON. Hodnoty sa escapujú podľa miesta použitia: v URL sa kódujú ako URL, v JSON sa escapujú, ak je hlavička Content-Type JSON, a pre application/x-www-form-urlencoded sa kódujú ako URL."
+
+msgid "Send a test request"
+msgstr "Odoslať testovaciu požiadavku"
+
+msgid "Uses the values in this form (no need to save first) and sample reservation data."
+msgstr "Použije hodnoty z tohto formulára (netreba najprv ukladať) a ukážkové údaje rezervácie."
+
+msgid "Webhooks"
+msgstr "Webhooky"
+
+msgid "Call another system (an SMS gateway, a CRM, Zapier, ...) when a reservation changes. Requests are sent in the background; a failed request is retried twice."
+msgstr "Volajte iný systém (SMS bránu, CRM, Zapier, ...) pri zmene rezervácie. Požiadavky sa odosielajú na pozadí; neúspešná požiadavka sa zopakuje dvakrát."
+
+msgid "Quick start"
+msgstr "Rýchly štart"
+
+msgid "Click “Add webhook” and enter the URL of the system you want to call, for example your SMS gateway."
+msgstr "Kliknite na „Pridať webhook“ a zadajte URL systému, ktorý chcete volať, napríklad vašej SMS brány."
+
+msgid "Tick the events that should trigger the call."
+msgstr "Zaškrtnite udalosti, ktoré majú volanie spustiť."
+
+msgid "Add the headers (for example Authorization) and the body that the other system expects, as described in its API documentation. Put variables in curly braces wherever the data should appear."
+msgstr "Pridajte hlavičky (napríklad Authorization) a telo, ktoré druhý systém očakáva podľa svojej API dokumentácie. Premenné vložte do zložených zátvoriek všade, kde sa majú objaviť údaje."
+
+msgid "Press “Send a test request” to check the connection, then save the settings."
+msgstr "Tlačidlom „Odoslať testovaciu požiadavku“ overte spojenie a potom nastavenia uložte."
+
+msgid "Example: SMS gateway with a GET request"
+msgstr "Príklad: SMS brána s požiadavkou GET"
+
+msgid "Example: JSON body for Zapier, Make or your own API"
+msgstr "Príklad: telo JSON pre Zapier, Make alebo vaše vlastné API"
+
+msgid "A call is successful when the other system answers with an HTTP status 2xx. The log below the form shows the result of every call. In a JSON body keep the quotes around text variables; the value itself is escaped for you."
+msgstr "Volanie je úspešné, keď druhý systém odpovie stavom HTTP 2xx. Log pod formulárom ukazuje výsledok každého volania. V tele JSON ponechajte úvodzovky okolo textových premenných; samotná hodnota sa escapuje za vás."
+
+msgid "Available variables"
+msgstr "Dostupné premenné"
+
+msgid "Use them in the URL, headers and body, for example {customer_phone}."
+msgstr "Použite ich v URL, hlavičkách a tele, napríklad {customer_phone}."
+
+msgid "Add webhook"
+msgstr "Pridať webhook"
+
+msgid "Recent webhook calls"
+msgstr "Posledné volania webhookov"
+
+msgid "Nothing has been sent yet."
+msgstr "Zatiaľ nebolo nič odoslané."
+
+msgid "Event"
+msgstr "Udalosť"
+
+msgid "Request"
+msgstr "Požiadavka"
+
+msgid "attempt %d"
+msgstr "pokus %d"
+
+msgid "Test request sent: %s"
+msgstr "Testovacia požiadavka odoslaná: %s"
+
+msgid "Test request failed: %s"
+msgstr "Testovacia požiadavka zlyhala: %s"
+
+msgid "Enter a URL starting with http:// or https:// first."
+msgstr "Najprv zadajte URL začínajúcu http:// alebo https://."
+
+msgid "The webhook was not found in the form."
+msgstr "Webhook sa vo formulári nenašiel."

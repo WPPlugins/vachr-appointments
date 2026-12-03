@@ -96,6 +96,7 @@ class Vachr_Appointment_Cancellation {
 		if (!$updated) return null;
 		Vachr_Appointment_Waitlist::reservation_freed($b);
 		self::notify($b, $quote);
+		Vachr_Appointment_Webhooks::fire('booking_cancelled', (int) $b['id']);
 		return $quote;
 	}
 
@@ -131,6 +132,7 @@ class Vachr_Appointment_Cancellation {
 			));
 			if (!$updated) continue;
 			$result['cancelled']++;
+			Vachr_Appointment_Webhooks::fire('booking_cancelled', (int) $b['id']);
 			if (!is_email($b['customer_email'])) { $result['no_email']++; continue; }
 			if (!$send) continue;
 			[$subject, $body] = Vachr_Appointment_Util::in_language($b['language'], static function () use ($b, $message) {

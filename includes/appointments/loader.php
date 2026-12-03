@@ -17,6 +17,7 @@ require_once __DIR__ . '/util.php';
 require_once __DIR__ . '/pay-by-square.php';
 require_once __DIR__ . '/payment-qr.php';
 require_once __DIR__ . '/captcha.php';
+require_once __DIR__ . '/webhooks.php';
 require_once __DIR__ . '/settings.php';
 require_once __DIR__ . '/email-payment-import.php';
 require_once __DIR__ . '/data.php';

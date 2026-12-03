@@ -508,6 +508,7 @@ class Vachr_Appointment_Booking {
 				return $fail('approval_email_failed', 502);
 			}
 			self::send_customer_awaiting_approval($id);
+			Vachr_Appointment_Webhooks::fire('booking_created', $id);
 			return ['status' => 200, 'body' => $response];
 		}
 		if ($online) {
@@ -519,10 +520,13 @@ class Vachr_Appointment_Booking {
 			}
 			$wpdb->update($t['reservations'], ['payment_ref' => $checkout['id']], ['id' => $id]);
 			$response['redirect_url'] = $checkout['url'];
+			Vachr_Appointment_Webhooks::fire('booking_created', $id);
 			return ['status' => 200, 'body' => $response];
 		}
 		if ($method === 'bank') $response['bank'] = self::bank_info($id, $language, $currency, $total);
 		self::send_emails($id, !$staff || !empty($contact['notify']));
+		Vachr_Appointment_Webhooks::fire('booking_created', $id);
+		Vachr_Appointment_Webhooks::fire('booking_confirmed', $id);
 		return ['status' => 200, 'body' => $response];
 	}
 
@@ -724,8 +728,11 @@ class Vachr_Appointment_Booking {
 			}
 			$wpdb->update($t['reservations'], ['status' => 'confirmed', 'payment_status' => 'paid', 'paid_at' => current_time('mysql'), 'payment_ref' => (string) $reference, 'overbooked' => $overbooked ? 1 : (int) $b['overbooked']], ['id' => (int) $b['id']]);
 			self::send_emails((int) $b['id']);
+			Vachr_Appointment_Webhooks::fire('booking_paid', (int) $b['id']);
+			Vachr_Appointment_Webhooks::fire('booking_confirmed', (int) $b['id']);
 		} elseif ($b['payment_status'] === 'pending') {
 			$wpdb->update($t['reservations'], ['status' => 'cancelled', 'payment_status' => 'failed'], ['id' => (int) $b['id']]);
+			Vachr_Appointment_Webhooks::fire('booking_cancelled', (int) $b['id']);
 			Vachr_Appointment_Waitlist::reservation_freed($b);
 		}
 	}
@@ -885,7 +892,10 @@ class Vachr_Appointment_Booking {
 			return (bool) $updated;
 		}
 		$updated = $wpdb->update($t['reservations'], ['status' => 'confirmed', 'payment_status' => (float) $b['total_price'] > 0 ? 'unpaid' : 'none', 'approval_token_hash' => null], ['id' => (int) $b['id'], 'status' => 'awaiting_provider']);
-		if ($updated) self::send_emails((int) $b['id']);
+		if ($updated) {
+			self::send_emails((int) $b['id']);
+			Vachr_Appointment_Webhooks::fire('booking_confirmed', (int) $b['id']);
+		}
 		return (bool) $updated;
 	}
 
@@ -940,6 +950,7 @@ class Vachr_Appointment_Booking {
 			if ($decision === 'decline') {
 				$wpdb->update($t['reservations'], ['status' => 'cancelled', 'approval_token_hash' => null], ['id' => $id, 'status' => 'awaiting_provider']);
 				Vachr_Appointment_Waitlist::reservation_freed($b);
+				Vachr_Appointment_Webhooks::fire('booking_declined', $id);
 				/* translators: 1: reservation number, 2: service name, 3: appointment date, 4: appointment time. */
 				wp_mail($b['customer_email'], __('Appointment request declined', 'vachr-appointments'), sprintf(__('The provider could not accept reservation #%1$d for %2$s on %3$s at %4$s. Please choose another time.', 'vachr-appointments'), $id, $b['service_name'], $b['appt_date'], substr($b['start_time'], 0, 5)));
 				$message = __('The request was declined. The customer has been notified.', 'vachr-appointments');
@@ -961,6 +972,7 @@ class Vachr_Appointment_Booking {
 			} else {
 				$wpdb->update($t['reservations'], ['status' => 'confirmed', 'payment_status' => (float) $b['total_price'] > 0 ? 'unpaid' : 'none', 'approval_token_hash' => null], ['id' => $id, 'status' => 'awaiting_provider']);
 				self::send_emails($id);
+				Vachr_Appointment_Webhooks::fire('booking_confirmed', $id);
 				$message = __('The request was approved. The customer has been sent a confirmation.', 'vachr-appointments');
 			}
 		} finally {

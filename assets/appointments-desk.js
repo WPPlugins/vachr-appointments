@@ -296,7 +296,7 @@
 					else if (bk.status === 'pending') card.appendChild(el('em', '', T.pending));
 					else if (bk.status === 'restore_pending') card.appendChild(el('em', '', T.restorePending));
 					if (bk.note) card.appendChild(el('span', 'vachr-desk-note', bk.note));
-					card.title = [hm(bk.start) + '–' + hm(bk.end), bk.service, bk.name || T.walkIn, bk.phone, bk.note].filter(Boolean).join('\n');
+					card.title = [hm(bk.start) + '–' + hm(bk.end), bk.service, bk.name || T.walkIn, bk.phone, bk.email, bk.note].filter(Boolean).join('\n');
 					card.tabIndex = 0;
 					card.addEventListener('click', function () { openDetail(day.date, bk); });
 					card.addEventListener('keydown', function (e) { if (e.key === 'Enter') openDetail(day.date, bk); });
@@ -347,7 +347,7 @@
 			box.setAttribute('role', 'dialog');
 			box.appendChild(el('h3', '', bk.service || T.bookTitle));
 			box.appendChild(el('p', 'vachr-desk-when', fmtDay.format(parse(date)) + ' · ' + hm(bk.start) + '–' + hm(bk.end) + ' · ' + state.provider.name));
-			var rows = [[T.name.replace(/ \(.*\)$/, ''), bk.name || T.walkIn], [T.phone.replace(/ \(.*\)$/, ''), bk.phone], [T.note, bk.note]];
+			var rows = [[T.name.replace(/ \(.*\)$/, ''), bk.name || T.walkIn], [T.phone.replace(/ \(.*\)$/, ''), bk.phone], [T.email.replace(/ \(.*\)$/, ''), bk.email], [T.language, bk.language], [T.note, bk.note]];
 			if (bk.price > 0) rows.push([T.price, money(bk.price, bk.currency)]);
 			if (bk.status === 'awaiting_provider') rows.push(['', T.awaiting]);
 			else if (bk.status === 'pending') rows.push(['', T.pending]);
@@ -433,9 +433,26 @@
 					if (!free.length) { var none = el('option', '', T.noFree); none.value = ''; time.appendChild(none); }
 					if (keep && free.indexOf(keep) !== -1) time.value = hm(keep);
 					time.disabled = !free.length;
-					submit.disabled = !free.length;
+					submit.disabled = !free.length && !(manual && manual.checked);
 				}).catch(function () { if (seq === slotSeq) { err.textContent = T.errors.generic; } });
 			}
+			// Exact time typed by hand instead of one of the free slots.
+			var manualLabel = el('label', 'vachr-desk-check');
+			var manual = el('input');
+			manual.type = 'checkbox';
+			manualLabel.appendChild(manual);
+			manualLabel.appendChild(el('span', '', ' ' + T.manualTime));
+			form.appendChild(manualLabel);
+			var manualTime = field(T.time, el('input'), hm(bk.start), 5);
+			manualTime.type = 'time';
+			function showManual() {
+				// display is set directly: the .vachr-desk-field class (display: flex) overrides the hidden attribute.
+				manualTime.parentNode.style.display = manual.checked ? '' : 'none';
+				time.parentNode.style.display = manual.checked ? 'none' : '';
+				submit.disabled = manual.checked ? false : !time.value;
+			}
+			showManual();
+			manual.addEventListener('change', showManual);
 			service.addEventListener('change', function () { loadSlots(0); });
 			dateInput.addEventListener('change', function () { if (dateInput.value) loadSlots(0); });
 			var first = field(T.firstName, el('input'), bk.first, 190);
@@ -472,7 +489,7 @@
 				call('desk/update?id=' + bk.id, {
 					method: 'POST',
 					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify({ service_id: +service.value, date: dateInput.value, start: time.value, first: first.value, last: last.value, email: email.value, phone: phone.value, note: note.value, notify: notify.checked })
+					body: JSON.stringify({ service_id: +service.value, date: dateInput.value, start: manual.checked ? manualTime.value : time.value, manual: manual.checked, first: first.value, last: last.value, email: email.value, phone: phone.value, note: note.value, notify: notify.checked })
 				}).then(function (res) {
 					if (res.ok && res.body && res.body.ok) { closeModal(overlay); showFlash(hm(bk.start) + ' ' + (first.value || T.walkIn) + ' ✓', false); load(true); return; }
 					err.textContent = T.errors[res.body && res.body.error] || T.errors.generic;

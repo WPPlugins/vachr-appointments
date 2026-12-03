@@ -336,6 +336,9 @@ msgstr "予約可能なサービスは見つかりませんでした。少なく
 msgid "No free times on this day."
 msgstr "この日はフリータイムはありません。"
 
+msgid "Enter the exact time manually"
+msgstr "正確な時刻を手動で入力"
+
 msgid ""
 "No providers yet. A provider is a person with their own calendar, for "
 "example a hairdresser or a masseur."
@@ -3493,3 +3496,207 @@ msgstr "PayPal サンドボックスを使用（テスト）"
 
 msgid "You are not allowed to do this."
 msgstr "この操作を実行する権限がありません。"
+
+msgid "Reservation created"
+msgstr "予約が作成されました"
+
+msgid "Reservation paid"
+msgstr "予約が支払い済みになりました"
+
+msgid "Request declined by the provider"
+msgstr "提供者がリクエストを辞退しました"
+
+msgid "Reservation changed (time or contact details)"
+msgstr "予約が変更されました（時間または連絡先）"
+
+msgid "Provider delay announced (one call per affected reservation)"
+msgstr "提供者の遅延が通知されました（対象の予約ごとに1回呼び出し）"
+
+msgid "event name, e.g. booking_created"
+msgstr "イベント名（例: booking_created）"
+
+msgid "reservation number"
+msgstr "予約番号"
+
+msgid "reservation status"
+msgstr "予約ステータス"
+
+msgid "payment status"
+msgstr "支払いステータス"
+
+msgid "payment method"
+msgstr "支払い方法"
+
+msgid "customer full name"
+msgstr "顧客のフルネーム"
+
+msgid "customer first name"
+msgstr "顧客の名"
+
+msgid "customer last name"
+msgstr "顧客の姓"
+
+msgid "customer email"
+msgstr "顧客のメールアドレス"
+
+msgid "customer phone"
+msgstr "顧客の電話番号"
+
+msgid "customer note"
+msgstr "顧客のメモ"
+
+msgid "service name"
+msgstr "サービス名"
+
+msgid "provider name"
+msgstr "提供者名"
+
+msgid "provider email"
+msgstr "提供者のメールアドレス"
+
+msgid "provider phone"
+msgstr "提供者の電話番号"
+
+msgid "date (YYYY-MM-DD)"
+msgstr "日付（YYYY-MM-DD）"
+
+msgid "start time (HH:MM)"
+msgstr "開始時刻（HH:MM）"
+
+msgid "end time (HH:MM)"
+msgstr "終了時刻（HH:MM）"
+
+msgid "start in ISO 8601 with time zone"
+msgstr "タイムゾーン付きISO 8601形式の開始日時"
+
+msgid "total price"
+msgstr "合計金額"
+
+msgid "currency"
+msgstr "通貨"
+
+msgid "cancellation fee"
+msgstr "キャンセル料"
+
+msgid "reservation language"
+msgstr "予約の言語"
+
+msgid "customer reservation page"
+msgstr "顧客の予約ページ"
+
+msgid "all custom fields as JSON"
+msgstr "すべてのカスタムフィールド（JSON）"
+
+msgid "one custom field by its key"
+msgstr "キーで指定した1つのカスタムフィールド"
+
+msgid "delay in minutes (delay_notice only)"
+msgstr "遅延時間（分）（delay_noticeのみ）"
+
+msgid "expected new start time (delay_notice only)"
+msgstr "開始予定の新しい時刻（delay_noticeのみ）"
+
+msgid "site name"
+msgstr "サイト名"
+
+msgid "site URL"
+msgstr "サイトのURL"
+
+msgid "time of the event (ISO 8601)"
+msgstr "イベントの発生時刻（ISO 8601）"
+
+msgid "Webhook"
+msgstr "Webhook"
+
+msgid "SMS gateway"
+msgstr "SMSゲートウェイ"
+
+msgid "Method"
+msgstr "メソッド"
+
+msgid "URL"
+msgstr "URL"
+
+msgid "Send when"
+msgstr "送信するタイミング"
+
+msgid "Headers (one per line, Name: value)"
+msgstr "ヘッダー（1行に1つ、名前: 値）"
+
+msgid "Body (not sent with GET and DELETE)"
+msgstr "本文（GETとDELETEでは送信されません）"
+
+msgid "Leave the body empty to send all variables as JSON. Values are escaped for the place they are used: URL-encoded in the URL, JSON-escaped when the Content-Type header is JSON, URL-encoded for application/x-www-form-urlencoded."
+msgstr "本文を空にすると、すべての変数がJSONで送信されます。値は使用場所に応じてエスケープされます。URLではURLエンコード、Content-TypeヘッダーがJSONの場合はJSONエスケープ、application/x-www-form-urlencodedではURLエンコードされます。"
+
+msgid "Send a test request"
+msgstr "テストリクエストを送信"
+
+msgid "Uses the values in this form (no need to save first) and sample reservation data."
+msgstr "このフォームの値（先に保存する必要はありません）とサンプルの予約データを使用します。"
+
+msgid "Webhooks"
+msgstr "Webhook"
+
+msgid "Call another system (an SMS gateway, a CRM, Zapier, ...) when a reservation changes. Requests are sent in the background; a failed request is retried twice."
+msgstr "予約が変更されたときに、別のシステム（SMSゲートウェイ、CRM、Zapierなど）を呼び出します。リクエストはバックグラウンドで送信され、失敗したリクエストは2回再試行されます。"
+
+msgid "Quick start"
+msgstr "クイックスタート"
+
+msgid "Click “Add webhook” and enter the URL of the system you want to call, for example your SMS gateway."
+msgstr "「Webhookを追加」をクリックし、呼び出したいシステム（例: SMSゲートウェイ）のURLを入力します。"
+
+msgid "Tick the events that should trigger the call."
+msgstr "呼び出しのきっかけとなるイベントにチェックを入れます。"
+
+msgid "Add the headers (for example Authorization) and the body that the other system expects, as described in its API documentation. Put variables in curly braces wherever the data should appear."
+msgstr "相手システムのAPIドキュメントに従い、必要なヘッダー（例: Authorization）と本文を追加します。データを入れたい場所に、変数を波括弧で囲んで記述します。"
+
+msgid "Press “Send a test request” to check the connection, then save the settings."
+msgstr "「テストリクエストを送信」を押して接続を確認し、設定を保存します。"
+
+msgid "Example: SMS gateway with a GET request"
+msgstr "例: GETリクエストを使うSMSゲートウェイ"
+
+msgid "Example: JSON body for Zapier, Make or your own API"
+msgstr "例: Zapier、Make、または独自APIへのJSON本文"
+
+msgid "A call is successful when the other system answers with an HTTP status 2xx. The log below the form shows the result of every call. In a JSON body keep the quotes around text variables; the value itself is escaped for you."
+msgstr "相手のシステムがHTTPステータス2xxで応答すると、呼び出しは成功です。フォームの下のログに各呼び出しの結果が表示されます。JSON本文では、テキスト変数の前後の引用符はそのままにしてください。値自体は自動的にエスケープされます。"
+
+msgid "Available variables"
+msgstr "利用可能な変数"
+
+msgid "Use them in the URL, headers and body, for example {customer_phone}."
+msgstr "URL、ヘッダー、本文で使用できます（例: {customer_phone}）。"
+
+msgid "Add webhook"
+msgstr "Webhookを追加"
+
+msgid "Recent webhook calls"
+msgstr "最近のWebhook呼び出し"
+
+msgid "Nothing has been sent yet."
+msgstr "まだ何も送信されていません。"
+
+msgid "Event"
+msgstr "イベント"
+
+msgid "Request"
+msgstr "リクエスト"
+
+msgid "attempt %d"
+msgstr "試行 %d 回目"
+
+msgid "Test request sent: %s"
+msgstr "テストリクエストを送信しました: %s"
+
+msgid "Test request failed: %s"
+msgstr "テストリクエストに失敗しました: %s"
+
+msgid "Enter a URL starting with http:// or https:// first."
+msgstr "先にhttp://またはhttps://で始まるURLを入力してください。"
+
+msgid "The webhook was not found in the form."
+msgstr "フォームにWebhookが見つかりませんでした。"

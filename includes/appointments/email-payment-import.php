@@ -388,6 +388,8 @@ class Vachr_Appointment_Email_Payment_Import {
 		if ($updated !== 1) return 'error';
 		self::log_message($key, $uid, $email, $sender, $reference, $amount, $currency, $id, 'matched', self::profile_detail($config, __('Payment matched and appointment marked paid.', 'vachr-appointments')));
 		Vachr_Appointment_Booking::send_emails($id);
+		Vachr_Appointment_Webhooks::fire('booking_paid', $id);
+		if ($booking['status'] === 'pending') Vachr_Appointment_Webhooks::fire('booking_confirmed', $id);
 		return 'matched';
 	}
 

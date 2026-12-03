@@ -3307,3 +3307,207 @@ msgstr ""
 
 msgid "refund"
 msgstr ""
+
+msgid "Reservation created"
+msgstr ""
+
+msgid "Reservation paid"
+msgstr ""
+
+msgid "Request declined by the provider"
+msgstr ""
+
+msgid "Reservation changed (time or contact details)"
+msgstr ""
+
+msgid "Provider delay announced (one call per affected reservation)"
+msgstr ""
+
+msgid "event name, e.g. booking_created"
+msgstr ""
+
+msgid "reservation number"
+msgstr ""
+
+msgid "reservation status"
+msgstr ""
+
+msgid "payment status"
+msgstr ""
+
+msgid "payment method"
+msgstr ""
+
+msgid "customer full name"
+msgstr ""
+
+msgid "customer first name"
+msgstr ""
+
+msgid "customer last name"
+msgstr ""
+
+msgid "customer email"
+msgstr ""
+
+msgid "customer phone"
+msgstr ""
+
+msgid "customer note"
+msgstr ""
+
+msgid "service name"
+msgstr ""
+
+msgid "provider name"
+msgstr ""
+
+msgid "provider email"
+msgstr ""
+
+msgid "provider phone"
+msgstr ""
+
+msgid "date (YYYY-MM-DD)"
+msgstr ""
+
+msgid "start time (HH:MM)"
+msgstr ""
+
+msgid "end time (HH:MM)"
+msgstr ""
+
+msgid "start in ISO 8601 with time zone"
+msgstr ""
+
+msgid "total price"
+msgstr ""
+
+msgid "currency"
+msgstr ""
+
+msgid "cancellation fee"
+msgstr ""
+
+msgid "reservation language"
+msgstr ""
+
+msgid "customer reservation page"
+msgstr ""
+
+msgid "all custom fields as JSON"
+msgstr ""
+
+msgid "one custom field by its key"
+msgstr ""
+
+msgid "delay in minutes (delay_notice only)"
+msgstr ""
+
+msgid "expected new start time (delay_notice only)"
+msgstr ""
+
+msgid "site name"
+msgstr ""
+
+msgid "site URL"
+msgstr ""
+
+msgid "time of the event (ISO 8601)"
+msgstr ""
+
+msgid "Webhook"
+msgstr ""
+
+msgid "SMS gateway"
+msgstr ""
+
+msgid "Method"
+msgstr ""
+
+msgid "URL"
+msgstr ""
+
+msgid "Send when"
+msgstr ""
+
+msgid "Headers (one per line, Name: value)"
+msgstr ""
+
+msgid "Body (not sent with GET and DELETE)"
+msgstr ""
+
+msgid "Leave the body empty to send all variables as JSON. Values are escaped for the place they are used: URL-encoded in the URL, JSON-escaped when the Content-Type header is JSON, URL-encoded for application/x-www-form-urlencoded."
+msgstr ""
+
+msgid "Send a test request"
+msgstr ""
+
+msgid "Uses the values in this form (no need to save first) and sample reservation data."
+msgstr ""
+
+msgid "Webhooks"
+msgstr ""
+
+msgid "Call another system (an SMS gateway, a CRM, Zapier, ...) when a reservation changes. Requests are sent in the background; a failed request is retried twice."
+msgstr ""
+
+msgid "Quick start"
+msgstr ""
+
+msgid "Click “Add webhook” and enter the URL of the system you want to call, for example your SMS gateway."
+msgstr ""
+
+msgid "Tick the events that should trigger the call."
+msgstr ""
+
+msgid "Add the headers (for example Authorization) and the body that the other system expects, as described in its API documentation. Put variables in curly braces wherever the data should appear."
+msgstr ""
+
+msgid "Press “Send a test request” to check the connection, then save the settings."
+msgstr ""
+
+msgid "Example: SMS gateway with a GET request"
+msgstr ""
+
+msgid "Example: JSON body for Zapier, Make or your own API"
+msgstr ""
+
+msgid "A call is successful when the other system answers with an HTTP status 2xx. The log below the form shows the result of every call. In a JSON body keep the quotes around text variables; the value itself is escaped for you."
+msgstr ""
+
+msgid "Available variables"
+msgstr ""
+
+msgid "Use them in the URL, headers and body, for example {customer_phone}."
+msgstr ""
+
+msgid "Add webhook"
+msgstr ""
+
+msgid "Recent webhook calls"
+msgstr ""
+
+msgid "Nothing has been sent yet."
+msgstr ""
+
+msgid "Event"
+msgstr ""
+
+msgid "Request"
+msgstr ""
+
+msgid "attempt %d"
+msgstr ""
+
+msgid "Test request sent: %s"
+msgstr ""
+
+msgid "Test request failed: %s"
+msgstr ""
+
+msgid "Enter a URL starting with http:// or https:// first."
+msgstr ""
+
+msgid "The webhook was not found in the form."
+msgstr ""
